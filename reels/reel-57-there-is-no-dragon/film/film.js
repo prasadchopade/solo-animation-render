@@ -437,7 +437,7 @@ function placeRiders(t, s) {
     stand(K.t1, lerp(-2.2, -2.7, ss(clamp(u * 2.5))), lerp(-7.5, -7.9, ss(clamp(u * 2.5))), -1);
   } else if (s.riders === 'dawn-arrive') {
     const k = 1 - ss(seg(t, s.a, s.a + 0.45));   // all three in by "knights" (HQ's count check)
-    stand(K.look, 6.5 + 7 * k, -9 - 14 * k, -1); stand(K.w1, 8.6 + 7 * k, -12.2 - 14 * k, -1); stand(K.w2, 5.0 + 7 * k, -13.0 - 14 * k, -1);
+    stand(K.look, 6.5 + 7 * k, -9 - 14 * k, -1); stand(K.w1, 8.6 + 7 * k, -12.2 - 14 * k, -1); stand(K.w2, 3.2 + 7 * k, -10.8 - 14 * k, -1);   // in front of the ruin at (5, -12), not behind it
   } else if (s.riders === 'dawn-past') {
     const x0 = lerp(0.85, -0.1, u);
     stand(K.look, x0, 2.4, -1); stand(K.w1, x0 + 1.6, 1.8, -1); stand(K.w2, x0 + 3.2, 1.2, -1);
