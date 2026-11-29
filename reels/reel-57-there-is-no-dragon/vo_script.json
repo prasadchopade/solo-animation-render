@@ -1,0 +1,40 @@
+{
+ "note": "Draft 5. Placed: version A, the full draft (the user lifted the time limit, 29 Nov; docs/script.md), with v01b and v03 reworded for clarity (HQ passed it, 29 Nov). The narrator is the user's pick from reel 56's audition (29 Nov: \"i like the 12th one - 12 bm_lewis 1.2.wav\"), the cast entry of audition run 46229935155. Run 46238836702 voiced every line of versions A and B (listed under voiced_earlier, takes kept in audio/vo_lab). This run re-voices two lines only: v01b, reworded to the pitch's own words because the phoneme ear heard \"caught it\" as \"courted\" in all three takes, and the morning line, whose three takes all creaked. v01c, v10m and v10n are the same words at a pace step inside the line's 0.96-1.04 band; v10o drops the comma after \"morning\".",
+ "voice": "bm_lewis",
+ "speed": 1.2,
+ "cast": [ { "id": "k-lewis", "engine": "kokoro", "voice": "bm_lewis", "speed": 1.2 } ],
+ "cast_lines": ["v01b"],
+ "ref_text": "Every winter the valley waited, and every winter one village burned while the others watched the sky.",
+ "take": { "id": "k-lewis", "engine": "kokoro", "voice": "bm_lewis", "speed": 1.2 },
+ "lines": [
+  { "id": "v01b", "text": "The king's knights never catch it." },
+  { "id": "v01c", "text": "The king's knights never catch it.", "speed": 1.02 },
+  { "id": "v10m", "text": "By morning, the other four villages paid double, just to be safe.", "speed": 0.98 },
+  { "id": "v10n", "text": "By morning, the other four villages paid double, just to be safe.", "speed": 1.02 },
+  { "id": "v10o", "text": "By morning the other four villages paid double, just to be safe." }
+ ],
+ "voiced_earlier": {
+  "run": 46238836702,
+  "lines": [
+   { "id": "v01", "text": "A dragon burns one village every winter." },
+   { "id": "v01b_caught", "text": "The king's knights have never caught it." },
+   { "id": "v02", "text": "So every village owes the king a dragon tax." },
+   { "id": "v03q", "text": "Which village burns next?" },
+   { "id": "v03", "text": "Goldmere is sure it's them, because dragons love gold." },
+   { "id": "v04", "text": "Cragfoot sits right under the dragon's cave, and Thistle just pelted a straw dragon with turnips." },
+   { "id": "v05", "text": "Pick a number, before the dragon does." },
+   { "id": "v06", "text": "That night, Wren sat on the hill, because she'd always wanted to see the dragon." },
+   { "id": "v07", "text": "And she did." },
+   { "id": "v08", "text": "The roar was a horn, the dragon was a kite, and the king's knights held the rope." },
+   { "id": "v09", "text": "They rode straight for number two, her village, the only one that couldn't pay." },
+   { "id": "v10", "text": "By morning the knights rode in to hunt the dragon." },
+   { "id": "v10b", "text": "The other four villages paid double, just to be safe." },
+   { "id": "v11", "text": "So if you didn't pick two, you believed in the dragon too." },
+   { "id": "v03B", "text": "Goldmere thinks it's them, because dragons love gold." },
+   { "id": "v04B", "text": "Cragfoot sits under the dragon's cave, and Thistle pelted a straw dragon with turnips." },
+   { "id": "v09B", "text": "They rode straight for number two, her village, the one that couldn't pay." },
+   { "id": "v10B", "text": "By morning, the other four villages paid double, just to be safe." },
+   { "id": "v11B", "text": "If you didn't pick two, you believed in the dragon too." }
+  ]
+ }
+}
