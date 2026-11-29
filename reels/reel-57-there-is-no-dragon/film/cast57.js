@@ -97,9 +97,11 @@ export function father(pose = 'pockets') {
     g.translate(0, 40);
     const hx = 310, hy = 300;
     if (pose === 'blanket') {
-      part(g, pBlob([[110, 1220], [120, 760], [170, 560], [310, 500], [450, 560], [500, 760], [510, 1220], [310, 1236]]), '#8e8f98', { shade: '#6f7079' });
-      for (const y of [700, 820, 940, 1060]) stroke(g, [[136, y], [488, y + 10]], 6, 'rgba(70,66,80,0.5)');
-      part(g, pBlob([[200, 590], [310, 530], [420, 590], [400, 700], [310, 660], [220, 700]]), '#8e8f98', { shade: '#6f7079' });
+      // brown wool up to his beard (it started below it: his head floated), cream stripes, wrapped closed in his hands
+      part(g, pBlob([[104, 1220], [116, 740], [170, 500], [310, 430], [450, 500], [504, 740], [516, 1220], [310, 1236]]), '#6b5544', { shade: '#54412f' });
+      for (const y of [640, 780, 920, 1060]) stroke(g, [[132, y], [492, y + 10]], 10, 'rgba(240,226,190,0.7)');
+      stroke(g, [[318, 560], [304, 1228]], 6);
+      part(g, pEll(296, 640, 34, 30), F_SKIN, { shade: F_SKIN_D }); part(g, pEll(340, 690, 34, 30), F_SKIN, { shade: F_SKIN_D });
     } else {
       // legs, boots, the patched coat
       part(g, pLimb([250, 900], [244, 1040], [240, 1170], 70, 62, 56), '#4d4038', { shade: '#3a302a' });
@@ -128,8 +130,10 @@ export function mother() {
   return figure(600, 1220, (g) => {
     g.translate(0, 40);
     const hx = 300, hy = 300;
-    part(g, pBlob([[100, 1160], [110, 720], [160, 540], [300, 490], [440, 540], [490, 720], [500, 1160], [300, 1176]]), '#8e8f98', { shade: '#6f7079' });
-    for (const y of [680, 800, 920, 1040]) stroke(g, [[126, y], [478, y + 10]], 6, 'rgba(70,66,80,0.5)');
+    part(g, pBlob([[96, 1160], [106, 720], [160, 520], [300, 470], [440, 520], [494, 720], [504, 1160], [300, 1176]]), '#7a4b5a', { shade: '#5e3846' });
+    for (const y of [640, 780, 920, 1060]) stroke(g, [[124, y], [480, y + 10]], 10, 'rgba(240,226,190,0.7)');
+    stroke(g, [[306, 600], [294, 1168]], 6);
+    part(g, pEll(286, 650, 32, 28), '#b37450', { shade: '#935839' }); part(g, pEll(326, 700, 32, 28), '#b37450', { shade: '#935839' });
     bigHead(g, hx, hy + 140, () => {
     part(g, pBlob([[hx - 120, hy - 20], [hx - 110, hy - 130], [hx, hy - 170], [hx + 110, hy - 130], [hx + 120, hy - 20], [hx + 110, hy + 130], [hx - 110, hy + 130]]), '#c23a32', { shade: '#9a2a24' });   // headscarf
     grownupHead(g, hx, hy, '#b37450', '#935839', 'sad');

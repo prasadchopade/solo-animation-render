@@ -246,7 +246,16 @@ export function wren(pose = 'bust', face = 'eager', o = {}) {
       curve(g, [250, 760], [300, 700], [360, 750], 5); curve(g, [380, 750], [440, 700], [490, 760], 5);
       part(g, pLimb([196, 620], [200, 740], [300, 734], 66, 60, 54), W_COAT, { shade: W_COAT_D });
       part(g, pLimb([544, 620], [540, 740], [440, 734], 66, 60, 54), W_COAT, { shade: W_COAT_D });
-      part(g, pEll(316, 734, 36, 30), W_SCARF, { shade: W_SCARF_D }); part(g, pEll(424, 734, 36, 30), W_SCARF, { shade: W_SCARF_D });
+      if (o.slate) {
+        // the slate of chalk dragons in her lap, propped on her knees, her mittens on its frame
+        markBegin(g);
+        part(g, pRR(250, 640, 240, 150, 12), '#8a5a35', { shade: '#6e4426' });
+        part(g, pRR(266, 655, 208, 120, 7), '#2f3640', { lw: 4 });
+        chalkDragon(g, 330, 726, 1.0, 'rgba(245,242,232,0.95)');
+        chalkDragon(g, 424, 694, 0.6, 'rgba(245,242,232,0.95)');
+        markEnd(g, 'slate');
+        part(g, pEll(262, 722, 34, 28), W_SCARF, { shade: W_SCARF_D }); part(g, pEll(478, 722, 34, 28), W_SCARF, { shade: W_SCARF_D });
+      } else { part(g, pEll(316, 734, 36, 30), W_SCARF, { shade: W_SCARF_D }); part(g, pEll(424, 734, 36, 30), W_SCARF, { shade: W_SCARF_D }); }
       wrenScarf(g, 370, 528);
       wrenHead(g, 370, 340, face, o.look ?? [0.05, -0.9]);
     });
@@ -256,9 +265,10 @@ export function wren(pose = 'bust', face = 'eager', o = {}) {
     return figure(620, 1080, (g) => {
       part(g, pBlob([[200, 1070], [214, 1010], [290, 1006], [296, 1070]]), W_BOOT, { shade: W_BOOT_D });
       part(g, pBlob([[316, 1070], [322, 1006], [400, 1010], [410, 1070]]), W_BOOT, { shade: W_BOOT_D });
-      part(g, pBlob([[120, 1020], [130, 640], [180, 480], [310, 430], [440, 480], [492, 640], [500, 1020], [310, 1040]]), '#8e8f98', { shade: '#6f7079' });
-      for (const y of [600, 700, 800, 900]) stroke(g, [[150, y], [470, y + 10]], 6, 'rgba(70,66,80,0.5)');                  // the blanket's woven stripes
-      part(g, pBlob([[200, 520], [310, 470], [420, 520], [400, 640], [310, 600], [220, 640]]), '#8e8f98', { shade: '#6f7079' });   // its fold under her chin
+      part(g, pBlob([[110, 1030], [126, 640], [180, 470], [310, 420], [440, 470], [496, 640], [512, 1030], [310, 1046]]), '#4f6f8a', { shade: '#3c566d' });
+      for (const y of [560, 680, 800, 920]) stroke(g, [[140, y], [482, y + 10]], 9, 'rgba(240,226,190,0.7)');               // the blanket's cream stripes
+      stroke(g, [[318, 560], [304, 1036]], 6);                                                                               // where it wraps closed
+      part(g, pEll(296, 600, 30, 26), W_SCARF, { shade: W_SCARF_D }); part(g, pEll(338, 640, 30, 26), W_SCARF, { shade: W_SCARF_D });   // her mittens holding it
       wrenHead(g, 310, 310, face, o.look);
     });
   }

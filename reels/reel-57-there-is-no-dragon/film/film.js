@@ -147,6 +147,9 @@ function buildAshby() {
   A.fires = [[-7, -10], [5, -12], [-1, -21], [-13, -21]].map(([x, z], i) => fire(g, x + (i % 2 ? -0.8 : 0.9), 4.6, z + 1.2, 1.1, i + 1));
   A.noticeFire = [fire(g, 1.55, 0.35, 0.3, 0.5, 31), fire(g, 2.35, 0.25, 0.32, 0.45, 32)];
   A.thatchFire = fire(g, -3.0, 2.72, -8.2, 0.75, 41);
+  // frame 0's roof (the one A.fires[2] stands on): two more flames along its ridge, so the village reads as burning,
+  // not one flame behind the caption (the second fresh review of the final, 30 Nov)
+  A.moonFires = [fire(g, -1.7, 4.6, -19.6, 0.95, 71), fire(g, 1.5, 4.6, -20.0, 1.0, 72)];
   // the opening's burning gate: flames standing on the sign's bottom edge over its number (x -1.19) and over "ASHB",
   // one more at the post, and one over the notice's top line (its "No. 2 · ASHBY", the same giveaway in small letters),
   // just behind the post's so its tongues hide this one's flat bottom.
@@ -158,7 +161,7 @@ function buildAshby() {
   // Wren on her hill: sitting with her lantern; her lantern's glow
   const hy = A.ground.userData.heightAt(-46, 34);
   A.hill = new THREE.Vector3(-46, hy, 34);
-  A.wrenSit = put(card([wren('sit', 'eager'), wren('sit', 'wonder'), wren('sit', 'horror')], 1.3), g, -46, hy - 0.05, 34);
+  A.wrenSit = put(card([wren('sit', 'eager', { slate: true }), wren('sit', 'wonder', { slate: true }), wren('sit', 'horror')], 1.3), g, -46, hy - 0.05, 34);
   // the bust: 1.15 m from her coat at 760 px of the canvas to the top of her hood, as before; the canvas now runs on to
   // 1100 px, into the snow, so its head stays where it was
   A.wrenBust = put(card([wren('bust', 'eager', { slate: true }), wren('bust', 'wonder', { slate: true }), wren('bust', 'horror')], 1.15 * 1100 / 760), g, -46, hy + 0.1 - 1.15 * 340 / 760, 34);
@@ -415,7 +418,9 @@ function kiteAt(style, t, s, cam) {
     const p = cam.clone().addScaledVector(d, D).addScaledVector(right, -k * D).addScaledVector(up, 0.02 * D);
     return { p, look: cam, roll: 0.15, s: 1.0 };
   }
-  if (style === 'over-gate') return { p: new THREE.Vector3(lerp(20, -14, u), 15, -27), flat: true, yaw: -0.3 };   // behind the village, so the moon throws its shadow across the gate
+  // behind the village, so the moon throws its shadow across the gate; turned to the camera, a dragon flying over (laid
+  // flat it was seen edge-on, a dark smear: the second fresh review of the final, 30 Nov)
+  if (style === 'over-gate') return { p: new THREE.Vector3(lerp(20, -14, u), 15, -27), look: cam, roll: -0.12, s: 1.0 };
   if (style === 'hill-pass') return { p: new THREE.Vector3(Hl().x + lerp(10, -8, u), Hl().y + 9, Hl().z + lerp(-6, 4, u)), flat: true, yaw: -0.6 };
   if (style === 'close') return { p: new THREE.Vector3(26, 24, -46), look: new THREE.Vector3(24, 2, -38), roll: 0.25, s: 1 };
   if (style === 'over-village') return { p: new THREE.Vector3(lerp(16, 2, u), 22, lerp(-26, -16, u)), flat: true, yaw: -0.8 };
@@ -547,6 +552,8 @@ function ashbyAt(t, s, u, pos) {
   A.castle.userData.panes.opacity = night ? 1 : 0;
   // fires: tonight's (grow across the shot if asked), the ruins' smoke at dawn
   A.fires.forEach((F, i) => { const on = !!s.fires && !s.ruins; const g = s.firesGrow ? clamp(u * 1.6 - i * 0.2) : (s.fires ?? 0) * (i === 0 ? 1 : 0.9); fireAt(F, t, on ? Math.max(0.05, g) : 0, on); });
+  A.moonFires.forEach((F) => fireAt(F, t, s.id === 'moon' ? 0.9 : 0, s.id === 'moon'));
+  if (s.id === 'moon') for (const F of [A.fires[2], ...A.moonFires]) for (const sp of F.smoke) sp.material.color.set('#7a6462');   // smoke lit by the fire, so it shows against the night
   if (s.ruins) A.fires.forEach((F) => { F.f.m.visible = false; F.L.visible = false; F.smoke.forEach((sp, i) => { sp.visible = true; const p = frac(t * 0.25 + i / 4); sp.position.set(F.x + p * 2, 2 + p * 12, F.z - 1); const sc = 3 + p * 7; sp.scale.set(sc, sc, 1); sp.material.opacity = 0.62 * Math.sin(Math.PI * p); sp.material.color.set('#5a5460'); }); });
   // Wren
   const w = s.wren;
