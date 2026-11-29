@@ -135,7 +135,7 @@ function build(root) {
   FIG.soldier = figure({ stand: K.soldierBody('stand'), sit: K.soldierBody('sit') }, { weary: K.soldierHead('weary'), calm: K.soldierHead('calm'), sigh: K.soldierHead('sigh') }, { scale: 1.04 });
   FIG.beggar = figure({ cough: K.beggarBody('cough'), walk: K.beggarBody('walk'), sit: K.beggarBody('sit'), rag: K.beggarBody('rag') },
     { cough: K.beggarHead('cough'), sad: K.beggarHead('sad'), snug: K.beggarHead('snug'), sneeze: K.beggarHead('sneeze') }, { scale: 0.95 });
-  FIG.merchant = figure({ stand: K.merchantBody('stand'), scratch: K.merchantBody('scratch'), mop: K.merchantBody('mop') },
+  FIG.merchant = figure({ stand: K.merchantBody('stand'), scratch: K.merchantBody('scratch'), scratch2: K.merchantBody('scratch2'), mop: K.merchantBody('mop') },
     { jolly: K.merchantHead('jolly'), smug: K.merchantHead('smug'), oops: K.merchantHead('oops'), mop: K.merchantHead('mop') }, { scale: 0.98 });
   FIG.mother = figure({ cry: K.motherBody('cry'), sleep: K.motherBody('sleep'), crust: K.motherBody('crust') }, { worried: K.motherHead('worried'), calm: K.motherHead('calm') }, { scale: 0.95 });
   for (const kind of ['farmer', 'monk', 'basket', 'boy', 'farmer', 'basket', 'monk', 'boy']) EXTRAS.push(figure({ s: K.extraBody(kind) }, { h: K.extraHead(kind) }, { scale: 0.9 + 0.08 * (EXTRAS.length % 3) }));
@@ -147,7 +147,7 @@ function build(root) {
   for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.03), cardMat(ft, 0.5)); m.castShadow = true; sc.add(m); FLEAS.push(m); }
   // the decree, as a scroll: our English summary of the 1377 decree (research.md), the city's two names, a drawing of
   // the walled city by the sea and its island, people waiting on it
-  PROP.scroll = propCard(CAST.scroll('DUBROVNIK, 1377', [['then called Ragusa', 44, 'red'], ['', 20, ''], ['Whoever comes from a place', 58, 'bold'], ['of plague shall wait', 58, 'bold'], ['ONE MONTH', 76, 'red'], ['outside the city', 58, 'bold'], ['before coming in.', 58, 'bold']], { map: true, scale: 2 }).c, 1.3, 0.55);
+  PROP.scroll = propCard(CAST.scroll('DUBROVNIK, 1377', [['then called Ragusa', 44, 'red'], ['', 20, ''], ['Whoever comes from a place', 58, 'scribble'], ['of plague shall wait', 58, 'scribble'], ['ONE MONTH', 76, 'scribble'], ['outside the city', 58, 'scribble'], ['before coming in.', 58, 'scribble']], { map: true, scale: 2 }).c, 1.3, 0.55);
   const sb = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), SET.toon('#6a4426')); sb.position.set(500, 1.5, 499.97); sb.receiveShadow = true; sc.add(sb); PROP.scrollBoard = sb;
   // the notices on the gate tower: the month (its words painted), and a blank one whose words the overlay draws (so
   // they can turn from English into Italian into the word itself)
@@ -201,7 +201,7 @@ function shotList() {
   add('beggar', w('n02', 'a', 2) - 0.07, K(V(-0.2, 1.4, 4.6), V(0, 1.35, 6.5), 40, 1.9, 4), K(V(-0.15, 1.4, 4.95), V(0, 1.35, 6.5), 40, 1.55, 4));
   add('merchant', w('n02', 'a', 4) - 0.09, K(V(-0.35, 1.3, 5.1), V(-1.2, 1.1, 8.0), 46, 2.6, 3), K(V(-0.45, 1.27, 5.5), V(-1.2, 1.1, 8.0), 46, 2.2, 3));
   add('itch', w('n02', 'sweat') + 0.05, K(V(-0.366, 0.51, 6.151), V(-0.63, 0.22, 7.6), 44, 1.45, 3), K(V(-0.387, 0.486, 6.267), V(-0.63, 0.22, 7.6), 44, 1.33, 3));   // half a second: he stoops to scratch his ankle (the clue; the same picture comes back as the proof)
-  add('mother', w('n02', 'and') - 0.08, K(V(-1.3756, 1.2683, 4.368), V(-1.6, 1.1, 6.5), 40, 2.15, 4), K(V(-1.4034, 1.2966, 4.4683), V(-1.6, 1.1, 6.5), 40, 2.05, 4));   // her face and the baby's inside the lines
+  add('mother', w('n02', 'and') - 0.08, K(V(-1.3286, 1.1836, 3.922), V(-1.6, 0.98, 6.5), 40, 2.6, 4), K(V(-1.365, 1.215, 4.072), V(-1.6, 0.98, 6.5), 40, 2.45, 4));   // her face and the baby's inside the lines, above the captions
   // n03 and the pick: the last sand, then the five faces in a row, held
   add('sand', w('n03', 'who') - 0.25, K(V(2.78, 1.27, 1.72), V(2.55, 1.14, 2.35), 34, 0.66, 5), K(V(2.76, 1.26, 1.78), V(2.55, 1.14, 2.35), 34, 0.6, 5));
   add('pick', w('n03', 'turn') - 0.15, K(V(-0.2, 1.5, 1.0), V(-0.2, 1.42, 7.0), 52), K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), { ease: 'out', settle: w('n03', 'away') });
@@ -210,7 +210,7 @@ function shotList() {
   add('sneeze', w('n04', 'you', 1) - 0.02, K(V(1.545, 1.339, 14.837), V(1.8, 1.25, 17), 40, 2.22, 4), K(V(1.608, 1.34, 15.082), V(1.8, 1.25, 17), 40, 1.97, 4));   // his hood under the top line
   add('hatoff', w('n04', 'away') - 0.02, K(V(1.4, 1.42, 3.45), V(1.6, 1.32, 6.5), 48, 3.05, 4), K(V(1.42, 1.42, 3.65), V(1.6, 1.32, 6.5), 48, 2.85, 4));
   add('rest', w('n04', 'with') - 0.02, K(V(2.49, 1.3, 5.02), V(2.8, 1.22, 7.6), 46, 2.6, 4), K(V(2.52, 1.3, 5.26), V(2.8, 1.22, 7.6), 46, 2.36, 4));   // sitting on the milestone, helmet to seat
-  add('crust', w('n04', 'plague') + 0.19, K(V(-1.528, 1.105, 4.4036), V(-1.66, 1.105, 6.5), 40, 2.1, 4), K(V(-1.544, 1.105, 4.504), V(-1.66, 1.105, 6.5), 40, 2.0, 4));   // the baby's face above the captions
+  add('crust', w('n04', 'plague') + 0.19, K(V(-1.4968, 0.975, 3.9045), V(-1.66, 0.975, 6.5), 40, 2.6, 4), K(V(-1.518, 0.975, 4.0548), V(-1.66, 0.975, 6.5), 40, 2.45, 4));   // the baby's face above the captions
   // n05: the proof, the cart, the fleas
   add('scratch', w('n05', 'it') - 0.1, K(V(-0.366, 0.51, 6.151), V(-0.63, 0.22, 7.6), 44, 1.45, 3), K(V(-0.387, 0.486, 6.267), V(-0.63, 0.22, 7.6), 44, 1.33, 3));   // his hand at his ankle, in the middle, above the captions; the cart behind; his head out of the frame
   add('sack', w('n05', 'fleas') - 0.2, K(V(-2.05, 2.12, 8.45), V(-2.4, 1.78, 9.25), 34, 0.95, 7), K(V(-2.22, 1.98, 8.8), V(-2.4, 1.8, 9.25), 34, 0.55, 7), { enter: 'whip', whipDir: 1 });
@@ -259,7 +259,7 @@ function placeWorld(t, s) {
     // the merchant: dripping with sweat, mopping his brow; then half a second stooped at his ankle (the clue)
     const sc0 = word('n02', 'sweat') + 0.05, sc1 = sc0 + 0.5;
     if (N === 'merchant') FIG.merchant.show(t < sc0 ? 'mop' : t < sc1 ? 'scratch' : 'stand', t < sc0 ? 'mop' : 'smug');
-    if (N === 'scratch' || N === 'itch') FIG.merchant.show('scratch', 'smug');
+    if (N === 'scratch' || N === 'itch') FIG.merchant.show(Math.floor(t * 7.5) % 2 ? 'scratch2' : 'scratch', 'smug');   // scratching: the hand moves every four frames
     if (N === 'pick' || N === 'four' || N === 'stopped') {                   // the pick is framed on the faces, in one row, the cart out of shot
       PROP.cart.put(-3.6, 10.6, 0.25);
       ORDER5.forEach((k, i) => { const F = FIG[k]; F.g.position.set(1.0 - i * 0.5, 0, i % 2 ? 7.0 : 6.75); });
@@ -306,7 +306,7 @@ function placeWorld(t, s) {
   } else if (N === 'last') {
     SET.camp.visible = true; campFive(null, true);
     FIG.guard.at(0.98, 1.3, 'back', 'back');
-    PROP.board.visible = true; PROP.board.position.set(0.7, 0, 6.0); PROP.board.rotation.y = -0.1;          // on a tall post above the five, in the sky's empty space
+    PROP.board.visible = true; PROP.board.position.set(0.53, 0, 6.0); PROP.board.rotation.y = -0.1;          // on a tall post above the five, in the sky's empty space
     PROP.board.children[0].position.y = 2.75; PROP.board.children[1].scale.y = 1.14; PROP.board.children[1].position.set(0, 1.14, -0.08);   // the post stops under the board, behind it
   }
   if (N === 'scroll' || N === 'drawing') {
@@ -446,6 +446,32 @@ function noticeWords(g, t, s) {
   }
   g.restore();
 }
+function claim(g, t, s) {
+  if (s.name !== 'frame0') return;
+  const a = 1 - ss(seg(t, s.t1 - 0.17, s.t1 - 0.03));
+  if (a <= 0.01) return;
+  g.save(); g.globalAlpha = a; g.translate(540, 400);
+  g.font = '700 84px Fredoka'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+  for (const [txt, y] of [['ONE OF THESE FIVE', 0], ['HAS THE PLAGUE', 100]]) {
+    const wd = g.measureText(txt).width, k = Math.min(1, 740 / wd);
+    g.save(); g.scale(k, k); g.lineWidth = 18; g.strokeStyle = 'rgba(14,18,34,0.92)'; g.strokeText(txt, 0, y / k); g.fillStyle = '#fffaf0'; g.fillText(txt, 0, y / k); g.restore();
+  }
+  g.restore();
+}
+const CLEAR = { sneeze: ['beggar', 3], hatoff: ['pilgrim', 1], rest: ['soldier', 2], crust: ['mother', 5] };
+function cleared(g, t, s) {
+  const c = CLEAR[s.name]; if (!c) return;
+  const u = ss(seg(t, s.t0 + 0.03, s.t0 + 0.15)); if (u <= 0.01) return;
+  const [hx, hy] = headScreen(FIG[c[0]]);
+  const x = clamp(hx + 250, 170, 860), y = clamp(hy + 60, 400, 760);
+  g.save(); g.translate(x, y); const k = 0.7 + 0.3 * u; g.scale(k, k); g.globalAlpha = u; g.lineJoin = 'round'; g.lineCap = 'round';
+  g.lineWidth = 9; g.strokeStyle = '#2a2130'; g.fillStyle = '#43a957'; g.beginPath(); g.arc(0, 0, 62, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.strokeStyle = '#2a2130'; g.lineWidth = 26; g.beginPath(); g.moveTo(-28, 4); g.lineTo(-8, 26); g.lineTo(30, -22); g.stroke();
+  g.strokeStyle = '#ffffff'; g.lineWidth = 14; g.beginPath(); g.moveTo(-28, 4); g.lineTo(-8, 26); g.lineTo(30, -22); g.stroke();
+  g.fillStyle = '#f3e3bd'; g.lineWidth = 7; g.beginPath(); g.arc(-50, -50, 30, 0, Math.PI * 2); g.fill(); g.stroke();   // the number from the pick
+  g.fillStyle = '#2a2130'; g.font = '700 40px Fredoka'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(c[1]), -50, -47);
+  g.restore();
+}
 function question(g, t) {
   const a0 = wordEnd('n03', 'away'), a1 = word('n04', 'unless');
   if (t < a0 - 0.02 || t >= a1) return;
@@ -533,7 +559,7 @@ function frame(t) {
   const s = pose(t);
   st.render();
   capG.clearRect(0, 0, W, H);
-  tokens(capG, t, s); noticeWords(capG, t, s); question(capG, t); captions(capG, t);
+  tokens(capG, t, s); noticeWords(capG, t, s); claim(capG, t, s); cleared(capG, t, s); question(capG, t); captions(capG, t);
 }
 // the safe-line checker's way in (tools/safecheck.mjs, never a render): frame t posed but not painted, the parts it
 // measures, and the overlays one at a time
@@ -541,7 +567,7 @@ window.FILM58 = {
   pose: (t) => pose(t),
   parts: () => ({ st, THREE, SET, FIG, PROP, FLEAS, EXTRAS, CARDS, capG }),
   shots: () => SHOTS,
-  overlays: { numbers: (g, t, s) => tokens(g, t, s), 'notice words': (g, t, s) => noticeWords(g, t, s), question: (g, t) => question(g, t), captions: (g, t) => captions(g, t) },
+  overlays: { numbers: (g, t, s) => tokens(g, t, s), 'notice words': (g, t, s) => noticeWords(g, t, s), claim: (g, t, s) => claim(g, t, s), cleared: (g, t, s) => cleared(g, t, s), question: (g, t) => question(g, t), captions: (g, t) => captions(g, t) },
   end: DUR,
 };
 

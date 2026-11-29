@@ -419,9 +419,10 @@ export function merchantBody(pose = 'stand') {
     if (pose === 'mop') {                                                                                // one arm up to his brow (the hand and cloth are on the head)
       limb(g, [290, 380], [210, 560], [360, 660], 110, 94, 80, gown, gownD); rr(g, 330, 630, 70, 60, 20, fur, furD); ell(g, 400, 664, 44, 40, s, sd);
       limb(g, [610, 380], [740, 300], [640, 180], 110, 94, 80, gown, gownD); rr(g, 600, 200, 90, 40, 18, fur, furD);
-    } else if (pose === 'scratch') {                                                                     // stooped, one hand down at his ankle
-      limb(g, [290, 380], [200, 700], [300, 1040], 110, 94, 80, gown, gownD); ell(g, 300, 1050, 44, 40, s, sd);
-      for (const [x0, y0, x1, y1] of [[246, 1022], [238, 1052], [246, 1082]].map(([x, y], i) => [x, y, x - 50, y + (i - 1) * 26])) line(g, [[x0, y0], [x1, y1]], 9);   // the scratching: action lines out from the hand
+    } else if (pose === 'scratch' || pose === 'scratch2') {                                              // stooped, one hand down at his ankle; two drawings, swapped, so it scratches
+      const two = pose === 'scratch2', dx = two ? 14 : 0, dy = two ? 36 : 0;
+      limb(g, [290, 380], [200, 700], [300 + dx, 1040 + dy], 110, 94, 80, gown, gownD); ell(g, 300 + dx, 1050 + dy, 44, 40, s, sd);
+      for (const [x0, y0, x1, y1] of [[246, 1022], [238, 1052], [246, 1082]].map(([x, y], i) => two ? [x + 114 + dx, y + dy, x + 164 + dx, y + dy + (i - 1) * 26] : [x, y, x - 50, y + (i - 1) * 26])) line(g, [[x0, y0], [x1, y1]], 9);   // the scratching: action lines out from the hand, on alternate sides
       limb(g, [610, 380], [700, 560], [640, 700], 110, 94, 80, gown, gownD); rr(g, 590, 680, 110, 40, 18, fur, furD); ell(g, 640, 730, 44, 40, s, sd);
     } else {                                                                                             // a hand on his belly, the other on his hip
       limb(g, [290, 380], [210, 560], [360, 660], 110, 94, 80, gown, gownD); rr(g, 330, 630, 70, 60, 20, fur, furD); ell(g, 400, 664, 44, 40, s, sd);
@@ -607,7 +608,19 @@ export function scroll(title, lines, o = {}) {
     g.font = '800 96px Fraunces'; g.fillText(title, w / 2, 290);
     line(g, [[200, 330], [824, 330]], 5, parD);
     let y = 420;
-    for (const [t, size, style] of lines) { g.fillStyle = style === 'red' ? red : ink; g.font = `${style === 'bold' || style === 'red' ? 700 : 500} ${size}px Fraunces`; g.fillText(t, w / 2, y); y += size * 1.28; }
+    for (const [t, size, style] of lines) {
+      if (style === 'scribble') {                                    // a line of old handwriting, as long as the text it stands for: ink, not words
+        const L = t.length * size * 0.42, x0 = w / 2 - L / 2, yb = y - size * 0.28; let x = x0;
+        g.save(); g.strokeStyle = ink; g.lineWidth = size * 0.085; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x, yb);
+        for (let k = 0; x < x0 + L - size * 0.2; k++) {
+          const r = Math.sin(k * 12.9898 + t.length * 78.233) * 43758.5453, f = r - Math.floor(r), hgt = size * (0.16 + 0.34 * f);
+          x += size * 0.17; g.quadraticCurveTo(x - size * 0.085, yb - hgt, x, yb);
+          if (k % 6 === 5) { x += size * 0.24; g.moveTo(x, yb); }
+        }
+        g.stroke(); g.restore(); y += size * 1.28; continue;
+      }
+      g.fillStyle = style === 'red' ? red : ink; g.font = `${style === 'bold' || style === 'red' ? 700 : 500} ${size}px Fraunces`; g.fillText(t, w / 2, y); y += size * 1.28;
+    }
     if (o.map) {                                                    // a little drawing: the walled port on its rock, the sea, an island
       const mx = w / 2, my = y + 150;
       ell(g, mx, my + 40, 330, 110, '#9fc6d8', null, { lw: 6 });                                          // the sea
