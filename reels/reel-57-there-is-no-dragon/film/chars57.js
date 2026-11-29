@@ -218,6 +218,12 @@ export function wren(pose = 'bust', face = 'eager', o = {}) {
       wrenScarf(g, 350, 462);
       wrenHead(g, 350, 300, face, o.look);
       if (o.slate) {
+        // her sleeves, up from her sides to the slate's corners (the mittens floated without them: the third fresh
+        // review); part of her coat, not of the slate the checker measures
+        g.save(); g.translate(0, -100);
+        part(g, pLimb([136, 930], [150, 790], [206, 664], 66, 60, 52), W_COAT, { shade: W_COAT_D });
+        part(g, pLimb([564, 930], [550, 790], [494, 664], 66, 60, 52), W_COAT, { shade: W_COAT_D });
+        g.restore();
         markBegin(g);
         // the slate in her lap: a dark board in a wooden frame with chalk dragons
         g.save(); g.translate(0, -100);                                                                        // held up to her chest

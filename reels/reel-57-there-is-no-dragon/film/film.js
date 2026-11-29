@@ -200,8 +200,9 @@ function buildAshby() {
     const fl = card([0, 1, 2, 3].map((k) => flames(k, 60 + i)), 1.1, { shadow: false, turn: 1, toneMapped: false }); fl.tint = false; put(fl, g, 0, 0, 0); fl.m.visible = false;
     return { core: mk('#ffd27a', 1.0), glow: mk('#ffa64a', 1.7), fl, i }; });
   // the kite, as the night sees it (a silhouette) and close (painted); its rope
-  A.kiteS = put(card([kite('shadow')], 7, { center: true, turn: 0, toneMapped: false }), g, 0, 30, 0); A.kiteS.tint = false; A.kiteS.mat.color.set('#ffffff');
-  A.kiteP = put(card([kite('painted')], 7, { center: true, turn: 0 }), g, 0, 30, 0);
+  // facing left, the way every pass flies (facing right, it flew tail first: the third fresh review of the final)
+  A.kiteS = put(card([mirror(kite('shadow'))], 7, { center: true, turn: 0, toneMapped: false }), g, 0, 30, 0); A.kiteS.tint = false; A.kiteS.mat.color.set('#ffffff');
+  A.kiteP = put(card([mirror(kite('painted'))], 7, { center: true, turn: 0 }), g, 0, 30, 0);
   A.rope = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 5), new THREE.MeshBasicMaterial({ color: '#0f0d18' })); A.rope.castShadow = true; g.add(A.rope);
   A.ropeTail = new THREE.Mesh(A.rope.geometry, A.rope.material); A.ropeTail.castShadow = true; A.ropeTail.visible = false; g.add(A.ropeTail);   // through his lower hand
   // hoofprints from the castle gate down to the village, and back
@@ -252,7 +253,7 @@ function buildMap() {
   M.map = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 5.1), WD.toon('#ffffff', { map: mt })); M.map.rotation.x = -Math.PI / 2; M.map.position.y = 0.01; M.map.receiveShadow = true; g.add(M.map);
   // a candle and the tax collector's stamp on the table, at the map's edge
   M.stamp = put(card([CA.stampHand()], 1.2, { turn: 0 }), g, 2.6, 0, 1.4); M.stamp.m.visible = false;
-  const shT = new THREE.CanvasTexture(kite('shadow')); shT.colorSpace = THREE.SRGBColorSpace;
+  const shT = new THREE.CanvasTexture(mirror(kite('shadow'))); shT.colorSpace = THREE.SRGBColorSpace;   // head first across the map too
   M.shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4 * 1000 / 1440), new THREE.MeshBasicMaterial({ map: shT, color: '#000000', transparent: true, opacity: 0.42, depthWrite: false }));
   M.shadow.rotation.x = -Math.PI / 2; M.shadow.position.y = 0.03; M.shadow.visible = false; g.add(M.shadow);
   // "The other four villages paid double": two money bags drop onto each of the four other villages (two by two, the
@@ -316,7 +317,7 @@ function shots() {
   // moonScreen [x, y]: where the moon sits in the frame (0..1 from the top left); the moonlight comes from there too
   // ---- v01: the strange fact
   add({ id: 'moon', to: word('v01', 'every', 0.3) - 0.05, set: 'ashby', light: 'night', moonScreen: [0.5, 0.3],
-    cam: [P(1.0, 1.7, -4.0), P(-0.2, 9.4, -22), 48, P(1.0, 1.65, -3.6), P(-0.2, 8.6, -22), 48], kite: 'moon', fires: 1.0, ropeDir: [20, 0] });   // (0.15 hid the fire behind BURNS: the fresh review)
+    cam: [P(1.0, 1.7, -4.0), P(-0.2, 6.8, -22), 48, P(1.0, 1.65, -3.6), P(-0.2, 6.0, -22), 48], kite: 'moon', fires: 1.0, ropeDir: [20, 0] });   // (0.15 hid the fire behind BURNS: the fresh review)
   add({ id: 'gate-shadow', to: word('v01b', "king's", 0.6) - 0.08, set: 'ashby', light: 'night', moon: [-0.3, 0.55, -1],
     cam: [P(1.4, 1.3, 9.4), P(0.15, 2.2, 0), 44, P(1.2, 1.3, 8.6), P(0.15, 2.2, 0), 44], kite: 'over-gate', fires: 1, firesGrow: true });
   add({ id: 'knights-dawn', to: T0('v02') - 0.08, set: 'ashby', light: 'dawn', ruins: true,
@@ -420,7 +421,7 @@ function kiteAt(style, t, s, cam) {
   }
   // behind the village, so the moon throws its shadow across the gate; turned to the camera, a dragon flying over (laid
   // flat it was seen edge-on, a dark smear: the second fresh review of the final, 30 Nov)
-  if (style === 'over-gate') return { p: new THREE.Vector3(lerp(20, -14, u), 15, -27), look: cam, roll: -0.12, s: 1.0 };
+  if (style === 'over-gate') return { p: new THREE.Vector3(lerp(12, -10, u), 15, -27), look: cam, roll: -0.12, s: 1.0 };
   if (style === 'hill-pass') return { p: new THREE.Vector3(Hl().x + lerp(10, -8, u), Hl().y + 9, Hl().z + lerp(-6, 4, u)), flat: true, yaw: -0.6 };
   if (style === 'close') return { p: new THREE.Vector3(26, 24, -46), look: new THREE.Vector3(24, 2, -38), roll: 0.25, s: 1 };
   if (style === 'over-village') return { p: new THREE.Vector3(lerp(16, 2, u), 22, lerp(-26, -16, u)), flat: true, yaw: -0.8 };
@@ -456,8 +457,10 @@ function placeRiders(t, s) {
     const k = 1 - ss(seg(t, s.a, s.a + 0.45));   // all three in by "knights" (HQ's count check)
     stand(K.look, 6.5 + 7 * k, -9 - 14 * k, -1); stand(K.w1, 8.6 + 7 * k, -12.2 - 14 * k, -1); stand(K.w2, 3.2 + 7 * k, -10.8 - 14 * k, -1);   // in front of the ruin at (5, -12), not behind it
   } else if (s.riders === 'dawn-past') {
-    const x0 = lerp(0.85, -0.1, u);
-    stand(K.look, x0, 2.4, -1); stand(K.w1, x0 + 1.6, 1.8, -1); stand(K.w2, x0 + 3.2, 1.2, -1);
+    // riding in from the right and past, a metre apart, ending with their helmets in the gaps between the family's heads
+    // (slowly, 1.6 m apart, their helmets came to rest on the mother's and the father's: the third fresh review)
+    const x0 = lerp(2.4, 0.85, u);
+    stand(K.look, x0, 2.4, -1); stand(K.w1, x0 + 1.0, 1.8, -1); stand(K.w2, x0 + 2.0, 1.2, -1);
   } else if (s.riders === 'dawn-hunt') {   // close on the lead knight alone (the others would be cut by the frame's edge)
     const z0 = lerp(5.4, 6.3, u);
     stand(K.look, 3.6, z0, -1);
@@ -589,7 +592,7 @@ function ashbyAt(t, s, u, pos) {
     if (ks.flat) { K.m.rotation.set(-Math.PI / 2 + 0.25, 0, ks.yaw ?? 0); }
     else { K.m.lookAt(ks.look); K.m.rotateZ(ks.roll ?? 0); }
     // the rope: from the kite's knot down to the rope knight (or out of frame, low and far)
-    const knot = new THREE.Vector3(-0.15 * 7, 0, 0).applyQuaternion(K.m.quaternion).multiplyScalar(ks.s ?? 1).add(K.m.position);
+    const knot = new THREE.Vector3(0.15 * 7, 0, 0).applyQuaternion(K.m.quaternion).multiplyScalar(ks.s ?? 1).add(K.m.position);   // (the kite is mirrored)
     const kr = A.knights.rope;
     const rd = s.ropeDir ?? [30, 20];
     let end = knot.clone().add(new THREE.Vector3(rd[0], -knot.y + 1, rd[1]));
