@@ -147,7 +147,7 @@ function build(root) {
   for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.03), cardMat(ft, 0.5)); m.castShadow = true; sc.add(m); FLEAS.push(m); }
   // the decree, as a scroll: our English summary of the 1377 decree (research.md), the city's two names, a drawing of
   // the walled city by the sea and its island, people waiting on it
-  PROP.scroll = propCard(CAST.scroll('DUBROVNIK, 1377', [['then called Ragusa', 44, 'red'], ['', 20, ''], ['Whoever comes from a place', 58, 'bold'], ['of plague shall wait', 58, 'bold'], ['ONE MONTH', 76, 'red'], ['outside the city', 58, 'bold'], ['before coming in.', 58, 'bold']], { map: true }).c, 1.3, 0.55);
+  PROP.scroll = propCard(CAST.scroll('DUBROVNIK, 1377', [['then called Ragusa', 44, 'red'], ['', 20, ''], ['Whoever comes from a place', 58, 'bold'], ['of plague shall wait', 58, 'bold'], ['ONE MONTH', 76, 'red'], ['outside the city', 58, 'bold'], ['before coming in.', 58, 'bold']], { map: true, scale: 2 }).c, 1.3, 0.55);
   const sb = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), SET.toon('#6a4426')); sb.position.set(500, 1.5, 499.97); sb.receiveShadow = true; sc.add(sb); PROP.scrollBoard = sb;
   // the notices on the gate tower: the month (its words painted), and a blank one whose words the overlay draws (so
   // they can turn from English into Italian into the word itself)
@@ -205,7 +205,7 @@ function shotList() {
   add('sand', w('n03', 'who') - 0.25, K(V(2.78, 1.27, 1.72), V(2.55, 1.14, 2.35), 34, 0.66, 5), K(V(2.76, 1.26, 1.78), V(2.55, 1.14, 2.35), 34, 0.6, 5));
   add('pick', w('n03', 'turn') - 0.15, K(V(-0.2, 1.5, 1.0), V(-0.2, 1.42, 7.0), 52), K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), { ease: 'out', settle: w('n03', 'away') });
   // n04: four turns red; the clearances, one each
-  add('four', w('n04', 'unless') - 0.1, K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), null);
+  add('four', w('n04', 'unless') - 0.1, K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), K(V(-0.35, 1.49, 2.2), V(-0.35, 1.42, 7.0), 50), { ease: 'inout' });
   add('sneeze', w('n04', 'four') + 0.27, K(V(1.6, 1.32, 15.3), V(1.8, 1.25, 17), 40, 1.75, 4), K(V(1.65, 1.32, 15.5), V(1.8, 1.25, 17), 40, 1.55, 4));
   add('hatoff', w('n04', 'sent') - 0.02, K(V(1.4, 1.42, 3.45), V(1.6, 1.32, 6.5), 48, 3.05, 4), K(V(1.42, 1.42, 3.65), V(1.6, 1.32, 6.5), 48, 2.85, 4));
   add('rest', w('n04', 'someone') + 0.13, K(V(2.55, 1.2, 5.55), V(2.8, 1.1, 7.6), 46, 2.05, 4), K(V(2.58, 1.2, 5.75), V(2.8, 1.1, 7.6), 46, 1.85, 4));
@@ -226,11 +226,11 @@ function shotList() {
   add('years', w('n08', 'for') - 0.05, K(V(9, 15, 19), V(0, 2.5, 1), 48), K(V(8.2, 14.4, 18), V(0, 2.5, 1), 48), { timelapse: true });
   // n09: the decree; stopped picking; the notice; the goods; the month
   add('scroll', w('n09', 'so') - 0.1, K(V(500, 1.56, 502.75), V(500, 1.5, 500), 44), K(V(500, 1.54, 502.45), V(500, 1.48, 500), 44), { light: 'warm', scroll: true });
-  add('drawing', w('n09', 'the') - 0.04, K(V(500.03, 1.06, 502.3), V(500.03, 1.03, 500), 40), K(V(500.03, 1.05, 502.0), V(500.03, 1.03, 500), 40), { light: 'warm', scroll: true });
+  add('drawing', w('n09', 'the') - 0.04, K(V(499.85, 0.975, 501.08), V(499.85, 0.97, 500), 40), K(V(499.85, 0.972, 500.98), V(499.85, 0.97, 500), 40), { light: 'warm', scroll: true });
   add('stopped', w('n09', 'stopped') - 0.06, K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), null);
   add('month', w('n09', 'anyone') - 0.08, K(V(-4.66, 2.32, 9.0), V(-4.72, 2.3, 3.5), 40), K(V(-4.68, 2.31, 8.75), V(-4.72, 2.3, 3.5), 40));
   add('goods', w('n09', 'and', 0) - 0.08, K(V(-1.05, 2.15, 6.6), V(-2.2, 0.35, 9.0), 46), K(V(-1.25, 1.95, 7.0), V(-2.2, 0.35, 9.0), 46));
-  add('camp', w('n09', 'waited') - 0.06, K(V(7.2, 3.4, 17), V(0, 1.7, 6.5), 46), K(V(6.6, 3.2, 15.8), V(0, 1.7, 6.5), 46));
+  add('camp', w('n09', 'waited') - 0.06, K(V(2.6, 3.3, 15.6), V(0.2, 1.3, 7.4), 50), K(V(2.3, 3.1, 14.8), V(0.2, 1.3, 7.4), 50));
   // n10: forty days; quaranta giorni; quarantine; the last picture
   add('forty', w('n10', 'later') - 0.1, K(V(-1.2, 2.6, 11.5), V(-4.2, 2.4, 3.5), 46), K(V(-1.6, 2.55, 10.6), V(-4.3, 2.4, 3.5), 46));
   add('italian', w('n10', 'in') - 0.06, K(V(-4.72, 2.3, 9.0), V(-4.72, 2.3, 3.5), 40), K(V(-4.72, 2.3, 8.8), V(-4.72, 2.3, 3.5), 40));
@@ -291,7 +291,6 @@ function placeWorld(t, s) {
   } else if (N === 'month') {
     PROP.noticeMonth.visible = true; PROP.noticeMonth.position.set(-4.8, 2.3, 3.47); PROP.noticeMonth.rotation.set(0, 0, 0);
     const k = seg(t, s.t0, s.t0 + 0.12); PROP.noticeMonth.position.z = 3.47 + 0.25 * (1 - ss(k));   // slapped onto the wall (eased over a few frames)
-    FIG.guard.at(-3.6, 4.1, 'hammer', 'stern');
   } else if (N === 'goods' || N === 'camp') {
     SET.camp.visible = true;
     campFive(N === 'camp' ? t : null);
@@ -306,8 +305,9 @@ function placeWorld(t, s) {
     PROP.board.children[0].position.y = 2.75; PROP.board.children[1].scale.y = 1.14; PROP.board.children[1].position.set(0, 1.14, -0.08);   // the post stops under the board, behind it
   }
   if (N === 'scroll' || N === 'drawing') {
-    PROP.scroll.visible = true; PROP.scrollBoard.visible = true; const u = ss(seg(t, word('n09', 'so') - 0.1, word('n09', 'so') + 0.5));
-    PROP.scroll.position.set(500, 2.39 - 0.89 * u, 500.02); PROP.scroll.scale.set(1, Math.max(0.02, u), 1);
+    PROP.scroll.visible = true; PROP.scrollBoard.visible = true; const u = Math.max(0.02, ss(seg(t, word('n09', 'so') - 0.35, word('n09', 'so') + 0.25)));
+    PROP.scroll.position.set(500, 2.39 - 0.89 * u, 500.02); PROP.scroll.scale.set(1, u, 1);
+    const mp = PROP.scroll.material.map; mp.repeat.set(1, u); mp.offset.set(0, 1 - u);
   }
 }
 // the five camped outside the walls: the beggar and the soldier sitting, the others standing by the fire
@@ -385,13 +385,18 @@ function tokens(g, t, s) {
   if (!['frame0', 'five', 'pick', 'four', 'stopped'].includes(N)) return;
   const red4 = t >= word('n04', 'four') - 0.03;
   const fall0 = word('n09', 'picking') + 0.05;
+  const pos = ORDER5.map((k) => headScreen(FIG[k]));
+  for (let pass = 0; pass < 4; pass++) for (let i = 1; i < 5; i++) {      // the numbers left to right, at least 104 px apart
+    const gap = pos[i][0] - pos[i - 1][0];
+    if (gap < 104) { const d = (104 - gap) / 2; pos[i - 1][0] -= d; pos[i][0] += d; }
+  }
   ORDER5.forEach((k, i) => {
-    const [x, y0, z] = headScreen(FIG[k]); if (z > 1) return;
-    let y = y0 - 58, a = 1, rot = 0;
+    const [x, y0, z] = pos[i]; if (z > 1) return;
+    let y = y0 - 58, a = 1 - ss(seg(Math.max(60 - x, x - 1000), 0, 50)), rot = 0;   // a number whose traveller leaves the frame fades with them
     const pop = N === 'five' ? ss(seg(t, s.t0 + 0.25 + i * 0.07, s.t0 + 0.45 + i * 0.07)) : 1;      // they pop on in turn as "these five" lands
     if (N === 'stopped') { const u = seg(t, fall0 + i * 0.05, fall0 + 0.5 + i * 0.05); y += 900 * u * u; a = 1 - ss(seg(u, 0.5, 1)); rot = (i - 2) * 0.6 * u; }
     if (a <= 0.01 || pop <= 0.01) return;
-    g.save(); g.globalAlpha = a; g.translate(clamp(x, 110, 940), clamp(y, 300, 1500)); g.rotate(rot); g.scale(pop, pop);
+    g.save(); g.globalAlpha = Math.max(0, a); g.translate(clamp(x, 60, 940), clamp(y, 300, 1500)); g.rotate(rot); g.scale(pop, pop);
     const red = red4 && i === 3;
     g.fillStyle = red ? '#d8443a' : '#f3e3bd'; g.strokeStyle = '#2a2130'; g.lineWidth = 8; g.beginPath(); g.arc(0, 0, 46, 0, Math.PI * 2); g.fill(); g.stroke();
     g.fillStyle = red ? '#fff6ea' : '#2a2130'; g.font = '700 60px Fredoka'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), 0, 4);
@@ -416,14 +421,14 @@ function noticeWords(g, t, s) {
     g.globalAlpha = 1 - ss(seg(u, 0, 0.4)); g.fillText('FORTY', cx, cy - wpx * 0.12); g.fillText('DAYS', cx, cy + wpx * 0.1);
     g.globalAlpha = ss(seg(u, 0.35, 1)); g.fillText('QUARANTA', cx, cy - wpx * 0.12); g.fillText('GIORNI', cx, cy + wpx * 0.1);
   } else {                                                                    // ... and QUARANTA GIORNI closes up into QUARANTINE
-    const u = ss(seg(t, tQ, tQ1));
+    const u = seg(t, tQ, tQ1), out = ss(seg(u, 0, 0.45)), inn = ss(seg(u, 0.5, 1)), mv = ss(seg(u, 0.2, 0.7));
     g.font = font(wpx * 0.14);
-    const stay = 'QUARANT', l1 = cy - wpx * 0.12, l2 = cy + wpx * 0.1, yy = lerp(l1, cy, u);
+    const stay = 'QUARANT', l1 = cy - wpx * 0.12, l2 = cy + wpx * 0.1, yy = lerp(l1, cy, mv);
     const fw = g.measureText(stay).width, wA = g.measureText('A').width, wINE = g.measureText('INE').width;
-    const x0 = lerp(cx - (fw + wA) / 2, cx - (fw + wINE) / 2, u);
+    const x0 = lerp(cx - (fw + wA) / 2, cx - (fw + wINE) / 2, mv);
     g.textAlign = 'left'; g.fillStyle = '#2a1d16'; g.fillText(stay, x0, yy);
-    g.globalAlpha = 1 - u; g.fillText('A', x0 + fw, yy); g.textAlign = 'center'; g.fillText('GIORNI', cx, l2 + 40 * u);
-    g.globalAlpha = u; g.textAlign = 'left'; g.fillStyle = '#9a2a2a'; g.fillText('INE', x0 + fw, yy);
+    g.globalAlpha = 1 - out; g.fillText('A', x0 + fw, yy - 30 * out); g.textAlign = 'center'; g.fillText('GIORNI', cx, l2 + 60 * out);
+    g.globalAlpha = inn; g.textAlign = 'left'; g.fillStyle = '#9a2a2a'; g.fillText('INE', x0 + fw, yy + 24 * (1 - inn));
   }
   g.restore();
 }

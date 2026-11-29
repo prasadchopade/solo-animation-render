@@ -598,7 +598,7 @@ export function flea() {
 // the decree: an old scroll with a heading, a few lines of text and a little drawing of a walled port and its island.
 // lines: [[text, size, style]]; drawn on parchment with rolled ends; the drawing is ours (no borders, no real map)
 export function scroll(title, lines, o = {}) {
-  const w = 1024, h = 1400, c = canvasFor(w, h, 10, (g) => {
+  const sc = o.scale || 1, w = 1024, h = 1400, c = canvasFor(w * sc, h * sc, 10, (g0) => { const g = g0; g.scale(sc, sc);
     const par = '#efdcae', parD = '#d8bf86', ink = '#2a1d16', red = '#9a2a2a';
     // the sheet, its rolled ends top and bottom
     fill(g, (p) => { p.moveTo(90, 120); p.lineTo(934, 120); p.quadraticCurveTo(950, 700, 934, 1280); p.lineTo(90, 1280); p.quadraticCurveTo(74, 700, 90, 120); p.closePath(); }, par, parD, { box: [74, 120, 950, 1280], sx: 0.35 });
