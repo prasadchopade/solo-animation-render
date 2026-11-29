@@ -225,14 +225,14 @@
       "file": "audio/sfx57/hooves_charge.wav"
     },
     {
-      "at": 66.76,
+      "at": 67.22,
       "type": "wav",
       "gain": 0.75,
-      "what": "the thatch catching: a low whoomph (below 250 Hz), sparks in the air",
+      "what": "the thatch catching (33.63): a low whoomph (below 250 Hz), sparks in the air",
       "file": "audio/sfx57/fire_catch.wav"
     },
     {
-      "at": 66.8,
+      "at": 67.26,
       "type": "wav",
       "gain": 0.45,
       "what": "number two burning: low roar, crackles in the air (to the end of the notice)",

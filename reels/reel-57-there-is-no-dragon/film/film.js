@@ -133,6 +133,8 @@ function buildAshby() {
   A.ground = WD.ground({ size: 520, seg: 200, x: 20, z: -60, seed: 4, hills: [[-46, 34, 30, 10], [131, -97, 60, 16], [-30, -110, 50, 7], [70, 40, 40, 4]], flat: [[0, -14, 34]] });
   g.add(A.ground);
   A.gate = WD.gate({ num: 2, name: 'Ashby', paid: false, seed: 2 }); g.add(A.gate);
+  A.gate.traverse((o) => { if (o.isMesh && o.geometry.parameters && o.geometry.parameters.width === 3.2 && o.geometry.parameters.height === 0.8) A.signMesh = o; });
+  A.signMesh.material = A.signMesh.material.clone();   // its own, so charring it leaves the other gates' signs alone
   A.houseSpots = [[-7, -10, 0.3, 11], [5, -12, -0.2, 12], [-1, -21, 0.1, 13], [11, -20, -0.5, 14], [-13, -21, 0.6, 15], [4, -31, 0.2, 16], [-9, -33, -0.3, 17]];
   A.houses = A.houseSpots.map(([x, z, ry, seed]) => { const h = WD.house({ seed, w: 5 + (seed % 3), d: 4.2, h: 2.8, roofH: 2.6 }); h.position.set(x, 0, z); h.rotation.y = ry; g.add(h); return h; });
   A.ruins = A.houseSpots.map(([x, z, ry, seed]) => { const r = WD.ruin({ seed, w: 5 + (seed % 3), d: 4.2 }); r.position.set(x, 0, z); r.rotation.y = ry; r.visible = false; g.add(r); return r; });
@@ -159,7 +161,7 @@ function buildAshby() {
   A.wrenSit = put(card([wren('sit', 'eager'), wren('sit', 'wonder'), wren('sit', 'horror')], 1.3), g, -46, hy - 0.05, 34);
   // the bust: 1.15 m from her coat at 760 px of the canvas to the top of her hood, as before; the canvas now runs on to
   // 1100 px, into the snow, so its head stays where it was
-  A.wrenBust = put(card([wren('bust', 'eager', { slate: true }), wren('bust', 'wonder'), wren('bust', 'horror')], 1.15 * 1100 / 760), g, -46, hy + 0.1 - 1.15 * 340 / 760, 34);
+  A.wrenBust = put(card([wren('bust', 'eager', { slate: true }), wren('bust', 'wonder', { slate: true }), wren('bust', 'horror')], 1.15 * 1100 / 760), g, -46, hy + 0.1 - 1.15 * 340 / 760, 34);
   A.wrenFold = put(card([wren('folded', 'flat')], 1.45), g, -46, hy - 0.05, 34);
   A.wrenBack = put(card([wren('sitback')], 1.3), g, -46, hy - 0.05, 34);
   A.lant = put(card([lantern()], 0.42, { turn: 1 }), g, -45.2, hy, 34.2);
@@ -198,6 +200,7 @@ function buildAshby() {
   A.kiteS = put(card([kite('shadow')], 7, { center: true, turn: 0, toneMapped: false }), g, 0, 30, 0); A.kiteS.tint = false; A.kiteS.mat.color.set('#ffffff');
   A.kiteP = put(card([kite('painted')], 7, { center: true, turn: 0 }), g, 0, 30, 0);
   A.rope = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 5), new THREE.MeshBasicMaterial({ color: '#0f0d18' })); A.rope.castShadow = true; g.add(A.rope);
+  A.ropeTail = new THREE.Mesh(A.rope.geometry, A.rope.material); A.ropeTail.castShadow = true; A.ropeTail.visible = false; g.add(A.ropeTail);   // through his lower hand
   // hoofprints from the castle gate down to the village, and back
   const cg = A.castle.localToWorld(A.castle.userData.gate.clone()); cg.x -= SETS.ashby;
   A.trailPts = [[cg.x, cg.z], [96, -70], [60, -46], [24, -24], [6, -12]];
@@ -234,7 +237,7 @@ function buildThistle() {
   V.straw = put(card([CA.strawDragon(true), CA.strawDragon(false)], 1.5, { turn: 0, shadow: true }), V.g, -0.6, 1.45, 0.55);
   V.head = put(card([CA.strawHead()], 0.62, { turn: 0 }), V.g, 0, 0, 0);
   V.woman = put(card([CA.thrower('woman', 'throw'), CA.thrower('woman', 'cheer')], 2.0), V.g, -1.35, 0, 5.4); V.wBlob = contact(V.g, -1.35, 5.4, 1.4, 0.6);
-  V.boy = put(card([CA.thrower('boy', 'throw'), CA.thrower('boy', 'cheer')], 1.45), V.g, 0.55, 0, 6.6); V.bBlob = contact(V.g, 0.55, 6.6, 1.0, 0.5);
+  V.boy = put(card([CA.thrower('boy', 'throw'), CA.thrower('boy', 'cheer')], 1.45), V.g, 0.35, 0, 5.0); V.bBlob = contact(V.g, 0.35, 5.0, 1.0, 0.5);   // (his face clears the captions only well back: the fresh review, 30 Nov)
   V.turnips = [0, 1, 2, 3].map(() => put(card([CA.turnip()], 0.42, { center: true, turn: 1, shadow: false }), V.g, 0, 0, 0));
 }
 function buildMill() { village('mill', { num: 4, label: 'Millford', seed: 61, paid: false, wall: ['#ecd0a8', '#e2e6cf'] }); }
@@ -310,7 +313,7 @@ function shots() {
   // moonScreen [x, y]: where the moon sits in the frame (0..1 from the top left); the moonlight comes from there too
   // ---- v01: the strange fact
   add({ id: 'moon', to: word('v01', 'every', 0.3) - 0.05, set: 'ashby', light: 'night', moonScreen: [0.5, 0.3],
-    cam: [P(1.0, 1.7, -4.0), P(-0.2, 9.4, -22), 48, P(1.0, 1.65, -3.6), P(-0.2, 8.6, -22), 48], kite: 'moon', fires: 0.15, ropeDir: [20, 0] });
+    cam: [P(1.0, 1.7, -4.0), P(-0.2, 9.4, -22), 48, P(1.0, 1.65, -3.6), P(-0.2, 8.6, -22), 48], kite: 'moon', fires: 1.0, ropeDir: [20, 0] });   // (0.15 hid the fire behind BURNS: the fresh review)
   add({ id: 'gate-shadow', to: word('v01b', "king's", 0.6) - 0.08, set: 'ashby', light: 'night', moon: [-0.3, 0.55, -1],
     cam: [P(1.4, 1.3, 9.4), P(0.15, 2.2, 0), 44, P(1.2, 1.3, 8.6), P(0.15, 2.2, 0), 44], kite: 'over-gate', fires: 1, firesGrow: true });
   add({ id: 'knights-dawn', to: T0('v02') - 0.08, set: 'ashby', light: 'dawn', ruins: true,
@@ -354,7 +357,7 @@ function shots() {
     cam: [P(hx + 0.15, hy + 0.7, hz + 2.75), P(hx + 0.11, hy + 0.67, hz), 34, P(hx + 0.15, hy + 0.7, hz + 2.55), P(hx + 0.11, hy + 0.67, hz), 34], focus: 2.6, ap: 3 });
   // ---- v08: the reveal (the riders wait on the slope below the castle)
   const gh = (x, z) => A.ground.userData.heightAt(x, z);
-  add({ id: 'horn', to: word('v08', 'the', 0.3, 1) - 0.05, set: 'ashby', light: 'night', moonScreen: [0.72, 0.2], riders: 'night',
+  add({ id: 'horn', to: word('v08', 'the', 0.3, 1) - 0.05, set: 'ashby', light: 'night', moonScreen: [0.72, 0.2], riders: 'night', ropeOnly: true,
     cam: [P(31.6, gh(36, -56) + 1.7, -50.5), P(36.6, gh(36, -56) + 2.2, -56), 42, P(32.2, gh(36, -56) + 1.7, -51.0), P(36.6, gh(36, -56) + 2.25, -56), 42] });
   add({ id: 'kite-close', to: word('v08', "king's") - 0.05,   // the reveal gets room (HQ): through "kite, and the"
     set: 'ashby', light: 'night', moonScreen: [0.25, 0.22], riders: 'night', kite: 'close',
@@ -366,8 +369,12 @@ function shots() {
   // ---- v09: the answer, and what it costs
   // what she sees, through a long lens from where she sits: the castle, the dragon across the moon, and a straight line of
   // torches coming down from the castle gate to the 2 on her village's gate
-  add({ id: 'torches-down', to: word('v09', 'number', 0.5) - 0.05, set: 'ashby', light: 'night', moonScreen: [0.5, 0.33], riders: 'charge', kite: 'hill-moon',
-    cam: [P(hx + 0.3, hy + 1.3, hz - 0.3), P(34, gh(34, -34) + 3.4, -34), 28, P(hx + 0.3, hy + 1.3, hz - 0.3), P(34, gh(34, -34) + 3.2, -34), 26.5] });
+  // ... and on "for number" the long lens follows the torches down to gate 2 and pushes in on its sign, so the 2 reads
+  // as "number two" is said (the fresh review of the final, 30 Nov: the 2 was 12 px on a phone, and "number two" fell on
+  // the thatch, with no 2 in it). The same sign the opening hid under the flames
+  add({ id: 'torches-down', to: word('v09', 'two') - 0.03, set: 'ashby', light: 'night', moonScreen: [0.5, 0.33], riders: 'charge', kite: 'hill-moon',
+    moveFrom: word('v09', 'straight'), hold: word('v09', 'number') + 0.05,
+    cam: [P(hx + 0.3, hy + 1.3, hz - 0.3), P(34, gh(34, -34) + 3.4, -34), 28, P(hx + 0.3, hy + 1.3, hz - 0.3), P(0.0, 2.45, 0.3), 9.5] });
   add({ id: 'torch-thatch', to: word('v09', 'her', 0.5) - 0.05, set: 'ashby', light: 'night', moon: [-0.2, 0.6, -1], riders: 'thatch', thatch: true,
     cam: [P(-0.5, 2.0, -3.6), P(-2.7, 2.1, -8.3), 40, P(-0.7, 2.05, -4.0), P(-2.7, 2.15, -8.3), 40] });
   add({ id: 'horror', to: word('v09', 'the', 0.5, 0) - 0.05, set: 'ashby', light: 'night', fireLit: true, moon: [0.75, 0.42, -0.55], wren: 'bust', face: 2, fires: 1,
@@ -436,7 +443,7 @@ function placeRiders(t, s) {
   if (s.riders === 'night') {
     stand(K.horn, 36, -56); stand(K.rope, 40.5, -58.5); stand(K.t1, 33, -60); stand(K.t2, 44, -63);
   } else if (s.riders === 'charge') {
-    const lead = lerp(0.6, 0.86, u);   // the torch-bearers lead the line of torches; the rope knight stays up by the castle with the kite
+    const lead = lerp(0.6, 0.93, u);   // the torch-bearers lead the line of torches; the rope knight stays up by the castle with the kite
     stand(K.rope, 40.5, -58.5); stand(K.t1, ...rideAt(lead)); stand(K.t2, ...rideAt(lead - 0.025));
   } else if (s.riders === 'thatch') {
     stand(K.t1, lerp(-2.2, -2.7, ss(clamp(u * 2.5))), lerp(-7.5, -7.9, ss(clamp(u * 2.5))), -1);
@@ -455,7 +462,7 @@ function placeRiders(t, s) {
   }
   // torches burn in the knights' hands at night
   if (s.riders === 'night' || s.riders === 'charge' || s.riders === 'thatch') A.torchFl.forEach((F) => fireAt(F, t, 1));
-  A.stream.forEach((T, i) => { const on = s.riders === 'charge'; T.core.visible = T.glow.visible = on; T.fl.m.visible = false; if (!on) return; const q = lerp(0.6, 0.86, u) - 0.045 - i * 0.05; const [x, z] = rideAt(q), y = A.ground.userData.heightAt(x, z) + 2.6;   // a line of torches down the castle road
+  A.stream.forEach((T, i) => { const on = s.riders === 'charge'; T.core.visible = T.glow.visible = on; T.fl.m.visible = false; if (!on) return; const q = lerp(0.6, 0.93, u) - 0.045 - i * 0.05; const [x, z] = rideAt(q), y = A.ground.userData.heightAt(x, z) + 2.6;   // a line of torches down the castle road
     const lit = q > 0.02 && q < 0.98, px = x + (i % 2) * 1.0, pz = z + (i % 3) * 0.6;
     for (const sp of [T.core, T.glow]) { sp.position.set(px, y, pz); sp.material.opacity = lit ? 1 : 0; } T.glow.material.opacity *= 0.55 + 0.15 * Math.sin(t * 17 + i);
     T.fl.m.visible = lit; T.fl.m.position.set(px, y - 0.45, pz); T.fl.show(Math.floor(t * 12 + i) % 4); });
@@ -557,23 +564,42 @@ function ashbyAt(t, s, u, pos) {
   A.veil.visible = false;
   // the notice on gate 2: unpaid; burning from the bottom up in its close-up (the edge reaches WHO PAY as "pay" ends,
   // u 0.8, THE KING last)
-  showNotice(A, false, s.burnNotice ? Math.round(clamp(u * 1.6 - 0.85) * 0.24 * 48) / 48 : 0);
+  const morning = s.riders === 'dawn-past' || s.riders === 'dawn-hunt';   // the morning after the burning (the fresh review: gate 2 stood untouched)
+  showNotice(A, false, s.burnNotice ? Math.round(clamp(u * 1.6 - 0.85) * 0.24 * 48) / 48 : morning ? 9 / 48 : 0);
+  A.signMesh.material.color.set(morning ? '#6a5a52' : '#ffffff');
   // the riders and their torches
   placeRiders(t, s);
   // the hoofprints only after the night
   for (const tr of A.trails) tr.visible = !!s.ruins;
   // the kite
-  const ks = s.kite ? kiteAt(s.kite, t, s, pos.clone().sub(new THREE.Vector3(SETS.ashby, 0, 0))) : null;
-  A.kiteS.m.visible = !!ks && s.kite !== 'close'; A.kiteP.m.visible = s.kite === 'close'; A.rope.visible = !!ks;
+  // (ropeOnly: the kite's rope alone, the kite itself high above the frame, where the next shots show it)
+  const kst = s.kite || (s.ropeOnly ? 'close' : null);
+  const ks = kst ? kiteAt(kst, t, s, pos.clone().sub(new THREE.Vector3(SETS.ashby, 0, 0))) : null;
+  A.kiteS.m.visible = !!ks && !s.ropeOnly && kst !== 'close'; A.kiteP.m.visible = kst === 'close' && !s.ropeOnly; A.rope.visible = !!ks; A.ropeTail.visible = false;
   if (ks) {
-    const K = s.kite === 'close' ? A.kiteP : A.kiteS;
+    const K = kst === 'close' ? A.kiteP : A.kiteS;
     K.m.position.copy(ks.p); K.m.scale.setScalar(ks.s ?? 1);
     if (ks.flat) { K.m.rotation.set(-Math.PI / 2 + 0.25, 0, ks.yaw ?? 0); }
     else { K.m.lookAt(ks.look); K.m.rotateZ(ks.roll ?? 0); }
     // the rope: from the kite's knot down to the rope knight (or out of frame, low and far)
     const knot = new THREE.Vector3(-0.15 * 7, 0, 0).applyQuaternion(K.m.quaternion).multiplyScalar(ks.s ?? 1).add(K.m.position);
     const kr = A.knights.rope;
-    const rd = s.ropeDir ?? [30, 20], end = kr.m.visible ? kr.m.position.clone().add(new THREE.Vector3(0.6 * kr.m.scale.x, 2.6, 0)) : knot.clone().add(new THREE.Vector3(rd[0], -knot.y + 1, rd[1]));
+    const rd = s.ropeDir ?? [30, 20];
+    let end = knot.clone().add(new THREE.Vector3(rd[0], -knot.y + 1, rd[1]));
+    if (kr.m.visible) {
+      // into his raised fist, where his card draws it (the canvas is 1200 x 1240 on a 3 m card), turned with the card
+      // toward the camera: the turn the pose gives every card at its end, worked out here from the camera (not taken
+      // from the frame before), and just behind the card so the glove closes over it. Then on through his lower hand.
+      // (The fresh review of the final, 30 Nov: the rope stopped in the air short of his hand on "held the rope".)
+      const wp = kr.m.getWorldPosition(new THREE.Vector3()), ang = kr.turn * Math.atan2(pos.x - wp.x, pos.z - wp.z);
+      const back = new THREE.Vector3(Math.sin(ang), 0, Math.cos(ang)).multiplyScalar(-0.05);
+      const fist = (px, py) => { const lx = (px / 1200 - 0.5) * 3.0 * (1200 / 1240) * kr.m.scale.x, ly = (1 - py / 1240) * 3.0;
+        return kr.m.position.clone().add(new THREE.Vector3(lx * Math.cos(ang), ly, -lx * Math.sin(ang))).add(back); };
+      end = fist(760, 320);
+      const lowF = fist(700, 380), tail = lowF.clone().add(lowF.clone().sub(end).multiplyScalar(0.7));
+      A.ropeTail.visible = true; A.ropeTail.position.copy(end).add(tail).multiplyScalar(0.5); A.ropeTail.scale.set(1, end.distanceTo(tail), 1);
+      A.ropeTail.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tail.clone().sub(end).normalize());
+    }
     A.rope.position.copy(knot).add(end).multiplyScalar(0.5); A.rope.scale.set(1, knot.distanceTo(end), 1);
     A.rope.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.clone().sub(knot).normalize());
   }
@@ -623,7 +649,7 @@ function thistleAt(t, s, u) {
   if (V.head.m.visible) { const d = t - tHead, y = Math.max(0.3, 1.9 - 9.8 * d * d * 0.5 * 1.6); V.head.m.position.set(0.46 + d * 0.8, d < 0.5 ? y : 0.3 + Math.abs(Math.sin((d - 0.5) * 8)) * 0.15 * Math.max(0, 1 - (d - 0.5) * 2), 0.8); V.head.m.rotation.z = -d * 2.5; }
   V.woman.show(t >= tHead ? 1 : 0); V.boy.show(t >= tHead ? 1 : 0);
   // turnips in flight: each thrown on its own beat, arcing from a thrower to the straw dragon
-  const throws = [[-1.35, 5.4, s.a + 0.1], [0.55, 6.6, s.a + 0.55], [-1.35, 5.4, s.a + 1.05], [0.55, 6.6, tHead - 0.35]];
+  const throws = [[-1.35, 5.4, s.a + 0.1], [0.35, 5.0, s.a + 0.55], [-1.35, 5.4, s.a + 1.05], [0.35, 5.0, tHead - 0.35]];
   V.turnips.forEach((tp, i) => { const [x0, z0, t0] = throws[i], d = (t - t0) / 0.42; tp.m.visible = ON && d >= 0 && d <= 1; if (!tp.m.visible) return;
     const hit = i === 3;   // the last one hits the head
     tp.m.position.set(lerp(x0 + (x0 < 0 ? 0.8 : -0.5), hit ? 0.46 : -0.6 + (i % 2) * 0.7, d), lerp(2.4, 2.2, d) + Math.sin(Math.PI * d) * 1.2, lerp(z0, 0.7, d)); tp.m.rotation.z = d * 8; });
@@ -633,7 +659,12 @@ function thistleAt(t, s, u) {
 function captions(g, t) {
   t = Math.round(t * 30) / 30;
   let cur = null;
-  for (let i = 0; i < WORDS.length; i++) { const w = WORDS[i], nx = WORDS[i + 1], end = nx ? Math.min(nx.t0, w.t1 + 0.35) : w.t1 + 0.6; if ((i === 0 || t >= w.t0 - 0.02) && t < end) cur = w; }
+  for (let i = 0; i < WORDS.length; i++) {
+    const w = WORDS[i], nx = WORDS[i + 1], cut = SHOTS.find((q) => q.a > w.t1 + 1e-6);
+    let end = nx ? Math.min(nx.t0, w.t1 + 0.35) : w.t1 + 0.6;
+    if (cut && cut.a < end) end = cut.a;            // a word's hold ends at a cut: it doesn't spill into the next shot
+    if ((i === 0 || t >= w.t0 - 0.02) && t < end) cur = w;
+  }
   if (!cur || t >= DUR) return;
   let txt = cur.w.replace(/[,.?!;:]+$/, '').replace(/_/g, ' ');
   if (cur === WORDS[0] && norm(txt) === 'a' && WORDS[1]) txt = 'A ' + WORDS[1].w.replace(/[,.?!;:]+$/, '');   // frame 0 reads "A DRAGON"

@@ -538,7 +538,9 @@ export function coinBowl() {
 }
 export function moneyBag() {
   return figure(240, 260, (g) => {
-    part(g, pBlob([[40, 220], [60, 110], [100, 80], [140, 80], [180, 110], [200, 220], [120, 250]]), '#c9a46a', { shade: '#a8834c' });
-    stroke(g, [[96, 88], [144, 88]], 8, '#6b4428');
+    // dark burlap with a gold coin on the front (tan on the parchment map was hard to count: HQ and the fresh review)
+    part(g, pBlob([[40, 220], [60, 110], [100, 80], [140, 80], [180, 110], [200, 220], [120, 250]]), '#6e4526', { shade: '#4f3019' });
+    stroke(g, [[96, 88], [144, 88]], 8, '#2e1c10');
+    part(g, pEll(120, 170, 38, 38, 0), '#f0b93a', { shade: '#c98f1f', lw: 5 });
   }, 6);
 }
