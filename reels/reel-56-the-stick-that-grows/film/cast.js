@@ -364,6 +364,19 @@ export function hands(kind = 'boyHold') {
   });
 }
 
+// a guard's arm reaching in from the frame's edge to grip the boy's upper arm (the hook's close-up: the guards
+// themselves stay out of frame). The sleeve runs in from the left; the hand grips at the right, fingers wrapped down
+// over the arm, the thumb on top. spec: { skin, skinD, sleeve, sleeveD }
+export function grabArm(sp) {
+  return figure(600, 300, (g) => {
+    paint(g, limbP([-30, 176], [250, 160], [462, 146], 92, 84, 76), sp.sleeve, { shade: sp.sleeveD, k: 10 });
+    paint(g, rrP(430, 104, 40, 86, 12), sp.sleeveD, { ink: LW * 0.7 });                    // the cuff
+    paint(g, blobP([[466, 106], [540, 98], [584, 132], [580, 200], [530, 214], [472, 196]]), sp.skin, { shade: sp.skinD, k: 8 });
+    for (const x of [506, 532, 556]) ink(g, curveP([[x, 150], [x + 4, 176], [x, 206]]), LW * 0.6);   // the fingers wrapped down
+    paint(g, blobP([[470, 116], [520, 100], [552, 112], [536, 128], [488, 132]]), sp.skin, { shade: sp.skinD, k: 4, ink: LW * 0.8 });   // the thumb on top
+  });
+}
+
 // a fist round a stick held upright, seen from the knuckles' side, the sleeve coming up from below (the five sticks
 // held up side by side). The film stands the 3D stick just behind it, so the stick rises out of the top of the fist.
 // spec: { skin, skinD, sleeve, sleeveD }

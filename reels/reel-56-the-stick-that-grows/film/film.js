@@ -4,7 +4,7 @@
 // Every frame is a pure function of t (seek(t)): pose(t) sets everything the frame shows from scratch (who is where,
 // which face, the props, the light, the camera), so no state carries from one frame to the next.
 import { makeStage } from './stage56.js';
-import { boy, cook, judge, sleeper, hands, fist, SPEC } from './cast.js';
+import { boy, cook, judge, sleeper, hands, fist, grabArm, SPEC } from './cast.js';
 import { person, PEOPLE } from './people.js';
 import { makeProps, STICK, FINGER } from './props.js';
 import { buildSet, YARD, ROOM, CELL, STREET } from './set56.js';
@@ -154,6 +154,7 @@ function build(root) {
   const sl = (k) => ({ skin: PEOPLE[k].skin, skinD: PEOPLE[k].skinD, sleeve: PEOPLE[k].top, sleeveD: PEOPLE[k].topD });
   const FISTS = { doorkeeper: sl('doorkeeper'), maid: { ...sl('maid'), sleeve: PEOPLE.maid.blouse, sleeveD: PEOPLE.maid.blouseD }, cook: { skin: SPEC.cook.skin, skinD: SPEC.cook.skinD, sleeve: SPEC.cook.kurta, sleeveD: SPEC.cook.kurtaD }, gardener: sl('gardener'), boy: { skin: SPEC.boy.skin, skinD: SPEC.boy.skinD, sleeve: SPEC.boy.kurta, sleeveD: SPEC.boy.kurtaD } };
   for (const [k, sp] of Object.entries(FISTS)) actor('fist_' + k, { f: fist(sp) }, 0.36, { glow: 0.3, kind: 'fist' });
+  for (const k of ['guard', 'guard2']) actor('arm_' + k, { g: grabArm({ skin: PEOPLE[k].skin, skinD: PEOPLE[k].skinD, sleeve: PEOPLE[k].top, sleeveD: PEOPLE[k].topD }) }, 0.32, { glow: 0.3, kind: 'grab' });
 
   // the props
   STK = { full: [10, 11, 12, 13, 14].map((s) => P.stick(STICK, s)), short: P.stick(STICK - FINGER, 13), piece: P.stick(FINGER, 13), demo: P.stick(STICK, 15) };
@@ -240,12 +241,13 @@ shot('frame0', 0, T.s2, { light: 'dawn', groups: ['yard'], run(t, u) {
 } });
 // 2. "sent an innocent boy to jail instead.": his face, terror; two guards take his arms; push in, still on "jail"
 shot('boyface', T.s2, T.s3, { light: 'dawn', groups: ['yard'], run(t) {
-  put('boy', 'terror', ...BOY0);
-  const g = eout(seg(t, T.s2 + 0.15, at('n01', 'jail') - 0.1));
-  put('guard', 'grab', BOY0[0] - 0.12, lerp(BOY0[1] + 1.35, BOY0[1] + 0.74, g), { turn: 1 });
-  put('guard2', 'grab', BOY0[0] - 0.12, lerp(BOY0[1] - 1.35, BOY0[1] - 0.8, g), { turn: 1, mirror: true });
+  put('boy', 'terror', ...BOY0, { turn: 1 });
+  // two guards' arms come in from the frame's edges and grip his upper arms (the guards stay out of frame)
+  const g = eout(seg(t, T.s2 + 0.15, at('n01', 'jail') - 0.12));
+  put('arm_guard', 'g', BOY0[0] + 0.12, BOY0[1] + lerp(0.56, 0.38, g), { y: 0.46, turn: 1, blob: false });
+  put('arm_guard2', 'g', BOY0[0] + 0.12, BOY0[1] - lerp(0.56, 0.38, g), { y: 0.47, turn: 1, blob: false, mirror: true });
   const k = eout(seg(t, T.s2, at('n01', 'jail')));
-  return { p: L3([BOY0[0] + 2.75, 1.12, BOY0[1]], [BOY0[0] + 2.32, 1.1, BOY0[1]], k), t: [BOY0[0], 0.86, BOY0[1] + 0.015], fov: 40 };
+  return { p: L3([BOY0[0] + 2.75, 1.12, BOY0[1]], [BOY0[0] + 2.32, 1.1, BOY0[1]], k), t: [BOY0[0], 0.86, BOY0[1]], fov: 40 };
 } });
 // 3. "Someone stole the merchant's ruby necklace,": night, lamplight; the necklace on red velvet; a hand's shadow
 // crosses it; the same frame, the box empty
