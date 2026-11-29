@@ -26,7 +26,7 @@ function word(id, w, nth = 0) {
 }
 const wordEnd = (id, w, nth = 0) => WORDS.filter((q) => q.p === id && norm(q.w) === w)[nth].t1;
 
-let st, THREE, SET, sun, hemi, fill, skyMat, capG, blobTex, SHOTS;
+let st, THREE, SET, sun, hemi, fill, skyMat, capG, blobTex, SHOTS, TMPCAM;
 const FIG = {}, CARDS = [], FLEAS = [], EXTRAS = [], CARTS = [];
 const PROP = {};
 
@@ -193,10 +193,10 @@ function shotList() {
   const add = (name, t0, A, B, o = {}) => L.push({ name, t0, A, B: B || A, ...o });
   // n01: you, the gate, the city, the five
   add('frame0', 0, K(V(0.55, 1.98, -0.9), V(-0.38, 1.3, 7.2), 56), K(V(0.51, 1.96, -0.45), V(-0.38, 1.3, 7.2), 56), { ease: 'out' });
-  add('gate', w('n01', 'into') - 0.08, K(V(7.5, 6.0, 30), V(-1, 8, -4), 46), K(V(6.2, 9.0, 27), V(-1, 8.8, -4), 46), { enter: 'whip', whipDir: -1 });
-  add('five', w('n01', 'and') - 0.02, K(V(3.0, 1.5, 0.9), V(0.2, 1.25, 7.0), 46), K(V(2.75, 1.48, 1.55), V(0.2, 1.25, 7.0), 46));
+  add('gate', w('n01', 'into') - 0.08, K(V(7.5, 6.0, 30), V(0.81, -0.05, -4.45), 46), K(V(6.2, 8.4, 27), V(0.65, 0.8, -4.38), 46), { enter: 'whip', whipDir: -1 });   // the queue whole, above the captions, left of the words
+  add('five', w('n01', 'and') - 0.02, K(V(3.0, 1.5, 0.9), V(0.15, 1.25, 6.96), 60), K(V(2.85, 1.49, 1.25), V(0.15, 1.25, 6.96), 60));   // all five faces and numbers inside the lines
   // n02: the five, one each, the background soft
-  add('pilgrim', w('n02', "there's") - 0.12, K(V(1.45, 1.42, 3.8), V(1.6, 1.32, 6.5), 40, 2.7, 4), K(V(1.48, 1.42, 4.05), V(1.6, 1.32, 6.5), 40, 2.45, 4));
+  add('pilgrim', w('n02', "there's") - 0.12, K(V(1.45, 1.42, 3.75), V(1.68, 1.32, 6.5), 40, 2.75, 4), K(V(1.47, 1.42, 3.93), V(1.68, 1.32, 6.5), 40, 2.57, 4));   // the soldier behind him wholly out of the frame
   add('soldier', w('n02', 'a', 1) - 0.07, K(V(0.95, 1.55, 5.55), V(0.8, 1.45, 7.6), 40, 2.05, 4), K(V(0.9, 1.55, 5.85), V(0.8, 1.45, 7.6), 40, 1.75, 4));
   add('beggar', w('n02', 'a', 2) - 0.07, K(V(-0.2, 1.4, 4.6), V(0, 1.35, 6.5), 40, 1.9, 4), K(V(-0.15, 1.4, 4.95), V(0, 1.35, 6.5), 40, 1.55, 4));
   add('merchant', w('n02', 'a', 4) - 0.09, K(V(-0.35, 1.3, 5.1), V(-1.2, 1.1, 8.0), 46, 2.6, 3), K(V(-0.45, 1.27, 5.5), V(-1.2, 1.1, 8.0), 46, 2.2, 3));
@@ -206,12 +206,12 @@ function shotList() {
   add('pick', w('n03', 'turn') - 0.15, K(V(-0.2, 1.5, 1.0), V(-0.2, 1.42, 7.0), 52), K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), { ease: 'out', settle: w('n03', 'away') });
   // n04: four turns red; the clearances, one each
   add('four', w('n04', 'unless') - 0.1, K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), K(V(-0.35, 1.49, 2.2), V(-0.35, 1.42, 7.0), 50), { ease: 'inout' });
-  add('sneeze', w('n04', 'four') + 0.27, K(V(1.6, 1.32, 15.3), V(1.8, 1.25, 17), 40, 1.75, 4), K(V(1.65, 1.32, 15.5), V(1.8, 1.25, 17), 40, 1.55, 4));
-  add('hatoff', w('n04', 'sent') - 0.02, K(V(1.4, 1.42, 3.45), V(1.6, 1.32, 6.5), 48, 3.05, 4), K(V(1.42, 1.42, 3.65), V(1.6, 1.32, 6.5), 48, 2.85, 4));
-  add('rest', w('n04', 'someone') + 0.13, K(V(2.55, 1.2, 5.55), V(2.8, 1.1, 7.6), 46, 2.05, 4), K(V(2.58, 1.2, 5.75), V(2.8, 1.1, 7.6), 46, 1.85, 4));
-  add('crust', w('n04', 'plague') + 0.17, K(V(-1.55, 1.22, 4.75), V(-1.66, 1.22, 6.5), 40, 1.75, 4), K(V(-1.57, 1.22, 4.95), V(-1.66, 1.22, 6.5), 40, 1.55, 4));
+  add('sneeze', w('n04', 'you', 1) - 0.02, K(V(1.545, 1.339, 14.837), V(1.8, 1.25, 17), 40, 2.22, 4), K(V(1.608, 1.34, 15.082), V(1.8, 1.25, 17), 40, 1.97, 4));   // his hood under the top line
+  add('hatoff', w('n04', 'away') - 0.02, K(V(1.4, 1.42, 3.45), V(1.6, 1.32, 6.5), 48, 3.05, 4), K(V(1.42, 1.42, 3.65), V(1.6, 1.32, 6.5), 48, 2.85, 4));
+  add('rest', w('n04', 'with') - 0.02, K(V(2.49, 1.3, 5.02), V(2.8, 1.22, 7.6), 46, 2.6, 4), K(V(2.52, 1.3, 5.26), V(2.8, 1.22, 7.6), 46, 2.36, 4));   // sitting on the milestone, helmet to seat
+  add('crust', w('n04', 'plague') + 0.19, K(V(-1.55, 1.22, 4.75), V(-1.66, 1.22, 6.5), 40, 1.75, 4), K(V(-1.57, 1.22, 4.95), V(-1.66, 1.22, 6.5), 40, 1.55, 4));
   // n05: the proof, the cart, the fleas
-  add('scratch', w('n05', 'it') - 0.1, K(V(-0.5, 0.52, 6.1), V(-0.9, 0.42, 7.6), 44, 1.55, 3), K(V(-0.55, 0.54, 6.3), V(-0.9, 0.42, 7.6), 44, 1.35, 3));   // his hand at his ankle and the cart behind; his head out of the frame
+  add('scratch', w('n05', 'it') - 0.1, K(V(-0.366, 0.51, 6.151), V(-0.63, 0.22, 7.6), 44, 1.45, 3), K(V(-0.387, 0.486, 6.267), V(-0.63, 0.22, 7.6), 44, 1.33, 3));   // his hand at his ankle, in the middle, above the captions; the cart behind; his head out of the frame
   add('sack', w('n05', 'fleas') - 0.2, K(V(-2.05, 2.12, 8.45), V(-2.4, 1.78, 9.25), 34, 0.95, 7), K(V(-2.22, 1.98, 8.8), V(-2.4, 1.8, 9.25), 34, 0.55, 7), { enter: 'whip', whipDir: 1 });
   add('flea', w('n05', 'sacks') + 0.12, K(V(-2.36, 1.99, 9.0), V(-2.4, 1.9, 9.13), 30, 0.16, 12), K(V(-2.37, 1.975, 9.03), V(-2.4, 1.9, 9.13), 30, 0.13, 12), { enter: 'push' });
   add('shock', wordEnd('n05', 'grain') + 0.02, K(V(0.24, 1.35, 4.85), V(0.09, 1.28, 2.4), 36), K(V(0.24, 1.35, 4.7), V(0.09, 1.28, 2.4), 36));
@@ -223,16 +223,16 @@ function shotList() {
   add('queue', w('n07', 'you', 1) - 0.15, K(V(2.0, 12.5, -1.5), V(0, 0.8, 26), 44), K(V(1.4, 11.5, 2.5), V(0, 0.8, 32), 44));
   // n08: one flea, too small to see; five hundred years
   add('hunt', w('n08', 'and') - 0.12, K(V(0.78, 1.98, 16.75), V(0.45, 1.62, 17.75), 30, 0.95, 9), K(V(0.15, 1.95, 16.85), V(-0.1, 1.62, 17.78), 30, 0.62, 9));
-  add('years', w('n08', 'for') - 0.05, K(V(9, 15, 19), V(0, 2.5, 1), 48), K(V(8.2, 14.4, 18), V(0, 2.5, 1), 48), { timelapse: true });
+  add('years', w('n08', 'for') - 0.05, K(V(9, 15, 19), V(0, -0.8, 1), 48), K(V(8.2, 14.4, 18), V(0, -0.8, 1), 48), { timelapse: true });   // the five above the captions
   // n09: the decree; stopped picking; the notice; the goods; the month
-  add('scroll', w('n09', 'so') - 0.1, K(V(500, 1.56, 502.75), V(500, 1.5, 500), 44), K(V(500, 1.54, 502.45), V(500, 1.48, 500), 44), { light: 'warm', scroll: true });
+  add('scroll', w('n09', 'so') - 0.1, K(V(500.06, 1.56, 503.0), V(500.06, 1.5, 500), 44), K(V(500.06, 1.54, 502.75), V(500.06, 1.48, 500), 44), { light: 'warm', scroll: true });
   add('drawing', w('n09', 'the') - 0.04, K(V(499.85, 0.955, 501.0), V(499.85, 0.95, 500), 40), K(V(499.85, 0.952, 500.9), V(499.85, 0.95, 500), 40), { light: 'warm', scroll: true });   // no words in the frame
   add('stopped', w('n09', 'stopped') - 0.06, K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), null);
   add('month', w('n09', 'anyone') - 0.08, K(V(-4.66, 2.32, 9.0), V(-4.72, 2.3, 3.5), 40), K(V(-4.68, 2.31, 8.75), V(-4.72, 2.3, 3.5), 40));
   add('goods', w('n09', 'and', 0) - 0.08, K(V(-1.05, 2.15, 6.6), V(-2.2, 0.35, 9.0), 46), K(V(-1.25, 1.95, 7.0), V(-2.2, 0.35, 9.0), 46));
-  add('camp', w('n09', 'waited') - 0.06, K(V(2.6, 3.3, 15.6), V(0.2, 1.3, 7.4), 50), K(V(2.3, 3.1, 14.8), V(0.2, 1.3, 7.4), 50));
+  add('camp', w('n09', 'waited') - 0.06, K(V(2.7, 3.5, 16.4), V(0.31, 1.5, 7.2), 54), K(V(2.45, 3.35, 15.8), V(0.31, 1.5, 7.2), 54));
   // n10: forty days; quaranta giorni; quarantine; the last picture
-  add('forty', w('n10', 'later') - 0.1, K(V(-1.2, 2.6, 11.5), V(-4.2, 2.4, 3.5), 46), K(V(-1.6, 2.55, 10.6), V(-4.3, 2.4, 3.5), 46));
+  add('forty', w('n10', 'later') - 0.1, K(V(-3.05, 2.2, 10.2), V(-4.07, 1.6, 3.5), 46), K(V(-3.25, 2.2, 9.7), V(-4.12, 1.6, 3.5), 46));   // the notice and the guard, above the captions; the camp out of the frame
   add('italian', w('n10', 'in') - 0.06, K(V(-4.72, 2.3, 9.0), V(-4.72, 2.3, 3.5), 40), K(V(-4.72, 2.3, 8.8), V(-4.72, 2.3, 3.5), 40));
   add('word', w('n10', 'and') - 0.05, K(V(-4.72, 2.28, 8.9), V(-4.72, 2.28, 3.5), 40), K(V(-4.72, 2.28, 8.55), V(-4.72, 2.28, 3.5), 40), { ease: 'out', settle: w('n10', 'quarantine') });
   add('last', wordEnd('n10', 'quarantine') + 0.03, K(V(0.55, 1.98, -0.9), V(-0.38, 1.3, 7.2), 56), K(V(0.53, 1.97, -0.7), V(-0.38, 1.3, 7.2), 56), { light: 'dawn', ease: 'out' });
@@ -263,9 +263,11 @@ function placeWorld(t, s) {
       ORDER5.forEach((k, i) => { const F = FIG[k]; F.g.position.set(1.0 - i * 0.5, 0, i % 2 ? 7.0 : 6.75); });
     }
     if (N === 'frame0' || N === 'five') FIG.guard.at(0.98, 1.3, 'back', 'back');
+    if (N === 'pilgrim') FIG.soldier.g.position.x -= 0.3;                    // cheated out of the pilgrim's close-up (he showed as a sliver at the edge)
+    if (N === 'five') for (const k of ORDER5) FIG[k].g.position.z += 0.9;   // "these five": the queue a step further off, so all five and their numbers fit
     if (N === 'gate') FIG.guard.at(0, 2.4, 'stand', 'wary');
     if (N === 'stopped') { PROP.spear.visible = true; const k = ss(seg(t, word('n09', 'picking') + 0.15, word('n09', 'picking') + 0.6)); PROP.spear.position.set(1.15, 1.22, 2.6); PROP.spear.rotation.set(0, 0, k * Math.PI / 2 * 0.98); }
-    if (N === 'sack' || N === 'flea') fleasOnSack(t, PROP.cart.bales[4], N === 'flea');
+    if (N === 'sack' || N === 'flea') fleasOnSack(t, PROP.cart.bales[4], N === 'flea', false, s.B.pos);
   } else if (N === 'sneeze') {
     FIG.beggar.at(1.8, 17, 'rag', 'sneeze');
   } else if (N === 'hatoff') {
@@ -287,7 +289,7 @@ function placeWorld(t, s) {
     const line = [[0.5, 12.5], [-0.5, 17.8], [0.6, 24], [-0.6, 30.5], [0.5, 37], [-0.5, 44]];
     CARTS.slice(1).forEach((C, i) => { C.g.visible = true; C.put(line[i][0], line[i][1], -Math.PI / 2 + (i % 2 ? 0.08 : -0.08)); });
     EXTRAS.forEach((F, i) => { F.at(i % 2 ? -1.3 : 1.3, 11 + i * 5.2 + (i % 3) * 0.6, 's', 'h'); });
-    if (N === 'hunt') fleasOnSack(t, CARTS[2].bales[4], false, true);
+    if (N === 'hunt') fleasOnSack(t, CARTS[2].bales[4], false, true, s.B.pos);
   } else if (N === 'month') {
     PROP.noticeMonth.visible = true; PROP.noticeMonth.position.set(-4.8, 2.3, 3.47); PROP.noticeMonth.rotation.set(0, 0, 0);
     const k = seg(t, s.t0, s.t0 + 0.12); PROP.noticeMonth.position.z = 3.47 + 0.25 * (1 - ss(k));   // slapped onto the wall (eased over a few frames)
@@ -297,7 +299,7 @@ function placeWorld(t, s) {
   } else if (N === 'forty' || N === 'italian' || N === 'word') {
     PROP.noticeMonth.visible = true; PROP.noticeMonth.position.set(-4.8, 2.3, 3.47);
     const k = seg(t, word('n10', 'forty') - 0.12, word('n10', 'forty')); PROP.noticeBlank.position.set(-4.8, 2.3, 3.5 + 0.3 * (1 - ss(k))); PROP.noticeBlank.visible = t >= word('n10', 'forty') - 0.12;
-    if (N === 'forty') { FIG.guard.at(-3.5, 4.2, 'hammer', 'stern'); SET.camp.visible = true; campFive(null); }
+    if (N === 'forty') { FIG.guard.at(-3.6, 4.15, 'hammer', 'stern'); SET.camp.visible = true; campFive(null); }
   } else if (N === 'last') {
     SET.camp.visible = true; campFive(null, true);
     FIG.guard.at(0.98, 1.3, 'back', 'back');
@@ -318,6 +320,9 @@ function campFive(tTally, dawn = false) {
   FIG.merchant.at(-0.9, 7.8, 'stand', 'smug');
   FIG.mother.at(-1.7, 6.7, 'sleep', 'calm');
   SET.camp.position.set(0.35, 0, 8.6);
+  // the tally stands behind the five, raised above their heads (inside x 950 in the camp wide); not in the last picture
+  SET.tallyBoard.position.set(-0.05, 2.35, -3.1); SET.tallyStake.position.set(-0.05, 1.18, -3.16); SET.tallyStake.scale.y = 1.57;
+  SET.tallyBoard.visible = SET.tallyStake.visible = !dawn;
   // the tally on its post: a stroke for every day of the month passing
   const days = tTally == null ? (dawn ? 0 : 30) : Math.floor(30 * ss(seg(tTally, word('n09', 'waited'), word('n09', 'walls') + 0.4)));
   if (SET._tally !== days) { SET._tally = days; drawTally(days); }
@@ -329,18 +334,19 @@ function drawTally(n) {
     q.beginPath(); if (k < 4) { q.moveTo(gx + k * 26, gy); q.lineTo(gx + k * 26, gy + 90); } else { q.moveTo(gx - 12, gy + 80); q.lineTo(gx + 96, gy + 10); } q.stroke(); }
   SET.tallyTex.needsUpdate = true;
 }
-// fleas on a sack's weave: crawling a little (a pure function of t), one hopping; or one alone, still (the hunt)
-function fleasOnSack(t, sack, close, alone) {
-  sack.updateMatrixWorld();
-  // the side of the sack that faces the camera, in the sack's own frame
-  const camL = sack.worldToLocal(st.camera.position.clone()), aCam = Math.atan2(camL.z, camL.x);
+// fleas on a sack's weave: crawling a little (a pure function of t), one hopping; or one alone, still (the hunt).
+// They sit on the side of the sack that faces `view` (the shot's settled camera, fixed for the shot); pose() turns each
+// card to the camera once it is placed. Nothing here reads the camera or the cart as the last frame left them.
+function fleasOnSack(t, sack, close, alone, view) {
+  sack.updateWorldMatrix(true, false);
+  const camL = sack.worldToLocal(new THREE.Vector3(...view)), aCam = Math.atan2(camL.z, camL.x);
   const pts = alone ? [[0.5, 0.35]] : [[0.5, 0.0], [0.42, 0.28], [0.36, -0.3], [0.56, 0.5], [0.3, -0.6], [0.46, 0.75]];
   pts.forEach(([h, da], i) => {
     const m = FLEAS[i]; m.visible = true;
     const ph = t * (1.3 + i * 0.37) + i * 1.7, crawl = alone ? 0 : 0.06;
     const v = sackPoint(h + crawl * 0.5 * Math.sin(ph), aCam + da + crawl * Math.cos(ph * 0.8)).applyMatrix4(sack.matrixWorld);
     const hop = !alone && i === 1 ? Math.max(0, Math.sin(((t * 1.6) % 1) * Math.PI)) * 0.05 : 0;
-    m.position.set(v.x, v.y + hop, v.z); m.lookAt(st.camera.position);
+    m.position.set(v.x, v.y + hop, v.z);
   });
 }
 
@@ -360,12 +366,13 @@ function setLight(t, s, cam) {
   for (const c of SET.clouds) { mixC(c.material.color, A.cloud, B.cloud, k); }
   let L = new THREE.Vector3(...A.dir).normalize().lerp(new THREE.Vector3(...B.dir).normalize(), k).normalize();
   if (s.timelapse) {                                                         // five hundred years: the sun sweeps round, the shadows swing
-    const u = seg(t, s.t0, s.t1), a = -1.2 + u * Math.PI * 2.6;
-    L = new THREE.Vector3(Math.cos(a), 0.55 + 0.25 * Math.sin(u * Math.PI * 5.2), Math.sin(a)).normalize();
+    const u = seg(t, s.t0, s.t1), a = -1.2 + u * Math.PI * 1.2;
+    L = new THREE.Vector3(Math.cos(a), 0.55 + 0.2 * Math.sin(u * Math.PI * 2.4), Math.sin(a)).normalize();
   }
   const centre = new THREE.Vector3().copy(cam.tgt).setY(0);
   if (centre.distanceTo(cam.pos) > 60) centre.copy(cam.pos).setY(0).lerp(new THREE.Vector3().copy(cam.tgt).setY(0), 0.5);
   sun.target.position.copy(centre); sun.position.copy(centre).addScaledVector(L, 120); sun.target.updateMatrixWorld();
+  if (s.timelapse) { sun.intensity *= 0.7; hemi.intensity *= 1.2; }         // the sweeping shadows lighter, so they swing rather than flicker
   SET.campLight.intensity = SET.camp.visible ? (s.light === 'dawn' ? 2.2 : 1.0) : 0;
 }
 function placeClouds(t, s) {
@@ -446,8 +453,15 @@ function captions(g, t) {
   g.restore();
 }
 
-// ------------------------------------------------------------------ one frame
-function frame(t) {
+// ------------------------------------------------------------------ one frame: posed, then painted
+// how far (px; x right, y up) the picture at world point p moves in one frame, the next frame's camera at pos/tgt/fov
+function frameTravel(p, pos, tgt, fov, sign) {
+  if (!TMPCAM) TMPCAM = new THREE.PerspectiveCamera(fov, W / H, 0.01, 2000);
+  TMPCAM.fov = fov; TMPCAM.position.copy(pos); TMPCAM.lookAt(tgt); TMPCAM.updateMatrixWorld(); TMPCAM.updateProjectionMatrix();
+  const q = p.clone().project(TMPCAM);
+  return [sign * q.x * W / 2, sign * q.y * H / 2];
+}
+function pose(t) {
   const { camera, look } = st;
   if (!SHOTS) SHOTS = makeShots(THREE, shotList(), DUR);
   const cam = SHOTS.camAt(t), s = cam.shot;
@@ -457,12 +471,24 @@ function frame(t) {
     cam.tgt.copy(f); cam.pos.set(f.x + 0.03, f.y + 0.09 - 0.015 * u, f.z - 0.13 + 0.03 * u); cam.focus = cam.pos.distanceTo(f);
   }
   if (s.name === 'hunt') {                                                   // the camera hunts across the weave and finds the one flea
-    const f = FLEAS[0].position, u = ss(seg(t, s.t0, s.t1 - 0.4));
-    const from = new THREE.Vector3(f.x + 0.55, f.y + 0.05, f.z + 0.1), aim = from.clone().lerp(f, u);
-    cam.tgt.copy(aim); cam.pos.set(aim.x + 0.04, aim.y + 0.32 - 0.12 * u, aim.z - 0.42 + 0.12 * u); cam.focus = lerp(0.9, cam.pos.distanceTo(f), u); cam.ap = 9;
+    const f = FLEAS[0].position;
+    const hunt = (tt) => { const u = ss(seg(tt, s.t0, s.t1 - 0.4)), aim = new THREE.Vector3(f.x + 0.55, f.y + 0.05, f.z + 0.1).lerp(f, u);
+      return { u, aim, pos: new THREE.Vector3(aim.x + 0.04, aim.y + 0.32 - 0.12 * u, aim.z - 0.42 + 0.12 * u) }; };
+    const h = hunt(t);
+    cam.tgt.copy(h.aim); cam.pos.copy(h.pos); cam.focus = lerp(0.9, cam.pos.distanceTo(f), h.u); cam.ap = 9;
+    // its motion blur: the weave crosses up to ~125 px a frame, close to the weave's own spacing, so unblurred it would
+    // strobe; blur it along the move by one frame's travel of the picture at the aim (a 360-degree shutter), in the
+    // stage's directional blur (no extra render time). It fades to nothing as the camera settles on the flea.
+    const n = hunt(t + 1 / 30);
+    cam.blur = frameTravel(h.aim, n.pos, n.aim, cam.fov, 1);
+  }
+  if (s.rewind) {                                                            // the rewind speeds up into the cut: its blur follows its speed
+    const back = t + 1 / 30 >= s.t1, n = SHOTS.camAt(back ? t - 1 / 30 : t + 1 / 30);
+    cam.blur = frameTravel(cam.tgt, n.pos, n.tgt, n.fov, back ? -1 : 1);
   }
   camera.fov = cam.fov; camera.position.copy(cam.pos); camera.lookAt(cam.tgt); camera.updateProjectionMatrix();
   if (cam.roll) camera.rotateZ(cam.roll);
+  for (const m of FLEAS) if (m.visible) m.lookAt(camera.position);         // each flea card faces the camera as placed
   st.sky.position.copy(camera.position);
   // cards turn most of the way to the camera; the guard's back card faces away from the road with him
   for (const F of CARDS) { if (!F.g.visible) continue; const p = F.g.position, a = Math.atan2(camera.position.x - p.x, camera.position.z - p.z); F.g.rotation.y = F.turn * a; }
@@ -476,11 +502,28 @@ function frame(t) {
   look.dof.aperture = cam.focus > 0.05 ? cam.ap : 0; look.dof.focus = Math.max(0.05, cam.focus); look.dof.max = 12;
   look.whip.px = cam.whip; look.whip.dir.set(1, 0);
   if (s.rewind) { look.whip.px = Math.max(cam.whip, 180 * Math.sin(Math.PI * seg(t, s.t0, s.t1))); look.whip.dir.set(0, 1); }
+  if (cam.blur) {                                                            // a move faster than its blur: blur it by one frame's travel (capped)
+    const L = Math.hypot(cam.blur[0], cam.blur[1]);
+    if (L > look.whip.px) { look.whip.px = Math.min(L, 360); look.whip.dir.set(cam.blur[0] / L, cam.blur[1] / L); }
+  }
   look.finish.uVig.value = 0.1;
+  return s;
+}
+function frame(t) {
+  const s = pose(t);
   st.render();
   capG.clearRect(0, 0, W, H);
   tokens(capG, t, s); noticeWords(capG, t, s); captions(capG, t);
 }
+// the safe-line checker's way in (tools/safecheck.mjs, never a render): frame t posed but not painted, the parts it
+// measures, and the overlays one at a time
+window.FILM58 = {
+  pose: (t) => pose(t),
+  parts: () => ({ st, THREE, SET, FIG, PROP, FLEAS, EXTRAS, CARDS, capG }),
+  shots: () => SHOTS,
+  overlays: { numbers: (g, t, s) => tokens(g, t, s), 'notice words': (g, t, s) => noticeWords(g, t, s), captions: (g, t) => captions(g, t) },
+  end: DUR,
+};
 
 C.scene({ name: 'gate', from: 0, to: 'end', build(root, S) { S.el = root; }, run(t, b, S) { if (!st) build(S.el); frame(t); } });
 UI.endcard();

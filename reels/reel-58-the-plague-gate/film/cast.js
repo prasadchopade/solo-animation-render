@@ -421,7 +421,7 @@ export function merchantBody(pose = 'stand') {
       limb(g, [610, 380], [740, 300], [640, 180], 110, 94, 80, gown, gownD); rr(g, 600, 200, 90, 40, 18, fur, furD);
     } else if (pose === 'scratch') {                                                                     // stooped, one hand down at his ankle
       limb(g, [290, 380], [200, 700], [300, 1040], 110, 94, 80, gown, gownD); ell(g, 300, 1050, 44, 40, s, sd);
-      line(g, [[262, 1086], [276, 1064]], 5); line(g, [[286, 1092], [298, 1066]], 5);                    // the scratching marks
+      for (const [x0, y0, x1, y1] of [[246, 1022], [238, 1052], [246, 1082]].map(([x, y], i) => [x, y, x - 50, y + (i - 1) * 26])) line(g, [[x0, y0], [x1, y1]], 9);   // the scratching: action lines out from the hand
       limb(g, [610, 380], [700, 560], [640, 700], 110, 94, 80, gown, gownD); rr(g, 590, 680, 110, 40, 18, fur, furD); ell(g, 640, 730, 44, 40, s, sd);
     } else {                                                                                             // a hand on his belly, the other on his hip
       limb(g, [290, 380], [210, 560], [360, 660], 110, 94, 80, gown, gownD); rr(g, 330, 630, 70, 60, 20, fur, furD); ell(g, 400, 664, 44, 40, s, sd);

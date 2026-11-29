@@ -240,7 +240,7 @@ export function buildSet(st, THREE) {
     const tallyC = document.createElement('canvas'); tallyC.width = 512; tallyC.height = 320; S.tallyC = tallyC;
     S.tallyTex = new THREE.CanvasTexture(tallyC); S.tallyTex.colorSpace = THREE.SRGBColorSpace;
     const tb = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.75, 0.06), toon('#ffffff', { map: S.tallyTex })); tb.position.set(2.2, 1.45, -0.6); tb.castShadow = true; camp.add(tb); S.tallyBoard = tb;
-    const stake = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.5, 0.1), toon('#7a5230')); stake.position.set(2.2, 0.75, -0.66); camp.add(stake);
+    const stake = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.5, 0.1), toon('#7a5230')); stake.position.set(2.2, 0.75, -0.66); camp.add(stake); S.tallyStake = stake;
     // a little tent of sacking
     const tent = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.6, 4, 1), toon('#cdb68a')); tent.position.set(-4.6, 0.8, -1.2); tent.rotation.y = Math.PI / 4; tent.castShadow = tent.receiveShadow = true; camp.add(tent);
     camp.position.set(0.6, 0, 8.2);
