@@ -1,7 +1,7 @@
 {
   "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
-  "title": "There Is No Dragon",
-  "duration": 50.0,
+  "title": "The Stick That Grows",
+  "duration": 51.5,
   "fps": 30,
   "bpm": 120,
   "formats": [
@@ -12,19 +12,20 @@
   },
   "voiceover": {
     "provider": "voice lab",
-    "voice": "k-lewis",
+    "voice": "k-lewis-120",
     "file": "vo.json"
   },
   "mix": {
-    "music": -10,
-    "sfx": -6,
-    "vo": 0,
-    "duck": true
+    "music": -7,
+    "sfx": -5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
   },
   "marks": {
     "hook": 0,
-    "end": 94.0,
-    "done": 100.0
+    "end": 97.0,
+    "done": 103.0
   },
   "sfx": [
     {
