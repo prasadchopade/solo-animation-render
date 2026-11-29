@@ -1,7 +1,7 @@
 {
   "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
   "title": "The Plague Gate",
-  "duration": 11.0,
+  "duration": 53.0,
   "fps": 30,
   "bpm": 120,
   "formats": [
@@ -11,20 +11,21 @@
     "source": "synth (score.py → scripts/synth.py)"
   },
   "voiceover": {
-    "provider": "voice lab: the narrator the user picks (CLAUDE.md, 29 Nov)",
-    "voice": "TBD",
+    "provider": "voice lab",
+    "voice": "lewis12",
     "file": "vo.json"
   },
   "mix": {
-    "music": -10,
-    "sfx": -6,
-    "vo": 0,
-    "duck": true
+    "music": -7,
+    "sfx": -5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
   },
   "marks": {
     "hook": 0,
-    "end": 16,
-    "done": 22
+    "end": 100.0,
+    "done": 106.0
   },
   "sfx": [
     {

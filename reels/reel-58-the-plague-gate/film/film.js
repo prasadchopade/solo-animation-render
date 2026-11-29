@@ -1,101 +1,125 @@
 // Reel 58, The Plague Gate (Curiosity desk; the 3D-set trial). Flat 2D characters with clean outlines stand in a lit,
-// toon-shaded 3D town; the camera cuts or makes a big move every 1-2 s (HQ's brief, 29 Nov). Our own story and cast.
-// THIS IS THE LOOK TEST: four still framings (t = 0, 1, 2, 3) to judge the cast, the set and the outlines before the
-// script is voiced. The shot system and the story's timing replace LOOK once the narrator is picked.
+// toon-shaded 3D town; the camera cuts or makes a big move every 1-2 s, each shot adding something (HQ's brief, 29 Nov).
+// Our own story and cast; from the references we take only the grammar. The clock is the placed voice (film/words.js):
+// every shot starts on a word, so the picture follows the narration if a line is re-placed.
 // Every frame is a pure function of t (seek(t)): no state carries from one frame to the next.
 import { makeStage } from './stage58.js';
-import { buildSet, WALL, GATE, ROOM } from './sets.js';
+import { buildSet } from './sets.js';
 import * as CAST from './cast.js';
+import { makeShots } from './shots58.js';
 
 const { W, H } = window.C;
-C.fonts = ['700 112px Fredoka', '700 86px Fraunces', '600 50px Fraunces'];
+C.fonts = ['700 112px Fredoka', '700 60px Fredoka', '800 96px Fraunces', '700 86px Fraunces', '600 50px Fraunces', '700 150px Fraunces', '600 96px Fraunces'];
 const DUR = C.bt('end');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, k) => a + (b - a) * k;
+const ss = (k) => k * k * (3 - 2 * k);
+const seg = (t, a, b) => clamp((t - a) / (b - a));
 
-let st, THREE, SET, sun, hemi, fill, skyMat, capG, blobTex;
-const FIG = {}, CARDS = [], FLEAS = [];
+// ------------------------------------------------------------------ the clock: the placed words
+const WORDS = window.WORDS || [];
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9' ]/g, '');
+function word(id, w, nth = 0) {
+  const xs = WORDS.filter((q) => q.p === id && norm(q.w) === w);
+  if (!xs[nth]) throw new Error(`film.js: no word "${w}" (#${nth}) in ${id}`);
+  return xs[nth].t0;
+}
+const wordEnd = (id, w, nth = 0) => WORDS.filter((q) => q.p === id && norm(q.w) === w)[nth].t1;
+
+let st, THREE, SET, sun, hemi, fill, skyMat, capG, blobTex, SHOTS;
+const FIG = {}, CARDS = [], FLEAS = [], EXTRAS = [], CARTS = [];
+const PROP = {};
 
 // ------------------------------------------------------------------ figures: a body card and a head card in one group
-// Scale: a body drawing's neck-to-feet (850 px) is 1.167 m, so a figure is ~1.75 m with its head (~1/3 of the height).
-const KB = 1.1 / 850, KH = 1.36e-3;                                              // head ~0.66 m of a ~1.76 m figure (about a third)
-function texOf(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+// A body drawing's neck-to-feet (850 px) is 1.1 m; the head card's scale makes the head about a third of a ~1.76 m figure.
+const KB = 1.1 / 850, KH = 1.36e-3;
+function texOf(c) { if (!c._tex) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; c._tex = t; } return c._tex; }
 function cardMat(tex, glow) {
-  const m = new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: glow });
-  return m;
+  return new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: glow });
 }
-function plane(draw, k, glow) {
-  const tex = texOf(draw.c), w = draw.c.width * k, h = draw.c.height * k;
-  const geo = new THREE.PlaneGeometry(w, h);
-  const mesh = new THREE.Mesh(geo, cardMat(tex, glow)); mesh.castShadow = true; mesh.receiveShadow = true;
-  mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
-  return { mesh, tex, w, h };
-}
-// bodies: list of drawings (poses); heads: list of drawings (faces). scale: the figure's size (1 = 1.75 m)
+// bodies, heads: { name: drawing }. show(pose, face) swaps the cards' drawings (one feeling per face per line)
 function figure(bodies, heads, o = {}) {
   const s = o.scale ?? 1, g = new THREE.Group(), glow = o.glow ?? 0.42;
-  const B = bodies.map((d) => texOf(d.c)), Hd = heads.map((d) => texOf(d.c));
-  const b0 = bodies[0], h0 = heads[0];
+  const BN = Object.keys(bodies), HN = Object.keys(heads);
+  const B = Object.fromEntries(BN.map((k) => [k, texOf(bodies[k].c)])), Hd = Object.fromEntries(HN.map((k) => [k, texOf(heads[k].c)]));
+  const b0 = bodies[BN[0]], h0 = heads[HN[0]];
   const bw = b0.c.width * KB * s, bh = b0.c.height * KB * s;
-  const body = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), cardMat(B[0], glow));
-  body.position.y = bh / 2 - (b0.c.height - 1450) * KB * s;                      // the feet (canvas y 1450) on the ground
+  const body = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), cardMat(B[BN[0]], glow));
+  body.position.y = bh / 2 - (b0.c.height - 1450) * KB * s;
   body.castShadow = body.receiveShadow = true;
-  body.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: B[0], alphaTest: 0.5 });
+  body.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: B[BN[0]], alphaTest: 0.5 });
   g.add(body);
   const hw = h0.c.width * KH * s, hh = h0.c.height * KH * s;
-  const head = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), cardMat(Hd[0], glow));
-  const neckY = (1450 - (CAST.BODY_DY + 300)) * KB * s;                          // the body's neck point, above the feet
-  head.position.set(0, neckY + hh * (0.5 - (1 - h0.ay)) , 0.015);
-  head.castShadow = true; head.receiveShadow = true;
-  head.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: Hd[0], alphaTest: 0.5 });
+  const head = new THREE.Mesh(new THREE.PlaneGeometry(hw, hh), cardMat(Hd[HN[0]], glow));
+  const neckY = (1450 - (CAST.BODY_DY + 300)) * KB * s;
+  head.position.set(0, neckY + hh * (0.5 - (1 - h0.ay)), 0.015);
+  head.castShadow = head.receiveShadow = true;
+  head.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: Hd[HN[0]], alphaTest: 0.5 });
   g.add(head);
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, color: '#000000', transparent: true, opacity: 0.35, depthWrite: false }));
   blob.rotation.x = -Math.PI / 2; blob.scale.set(0.9 * s, 0.45 * s, 1); blob.position.y = 0.012; g.add(blob);
   st.scene.add(g);
-  const F = { g, body, head, B, Hd, turn: o.turn ?? 0.8, headY: head.position.y,
-    show(bi = 0, hi = 0) {
-      const bt = B[bi], ht = Hd[hi];
+  const F = { g, body, head, s, turn: o.turn ?? 0.8, headTop: head.position.y + hh * 0.42,
+    show(pose, face) {
+      const bt = B[pose] || B[BN[0]], ht = Hd[face] || Hd[HN[0]];
       if (body.material.map !== bt) { body.material.map = body.material.emissiveMap = bt; body.customDepthMaterial.map = bt; }
       if (head.material.map !== ht) { head.material.map = head.material.emissiveMap = ht; head.customDepthMaterial.map = ht; }
-    } };
+    },
+    at(x, z, pose, face, vis = true) { g.visible = vis; g.position.set(x, 0, z); g.scale.set(1, 1, 1); this.show(pose, face); } };
   CARDS.push(F); return F;
 }
 
-// the merchant's handcart, loaded with bales of cloth (3D, so the outlines and shadows treat it as part of the set)
-function handcart(x, z, ry) {
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; st.scene.add(g);
+// a handcart loaded with grain sacks (3D, so the outlines and shadows treat it as part of the set)
+function handcart() {
+  const g = new THREE.Group(); st.scene.add(g);
   const T = SET.toon, wood = T('#a8743f'), woodD = T('#7a5230'), rope = T('#d9c08a');
   const bx = (w, h, d, m, px, py, pz) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(px, py, pz); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
   bx(2.0, 0.12, 1.2, wood, 0, 0.75, 0); bx(2.0, 0.4, 0.08, wood, 0, 0.95, 0.6); bx(2.0, 0.4, 0.08, wood, 0, 0.95, -0.6); bx(0.08, 0.4, 1.2, wood, 1.0, 0.95, 0);
-  for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.12, 20), woodD); w.rotation.x = Math.PI / 2; w.position.set(-0.1, 0.55, s * 0.68); w.castShadow = true; g.add(w); }
-  for (const s of [-1, 1]) bx(1.6, 0.08, 0.08, wood, -1.7, 0.85, s * 0.45);                       // the shafts
-  // grain sacks: plump burlap, each tied at the neck with rope (the fleas hide in their weave; research.md: Hirst 1925)
-  const burlap = new THREE.CanvasTexture((() => { const c = document.createElement('canvas'); c.width = c.height = 256; const q = c.getContext('2d');
-    q.fillStyle = '#c9a46a'; q.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 256; i += 6) { q.fillStyle = 'rgba(120,85,40,0.22)'; q.fillRect(i, 0, 2, 256); q.fillRect(0, i, 256, 2); }
-    q.fillStyle = 'rgba(255,240,200,0.10)'; for (let i = 3; i < 256; i += 12) q.fillRect(i, 0, 3, 256);
-    return c; })()); burlap.colorSpace = THREE.SRGBColorSpace; burlap.wrapS = burlap.wrapT = THREE.RepeatWrapping; burlap.repeat.set(2, 2);
-  const sackMat = T('#ffffff', { map: burlap });
+  const wheels = [];
+  for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.12, 20), woodD); w.rotation.x = Math.PI / 2; w.position.set(-0.1, 0.55, s * 0.68); w.castShadow = true; g.add(w); wheels.push(w); }
+  for (const s of [-1, 1]) bx(1.6, 0.08, 0.08, wood, -1.7, 0.85, s * 0.45);
   const bales = [];
-  for (const [px, py, pz, sx, sy, sz, ry] of [[-0.5, 1.16, -0.3, 0.42, 0.36, 0.3, 0.2], [-0.5, 1.16, 0.3, 0.42, 0.34, 0.3, -0.15], [0.45, 1.16, -0.25, 0.4, 0.36, 0.3, 0.1], [0.45, 1.16, 0.3, 0.4, 0.35, 0.3, -0.2], [0, 1.58, 0.0, 0.42, 0.34, 0.31, 0.4]]) {
-    const b = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), sackMat); b.scale.set(sx, sy, sz); b.position.set(px, py, pz); b.rotation.y = ry; b.castShadow = b.receiveShadow = true; g.add(b); bales.push(b);
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.1, 0.14, 12), sackMat); neck.position.set(px - sx * 0.82 * Math.cos(ry), py + 0.06, pz + sx * 0.82 * Math.sin(ry)); neck.rotation.z = Math.PI / 2.4; g.add(neck);
-    const tie = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.018, 6, 14), rope); tie.position.copy(neck.position); tie.rotation.y = Math.PI / 2 + ry; g.add(tie);
+  for (const [px, pz, sc, ry] of [[-0.55, -0.32, 1.0, 0.3], [0.05, -0.34, 1.05, -0.5], [0.62, -0.3, 0.95, 1.2], [-0.3, 0.3, 1.0, 2.1], [0.35, 0.3, 1.02, -1.4]]) {
+    const b = new THREE.Mesh(SACK_GEO, SET.sackMat); b.position.set(px, 0.81, pz); b.scale.setScalar(sc); b.rotation.y = ry; b.castShadow = b.receiveShadow = true; g.add(b); bales.push(b);
+    const tie = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.02, 6, 14), rope); tie.rotation.x = Math.PI / 2; tie.position.set(0, 0.69, 0); b.add(tie);
   }
-  return { g, bales };
+  const C = { g, bales, wheels, put(x, z, ry = 0) { g.position.set(x, 0, z); g.rotation.y = ry; for (const w of wheels) w.rotation.y = 0; } };
+  CARTS.push(C); return C;
 }
+// a grain sack's profile (radius, height in metres), turned on a lathe: its belly, its tied neck, a flap above
+const SACK_PROFILE = [[0.001, 0], [0.24, 0.015], [0.33, 0.1], [0.36, 0.27], [0.33, 0.45], [0.24, 0.58], [0.11, 0.66], [0.075, 0.7], [0.11, 0.76], [0.13, 0.8], [0.06, 0.83], [0.001, 0.835]];
+let SACK_GEO = null;
+const sackR = (h) => { for (let i = 1; i < SACK_PROFILE.length; i++) { const [r0, h0] = SACK_PROFILE[i - 1], [r1, h1] = SACK_PROFILE[i]; if (h <= h1) return r0 + (r1 - r0) * (h - h0) / Math.max(1e-6, h1 - h0); } return 0; };
+// a point on a sack's surface (its own frame): at height h, angle a round it, lifted a hair off the weave
+const sackPoint = (h, a) => { const r = sackR(h) + 0.006; return new THREE.Vector3(Math.cos(a) * r, h, Math.sin(a) * r); };
+// a card held in the world (scrolls, notices drawn on canvases)
+function propCard(c, w, glow = 0.5) {
+  const tex = texOf(c), h = w * c.height / c.width;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, transparent: false, alphaTest: 0.5, side: THREE.DoubleSide, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: glow }));
+  m.castShadow = true; m.receiveShadow = true; st.scene.add(m); return m;
+}
+function canvasOf(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
 
 // ------------------------------------------------------------------ build
 function build(root) {
   st = makeStage(root, { bg: 0x9fd3ff, fog: { color: 0xbfe2ff, density: 0.0042 }, fov: 40, exposure: 1.05, bloom: { strength: 0.15, radius: 0.4, threshold: 0.97 } });
   THREE = st.THREE;
-  blobTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const q = c.getContext('2d'); const r = q.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = r; q.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  blobTex = (() => { const c = canvasOf(128, 128, (q) => { const r = q.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = r; q.fillRect(0, 0, 128, 128); }); return new THREE.CanvasTexture(c); })();
   SET = buildSet(st, THREE);
   const sc = st.scene;
+  // burlap for every sack (shared)
+  const burlap = new THREE.CanvasTexture(canvasOf(256, 256, (q) => {
+    q.fillStyle = '#c9a46a'; q.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 256; i += 6) { q.fillStyle = 'rgba(120,85,40,0.22)'; q.fillRect(i, 0, 2, 256); q.fillRect(0, i, 256, 2); }
+    q.fillStyle = 'rgba(255,240,200,0.10)'; for (let i = 3; i < 256; i += 12) q.fillRect(i, 0, 3, 256);
+  })); burlap.colorSpace = THREE.SRGBColorSpace; burlap.wrapS = burlap.wrapT = THREE.RepeatWrapping; burlap.repeat.set(3, 2);
+  SET.sackMat = SET.toon('#ffffff', { map: burlap });
+  SACK_GEO = new THREE.LatheGeometry(SACK_PROFILE.map(([r, h]) => new THREE.Vector2(r, h)), 28);
+  SET.campSacks.forEach((m, i) => { m.geometry = SACK_GEO; m.material = SET.sackMat; m.scale.set(1, 0.8, 1); m.rotation.set(0, i * 1.3, 1.35); m.position.y = 0.3; });   // the sacks emptied, lying on the cloth
   hemi = new THREE.HemisphereLight('#bfe3ff', '#b49a6a', 1.6); sc.add(hemi);
   fill = new THREE.DirectionalLight('#ffe2b8', 0.5); fill.position.set(30, 10, 40); sc.add(fill); sc.add(fill.target);
   sun = new THREE.DirectionalLight('#fff1d6', 3.2); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
-  Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 400 }); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.04;
+  Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 400 }); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.04;
   sc.add(sun); sc.add(sun.target);
   skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: { uTop: { value: new THREE.Color('#3d8ff0') }, uHor: { value: new THREE.Color('#bfe6ff') } },
@@ -103,119 +127,357 @@ function build(root) {
     fragmentShader: 'uniform vec3 uTop, uHor; varying vec3 vD; void main(){ float h = clamp(vD.y, 0.0, 1.0); gl_FragColor = vec4(mix(uHor, uTop, pow(h, 0.6)), 1.0); }' });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(800, 32, 16), skyMat); sky.frustumCulled = false; sky.renderOrder = -1; sc.add(sky); st.sky = sky;
 
-  // the cast
-  FIG.guard = figure([CAST.guardBody('stand'), CAST.guardBody('back'), CAST.guardBody('point'), CAST.guardBody('bar')],
-    [CAST.guardHead('wary'), CAST.guardHead('stern'), CAST.guardHead('shock'), CAST.guardHead('sorry'), CAST.guardHead('resolve'), CAST.guardHead('back')], { scale: 1.02 });
-  FIG.pilgrim = figure([CAST.pilgrimBody()], [CAST.pilgrimHead('fever'), CAST.pilgrimHead('tired'), CAST.pilgrimHead('calm')], { scale: 0.97 });
-  FIG.soldier = figure([CAST.soldierBody()], [CAST.soldierHead('weary'), CAST.soldierHead('calm')], { scale: 1.04 });
-  FIG.beggar = figure([CAST.beggarBody('cough'), CAST.beggarBody('walk'), CAST.beggarBody('sit')], [CAST.beggarHead('cough'), CAST.beggarHead('sad'), CAST.beggarHead('snug')], { scale: 0.95 });
-  FIG.merchant = figure([CAST.merchantBody('stand'), CAST.merchantBody('scratch')], [CAST.merchantHead('jolly'), CAST.merchantHead('smug'), CAST.merchantHead('oops')], { scale: 0.98 });
-  FIG.mother = figure([CAST.motherBody('cry'), CAST.motherBody('sleep')], [CAST.motherHead('worried'), CAST.motherHead('calm')], { scale: 0.95 });
-  FIG.cart = handcart(-2.3, 9.2, 0.25);
-  FIG.tailor = figure([CAST.tailorBody('stand'), CAST.tailorBody('itch')], [CAST.tailorHead('pleased'), CAST.tailorHead('itch')], { scale: 0.96 });
-  // fleas: small dark cards (stylised: ~2.5 cm, ten times life size, so they read in their close-ups)
+  // the cast (our own designs: cast.js)
+  const K = CAST;
+  FIG.guard = figure({ stand: K.guardBody('stand'), standlow: K.guardBody('standlow'), back: K.guardBody('back'), point: K.guardBody('point'), bar: K.guardBody('bar'), hammer: K.guardBody('hammer') },
+    { wary: K.guardHead('wary'), stern: K.guardHead('stern'), shock: K.guardHead('shock'), resolve: K.guardHead('resolve'), back: K.guardHead('back') }, { scale: 1.02 });
+  FIG.pilgrim = figure({ stand: K.pilgrimBody('stand'), hatup: K.pilgrimBody('hatup') }, { fever: K.pilgrimHead('fever'), calm: K.pilgrimHead('calm'), hatoff: K.pilgrimHead('hatoff') }, { scale: 0.97 });
+  FIG.soldier = figure({ stand: K.soldierBody('stand'), sit: K.soldierBody('sit') }, { weary: K.soldierHead('weary'), calm: K.soldierHead('calm'), sigh: K.soldierHead('sigh') }, { scale: 1.04 });
+  FIG.beggar = figure({ cough: K.beggarBody('cough'), walk: K.beggarBody('walk'), sit: K.beggarBody('sit'), rag: K.beggarBody('rag') },
+    { cough: K.beggarHead('cough'), sad: K.beggarHead('sad'), snug: K.beggarHead('snug'), sneeze: K.beggarHead('sneeze') }, { scale: 0.95 });
+  FIG.merchant = figure({ stand: K.merchantBody('stand'), scratch: K.merchantBody('scratch'), mop: K.merchantBody('mop') },
+    { jolly: K.merchantHead('jolly'), smug: K.merchantHead('smug'), oops: K.merchantHead('oops'), mop: K.merchantHead('mop') }, { scale: 0.98 });
+  FIG.mother = figure({ cry: K.motherBody('cry'), sleep: K.motherBody('sleep'), crust: K.motherBody('crust') }, { worried: K.motherHead('worried'), calm: K.motherHead('calm') }, { scale: 0.95 });
+  for (const kind of ['farmer', 'monk', 'basket', 'boy', 'farmer', 'basket', 'monk', 'boy']) EXTRAS.push(figure({ s: K.extraBody(kind) }, { h: K.extraHead(kind) }, { scale: 0.9 + 0.08 * (EXTRAS.length % 3) }));
+  // the carts: the merchant's, and six more for the queue
+  PROP.cart = handcart();
+  for (let i = 0; i < 6; i++) handcart();
+  // fleas: dark cards about 2.5 cm (ten times life size, so they read in their close-ups)
   const fl = CAST.flea(), ft = texOf(fl.c);
-  for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.03), cardMat(ft, 0.5)); m.castShadow = true; sc.add(m); FLEAS.push(m); }
-  // the board outside the gate at the end: DAY 1 OF 40, on a post
-  const boardC = document.createElement('canvas'); boardC.width = 640; boardC.height = 400; { const q = boardC.getContext('2d');
-    q.fillStyle = '#e6cf9a'; q.fillRect(0, 0, 640, 400); q.strokeStyle = '#6a4226'; q.lineWidth = 22; q.strokeRect(11, 11, 618, 378);
-    q.fillStyle = '#2a1d16'; q.textAlign = 'center'; q.font = '700 150px Fraunces'; q.fillText('DAY 1', 320, 190); q.font = '600 96px Fraunces'; q.fillText('of 40', 320, 320); }
-  const board = new THREE.Group(); board.position.set(2.6, 0, 4.2); sc.add(board); FIG.board = board;
+  for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.03), cardMat(ft, 0.5)); m.castShadow = true; sc.add(m); FLEAS.push(m); }
+  // the decree, as a scroll: our English summary of the 1377 decree (research.md), the city's two names, a drawing of
+  // the walled city by the sea and its island, people waiting on it
+  PROP.scroll = propCard(CAST.scroll('DUBROVNIK, 1377', [['then called Ragusa', 44, 'red'], ['', 20, ''], ['Whoever comes from a place', 58, 'bold'], ['of plague shall wait', 58, 'bold'], ['ONE MONTH', 76, 'red'], ['outside the city', 58, 'bold'], ['before coming in.', 58, 'bold']], { map: true }).c, 1.3, 0.55);
+  const sb = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), SET.toon('#6a4426')); sb.position.set(500, 1.5, 499.97); sb.receiveShadow = true; sc.add(sb); PROP.scrollBoard = sb;
+  // the notices on the gate tower: the month (its words painted), and a blank one whose words the overlay draws (so
+  // they can turn from English into Italian into the word itself)
+  const notice = (lines) => canvasOf(1024, 700, (q, w, h) => {
+    q.fillStyle = '#ead7a8'; q.fillRect(0, 0, w, h); q.strokeStyle = '#6a4226'; q.lineWidth = 26; q.strokeRect(13, 13, w - 26, h - 26);
+    for (let k = 0; k < 5; k++) { q.fillStyle = 'rgba(120,80,40,0.08)'; q.fillRect(40, 80 + k * 120, w - 80, 4); }
+    q.fillStyle = '#2a1d16'; q.textAlign = 'center'; q.textBaseline = 'alphabetic';
+    for (const [txt, size, y, col] of lines) { q.fillStyle = col || '#2a1d16'; q.font = `800 ${size}px Fraunces`; q.fillText(txt, w / 2, y); }
+    for (const [x, y] of [[60, 60], [w - 60, 60], [60, h - 60], [w - 60, h - 60]]) { q.fillStyle = '#4a4440'; q.beginPath(); q.arc(x, y, 14, 0, Math.PI * 2); q.fill(); }
+  });
+  PROP.noticeMonth = propCard(notice([['ANYONE FROM', 92, 190], ['A PLAGUE PLACE', 92, 300], ['WAITS ONE MONTH', 92, 450, '#9a2a2a'], ['OUTSIDE THE WALLS', 80, 580]]), 1.6, 0.55);
+  PROP.noticeBlank = propCard(notice([]), 1.6, 0.55);
+  // the board at the end: DAY 1 of 40, on a post
+  const boardC = canvasOf(640, 400, (q) => { q.fillStyle = '#e6cf9a'; q.fillRect(0, 0, 640, 400); q.strokeStyle = '#6a4226'; q.lineWidth = 22; q.strokeRect(11, 11, 618, 378);
+    q.fillStyle = '#2a1d16'; q.textAlign = 'center'; q.font = '700 150px Fraunces'; q.fillText('DAY 1', 320, 190); q.font = '600 96px Fraunces'; q.fillText('of 40', 320, 320); });
+  const board = new THREE.Group(); sc.add(board); PROP.board = board;
   const bm = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.94, 0.08), SET.toon('#ffffff', { map: texOf(boardC) })); bm.position.y = 2.0; bm.castShadow = true; board.add(bm);
   const post = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.0, 0.14), SET.toon('#7a5230')); post.position.y = 1.0; post.castShadow = true; board.add(post);
+  // the guard's spear for "stopped picking": a 3D spear that swings down across the arch
+  const spear = new THREE.Group(); sc.add(spear); PROP.spear = spear;
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 3.2, 10), SET.toon('#9a6a3c')); shaft.position.y = 1.3; spear.add(shaft);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.36, 4), SET.toon('#c7d0d8')); tip.position.y = 3.05; spear.add(tip);
+  spear.traverse((m) => { if (m.isMesh) m.castShadow = true; });
   capG = C.canvas(root);
 }
 
-// ------------------------------------------------------------------ the look test's framings
-// the five wait on the road outside the gate, in two rows, facing it: 1 pilgrim, 2 soldier, 3 beggar (front, middle),
-// 4 merchant (his cart behind him), 5 mother
-// left to right: 1 pilgrim, 2 soldier, 3 beggar, 4 merchant, 5 mother; the even numbers stand a step behind, in the gaps
-const PLACE = { pilgrim: [1.6, 6.5], soldier: [0.8, 7.6], beggar: [0, 6.5], merchant: [-0.8, 7.6], mother: [-1.6, 6.5] };   // +x is screen-left seen from the gate
-// the light, by beat: day (the gate), dusk (a week later), night (the town, the tailor's candle), dawn (day one of forty)
+// ------------------------------------------------------------------ where the five stand, and the light presets
+const P5 = { pilgrim: [1.6, 6.5], soldier: [0.8, 7.6], beggar: [0, 6.5], merchant: [-0.8, 7.6], mother: [-1.6, 6.5] };
+const ORDER5 = ['pilgrim', 'soldier', 'beggar', 'merchant', 'mother'];
 const LIGHT = {
-  day: { top: '#3d8ff0', hor: '#bfe6ff', fog: '#bfe2ff', dens: 0.0042, hs: '#bfe3ff', hg: '#b49a6a', hi: 1.6, sc: '#fff1d6', si: 3.2, dir: [-0.55, 0.85, 0.75], exp: 1.05, fill: 0.5, panes: 0, candle: 0 },
-  dusk: { top: '#3a3f8c', hor: '#ff9d62', fog: '#d9907a', dens: 0.0055, hs: '#8f86c8', hg: '#6a4a3a', hi: 1.0, sc: '#ff9a4a', si: 2.6, dir: [-0.9, 0.2, 0.3], exp: 1.12, fill: 0.2, panes: 1.4, candle: 0 },
-  night: { top: '#0b1434', hor: '#28397a', fog: '#1a2552', dens: 0.007, hs: '#5470c0', hg: '#1a1a2a', hi: 0.6, sc: '#a9bdff', si: 0.8, dir: [0.35, 0.75, -0.5], exp: 1.25, fill: 0, panes: 2.2, candle: 7 },
-  dawn: { top: '#6a90da', hor: '#ffc6a0', fog: '#f2cbb2', dens: 0.0048, hs: '#c9d8f2', hg: '#a8806a', hi: 1.35, sc: '#ffc28c', si: 2.7, dir: [0.85, 0.22, 0.55], exp: 1.08, fill: 0.3, panes: 0.3, candle: 0 },
+  day: { top: '#3d8ff0', hor: '#bfe6ff', fog: '#bfe2ff', dens: 0.0042, hs: '#bfe3ff', hg: '#b49a6a', hi: 1.6, sc: '#fff1d6', si: 3.2, dir: [-0.55, 0.85, 0.75], exp: 1.05, fill: 0.5, panes: 0, cloud: '#ffffff' },
+  dusk: { top: '#3a3f8c', hor: '#ff9d62', fog: '#d9907a', dens: 0.0055, hs: '#8f86c8', hg: '#6a4a3a', hi: 1.0, sc: '#ff9a4a', si: 2.6, dir: [-0.9, 0.2, 0.3], exp: 1.12, fill: 0.2, panes: 1.4, cloud: '#ffc7a8' },
+  dawn: { top: '#6a90da', hor: '#ffc6a0', fog: '#f2cbb2', dens: 0.0048, hs: '#c9d8f2', hg: '#a8806a', hi: 1.35, sc: '#ffc28c', si: 2.7, dir: [0.85, 0.22, 0.55], exp: 1.08, fill: 0.3, panes: 0.3, cloud: '#ffe2d0' },
+  warm: { top: '#4b8fe6', hor: '#ffe0b0', fog: '#f0dcc0', dens: 0.0042, hs: '#d8e4f2', hg: '#b8946a', hi: 1.55, sc: '#ffe6c4', si: 3.0, dir: [-0.4, 0.8, 0.6], exp: 1.06, fill: 0.5, panes: 0, cloud: '#ffffff' },
 };
-const R0 = ROOM;
-const LOOK = [
-  // A: frame 0's candidate: over the guard's shoulder at the gate's mouth, the five waiting on the road, numbered
-  { pos: [0.85, 2.0, -0.9], tgt: [-0.25, 1.3, 7.2], fov: 56, guard: { at: [1.2, 1.75], body: 1, head: 5 } },
-  // B: the world: the gate, its towers and banners, the guard before the arch, the town's bell tower behind
-  { pos: [7.5, 6.0, 30.0], tgt: [-1.0, 8.0, -4], fov: 46, guard: { at: [0, 2.4], body: 0, head: 0 } },
-  // C: the guard's face, close (the biggest face): the outlines at their biggest
-  { pos: [0.2, 1.47, 3.75], tgt: [0, 1.42, 2.4], fov: 34, guard: { at: [0, 2.4], body: 0, head: 2 } },
-  // D: the merchant and his cart of cloth, medium
-  { pos: [2.5, 1.65, 4.2], tgt: [1.2, 1.2, 8.6], fov: 40, guard: { at: [0, 2.4], body: 0, head: 0 } },
-  // E: a week later, top-down over the town at dusk, the windows lighting up
-  { pos: [16, 70, 6], tgt: [2, 0, -24], fov: 46, guard: { at: [0, 2.4], body: 0, head: 0 }, light: 'dusk' },
-  // F: the tailor's shop by candlelight: the merchant's cloth on the table, the tailor scratching at bites
-  { pos: [R0[0] + 0.9, 1.75, R0[1] + 3.0], tgt: [R0[0] - 0.1, 1.3, R0[1] - 0.9], fov: 44, guard: { at: [0, 2.4], body: 0, head: 0 }, light: 'night', tailor: 1 },
-  // G: the fleas in the cloth, close (depth of field)
-  { pos: [-2.2, 2.32, 9.75], tgt: [-2.3, 1.85, 9.2], fov: 30, guard: { at: [0, 2.4], body: 0, head: 0 }, dof: [0.72, 9], fleas: 'sack' },
-  // H: dawn, day one of forty: the five waiting outside the gate, the board beside them
-  { pos: [4.2, 2.3, 12.5], tgt: [0.4, 1.6, 6.0], fov: 46, guard: { at: [0.2, 2.6], body: 3, head: 4 }, light: 'dawn' },
-];
 
+// ------------------------------------------------------------------ the shots, each keyed to its word
+const V = (x, y, z) => [x, y, z];
+const K = (pos, tgt, fov, focus = 0, ap = 0) => ({ pos, tgt, fov, focus, ap });
+function shotList() {
+  const w = word;
+  const L = [];
+  const add = (name, t0, A, B, o = {}) => L.push({ name, t0, A, B: B || A, ...o });
+  // n01: you, the gate, the city, the five
+  add('frame0', 0, K(V(0.55, 1.98, -0.9), V(-0.38, 1.3, 7.2), 56), K(V(0.51, 1.96, -0.45), V(-0.38, 1.3, 7.2), 56), { ease: 'out' });
+  add('gate', w('n01', 'into') - 0.08, K(V(7.5, 6.0, 30), V(-1, 8, -4), 46), K(V(6.2, 9.0, 27), V(-1, 8.8, -4), 46), { enter: 'whip', whipDir: -1 });
+  add('five', w('n01', 'and') - 0.02, K(V(3.0, 1.5, 0.9), V(0.2, 1.25, 7.0), 46), K(V(2.75, 1.48, 1.55), V(0.2, 1.25, 7.0), 46));
+  // n02: the five, one each, the background soft
+  add('pilgrim', w('n02', "there's") - 0.12, K(V(1.45, 1.42, 3.8), V(1.6, 1.32, 6.5), 40, 2.7, 4), K(V(1.48, 1.42, 4.05), V(1.6, 1.32, 6.5), 40, 2.45, 4));
+  add('soldier', w('n02', 'a', 1) - 0.07, K(V(0.95, 1.55, 5.55), V(0.8, 1.45, 7.6), 40, 2.05, 4), K(V(0.9, 1.55, 5.85), V(0.8, 1.45, 7.6), 40, 1.75, 4));
+  add('beggar', w('n02', 'a', 2) - 0.07, K(V(-0.2, 1.4, 4.6), V(0, 1.35, 6.5), 40, 1.9, 4), K(V(-0.15, 1.4, 4.95), V(0, 1.35, 6.5), 40, 1.55, 4));
+  add('merchant', w('n02', 'a', 4) - 0.09, K(V(-0.35, 1.3, 5.1), V(-1.2, 1.1, 8.0), 46, 2.6, 3), K(V(-0.45, 1.27, 5.5), V(-1.2, 1.1, 8.0), 46, 2.2, 3));
+  add('mother', w('n02', 'and') - 0.08, K(V(-1.4, 1.45, 4.6), V(-1.6, 1.3, 6.5), 40, 1.9, 4), K(V(-1.45, 1.45, 4.95), V(-1.6, 1.3, 6.5), 40, 1.6, 4));
+  // n03 and the pick: the last sand, then the five faces in a row, held
+  add('sand', w('n03', 'who') - 0.25, K(V(2.78, 1.27, 1.72), V(2.55, 1.14, 2.35), 34, 0.66, 5), K(V(2.76, 1.26, 1.78), V(2.55, 1.14, 2.35), 34, 0.6, 5));
+  add('pick', w('n03', 'turn') - 0.15, K(V(-0.2, 1.5, 1.0), V(-0.2, 1.42, 7.0), 52), K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), { ease: 'out', settle: w('n03', 'away') });
+  // n04: four turns red; the clearances, one each
+  add('four', w('n04', 'unless') - 0.1, K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), null);
+  add('sneeze', w('n04', 'four') + 0.27, K(V(1.6, 1.32, 15.3), V(1.8, 1.25, 17), 40, 1.75, 4), K(V(1.65, 1.32, 15.5), V(1.8, 1.25, 17), 40, 1.55, 4));
+  add('hatoff', w('n04', 'sent') - 0.02, K(V(1.4, 1.42, 3.45), V(1.6, 1.32, 6.5), 48, 3.05, 4), K(V(1.42, 1.42, 3.65), V(1.6, 1.32, 6.5), 48, 2.85, 4));
+  add('rest', w('n04', 'someone') + 0.13, K(V(2.55, 1.2, 5.55), V(2.8, 1.1, 7.6), 46, 2.05, 4), K(V(2.58, 1.2, 5.75), V(2.8, 1.1, 7.6), 46, 1.85, 4));
+  add('crust', w('n04', 'plague') + 0.17, K(V(-1.55, 1.22, 4.75), V(-1.66, 1.22, 6.5), 40, 1.75, 4), K(V(-1.57, 1.22, 4.95), V(-1.66, 1.22, 6.5), 40, 1.55, 4));
+  // n05: the proof, the cart, the fleas
+  add('scratch', w('n05', 'it') - 0.1, K(V(-0.5, 0.72, 6.0), V(-0.9, 0.62, 7.6), 44, 1.65, 3), K(V(-0.55, 0.75, 6.2), V(-0.9, 0.62, 7.6), 44, 1.45, 3));
+  add('sack', w('n05', 'fleas') - 0.2, K(V(-2.05, 2.12, 8.45), V(-2.4, 1.78, 9.25), 34, 0.95, 7), K(V(-2.22, 1.98, 8.8), V(-2.4, 1.8, 9.25), 34, 0.55, 7), { enter: 'whip', whipDir: 1 });
+  add('flea', w('n05', 'sacks') + 0.12, K(V(-2.36, 1.99, 9.0), V(-2.4, 1.9, 9.13), 30, 0.16, 12), K(V(-2.37, 1.975, 9.03), V(-2.4, 1.9, 9.13), 30, 0.13, 12), { enter: 'push' });
+  add('shock', wordEnd('n05', 'grain') + 0.02, K(V(0.24, 1.35, 4.85), V(0.09, 1.28, 2.4), 36), K(V(0.24, 1.35, 4.7), V(0.09, 1.28, 2.4), 36));
+  // n06: let him in; the town at dusk, the bells
+  add('cartin', w('n06', 'let') + 0.1, K(V(0.7, 1.05, -2.6), V(-0.3, 1.2, 3.0), 52), K(V(0.62, 1.02, -2.2), V(-0.3, 1.2, 3.0), 52));
+  add('bells', w('n06', 'and') + 0.02, K(V(16, 70, 6), V(2, 0, -24), 46), K(V(12, 61, -1), V(2, 0, -26), 46), { light: 'dusk' });
+  // n07: the rewind; every cart, every day
+  add('rewind', w('n07', 'even') - 0.06, K(V(12, 61, -1), V(2, 0, -26), 46), K(V(2.0, 12.5, -1.5), V(0, 0.8, 26), 44), { ease: 'in', rewind: true });
+  add('queue', w('n07', 'you', 1) - 0.15, K(V(2.0, 12.5, -1.5), V(0, 0.8, 26), 44), K(V(1.4, 11.5, 2.5), V(0, 0.8, 32), 44));
+  // n08: one flea, too small to see; five hundred years
+  add('hunt', w('n08', 'and') - 0.12, K(V(0.78, 1.98, 16.75), V(0.45, 1.62, 17.75), 30, 0.95, 9), K(V(0.15, 1.95, 16.85), V(-0.1, 1.62, 17.78), 30, 0.62, 9));
+  add('years', w('n08', 'for') - 0.05, K(V(9, 15, 19), V(0, 2.5, 1), 48), K(V(8.2, 14.4, 18), V(0, 2.5, 1), 48), { timelapse: true });
+  // n09: the decree; stopped picking; the notice; the goods; the month
+  add('scroll', w('n09', 'so') - 0.1, K(V(500, 1.56, 502.75), V(500, 1.5, 500), 44), K(V(500, 1.54, 502.45), V(500, 1.48, 500), 44), { light: 'warm', scroll: true });
+  add('drawing', w('n09', 'the') - 0.04, K(V(500.03, 1.06, 502.3), V(500.03, 1.03, 500), 40), K(V(500.03, 1.05, 502.0), V(500.03, 1.03, 500), 40), { light: 'warm', scroll: true });
+  add('stopped', w('n09', 'stopped') - 0.06, K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), null);
+  add('month', w('n09', 'anyone') - 0.08, K(V(-4.66, 2.32, 9.0), V(-4.72, 2.3, 3.5), 40), K(V(-4.68, 2.31, 8.75), V(-4.72, 2.3, 3.5), 40));
+  add('goods', w('n09', 'and', 0) - 0.08, K(V(-1.05, 2.15, 6.6), V(-2.2, 0.35, 9.0), 46), K(V(-1.25, 1.95, 7.0), V(-2.2, 0.35, 9.0), 46));
+  add('camp', w('n09', 'waited') - 0.06, K(V(7.2, 3.4, 17), V(0, 1.7, 6.5), 46), K(V(6.6, 3.2, 15.8), V(0, 1.7, 6.5), 46));
+  // n10: forty days; quaranta giorni; quarantine; the last picture
+  add('forty', w('n10', 'later') - 0.1, K(V(-1.2, 2.6, 11.5), V(-4.2, 2.4, 3.5), 46), K(V(-1.6, 2.55, 10.6), V(-4.3, 2.4, 3.5), 46));
+  add('italian', w('n10', 'in') - 0.06, K(V(-4.72, 2.3, 9.0), V(-4.72, 2.3, 3.5), 40), K(V(-4.72, 2.3, 8.8), V(-4.72, 2.3, 3.5), 40));
+  add('word', w('n10', 'and') - 0.05, K(V(-4.72, 2.28, 8.9), V(-4.72, 2.28, 3.5), 40), K(V(-4.72, 2.28, 8.55), V(-4.72, 2.28, 3.5), 40), { ease: 'out', settle: w('n10', 'quarantine') });
+  add('last', wordEnd('n10', 'quarantine') + 0.03, K(V(0.55, 1.98, -0.9), V(-0.38, 1.3, 7.2), 56), K(V(0.53, 1.97, -0.7), V(-0.38, 1.3, 7.2), 56), { light: 'dawn', ease: 'out' });
+  return L;
+}
+
+// ------------------------------------------------------------------ the world at time t, for the shot that's on
+const sandK = (t) => 1 - ss(seg(t, word('n01', 'and') + 0.15, word('n03', 'away') + 0.35));     // the guard turns it as the five come in; it runs out on the pick
+function placeWorld(t, s) {
+  const N = s.name;
+  for (const F of CARDS) F.g.visible = false;
+  for (const m of FLEAS) m.visible = false;
+  for (const C of CARTS) C.g.visible = false;
+  for (const k of ['scroll', 'scrollBoard', 'noticeMonth', 'noticeBlank', 'board', 'spear']) PROP[k].visible = false;
+  SET.camp.visible = false;
+  SET.sandglass.visible = true; SET.setSand(sandK(t));
+  const five = (o = {}) => { for (const k of ORDER5) { const [x, z] = P5[k]; FIG[k].at(x, z, o[k]?.[0], o[k]?.[1]); } };
+  const gateDay = { pilgrim: ['stand', 'fever'], soldier: ['stand', 'weary'], beggar: ['cough', 'cough'], merchant: ['stand', 'jolly'], mother: ['cry', 'worried'] };
+  const cartHome = () => { PROP.cart.g.visible = true; PROP.cart.put(-2.4, 9.3, 0.25); };
+  if (['frame0', 'gate', 'five', 'pilgrim', 'soldier', 'beggar', 'merchant', 'mother', 'sand', 'pick', 'four', 'stopped', 'scratch', 'sack', 'flea'].includes(N)) {
+    five(gateDay); cartHome();
+    // the merchant: dripping with sweat, mopping his brow; then half a second stooped at his ankle (the clue)
+    const sc0 = word('n02', 'sweat') + 0.05, sc1 = sc0 + 0.5;
+    if (N === 'merchant') FIG.merchant.show(t < sc0 ? 'mop' : t < sc1 ? 'scratch' : 'stand', t < sc0 ? 'mop' : 'smug');
+    if (N === 'scratch') FIG.merchant.show('scratch', 'smug');
+    if (N === 'pick' || N === 'four' || N === 'stopped') {                   // the pick is framed on the faces, in one row, the cart out of shot
+      PROP.cart.put(-3.6, 10.6, 0.25);
+      ORDER5.forEach((k, i) => { const F = FIG[k]; F.g.position.set(1.0 - i * 0.5, 0, i % 2 ? 7.0 : 6.75); });
+    }
+    if (N === 'frame0' || N === 'five') FIG.guard.at(0.98, 1.3, 'back', 'back');
+    if (N === 'gate') FIG.guard.at(0, 2.4, 'stand', 'wary');
+    if (N === 'stopped') { PROP.spear.visible = true; const k = ss(seg(t, word('n09', 'picking') + 0.15, word('n09', 'picking') + 0.6)); PROP.spear.position.set(1.15, 1.22, 2.6); PROP.spear.rotation.set(0, 0, k * Math.PI / 2 * 0.98); }
+    if (N === 'sack' || N === 'flea') fleasOnSack(t, PROP.cart.bales[4], N === 'flea');
+  } else if (N === 'sneeze') {
+    FIG.beggar.at(1.8, 17, 'rag', 'sneeze');
+  } else if (N === 'hatoff') {
+    FIG.pilgrim.at(1.6, 6.5, 'hatup', 'hatoff');
+  } else if (N === 'rest') {
+    FIG.soldier.at(2.8, 7.6, 'sit', 'sigh');
+  } else if (N === 'crust') {
+    FIG.mother.at(-1.6, 6.5, 'crust', 'calm');
+  } else if (N === 'shock') {
+    FIG.guard.at(0, 2.4, 'standlow', 'shock');
+  } else if (N === 'cartin' || N === 'rewind') {
+    // the merchant pulls his cart in through the arch (in the rewind it rolls back out)
+    const u = N === 'cartin' ? seg(t, s.t0, s.t1) : 1 - ss(seg(t, s.t0 + 0.3, s.t1));
+    const z = lerp(5.2, 1.6, u);
+    FIG.merchant.at(-0.3, z - 1.5, 'stand', 'jolly'); PROP.cart.g.visible = true; PROP.cart.put(-0.15, z + 0.6, -Math.PI / 2);
+    FIG.guard.at(1.6, 1.2, 'stand', 'wary');
+  } else if (N === 'queue' || N === 'hunt' || N === 'years') {
+    five(gateDay); cartHome();
+    const line = [[0.5, 12.5], [-0.5, 17.8], [0.6, 24], [-0.6, 30.5], [0.5, 37], [-0.5, 44]];
+    CARTS.slice(1).forEach((C, i) => { C.g.visible = true; C.put(line[i][0], line[i][1], -Math.PI / 2 + (i % 2 ? 0.08 : -0.08)); });
+    EXTRAS.forEach((F, i) => { F.at(i % 2 ? -1.3 : 1.3, 11 + i * 5.2 + (i % 3) * 0.6, 's', 'h'); });
+    if (N === 'hunt') fleasOnSack(t, CARTS[2].bales[4], false, true);
+  } else if (N === 'month') {
+    PROP.noticeMonth.visible = true; PROP.noticeMonth.position.set(-4.8, 2.3, 3.47); PROP.noticeMonth.rotation.set(0, 0, 0);
+    const k = seg(t, s.t0, s.t0 + 0.12); PROP.noticeMonth.position.z = 3.47 + 0.25 * (1 - ss(k));   // slapped onto the wall (eased over a few frames)
+    FIG.guard.at(-3.6, 4.1, 'hammer', 'stern');
+  } else if (N === 'goods' || N === 'camp') {
+    SET.camp.visible = true;
+    campFive(N === 'camp' ? t : null);
+  } else if (N === 'forty' || N === 'italian' || N === 'word') {
+    PROP.noticeMonth.visible = true; PROP.noticeMonth.position.set(-4.8, 2.3, 3.47);
+    const k = seg(t, word('n10', 'forty') - 0.12, word('n10', 'forty')); PROP.noticeBlank.position.set(-4.8, 2.3, 3.5 + 0.3 * (1 - ss(k))); PROP.noticeBlank.visible = t >= word('n10', 'forty') - 0.12;
+    if (N === 'forty') { FIG.guard.at(-3.5, 4.2, 'hammer', 'stern'); SET.camp.visible = true; campFive(null); }
+  } else if (N === 'last') {
+    SET.camp.visible = true; campFive(null, true);
+    FIG.guard.at(0.98, 1.3, 'back', 'back');
+    PROP.board.visible = true; PROP.board.position.set(0.7, 0, 6.0); PROP.board.rotation.y = -0.1;          // on a tall post above the five, in the sky's empty space
+    PROP.board.children[0].position.y = 2.75; PROP.board.children[1].scale.y = 1.14; PROP.board.children[1].position.set(0, 1.14, -0.08);   // the post stops under the board, behind it
+  }
+  if (N === 'scroll' || N === 'drawing') {
+    PROP.scroll.visible = true; PROP.scrollBoard.visible = true; const u = ss(seg(t, word('n09', 'so') - 0.1, word('n09', 'so') + 0.5));
+    PROP.scroll.position.set(500, 2.39 - 0.89 * u, 500.02); PROP.scroll.scale.set(1, Math.max(0.02, u), 1);
+  }
+}
+// the five camped outside the walls: the beggar and the soldier sitting, the others standing by the fire
+function campFive(tTally, dawn = false) {
+  FIG.pilgrim.at(1.7, 6.7, 'stand', 'calm');
+  FIG.soldier.at(1.0, 7.9, 'sit', 'calm');
+  FIG.beggar.at(0.1, 6.9, 'sit', 'snug');
+  FIG.merchant.at(-0.9, 7.8, 'stand', 'smug');
+  FIG.mother.at(-1.7, 6.7, 'sleep', 'calm');
+  SET.camp.position.set(0.35, 0, 8.6);
+  // the tally on its post: a stroke for every day of the month passing
+  const days = tTally == null ? (dawn ? 0 : 30) : Math.floor(30 * ss(seg(tTally, word('n09', 'waited'), word('n09', 'walls') + 0.4)));
+  if (SET._tally !== days) { SET._tally = days; drawTally(days); }
+}
+function drawTally(n) {
+  const q = SET.tallyC.getContext('2d'); q.fillStyle = '#d8bf8a'; q.fillRect(0, 0, 512, 320); q.strokeStyle = '#6a4226'; q.lineWidth = 16; q.strokeRect(8, 8, 496, 304);
+  q.strokeStyle = '#2a1d16'; q.lineWidth = 9; q.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const grp = Math.floor(i / 5), k = i % 5, gx = 50 + (grp % 3) * 150, gy = 60 + Math.floor(grp / 3) * 130;
+    q.beginPath(); if (k < 4) { q.moveTo(gx + k * 26, gy); q.lineTo(gx + k * 26, gy + 90); } else { q.moveTo(gx - 12, gy + 80); q.lineTo(gx + 96, gy + 10); } q.stroke(); }
+  SET.tallyTex.needsUpdate = true;
+}
+// fleas on a sack's weave: crawling a little (a pure function of t), one hopping; or one alone, still (the hunt)
+function fleasOnSack(t, sack, close, alone) {
+  sack.updateMatrixWorld();
+  // the side of the sack that faces the camera, in the sack's own frame
+  const camL = sack.worldToLocal(st.camera.position.clone()), aCam = Math.atan2(camL.z, camL.x);
+  const pts = alone ? [[0.5, 0.35]] : [[0.5, 0.0], [0.42, 0.28], [0.36, -0.3], [0.56, 0.5], [0.3, -0.6], [0.46, 0.75]];
+  pts.forEach(([h, da], i) => {
+    const m = FLEAS[i]; m.visible = true;
+    const ph = t * (1.3 + i * 0.37) + i * 1.7, crawl = alone ? 0 : 0.06;
+    const v = sackPoint(h + crawl * 0.5 * Math.sin(ph), aCam + da + crawl * Math.cos(ph * 0.8)).applyMatrix4(sack.matrixWorld);
+    const hop = !alone && i === 1 ? Math.max(0, Math.sin(((t * 1.6) % 1) * Math.PI)) * 0.05 : 0;
+    m.position.set(v.x, v.y + hop, v.z); m.lookAt(st.camera.position);
+  });
+}
+
+// ------------------------------------------------------------------ the light for this shot (the rewind and the time-lapse move it)
+const cTmp = [];
+function setLight(t, s, cam) {
+  const sc = st.scene, camera = st.camera;
+  if (!cTmp.length) for (let i = 0; i < 2; i++) cTmp.push(new THREE.Color());
+  const mixC = (target, a, b, k) => target.copy(cTmp[0].set(a)).lerp(cTmp[1].set(b), k);
+  let A = LIGHT[s.light || 'day'], B = A, k = 0;
+  if (s.rewind) { A = LIGHT.dusk; B = LIGHT.day; k = ss(seg(t, s.t0, s.t1 - 0.1)); }
+  mixC(sc.fog.color, A.fog, B.fog, k); sc.fog.density = lerp(A.dens, B.dens, k) / (1 + Math.max(0, camera.position.y - 6) / 14); sc.background.copy(sc.fog.color);
+  mixC(skyMat.uniforms.uTop.value, A.top, B.top, k); mixC(skyMat.uniforms.uHor.value, A.hor, B.hor, k);
+  mixC(hemi.color, A.hs, B.hs, k); mixC(hemi.groundColor, A.hg, B.hg, k); hemi.intensity = lerp(A.hi, B.hi, k);
+  mixC(sun.color, A.sc, B.sc, k); sun.intensity = lerp(A.si, B.si, k); fill.intensity = lerp(A.fill, B.fill, k); st.renderer.toneMappingExposure = lerp(A.exp, B.exp, k);
+  for (const m of SET.panes) m.emissiveIntensity = lerp(A.panes, B.panes, k);
+  for (const c of SET.clouds) { mixC(c.material.color, A.cloud, B.cloud, k); }
+  let L = new THREE.Vector3(...A.dir).normalize().lerp(new THREE.Vector3(...B.dir).normalize(), k).normalize();
+  if (s.timelapse) {                                                         // five hundred years: the sun sweeps round, the shadows swing
+    const u = seg(t, s.t0, s.t1), a = -1.2 + u * Math.PI * 2.6;
+    L = new THREE.Vector3(Math.cos(a), 0.55 + 0.25 * Math.sin(u * Math.PI * 5.2), Math.sin(a)).normalize();
+  }
+  const centre = new THREE.Vector3().copy(cam.tgt).setY(0);
+  if (centre.distanceTo(cam.pos) > 60) centre.copy(cam.pos).setY(0).lerp(new THREE.Vector3().copy(cam.tgt).setY(0), 0.5);
+  sun.target.position.copy(centre); sun.position.copy(centre).addScaledVector(L, 120); sun.target.updateMatrixWorld();
+  SET.campLight.intensity = SET.camp.visible ? (s.light === 'dawn' ? 2.2 : 1.0) : 0;
+}
+function placeClouds(t, s) {
+  const base = [[-60, 70, 230], [70, 85, 260], [10, 110, 300], [-130, 60, 160], [150, 75, 200], [-20, 95, -260], [90, 80, -220]];
+  const race = s.timelapse ? seg(t, s.t0, s.t1) * 160 : 0;
+  SET.clouds.forEach((c, i) => { c.position.set(base[i][0] + t * 0.8 + race * (1 + (i % 3) * 0.3), base[i][1], base[i][2]); c.lookAt(0, base[i][1] * 0.6, 0); });
+}
+
+// ------------------------------------------------------------------ overlays: the numbers over the five, the notice's words, captions
+function headScreen(F) {
+  F.g.updateMatrixWorld();
+  const v = new THREE.Vector3(0, F.headTop, 0).applyMatrix4(F.g.matrixWorld).project(st.camera);
+  return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, v.z];
+}
+function tokens(g, t, s) {
+  const N = s.name;
+  if (!['frame0', 'five', 'pick', 'four', 'stopped'].includes(N)) return;
+  const red4 = t >= word('n04', 'four') - 0.03;
+  const fall0 = word('n09', 'picking') + 0.05;
+  ORDER5.forEach((k, i) => {
+    const [x, y0, z] = headScreen(FIG[k]); if (z > 1) return;
+    let y = y0 - 58, a = 1, rot = 0;
+    const pop = N === 'five' ? ss(seg(t, s.t0 + 0.25 + i * 0.07, s.t0 + 0.45 + i * 0.07)) : 1;      // they pop on in turn as "these five" lands
+    if (N === 'stopped') { const u = seg(t, fall0 + i * 0.05, fall0 + 0.5 + i * 0.05); y += 900 * u * u; a = 1 - ss(seg(u, 0.5, 1)); rot = (i - 2) * 0.6 * u; }
+    if (a <= 0.01 || pop <= 0.01) return;
+    g.save(); g.globalAlpha = a; g.translate(clamp(x, 110, 940), clamp(y, 300, 1500)); g.rotate(rot); g.scale(pop, pop);
+    const red = red4 && i === 3;
+    g.fillStyle = red ? '#d8443a' : '#f3e3bd'; g.strokeStyle = '#2a2130'; g.lineWidth = 8; g.beginPath(); g.arc(0, 0, 46, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = red ? '#fff6ea' : '#2a2130'; g.font = '700 60px Fredoka'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i + 1), 0, 4);
+    g.restore();
+  });
+}
+// the blank notice's words, on the overlay so they can change language: FORTY DAYS -> QUARANTA GIORNI -> QUARANTINE
+function noticeWords(g, t, s) {
+  if (!['forty', 'italian', 'word'].includes(s.name) || !PROP.noticeBlank.visible) return;
+  const m = PROP.noticeBlank; m.updateMatrixWorld();
+  const hw = 0.8, hh = 0.8 * 700 / 1024;
+  const c = [[-hw, hh], [hw, hh], [-hw, -hh]].map(([x, y]) => { const v = new THREE.Vector3(x, y, 0.005).applyMatrix4(m.matrixWorld).project(st.camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; });
+  const cx = (c[0][0] + c[1][0]) / 2, top = c[0][1], bot = c[2][1], wpx = c[1][0] - c[0][0], cy = (top + bot) / 2;
+  const tIt = word('n10', 'quaranta') - 0.1, tQ = word('n10', 'word') - 0.05, tQ1 = word('n10', 'quarantine') + 0.05;
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#2a1d16';
+  const font = (px) => `800 ${Math.round(px)}px Fraunces`;
+  if (t < tIt) {                                                              // FORTY DAYS
+    g.font = font(wpx * 0.17); g.fillText('FORTY', cx, cy - wpx * 0.12); g.fillText('DAYS', cx, cy + wpx * 0.1);
+  } else if (t < tQ) {                                                        // in Italian: the letters flip over, one by one
+    const u = seg(t, tIt, tIt + 0.45);
+    g.font = font(wpx * 0.14);
+    g.globalAlpha = 1 - ss(seg(u, 0, 0.4)); g.fillText('FORTY', cx, cy - wpx * 0.12); g.fillText('DAYS', cx, cy + wpx * 0.1);
+    g.globalAlpha = ss(seg(u, 0.35, 1)); g.fillText('QUARANTA', cx, cy - wpx * 0.12); g.fillText('GIORNI', cx, cy + wpx * 0.1);
+  } else {                                                                    // ... and QUARANTA GIORNI closes up into QUARANTINE
+    const u = ss(seg(t, tQ, tQ1));
+    g.font = font(wpx * 0.14);
+    const stay = 'QUARANT', l1 = cy - wpx * 0.12, l2 = cy + wpx * 0.1, yy = lerp(l1, cy, u);
+    const fw = g.measureText(stay).width, wA = g.measureText('A').width, wINE = g.measureText('INE').width;
+    const x0 = lerp(cx - (fw + wA) / 2, cx - (fw + wINE) / 2, u);
+    g.textAlign = 'left'; g.fillStyle = '#2a1d16'; g.fillText(stay, x0, yy);
+    g.globalAlpha = 1 - u; g.fillText('A', x0 + fw, yy); g.textAlign = 'center'; g.fillText('GIORNI', cx, l2 + 40 * u);
+    g.globalAlpha = u; g.textAlign = 'left'; g.fillStyle = '#9a2a2a'; g.fillText('INE', x0 + fw, yy);
+  }
+  g.restore();
+}
+function captions(g, t) {
+  t = Math.round(t * 30) / 30;
+  let cur = null;
+  for (let i = 0; i < WORDS.length; i++) { const w = WORDS[i], nx = WORDS[i + 1], end = nx ? Math.min(nx.t0, w.t1 + 0.35) : w.t1 + 1.6; if ((i === 0 || t >= w.t0 - 0.02) && t < end) cur = w; }
+  if (!cur || t >= DUR) return;
+  const k = cur === WORDS[0] ? 1 : 1 + 0.1 * (1 - ss(seg(t, cur.t0 - 0.02, cur.t0 + 0.08)));
+  const txt = cur.w.replace(/[,.?!;:]+$/, '');
+  g.save(); g.translate(540, 1405); g.scale(k, k);
+  g.font = '700 112px Fredoka'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+  const wdt = g.measureText(txt).width; if (wdt > 760) { const sc = 760 / wdt; g.scale(sc, sc); }
+  g.lineWidth = 22; g.strokeStyle = 'rgba(14,18,34,0.92)'; g.strokeText(txt, 0, 0); g.fillStyle = '#fffaf0'; g.fillText(txt, 0, 0);
+  g.restore();
+}
+
+// ------------------------------------------------------------------ one frame
 function frame(t) {
-  const { camera, look } = st, sc = st.scene;
-  const L = LOOK[clamp(Math.floor(t), 0, LOOK.length - 1)];
-  camera.fov = L.fov; camera.position.set(...L.pos); camera.lookAt(new THREE.Vector3(...L.tgt)); camera.updateProjectionMatrix();
+  const { camera, look } = st;
+  if (!SHOTS) SHOTS = makeShots(THREE, shotList(), DUR);
+  const cam = SHOTS.camAt(t), s = cam.shot;
+  placeWorld(t, s);
+  if (s.name === 'flea') {                                                   // the flea fills the frame: the camera sits just off it
+    const f = FLEAS[0].position, u = ss(seg(t, s.t0, s.t1));
+    cam.tgt.copy(f); cam.pos.set(f.x + 0.03, f.y + 0.09 - 0.015 * u, f.z - 0.13 + 0.03 * u); cam.focus = cam.pos.distanceTo(f);
+  }
+  if (s.name === 'hunt') {                                                   // the camera hunts across the weave and finds the one flea
+    const f = FLEAS[0].position, u = ss(seg(t, s.t0, s.t1 - 0.4));
+    const from = new THREE.Vector3(f.x + 0.55, f.y + 0.05, f.z + 0.1), aim = from.clone().lerp(f, u);
+    cam.tgt.copy(aim); cam.pos.set(aim.x + 0.04, aim.y + 0.32 - 0.12 * u, aim.z - 0.42 + 0.12 * u); cam.focus = lerp(0.9, cam.pos.distanceTo(f), u); cam.ap = 9;
+  }
+  camera.fov = cam.fov; camera.position.copy(cam.pos); camera.lookAt(cam.tgt); camera.updateProjectionMatrix();
+  if (cam.roll) camera.rotateZ(cam.roll);
   st.sky.position.copy(camera.position);
-  // the cast's places and faces
-  FIG.guard.g.position.set(L.guard.at[0], 0, L.guard.at[1]); FIG.guard.show(L.guard.body, L.guard.head);
-  for (const k of ['pilgrim', 'soldier', 'beggar', 'merchant', 'mother']) { FIG[k].g.position.set(PLACE[k][0], 0, PLACE[k][1]); FIG[k].show(0, 0); }
-  FIG.merchant.show(0, 1);
-  // cards turn most of the way to the camera; the guard's back card faces away from it (he looks out at the road)
-  for (const F of CARDS) {
-    const p = F.g.position, a = Math.atan2(camera.position.x - p.x, camera.position.z - p.z);
-    F.g.rotation.y = F.turn * a + (F === FIG.guard && L.guard.body === 1 ? 0 : 0);
-  }
-  // the light preset for this shot
-  const P = LIGHT[L.light || 'day'];
-  sc.fog.color.set(P.fog); sc.fog.density = P.dens / (1 + Math.max(0, camera.position.y - 6) / 14); sc.background.set(P.fog);   // high cameras look down through less haze
-  skyMat.uniforms.uTop.value.set(P.top); skyMat.uniforms.uHor.value.set(P.hor);
-  hemi.color.set(P.hs); hemi.groundColor.set(P.hg); hemi.intensity = P.hi;
-  sun.color.set(P.sc); sun.intensity = P.si; fill.intensity = P.fill; st.renderer.toneMappingExposure = P.exp;
-  for (const m of SET.panes) m.emissiveIntensity = P.panes;
-  SET.candle.intensity = P.candle; for (const f of SET.flames) f.visible = P.candle > 0;
-  const centre = new THREE.Vector3(...L.tgt).setY(0), Ldir = new THREE.Vector3(...P.dir).normalize();
-  sun.target.position.copy(centre); sun.position.copy(centre).addScaledVector(Ldir, 120); sun.target.updateMatrixWorld();
-  for (const c of SET.clouds) c.material.color.set(L.light === 'night' ? '#55608f' : L.light === 'dusk' ? '#ffc7a8' : L.light === 'dawn' ? '#ffe2d0' : '#ffffff');
-  // the tailor at his table; the fleas on the cloth (one mid-hop)
-  FIG.tailor.g.position.set(R0[0] + 0.55, 0, R0[1] + 0.45); FIG.tailor.show(L.tailor ?? 0, L.tailor ?? 0);
-  const FP = [[0.05, -0.55], [0.2, -0.7], [-0.15, -0.45], [0.32, -0.5], [0.12, -0.62]];
-  if (L.fleas === 'sack') {                                                                 // on the top sack's weave, in the cart
-    const top = FIG.cart.bales[4]; top.updateMatrixWorld();
-    const SP = [[0.0, 0.98, 0.15], [0.25, 0.9, 0.25], [-0.2, 0.92, 0.3], [0.1, 0.86, 0.45], [-0.05, 1.18, 0.05]];
-    FLEAS.forEach((m, i) => { const v = new THREE.Vector3(...SP[i]).applyMatrix4(top.matrixWorld); m.position.copy(v); m.lookAt(camera.position); });
-  } else FLEAS.forEach((m, i) => { const hop = i === 1 ? 0.06 : 0; m.position.set(R0[0] + FP[i][0], 1.135 + 0.012 + hop, R0[1] + FP[i][1]); m.lookAt(camera.position); });
-  FIG.board.visible = L.light === 'dawn';
-  // the far village's smoke: a thin column rising and leaning with the wind (a pure function of t)
-  SET.smoke.forEach((s, i) => { const p = ((t * 0.08) + i / SET.smoke.length) % 1; s.position.set(SET.smokeAt[0] + p * 6, SET.smokeAt[1] + p * 26, SET.smokeAt[2] + p * 2); const k = 3 + p * 9; s.scale.set(k, k, 1); s.material.opacity = 0.55 * Math.sin(Math.PI * p); });
+  // cards turn most of the way to the camera; the guard's back card faces away from the road with him
+  for (const F of CARDS) { if (!F.g.visible) continue; const p = F.g.position, a = Math.atan2(camera.position.x - p.x, camera.position.z - p.z); F.g.rotation.y = F.turn * a; }
+  setLight(t, s, cam); placeClouds(t, s);
+  SET.smoke.forEach((m) => { m.visible = false; });
+  // the bell swings while it tolls (dusk)
+  if (SET.bell) { const sw = s.name === 'bells' ? Math.sin((t - s.t0) * Math.PI * 1.25) * 0.5 : 0; SET.bell.rotation.z = sw; }
+  // flames flicker as a pure function of t
+  SET.campFlames.forEach((f, i) => { const k = 0.85 + 0.15 * Math.sin(t * 9 + i * 2.1) * Math.sin(t * 5.3 + i); f.scale.set(0.35 * k, 0.7 * (0.9 + 0.2 * Math.sin(t * 7 + i * 1.3)), 1); });
   look.ao.amount = 0.75; look.ao.radius = 0.7;
-  look.dof.aperture = L.dof ? L.dof[1] : 0; look.dof.focus = L.dof ? L.dof[0] : 5; look.dof.max = 10; look.finish.uVig.value = 0.1;
+  look.dof.aperture = cam.focus > 0.05 ? cam.ap : 0; look.dof.focus = Math.max(0.05, cam.focus); look.dof.max = 12;
+  look.whip.px = cam.whip; look.whip.dir.set(1, 0);
+  if (s.rewind) { look.whip.px = Math.max(cam.whip, 180 * Math.sin(Math.PI * seg(t, s.t0, s.t1))); look.whip.dir.set(0, 1); }
+  look.finish.uVig.value = 0.1;
   st.render();
-  // the numbers over the five (2D, on top): wooden tokens with a number, kept inside the safe zones
   capG.clearRect(0, 0, W, H);
-  if (Math.floor(t) === 0) {
-    const order = ['pilgrim', 'soldier', 'beggar', 'merchant', 'mother'];
-    order.forEach((k, i) => {
-      const F = FIG[k]; F.g.updateMatrixWorld(); const v = new THREE.Vector3(0, F.head.position.y + F.head.geometry.parameters.height * 0.42, 0).applyMatrix4(F.g.matrixWorld).project(camera);
-      const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H - 52;
-      capG.save(); capG.translate(clamp(x, 120, 930), clamp(y, 300, 1500));
-      capG.fillStyle = '#f3e3bd'; capG.strokeStyle = '#2a2130'; capG.lineWidth = 8; capG.beginPath(); capG.arc(0, 0, 44, 0, Math.PI * 2); capG.fill(); capG.stroke();
-      capG.fillStyle = '#2a2130'; capG.font = '700 60px Fredoka'; capG.textAlign = 'center'; capG.textBaseline = 'middle'; capG.fillText(String(i + 1), 0, 4);
-      capG.restore();
-    });
-  }
-  // a caption, as it will look (one word, bold white, outlined, low-centre)
-  const word = ['You', 'gate', 'plague', 'merchant', 'later', 'cloth', 'fleas', 'forty'][clamp(Math.floor(t), 0, 7)];
-  capG.save(); capG.translate(540, 1405); capG.font = '700 112px Fredoka'; capG.textAlign = 'center'; capG.lineJoin = 'round';
-  capG.lineWidth = 22; capG.strokeStyle = 'rgba(14,18,34,0.92)'; capG.strokeText(word, 0, 0); capG.fillStyle = '#fffaf0'; capG.fillText(word, 0, 0); capG.restore();
+  tokens(capG, t, s); noticeWords(capG, t, s); captions(capG, t);
 }
 
 C.scene({ name: 'gate', from: 0, to: 'end', build(root, S) { S.el = root; }, run(t, b, S) { if (!st) build(S.el); frame(t); } });
 UI.endcard();
 C.start();
+window.CUTS = (() => { try { const ws = window.WORDS; if (!ws || !ws.length) return []; return shotList().slice(1).map((s) => s.t0); } catch (e) { return []; } })();

@@ -197,6 +197,54 @@ export function buildSet(st, THREE) {
     const c = new THREE.Mesh(new THREE.PlaneGeometry(s, s / 2), new THREE.MeshBasicMaterial({ map: cloudTex, transparent: true, depthWrite: false, fog: false, color: '#ffffff' }));
     c.position.set(x, y, z); c.lookAt(0, y * 0.6, 0); scene.add(c); S.clouds.push(c);
   }
+  // ------------------------------------------------------------------ the guard's sandglass, on a ledge by the arch (the pick's countdown)
+  {
+    const sg = new THREE.Group(); S.sandglass = sg; scene.add(sg);
+    const wood = toon('#7a5230'), glass = new THREE.MeshBasicMaterial({ color: '#cfe8f5', transparent: true, opacity: 0.28, depthWrite: false });
+    for (const y of [0, 0.34]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.025, 20), wood); p.position.y = y; p.castShadow = true; sg.add(p); }
+    for (const a of [0, 2.094, 4.189]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.34, 6), wood); r.position.set(Math.cos(a) * 0.09, 0.17, Math.sin(a) * 0.09); sg.add(r); }
+    const bulb = (y, flip) => { const m = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.15, 20, 1, true), glass); m.position.y = y; if (flip) m.rotation.x = Math.PI; sg.add(m); };
+    bulb(0.09, true); bulb(0.25, false);
+    const sandMat = toon('#e2b45c');
+    S.sandTop = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.12, 20), sandMat); S.sandTop.rotation.x = Math.PI; sg.add(S.sandTop);
+    S.sandBot = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.1, 20), sandMat); sg.add(S.sandBot);
+    S.sandStream = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.14, 6), sandMat); S.sandStream.position.y = 0.11; sg.add(S.sandStream);
+    const ledge = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.0, 0.45), toon('#9a6337')); ledge.position.set(0, -0.5, 0); ledge.castShadow = ledge.receiveShadow = true; sg.add(ledge);
+    sg.position.set(2.55, 1.0, 2.35);
+    // level: 1 full on top .. 0 run out (film.js sets it every frame)
+    S.setSand = (k) => {
+      k = Math.min(1, Math.max(0, k));
+      S.sandTop.visible = k > 0.01; S.sandTop.scale.set(Math.sqrt(k) * 1.0 + 0.001, k + 0.001, Math.sqrt(k) * 1.0 + 0.001); S.sandTop.position.y = 0.19 + 0.06 * k;
+      S.sandBot.scale.set(Math.sqrt(1 - k) + 0.001, (1 - k) + 0.001, Math.sqrt(1 - k) + 0.001); S.sandBot.position.y = 0.0125 + 0.05 * (1 - k);
+      S.sandStream.visible = k > 0.01 && k < 0.999;
+    };
+    S.setSand(1);
+  }
+
+  // ------------------------------------------------------------------ the camp outside the walls (the month, then the forty days)
+  {
+    const camp = new THREE.Group(); S.camp = camp; scene.add(camp); camp.visible = false;
+    // a fire: a ring of stones, logs, flames (glowing sprites, animated by film.js)
+    for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2, st = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), toon('#9b948a')); st.scale.y = 0.7; st.position.set(Math.cos(a) * 0.45, 0.07, Math.sin(a) * 0.45); camp.add(st); }
+    for (const a of [0.3, 1.9, 3.6]) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 8), toon('#6a4426')); lg.rotation.set(Math.PI / 2, 0, a); lg.position.y = 0.1; camp.add(lg); }
+    const flameTex = canvasTex(64, 128, (g, w, h) => { const r = g.createRadialGradient(32, 86, 2, 32, 76, 48); r.addColorStop(0, 'rgba(255,250,210,1)'); r.addColorStop(0.4, 'rgba(255,190,70,0.95)'); r.addColorStop(1, 'rgba(255,90,20,0)'); g.fillStyle = r; g.beginPath(); g.ellipse(32, 76, 22, 50, 0, 0, Math.PI * 2); g.fill(); });
+    S.campFlames = [];
+    for (let k = 0; k < 4; k++) { const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, color: '#ffffff', transparent: true, depthWrite: false })); f.position.set((k - 1.5) * 0.12, 0.35, (k % 2) * 0.1 - 0.05); f.scale.set(0.35, 0.7, 1); camp.add(f); S.campFlames.push(f); }
+    S.campLight = new THREE.PointLight('#ffb35a', 0, 6, 1.8); S.campLight.position.set(0, 0.6, 0); camp.add(S.campLight);
+    // a cloth on the grass with the merchant's sacks untied and their grain spread to air in the sun
+    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), toon('#e8dcc0')); cloth.rotation.x = -Math.PI / 2; cloth.position.set(-2.6, 0.02, 0.4); cloth.receiveShadow = true; camp.add(cloth);
+    for (const [x, z, r] of [[-3.3, 0.1, 0.34], [-2.6, 0.75, 0.3], [-1.9, 0.0, 0.36]]) { const pile = new THREE.Mesh(new THREE.ConeGeometry(r, r * 0.75, 24), toon('#e2b45c')); pile.position.set(x, r * 0.375 + 0.02, z); pile.castShadow = pile.receiveShadow = true; camp.add(pile); }   // grain heaped to air in the sun
+    S.campSacks = [];
+    for (const [x, z, r] of [[-3.6, 0.8, 0.4], [-1.6, 0.85, -0.3]]) { const sk = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 10), toon('#c9a46a')); sk.scale.set(1, 0.55, 0.8); sk.rotation.y = r; sk.position.set(x, 0.14, z); sk.castShadow = true; camp.add(sk); S.campSacks.push(sk); }
+    // a tally post: a board on a stake (its marks are drawn by film.js on a canvas)
+    const tallyC = document.createElement('canvas'); tallyC.width = 512; tallyC.height = 320; S.tallyC = tallyC;
+    S.tallyTex = new THREE.CanvasTexture(tallyC); S.tallyTex.colorSpace = THREE.SRGBColorSpace;
+    const tb = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.75, 0.06), toon('#ffffff', { map: S.tallyTex })); tb.position.set(2.2, 1.45, -0.6); tb.castShadow = true; camp.add(tb); S.tallyBoard = tb;
+    const stake = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.5, 0.1), toon('#7a5230')); stake.position.set(2.2, 0.75, -0.66); camp.add(stake);
+    // a little tent of sacking
+    const tent = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.6, 4, 1), toon('#cdb68a')); tent.position.set(-4.6, 0.8, -1.2); tent.rotation.y = Math.PI / 4; tent.castShadow = tent.receiveShadow = true; camp.add(tent);
+    camp.position.set(0.6, 0, 8.2);
+  }
   // ------------------------------------------------------------------ the tailor's shop: one room, built away from the town
   // (at ROOM), seen only in its own shots: a cutaway corner with a shuttered window, shelves of cloth, the cutting table
   {

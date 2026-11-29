@@ -195,8 +195,8 @@ export function guardBody(pose = 'stand') {
     rr(g, 300, 760, 300, 40, 12, '#5a3a22', '#43291a', { lw: 6 }); rr(g, 430, 754, 44, 52, 8, '#d9b040', '#b08a28', { lw: 5 });  // the belt
     ell(g, 450, 316, 70, 36, sd, null, { lw: 6 });                                                       // the neck's base
     // arms and the spear, by pose
-    if (pose === 'stand') {
-      spear(690, 1150, 690, -125);
+    if (pose === 'stand' || pose === 'standlow') {
+      spear(690, 1150, 690, pose === 'standlow' ? 330 : -125);         // standlow: the spear grounded lower, for his close-up (its tip stays under the top safe line)
       limb(g, [300, 370], [240, 600], [280, 800], 112, 94, 82, coat, coatD); ell(g, 284, 804, 46, 42, s, sd);
       limb(g, [600, 370], [690, 520], [690, 620], 112, 94, 82, coat, coatD); ell(g, 690, 630, 48, 44, s, sd);
     } else if (pose === 'point') {                                                                       // one arm out, sending someone back
@@ -204,6 +204,12 @@ export function guardBody(pose = 'stand') {
       limb(g, [300, 370], [250, 520], [250, 620], 112, 94, 82, coat, coatD); ell(g, 250, 630, 48, 44, s, sd);
       limb(g, [600, 370], [720, 420], [850, 380], 112, 94, 82, coat, coatD);
       blob(g, [[850, 352], [890, 350], [896, 372], [860, 400], [836, 396]], s, sd); rr(g, 860, 356, 64, 22, 11, s, sd, { lw: 6 }); // the pointing finger
+    } else if (pose === 'hammer') {                                                                      // a hammer up, nailing the notice to the gate
+      spear(250, 1150, 250, -125);
+      limb(g, [300, 370], [250, 520], [250, 620], 112, 94, 82, coat, coatD); ell(g, 250, 630, 48, 44, s, sd);
+      limb(g, [600, 370], [740, 300], [720, 120], 112, 94, 82, coat, coatD); ell(g, 720, 110, 48, 44, s, sd);
+      line(g, [[720, 120], [790, -40]], 26, INK); line(g, [[720, 120], [790, -40]], 14, '#9a6a3c');
+      rr(g, 740, -90, 120, 60, 10, '#5e646b', '#454a50', { rot: 0 });
     } else if (pose === 'bar') {                                                                         // the spear held across: no one passes
       spear(60, 640, 830, 600);
       limb(g, [300, 370], [220, 520], [250, 630], 112, 94, 82, coat, coatD); ell(g, 252, 632, 48, 44, s, sd);
@@ -233,6 +239,13 @@ export function beggarHead(face = 'cough') {
       B([-6, 14], [-6, 14], 0.1);
       ell(g, hx, hy + 150, 34, 26, '#5a1f24');
       for (const [x, y, r] of [[-150, 130, 16], [-178, 104, 11], [-196, 76, 7]]) ell(g, hx + x, hy + y, r, r, 'rgba(255,255,255,0.85)', null, { lw: 4 });   // the cough's puffs
+    } else if (face === 'sneeze') {                                                                     // eyes squeezed, a rag at his red nose: only a cold
+      line(g, [[hx - 96, hy - 20], [hx - 60, hy - 4], [hx - 28, hy - 20]], 9); line(g, [[hx + 28, hy - 20], [hx + 60, hy - 4], [hx + 96, hy - 20]], 9);
+      B([-14, 10], [-14, 10], 0.14);
+      for (const k of [-1, 1]) line(g, [[hx + k * 20, hy + 30], [hx + k * 34, hy + 18]], 5);              // a wrinkled nose
+      blob(g, [[hx - 70, hy + 60], [hx + 60, hy + 40], [hx + 110, hy + 110], [hx + 40, hy + 170], [hx - 80, hy + 150]], '#e8e1cf', '#c9c0a8', { sx: 0.5 });   // the rag
+      ell(g, hx + 96, hy + 150, 46, 40, s, sd); line(g, [[hx + 78, hy + 130], [hx + 112, hy + 124]], 5);   // his hand holding it
+      for (const [x, y, r] of [[150, -40, 9], [176, -70, 7], [198, -96, 5]]) ell(g, hx + x, hy + y, r, r, 'rgba(255,255,255,0.9)', null, { lw: 4 });   // the sneeze
     } else if (face === 'sad') {
       E({ look: [-0.2, 0.5], lid: 0.42 }); B([22, -8], [22, -8], 0.12);
       line(g, [[hx - 32, hy + 158], [hx, hy + 142, hx + 32, hy + 158]], 8);
@@ -246,6 +259,16 @@ export function beggarBody(pose = 'cough') {
   return { c: bodyCanvas((g) => {
     const cl = '#8a6a48', clD = '#6c5136', patch = '#a88a62', [s, sd] = SK.beggar;
     const cloak = (pts) => { blob(g, pts, cl, clD, { sx: 0.66 }); };
+    if (pose === 'rag') {                                                                                // his arm up to his face (the hand and rag are on the head)
+      limb(g, [400, 900], [390, 1010], [392, 1110], 70, 60, 56, s, sd); limb(g, [500, 900], [512, 1010], [510, 1110], 70, 60, 56, s, sd);
+      ell(g, 372, 1124, 54, 28, s, sd); ell(g, 530, 1124, 54, 28, s, sd);
+      cloak([[300, 340], [450, 300], [600, 340], [660, 640], [690, 940], [640, 910], [600, 960], [540, 920], [470, 970], [410, 920], [340, 970], [280, 920], [220, 950], [250, 640]]);
+      rr(g, 300, 560, 110, 90, 20, patch, clD, { lw: 5 }); line(g, [[310, 570], [400, 640]], 3, '#5a4330'); line(g, [[400, 570], [310, 640]], 3, '#5a4330');
+      ell(g, 450, 316, 64, 30, sd, null, { lw: 6 });
+      limb(g, [330, 380], [300, 560], [400, 640], 92, 78, 68, cl, clD); ell(g, 404, 646, 44, 40, s, sd);
+      limb(g, [590, 380], [700, 420], [560, 300], 92, 78, 68, cl, clD);
+      return;
+    }
     if (pose === 'sit') {                                                                                // sitting by a fire, hugging his knees
       cloak([[300, 340], [450, 300], [600, 340], [700, 760], [720, 1120], [180, 1120], [200, 760]]);
       rr(g, 380, 560, 120, 80, 24, patch, clD, { lw: 5 }); line(g, [[390, 570], [490, 630]], 3, '#5a4330');
@@ -282,14 +305,31 @@ export function pilgrimHead(face = 'fever') {
     const [s, sd] = SK.pilgrim, hair = '#2a1a14', hx = 320, hy = 380, felt = '#4f6b4a', feltD = '#3c5238';
     blob(g, [[hx - 150, hy - 60], [hx - 170, hy + 140], [hx - 110, hy + 200], [hx + 110, hy + 200], [hx + 170, hy + 140], [hx + 150, hy - 60]], hair, '#1c110c');   // hair down her back
     blob(g, [[hx - 140, hy - 110], [hx + 140, hy - 110], [hx + 150, hy + 60], [hx + 80, hy + 200], [hx - 80, hy + 200], [hx - 150, hy + 60]], s, sd, { sx: 0.72 });
+    const off = face === 'hatoff';
+    if (off) {
+      // the sunburn: red below the hat's line, a pale band where the brim shaded her forehead; her hair on top
+      g.save(); g.beginPath(); blobP([[hx - 140, hy - 110], [hx + 140, hy - 110], [hx + 150, hy + 60], [hx + 80, hy + 200], [hx - 80, hy + 200], [hx - 150, hy + 60]])(g); g.clip();
+      g.fillStyle = 'rgba(214,74,52,0.55)'; g.fillRect(hx - 160, hy - 40, 320, 260);
+      g.fillStyle = '#c9946a'; g.fillRect(hx - 160, hy - 130, 320, 90);
+      line(g, [[hx - 150, hy - 40], [hx + 150, hy - 40]], 4, 'rgba(120,40,30,0.5)');
+      g.restore();
+      blob(g, [[hx - 150, hy - 60], [hx - 120, hy - 170], [hx, hy - 200], [hx + 120, hy - 170], [hx + 150, hy - 60], [hx + 60, hy - 120], [hx - 60, hy - 120]], hair, '#1c110c');
+      // the hat, lifted high in her hand
+      g.save(); g.translate(hx + 60, hy - 250); g.rotate(-0.25);
+      blob(g, [[-200, 20], [0, -30], [200, 20], [186, 50], [0, 14], [-186, 50]], felt, feltD, { sx: 0.62 });
+      blob(g, [[-110, 0], [-96, -100], [0, -126], [96, -100], [110, 0], [0, -14]], felt, feltD, { sx: 0.62 });
+      g.restore();
+      ell(g, hx + 200, hy - 210, 34, 30, s, sd);
+    } else {
     // the fever: big flushed cheeks, a sweat drop
     ell(g, hx - 92, hy + 70, 44, 30, 'rgba(226,72,72,0.55)', null, { lw: 0 }); ell(g, hx + 92, hy + 70, 44, 30, 'rgba(226,72,72,0.55)', null, { lw: 0 });
     // the wide hat, brim turned up at the front, the scallop shell
     blob(g, [[hx - 290, hy - 70], [hx, hy - 130], [hx + 290, hy - 70], [hx + 270, hy - 30], [hx, hy - 76], [hx - 270, hy - 30]], felt, feltD, { sx: 0.62 });
     blob(g, [[hx - 150, hy - 96], [hx - 130, hy - 230], [hx, hy - 268], [hx + 130, hy - 230], [hx + 150, hy - 96], [hx, hy - 116]], felt, feltD, { sx: 0.62 });
+    }
     const shell = (x, y, r) => { fill(g, (p) => { p.moveTo(x, y + r * 0.7); p.lineTo(x - r, y - r * 0.2); p.quadraticCurveTo(x, y - r * 1.35, x + r, y - r * 0.2); p.closePath(); }, '#f3e7d0', '#d9c6a4', { box: [x - r, y - r, x + r, y + r] });
       for (const k of [-0.6, -0.2, 0.2, 0.6]) line(g, [[x, y + r * 0.6], [x + k * r, y - r * 0.55]], 4, '#b59b74'); };
-    shell(hx, hy - 150, 46);
+    if (!off) shell(hx, hy - 150, 46);
     const E = (o) => { eye(g, hx - 64, hy + 10, 50, { skin: s, irisCol: '#3d2a1c', ...o }); eye(g, hx + 64, hy + 10, 50, { skin: s, irisCol: '#3d2a1c', ...o }); };
     const B = (l, r, b = -0.12) => { brow(g, hx - 112, hy - 44 + l[0], hx - 26, hy - 44 + l[1], 25, hair, b); brow(g, hx + 26, hy - 44 + r[1], hx + 112, hy - 44 + r[0], 25, hair, -b); };
     line(g, [[hx - 8, hy + 50], [hx + 12, hy + 84, hx - 6, hy + 92]], 6);
@@ -297,6 +337,10 @@ export function pilgrimHead(face = 'fever') {
       E({ look: [0, 0.2], lid: 0.48 }); B([18, -10], [18, -10], 0.12);
       line(g, [[hx - 28, hy + 140], [hx, hy + 130, hx + 28, hy + 142]], 8);
       fill(g, (p) => { p.moveTo(hx + 150, hy - 50); p.quadraticCurveTo(hx + 178, hy + 2, hx + 150, hy + 14); p.quadraticCurveTo(hx + 122, hy + 2, hx + 150, hy - 50); p.closePath(); }, '#bfe6f6', null, { lw: 5 });
+    } else if (off) {                                                                                    // a sheepish grin: only the sun
+      E({ look: [0.2, -0.1], lid: 0.2 }); B([-6, -10], [-6, -10], -0.16);
+      fill(g, (p) => { p.moveTo(hx - 40, hy + 124); p.quadraticCurveTo(hx, hy + 168, hx + 40, hy + 124); p.closePath(); }, '#5a1f24', null, {});
+      ell(g, hx, hy + 132, 22, 7, '#fffaf0', null, { lw: 0 });
     } else if (face === 'tired') {
       E({ look: [0, 0.3], lid: 0.55 }); B([10, 0], [10, 0], 0.05);
       line(g, [[hx - 26, hy + 140], [hx + 26, hy + 140]], 8);
@@ -306,7 +350,7 @@ export function pilgrimHead(face = 'fever') {
     }
   }), ax: 0.5, ay: 0.86 };
 }
-export function pilgrimBody() {
+export function pilgrimBody(pose = 'stand') {
   return { c: bodyCanvas((g) => {
     const cl = '#6d7fa3', clD = '#55658a', [s, sd] = SK.pilgrim;
     line(g, [[700, 1160], [700, -60]], 30, INK); line(g, [[700, 1160], [700, -60]], 18, '#8a6238');   // the staff
@@ -317,7 +361,8 @@ export function pilgrimBody() {
     line(g, [[260, 470], [640, 760]], 14, '#6a4a2c'); rr(g, 560, 700, 130, 110, 20, '#8a6238', '#6a4a2c');                    // the satchel and its strap
     ell(g, 450, 316, 64, 30, sd, null, { lw: 6 });
     limb(g, [600, 400], [700, 520], [690, 600], 96, 82, 70, cl, clD); ell(g, 694, 610, 44, 40, s, sd);                        // her hand on the staff
-    limb(g, [300, 400], [260, 600], [380, 620], 96, 82, 70, cl, clD); ell(g, 392, 620, 42, 38, s, sd);                        // hugging herself: the chills
+    if (pose === 'hatup') limb(g, [600, 380], [680, 200], [640, 60], 96, 82, 70, cl, clD);                                  // her arm up, the hat in her hand (on the head)
+    else { limb(g, [300, 400], [260, 600], [380, 620], 96, 82, 70, cl, clD); ell(g, 392, 620, 42, 38, s, sd); }                // hugging herself: the chills
   }), ax: 0.5, ay: 1.0, neck: NECK };
 }
 
@@ -334,6 +379,7 @@ export function merchantHead(face = 'jolly') {
     blob(g, [[hx - 210, hy - 110], [hx - 190, hy - 230], [hx, hy - 290], [hx + 190, hy - 230], [hx + 210, hy - 110], [hx, hy - 76]], hat, hatD, { sx: 0.62 });
     line(g, [[hx - 190, hy - 150], [hx, hy - 120, hx + 190, hy - 150]], 6, hatD);
     const E = (o) => { eye(g, hx - 66, hy - 4, 48, { skin: s, irisCol: '#3f6b46', ...o }); eye(g, hx + 66, hy - 4, 48, { skin: s, irisCol: '#3f6b46', ...o }); };
+    const E0 = () => eye(g, hx + 66, hy - 4, 48, { skin: s, irisCol: '#3f6b46', look: [-0.2, 0], lid: 0.45 });   // one eye open, the other squeezed
     const B = (l, r, b = -0.15) => { brow(g, hx - 116, hy - 62 + l[0], hx - 30, hy - 62 + l[1], 28, beard, b); brow(g, hx + 30, hy - 62 + r[1], hx + 116, hy - 62 + r[0], 28, beard, -b); };
     ell(g, hx, hy + 58, 30, 24, s, sd);                                                                  // a round nose
     if (face === 'jolly') {                                                                              // eyes shut in a grin
@@ -344,6 +390,14 @@ export function merchantHead(face = 'jolly') {
     } else if (face === 'smug') {
       E({ look: [0.3, 0], lid: 0.42 }); B([0, -8], [-14, -4], -0.12);
       line(g, [[hx - 40, hy + 124], [hx + 10, hy + 140, hx + 50, hy + 112]], 8);
+    } else if (face === 'mop') {                                                                         // puffing from the hill, mopping his brow
+      line(g, [[hx - 100, hy - 6], [hx - 66, hy + 6, hx - 32, hy - 6]], 8); E0();
+      B([-4, 6], [-4, 6], 0.05);
+      ell(g, hx - 120, hy + 60, 30, 24, s, sd); ell(g, hx + 120, hy + 60, 30, 24, s, sd);                   // cheeks puffed
+      ell(g, hx, hy + 130, 30, 16, '#5a1f24');
+      for (const [x, y, r] of [[-200, -80, 14], [-226, -30, 11], [200, 10, 12], [226, 60, 9]]) fill(g, (q) => { q.moveTo(hx + x, hy + y - r * 1.6); q.quadraticCurveTo(hx + x + r, hy + y, hx + x, hy + y + r); q.quadraticCurveTo(hx + x - r, hy + y, hx + x, hy + y - r * 1.6); q.closePath(); }, '#bfe6f6', null, { lw: 4 });   // sweat
+      blob(g, [[hx - 10, hy - 150], [hx + 150, hy - 120], [hx + 170, hy - 60], [hx + 30, hy - 70], [hx - 30, hy - 110]], '#f3ead2', '#d6cba8', { sx: 0.5 });   // the cloth on his brow
+      ell(g, hx + 180, hy - 90, 44, 40, s, sd);
     } else {                                                                                             // 'oops'
       E({ look: [-0.4, 0.3], lid: 0.1, iris: 0.48 }); B([-24, -18], [-24, -18], -0.18);
       ell(g, hx, hy + 128, 18, 20, '#5a1f24');
@@ -362,7 +416,10 @@ export function merchantBody(pose = 'stand') {
     rr(g, 380, 760, 140, 26, 12, '#6b3a22', '#4e2a18', { lw: 6 });
     blob(g, [[560, 770], [640, 780], [660, 880], [600, 910], [540, 880]], '#8a5a2c', '#6a4220');            // the fat purse
     ell(g, 450, 316, 64, 30, sd, null, { lw: 6 });
-    if (pose === 'scratch') {                                                                            // stooped, one hand down at his ankle
+    if (pose === 'mop') {                                                                                // one arm up to his brow (the hand and cloth are on the head)
+      limb(g, [290, 380], [210, 560], [360, 660], 110, 94, 80, gown, gownD); rr(g, 330, 630, 70, 60, 20, fur, furD); ell(g, 400, 664, 44, 40, s, sd);
+      limb(g, [610, 380], [740, 300], [640, 180], 110, 94, 80, gown, gownD); rr(g, 600, 200, 90, 40, 18, fur, furD);
+    } else if (pose === 'scratch') {                                                                     // stooped, one hand down at his ankle
       limb(g, [290, 380], [200, 700], [300, 1040], 110, 94, 80, gown, gownD); ell(g, 300, 1050, 44, 40, s, sd);
       line(g, [[262, 1086], [276, 1064]], 5); line(g, [[286, 1092], [298, 1066]], 5);                    // the scratching marks
       limb(g, [610, 380], [700, 560], [640, 700], 110, 94, 80, gown, gownD); rr(g, 590, 680, 110, 40, 18, fur, furD); ell(g, 640, 730, 44, 40, s, sd);
@@ -405,6 +462,11 @@ export function motherBody(baby = 'cry') {
       line(g, [[340, 512], [356, 520], [372, 510]], 6); line(g, [[390, 510], [406, 520], [422, 512]], 6);
       ell(g, 382, 556, 22, 18, '#5a1f24'); ell(g, 340, 540, 12, 8, 'rgba(226,90,90,0.5)', null, { lw: 0 }); ell(g, 424, 540, 12, 8, 'rgba(226,90,90,0.5)', null, { lw: 0 });
       line(g, [[300, 470], [282, 452]], 5); line(g, [[296, 500], [272, 494]], 5);                         // the wail's little marks
+    } else if (baby === 'crust') {                                                                       // laughing, gumming a crust of bread: only teething
+      line(g, [[338, 516], [356, 504, 372, 516]], 6); line(g, [[390, 516], [406, 504, 422, 516]], 6);
+      fill(g, (p) => { p.moveTo(356, 546); p.quadraticCurveTo(382, 590, 410, 546); p.closePath(); }, '#5a1f24', null, {});
+      rr(g, 396, 540, 70, 34, 14, '#d9a253', '#b07f34', { rot: 0 }); ell(g, 470, 566, 22, 20, SK.baby[0], SK.baby[1]);   // the crust, his little fist
+      ell(g, 334, 540, 12, 8, 'rgba(226,90,90,0.5)', null, { lw: 0 }); ell(g, 428, 540, 12, 8, 'rgba(226,90,90,0.5)', null, { lw: 0 });
     } else { line(g, [[340, 518], [356, 526, 372, 518]], 5); line(g, [[390, 518], [406, 526, 422, 518]], 5); line(g, [[372, 556], [382, 562, 392, 556]], 5); }
     limb(g, [300, 380], [250, 560], [300, 630], 96, 82, 70, dress, dressD); ell(g, 320, 630, 42, 38, s, sd);
     ell(g, 440, 600, 42, 38, s, sd);
@@ -427,13 +489,30 @@ export function soldierHead(face = 'weary') {
     const E = (o) => { eye(g, hx - 62, hy + 2, 48, { skin: s, irisCol: '#3a2618', ...o }); eye(g, hx + 62, hy + 2, 48, { skin: s, irisCol: '#3a2618', ...o }); };
     const B = (l, r, b = -0.1) => { brow(g, hx - 112, hy - 54 + l[0], hx - 26, hy - 54 + l[1], 28, '#1e130d', b); brow(g, hx + 26, hy - 54 + r[1], hx + 112, hy - 54 + r[0], 28, '#1e130d', -b); };
     line(g, [[hx - 8, hy + 44], [hx + 14, hy + 80, hx - 8, hy + 88]], 6);
-    if (face === 'weary') { E({ look: [0, 0.25], lid: 0.5 }); B([8, 8], [8, 8], 0.02); line(g, [[hx - 32, hy + 136], [hx + 32, hy + 136]], 8); }
+    if (face === 'sigh') {                                                                               // eyes shut, a long breath out: only tired
+      line(g, [[hx - 92, hy + 4], [hx - 62, hy + 16, hx - 30, hy + 4]], 8); line(g, [[hx + 30, hy + 4], [hx + 62, hy + 16, hx + 92, hy + 4]], 8);
+      B([10, 4], [10, 4], 0.04); ell(g, hx, hy + 134, 16, 14, '#3a1a14');
+      for (const [x, y, r] of [[-60, 200, 12], [-96, 214, 9], [-126, 224, 6]]) ell(g, hx + x, hy + y, r, r, 'rgba(255,255,255,0.85)', null, { lw: 4 });
+    } else if (face === 'weary') { E({ look: [0, 0.25], lid: 0.5 }); B([8, 8], [8, 8], 0.02); line(g, [[hx - 32, hy + 136], [hx + 32, hy + 136]], 8); }
     else { E({ look: [0, 0.1], lid: 0.34 }); B([0, 4], [0, 4], -0.08); line(g, [[hx - 30, hy + 130], [hx, hy + 144, hx + 30, hy + 130]], 8); }
   }), ax: 0.5, ay: 0.87 };
 }
-export function soldierBody() {
+export function soldierBody(pose = 'stand') {
   return { c: bodyCanvas((g) => {
     const jack = '#a5463d', jackD = '#82352e', [s, sd] = SK.soldier;
+    if (pose === 'sit') {                                                                                // sitting on a milestone, the crutch laid down
+      line(g, [[120, 1150], [520, 1120]], 30, INK); line(g, [[120, 1150], [520, 1120]], 18, '#9a6a3c');
+      rr(g, 300, 860, 300, 300, 40, '#b9b2a6', '#958d80', { sx: 0.6 });                                  // the milestone
+      for (const y of [940, 1000]) line(g, [[340, y], [560, y]], 6, '#8a8276');
+      limb(g, [380, 880], [300, 900], [290, 1110], 110, 96, 90, '#4f5a3a', '#3d4630'); limb(g, [520, 880], [620, 900], [630, 1110], 110, 96, 90, '#4f5a3a', '#3d4630');
+      rr(g, 220, 1090, 140, 72, 30, '#3b2a1e', '#2a1d14'); rr(g, 570, 1090, 140, 72, 30, '#3b2a1e', '#2a1d14');
+      blob(g, [[290, 400], [450, 360], [610, 400], [640, 640], [620, 900], [280, 900], [260, 640]], jack, jackD, { sx: 0.66 });
+      for (const y of [480, 560, 640, 720, 800]) line(g, [[280, y], [620, y + 6]], 5, jackD);
+      ell(g, 450, 376, 64, 30, sd, null, { lw: 6 });
+      line(g, [[320, 420], [560, 660]], 28, '#f4efe2'); blob(g, [[340, 580], [560, 600], [580, 680], [360, 700]], '#f4efe2', '#d9d2c4', { sx: 0.6 }); ell(g, 560, 650, 40, 36, s, sd);
+      limb(g, [300, 440], [250, 640], [330, 860], 100, 86, 74, jack, jackD); ell(g, 336, 866, 42, 38, s, sd);
+      return;
+    }
     line(g, [[230, 1150], [270, 430]], 30, INK); line(g, [[230, 1150], [270, 430]], 18, '#9a6a3c'); rr(g, 210, 410, 130, 40, 18, '#9a6a3c', '#76502c');   // the crutch
     limb(g, [400, 880], [396, 1000], [396, 1110], 110, 96, 90, '#4f5a3a', '#3d4630'); limb(g, [500, 880], [520, 1000], [524, 1110], 110, 96, 90, '#4f5a3a', '#3d4630');
     rr(g, 330, 1090, 140, 72, 30, '#3b2a1e', '#2a1d14'); rr(g, 470, 1090, 140, 72, 30, '#3b2a1e', '#2a1d14');
@@ -542,4 +621,43 @@ export function scroll(title, lines, o = {}) {
     if (o.seal) { ell(g, 820, 1180, 70, 70, red, '#7a1f1f'); g.fillStyle = '#f4d9b0'; g.font = '700 54px Fraunces'; g.fillText(o.seal, 820, 1198); }
   });
   return { c, ax: 0.5, ay: 0.5 };
+}
+
+
+// ================================================================== background travellers in the queue at the gate
+// Each its own silhouette and one prop, kept small and soft behind the five (tests desk: a crowd of copies reads as no
+// effort, and a cameo beside the suspects becomes one): a farmer with a hoe, a monk with a book, a woman with a basket on
+// her head, a boy with a goose.
+export function extraHead(kind) {
+  return { c: canvasFor(HW, HW, 9, (g) => {
+    const hx = 320, hy = 380, sk = { farmer: ['#d79a6e', '#b97f56'], monk: ['#efc0a0', '#d2a284'], basket: ['#8d5b3c', '#6f452c'], boy: ['#f2c7a2', '#d6a985'] }[kind];
+    const [s, sd] = sk;
+    if (kind === 'basket') blob(g, [[hx - 170, hy + 170], [hx - 180, hy - 70], [hx - 100, hy - 190], [hx + 100, hy - 190], [hx + 180, hy - 70], [hx + 170, hy + 170]], '#2b1a12', '#1d110b');
+    blob(g, [[hx - 140, hy - 110], [hx + 140, hy - 110], [hx + 150, hy + 60], [hx + 80, hy + 200], [hx - 80, hy + 200], [hx - 150, hy + 60]], s, sd, { sx: 0.72 });
+    if (kind === 'farmer') { blob(g, [[hx - 270, hy - 60], [hx, hy - 110], [hx + 270, hy - 60], [hx + 250, hy - 30], [hx, hy - 70], [hx - 250, hy - 30]], '#e8c870', '#c9a850'); blob(g, [[hx - 130, hy - 80], [hx - 100, hy - 200], [hx + 100, hy - 200], [hx + 130, hy - 80]], '#e8c870', '#c9a850'); }
+    if (kind === 'monk') { blob(g, [[hx - 150, hy - 40], [hx - 140, hy - 120], [hx - 90, hy - 140], [hx - 100, hy - 60]], '#6a4a32', '#4f3624'); blob(g, [[hx + 150, hy - 40], [hx + 140, hy - 120], [hx + 90, hy - 140], [hx + 100, hy - 60]], '#6a4a32', '#4f3624'); }
+    if (kind === 'basket') { rr(g, hx - 150, hy - 300, 300, 130, 30, '#c9a05a', '#a8823f', { sx: 0.6 }); for (let x = -120; x <= 120; x += 40) line(g, [[hx + x, hy - 290], [hx + x, hy - 180]], 4, '#8a6a32'); ell(g, hx - 60, hy - 310, 40, 30, '#d9534f', '#b03a36'); ell(g, hx + 40, hy - 316, 40, 30, '#e8b84a', '#c99a30'); }
+    if (kind === 'boy') blob(g, [[hx - 150, hy - 60], [hx - 110, hy - 170], [hx + 110, hy - 170], [hx + 150, hy - 60], [hx + 40, hy - 110], [hx - 40, hy - 110]], '#c98a3a', '#a86e2a');
+    eye(g, hx - 60, hy + 10, 44, { skin: s, irisCol: '#4a3624', look: [0, 0.1], lid: 0.3 }); eye(g, hx + 60, hy + 10, 44, { skin: s, irisCol: '#4a3624', look: [0, 0.1], lid: 0.3 });
+    brow(g, hx - 104, hy - 42, hx - 24, hy - 46, 20, '#3a2418', -0.1); brow(g, hx + 24, hy - 46, hx + 104, hy - 42, 20, '#3a2418', 0.1);
+    line(g, [[hx - 26, hy + 130], [hx, hy + 140, hx + 26, hy + 130]], 7);
+  }), ax: 0.5, ay: 0.87 };
+}
+export function extraBody(kind) {
+  return { c: bodyCanvas((g) => {
+    const col = { farmer: ['#7f8f4a', '#66753a'], monk: ['#6a4a32', '#4f3624'], basket: ['#3f7fa0', '#2f6584'], boy: ['#c0574a', '#9e4338'] }[kind];
+    const sk = { farmer: ['#d79a6e', '#b97f56'], monk: ['#efc0a0', '#d2a284'], basket: ['#8d5b3c', '#6f452c'], boy: ['#f2c7a2', '#d6a985'] }[kind];
+    const [c, cd] = col, [s, sd] = sk;
+    if (kind === 'farmer') { line(g, [[700, 1150], [640, 200]], 26, INK); line(g, [[700, 1150], [640, 200]], 14, '#9a6a3c'); rr(g, 580, 170, 140, 40, 8, '#7a7f86', '#5e6268'); }
+    rr(g, 340, 1080, 110, 70, 28, '#4a3424', '#35241a'); rr(g, 460, 1080, 110, 70, 28, '#4a3424', '#35241a');
+    blob(g, [[300, 340], [450, 300], [600, 340], [640, 700], [660, kind === 'monk' || kind === 'basket' ? 1100 : 900], [240, kind === 'monk' || kind === 'basket' ? 1100 : 900], [260, 700]], c, cd, { sx: 0.66 });
+    if (kind === 'farmer' || kind === 'boy') { limb(g, [400, 880], [396, 1000], [396, 1110], 100, 90, 84, '#5a4a3a', '#46392c'); limb(g, [500, 880], [510, 1000], [510, 1110], 100, 90, 84, '#5a4a3a', '#46392c'); }
+    if (kind === 'monk') { rr(g, 330, 700, 240, 26, 12, '#e8dcc0', '#c9bb98'); rr(g, 360, 520, 180, 150, 14, '#7a2a2a', '#5a1f1f'); line(g, [[450, 530], [450, 660]], 5, '#e7b93c'); }
+    if (kind === 'boy') { blob(g, [[480, 520], [640, 500], [700, 580], [640, 640], [500, 640]], '#f4f1ea', '#d9d4c6'); limb(g, [640, 520], [690, 440], [720, 380], 40, 34, 30, '#f4f1ea', '#d9d4c6'); poly(g, [[720, 360], [770, 376], [722, 392]], '#e89a3a', null); ell(g, 712, 370, 6, 6, INK, null, { lw: 0 }); }   // the goose
+    ell(g, 450, 316, 64, 30, sd, null, { lw: 6 });
+    limb(g, [300, 380], [250, 560], [300, 680], 96, 82, 70, c, cd); ell(g, 300, 690, 40, 36, s, sd);
+    if (kind === 'basket') { limb(g, [600, 380], [700, 200], [620, 60], 96, 82, 70, c, cd); ell(g, 620, 50, 40, 36, s, sd); }
+    else if (kind === 'farmer') { limb(g, [600, 380], [680, 520], [650, 600], 96, 82, 70, c, cd); ell(g, 654, 610, 40, 36, s, sd); }
+    else { limb(g, [600, 380], [660, 560], [600, 640], 96, 82, 70, c, cd); ell(g, 600, 650, 40, 36, s, sd); }
+  }), ax: 0.5, ay: 1.0, neck: NECK };
 }
