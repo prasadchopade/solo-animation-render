@@ -78,7 +78,7 @@ export function buildSet(st, THREE) {
     sh.holes.push(hole);
     const geo = new THREE.ExtrudeGeometry(sh, { depth: WALL.t + 0.6, bevelEnabled: false, curveSegments: 24 });
     geo.translate(0, 0, -(WALL.t + 0.6) / 2);
-    const arch = new THREE.Mesh(geo, stone('#ead2a0', 2, 2)); arch.position.set(0, 0, 0.3); add(arch);
+    const arch = new THREE.Mesh(geo, stone('#ead2a0', 2, 2)); arch.position.set(0, 0.006, 0.3); add(arch);   // 6 mm up: the hole's floor at the grass's own height flickered
     merlons(-w / 2, w / 2, 0.3 + (WALL.t + 0.6) / 2 - 0.35, h);
     // the arch's ring of voussoirs, a little proud of the face
     const ring = new THREE.Mesh(new THREE.TorusGeometry(gw + 0.35, 0.32, 6, 24, Math.PI), toon('#d9bb84')); ring.position.set(0, spring, 0.3 + (WALL.t + 0.6) / 2 + 0.05); add(ring);
@@ -232,8 +232,8 @@ export function buildSet(st, THREE) {
     for (let k = 0; k < 4; k++) { const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, color: '#ffffff', transparent: true, depthWrite: false })); f.position.set((k - 1.5) * 0.12, 0.35, (k % 2) * 0.1 - 0.05); f.scale.set(0.35, 0.7, 1); camp.add(f); S.campFlames.push(f); }
     S.campLight = new THREE.PointLight('#ffb35a', 0, 6, 1.8); S.campLight.position.set(0, 0.6, 0); camp.add(S.campLight);
     // a cloth on the grass with the merchant's sacks untied and their grain spread to air in the sun
-    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), toon('#e8dcc0')); cloth.rotation.x = -Math.PI / 2; cloth.position.set(-2.6, 0.02, 0.4); cloth.receiveShadow = true; camp.add(cloth);
-    for (const [x, z, r] of [[-3.3, 0.1, 0.34], [-2.6, 0.75, 0.3], [-1.9, 0.0, 0.36]]) { const pile = new THREE.Mesh(new THREE.ConeGeometry(r, r * 0.75, 24), toon('#e2b45c')); pile.position.set(x, r * 0.375 + 0.02, z); pile.castShadow = pile.receiveShadow = true; camp.add(pile); }   // grain heaped to air in the sun
+    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), toon('#e8dcc0')); cloth.rotation.x = -Math.PI / 2; cloth.position.set(-2.6, 0.035, 0.4); cloth.receiveShadow = true; camp.add(cloth);
+    for (const [x, z, r] of [[-3.3, 0.1, 0.34], [-2.6, 0.75, 0.3], [-1.9, 0.0, 0.36]]) { const pile = new THREE.Mesh(new THREE.ConeGeometry(r, r * 0.75, 24), toon('#e2b45c')); pile.position.set(x, r * 0.375 + 0.035, z); pile.castShadow = pile.receiveShadow = true; camp.add(pile); }   // grain heaped to air in the sun
     S.campSacks = [];
     for (const [x, z, r] of [[-3.6, 0.8, 0.4], [-1.6, 0.85, -0.3]]) { const sk = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 10), toon('#c9a46a')); sk.scale.set(1, 0.55, 0.8); sk.rotation.y = r; sk.position.set(x, 0.14, z); sk.castShadow = true; camp.add(sk); S.campSacks.push(sk); }
     // a tally post: a board on a stake (its marks are drawn by film.js on a canvas)

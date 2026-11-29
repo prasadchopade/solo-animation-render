@@ -192,7 +192,7 @@ function shotList() {
   const L = [];
   const add = (name, t0, A, B, o = {}) => L.push({ name, t0, A, B: B || A, ...o });
   // n01: you, the gate, the city, the five
-  add('frame0', 0, K(V(0.55, 1.98, -0.9), V(-0.38, 1.3, 7.2), 56), K(V(0.51, 1.96, -0.45), V(-0.38, 1.3, 7.2), 56), { ease: 'out' });
+  add('frame0', 0, K(V(0.55, 2.13, -0.9), V(-0.2, 1.3, 7.2), 63), K(V(0.51, 2.11, -0.45), V(-0.2, 1.3, 7.2), 63), { ease: 'out' });   // all five whole, the helmet under their faces
   add('gate', w('n01', 'into') - 0.08, K(V(7.5, 6.0, 30), V(0.81, -0.05, -4.45), 46), K(V(6.2, 8.4, 27), V(0.65, 0.8, -4.38), 46), { enter: 'whip', whipDir: -1 });   // the queue whole, above the captions, left of the words
   add('five', w('n01', 'and') - 0.02, K(V(3.0, 1.5, 0.9), V(0.15, 1.25, 6.96), 60), K(V(2.85, 1.49, 1.25), V(0.15, 1.25, 6.96), 60));   // all five faces and numbers inside the lines
   // n02: the five, one each, the background soft
@@ -200,7 +200,8 @@ function shotList() {
   add('soldier', w('n02', 'a', 1) - 0.07, K(V(0.95, 1.55, 5.55), V(0.8, 1.45, 7.6), 40, 2.05, 4), K(V(0.9, 1.55, 5.85), V(0.8, 1.45, 7.6), 40, 1.75, 4));
   add('beggar', w('n02', 'a', 2) - 0.07, K(V(-0.2, 1.4, 4.6), V(0, 1.35, 6.5), 40, 1.9, 4), K(V(-0.15, 1.4, 4.95), V(0, 1.35, 6.5), 40, 1.55, 4));
   add('merchant', w('n02', 'a', 4) - 0.09, K(V(-0.35, 1.3, 5.1), V(-1.2, 1.1, 8.0), 46, 2.6, 3), K(V(-0.45, 1.27, 5.5), V(-1.2, 1.1, 8.0), 46, 2.2, 3));
-  add('mother', w('n02', 'and') - 0.08, K(V(-1.4, 1.45, 4.6), V(-1.6, 1.3, 6.5), 40, 1.9, 4), K(V(-1.45, 1.45, 4.95), V(-1.6, 1.3, 6.5), 40, 1.6, 4));
+  add('itch', w('n02', 'sweat') + 0.05, K(V(-0.366, 0.51, 6.151), V(-0.63, 0.22, 7.6), 44, 1.45, 3), K(V(-0.387, 0.486, 6.267), V(-0.63, 0.22, 7.6), 44, 1.33, 3));   // half a second: he stoops to scratch his ankle (the clue; the same picture comes back as the proof)
+  add('mother', w('n02', 'and') - 0.08, K(V(-1.3756, 1.2683, 4.368), V(-1.6, 1.1, 6.5), 40, 2.15, 4), K(V(-1.4034, 1.2966, 4.4683), V(-1.6, 1.1, 6.5), 40, 2.05, 4));   // her face and the baby's inside the lines
   // n03 and the pick: the last sand, then the five faces in a row, held
   add('sand', w('n03', 'who') - 0.25, K(V(2.78, 1.27, 1.72), V(2.55, 1.14, 2.35), 34, 0.66, 5), K(V(2.76, 1.26, 1.78), V(2.55, 1.14, 2.35), 34, 0.6, 5));
   add('pick', w('n03', 'turn') - 0.15, K(V(-0.2, 1.5, 1.0), V(-0.2, 1.42, 7.0), 52), K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), { ease: 'out', settle: w('n03', 'away') });
@@ -209,7 +210,7 @@ function shotList() {
   add('sneeze', w('n04', 'you', 1) - 0.02, K(V(1.545, 1.339, 14.837), V(1.8, 1.25, 17), 40, 2.22, 4), K(V(1.608, 1.34, 15.082), V(1.8, 1.25, 17), 40, 1.97, 4));   // his hood under the top line
   add('hatoff', w('n04', 'away') - 0.02, K(V(1.4, 1.42, 3.45), V(1.6, 1.32, 6.5), 48, 3.05, 4), K(V(1.42, 1.42, 3.65), V(1.6, 1.32, 6.5), 48, 2.85, 4));
   add('rest', w('n04', 'with') - 0.02, K(V(2.49, 1.3, 5.02), V(2.8, 1.22, 7.6), 46, 2.6, 4), K(V(2.52, 1.3, 5.26), V(2.8, 1.22, 7.6), 46, 2.36, 4));   // sitting on the milestone, helmet to seat
-  add('crust', w('n04', 'plague') + 0.19, K(V(-1.55, 1.22, 4.75), V(-1.66, 1.22, 6.5), 40, 1.75, 4), K(V(-1.57, 1.22, 4.95), V(-1.66, 1.22, 6.5), 40, 1.55, 4));
+  add('crust', w('n04', 'plague') + 0.19, K(V(-1.528, 1.105, 4.4036), V(-1.66, 1.105, 6.5), 40, 2.1, 4), K(V(-1.544, 1.105, 4.504), V(-1.66, 1.105, 6.5), 40, 2.0, 4));   // the baby's face above the captions
   // n05: the proof, the cart, the fleas
   add('scratch', w('n05', 'it') - 0.1, K(V(-0.366, 0.51, 6.151), V(-0.63, 0.22, 7.6), 44, 1.45, 3), K(V(-0.387, 0.486, 6.267), V(-0.63, 0.22, 7.6), 44, 1.33, 3));   // his hand at his ankle, in the middle, above the captions; the cart behind; his head out of the frame
   add('sack', w('n05', 'fleas') - 0.2, K(V(-2.05, 2.12, 8.45), V(-2.4, 1.78, 9.25), 34, 0.95, 7), K(V(-2.22, 1.98, 8.8), V(-2.4, 1.8, 9.25), 34, 0.55, 7), { enter: 'whip', whipDir: 1 });
@@ -229,13 +230,13 @@ function shotList() {
   add('drawing', w('n09', 'the') - 0.04, K(V(499.85, 0.955, 501.0), V(499.85, 0.95, 500), 40), K(V(499.85, 0.952, 500.9), V(499.85, 0.95, 500), 40), { light: 'warm', scroll: true });   // no words in the frame
   add('stopped', w('n09', 'stopped') - 0.06, K(V(-0.2, 1.49, 1.35), V(-0.2, 1.42, 7.0), 52), null);
   add('month', w('n09', 'anyone') - 0.08, K(V(-4.66, 2.32, 9.0), V(-4.72, 2.3, 3.5), 40), K(V(-4.68, 2.31, 8.75), V(-4.72, 2.3, 3.5), 40));
-  add('goods', w('n09', 'and', 0) - 0.08, K(V(-1.05, 2.15, 6.6), V(-2.2, 0.35, 9.0), 46), K(V(-1.25, 1.95, 7.0), V(-2.2, 0.35, 9.0), 46));
+  add('goods', w('n09', 'and', 0) - 0.08, K(V(1.1, 2.0, 12.0), V(-2.3, 0.2, 9.0), 46), K(V(0.95, 1.95, 11.85), V(-2.3, 0.2, 9.0), 46));   // the grain and the sacks laid out on the cloth, their tent behind; the five out of the frame
   add('camp', w('n09', 'waited') - 0.06, K(V(2.7, 3.5, 16.4), V(0.31, 1.5, 7.2), 54), K(V(2.45, 3.35, 15.8), V(0.31, 1.5, 7.2), 54));
   // n10: forty days; quaranta giorni; quarantine; the last picture
   add('forty', w('n10', 'later') - 0.1, K(V(-3.05, 2.2, 10.2), V(-4.07, 1.6, 3.5), 46), K(V(-3.25, 2.2, 9.7), V(-4.12, 1.6, 3.5), 46));   // the notice and the guard, above the captions; the camp out of the frame
   add('italian', w('n10', 'in') - 0.06, K(V(-4.72, 2.3, 9.0), V(-4.72, 2.3, 3.5), 40), K(V(-4.72, 2.3, 8.8), V(-4.72, 2.3, 3.5), 40));
   add('word', w('n10', 'and') - 0.05, K(V(-4.72, 2.28, 8.9), V(-4.72, 2.28, 3.5), 40), K(V(-4.72, 2.28, 8.55), V(-4.72, 2.28, 3.5), 40), { ease: 'out', settle: w('n10', 'quarantine') });
-  add('last', wordEnd('n10', 'quarantine') + 0.03, K(V(0.55, 1.98, -0.9), V(-0.38, 1.3, 7.2), 56), K(V(0.53, 1.97, -0.7), V(-0.38, 1.3, 7.2), 56), { light: 'dawn', ease: 'out' });
+  add('last', wordEnd('n10', 'quarantine') + 0.03, K(V(0.55, 2.13, -0.9), V(-0.2, 1.3, 7.2), 63), K(V(0.53, 2.12, -0.7), V(-0.2, 1.3, 7.2), 63), { light: 'dawn', ease: 'out' });
   return L;
 }
 
@@ -247,17 +248,18 @@ function placeWorld(t, s) {
   for (const m of FLEAS) m.visible = false;
   for (const C of CARTS) C.g.visible = false;
   for (const k of ['scroll', 'scrollBoard', 'noticeMonth', 'noticeBlank', 'board', 'spear']) PROP[k].visible = false;
+  PROP.cart.g.visible = false;                                               // the merchant's cart: only where a shot places it (cartHome, the cart in, the rewind)
   SET.camp.visible = false;
   SET.sandglass.visible = true; SET.setSand(sandK(t));
   const five = (o = {}) => { for (const k of ORDER5) { const [x, z] = P5[k]; FIG[k].at(x, z, o[k]?.[0], o[k]?.[1]); } };
   const gateDay = { pilgrim: ['stand', 'fever'], soldier: ['stand', 'weary'], beggar: ['cough', 'cough'], merchant: ['stand', 'jolly'], mother: ['cry', 'worried'] };
   const cartHome = () => { PROP.cart.g.visible = true; PROP.cart.put(-2.4, 9.3, 0.25); };
-  if (['frame0', 'gate', 'five', 'pilgrim', 'soldier', 'beggar', 'merchant', 'mother', 'sand', 'pick', 'four', 'stopped', 'scratch', 'sack', 'flea'].includes(N)) {
+  if (['frame0', 'gate', 'five', 'pilgrim', 'soldier', 'beggar', 'merchant', 'itch', 'mother', 'sand', 'pick', 'four', 'stopped', 'scratch', 'sack', 'flea'].includes(N)) {
     five(gateDay); cartHome();
     // the merchant: dripping with sweat, mopping his brow; then half a second stooped at his ankle (the clue)
     const sc0 = word('n02', 'sweat') + 0.05, sc1 = sc0 + 0.5;
     if (N === 'merchant') FIG.merchant.show(t < sc0 ? 'mop' : t < sc1 ? 'scratch' : 'stand', t < sc0 ? 'mop' : 'smug');
-    if (N === 'scratch') FIG.merchant.show('scratch', 'smug');
+    if (N === 'scratch' || N === 'itch') FIG.merchant.show('scratch', 'smug');
     if (N === 'pick' || N === 'four' || N === 'stopped') {                   // the pick is framed on the faces, in one row, the cart out of shot
       PROP.cart.put(-3.6, 10.6, 0.25);
       ORDER5.forEach((k, i) => { const F = FIG[k]; F.g.position.set(1.0 - i * 0.5, 0, i % 2 ? 7.0 : 6.75); });
@@ -265,6 +267,7 @@ function placeWorld(t, s) {
     if (N === 'frame0' || N === 'five') FIG.guard.at(0.98, 1.3, 'back', 'back');
     if (N === 'pilgrim') FIG.soldier.g.position.x -= 0.3;                    // cheated out of the pilgrim's close-up (he showed as a sliver at the edge)
     if (N === 'five') for (const k of ORDER5) FIG[k].g.position.z += 0.9;   // "these five": the queue a step further off, so all five and their numbers fit
+    if (N === 'five') FIG.merchant.g.position.x -= 0.28;                    // ... and the merchant a step aside: the beggar hid half his face
     if (N === 'gate') FIG.guard.at(0, 2.4, 'stand', 'wary');
     if (N === 'stopped') { PROP.spear.visible = true; const k = ss(seg(t, word('n09', 'picking') + 0.15, word('n09', 'picking') + 0.6)); PROP.spear.position.set(1.15, 1.22, 2.6); PROP.spear.rotation.set(0, 0, k * Math.PI / 2 * 0.98); }
     if (N === 'sack' || N === 'flea') fleasOnSack(t, PROP.cart.bales[3], N === 'flea', false, s.B.pos);   // the sack the shot frames
@@ -443,11 +446,24 @@ function noticeWords(g, t, s) {
   }
   g.restore();
 }
+function question(g, t) {
+  const a0 = wordEnd('n03', 'away'), a1 = word('n04', 'unless');
+  if (t < a0 - 0.02 || t >= a1) return;
+  const u = ss(seg(t, a0 - 0.02, a0 + 0.13)), a = Math.min(u, 1 - ss(seg(t, a1 - 0.1, a1)));
+  g.save(); g.globalAlpha = a; g.translate(540, 440); const k = 0.9 + 0.1 * u; g.scale(k, k);
+  g.font = '700 96px Fredoka'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+  for (const [txt, y, c] of [['WHO DO YOU', 0, '#fffaf0'], ['TURN AWAY?', 112, '#ffc93c']]) {
+    g.lineWidth = 20; g.strokeStyle = 'rgba(14,18,34,0.92)'; g.strokeText(txt, 0, y); g.fillStyle = c; g.fillText(txt, 0, y);
+  }
+  g.restore();
+}
 function captions(g, t) {
   t = Math.round(t * 30) / 30;
   let cur = null;
   for (let i = 0; i < WORDS.length; i++) { const w = WORDS[i], nx = WORDS[i + 1], end = nx ? Math.min(nx.t0, w.t1 + 0.35) : w.t1 + 1.6; if ((i === 0 || t >= w.t0 - 0.02) && t < end) cur = w; }
   if (!cur || t >= DUR) return;
+  const s0 = SHOTS ? SHOTS.camAt(t).shot.t0 : 0;
+  if (cur.t1 <= s0 && t >= s0 && cur !== WORDS[WORDS.length - 1]) return;      // a word already said doesn't ride into the next shot (the last word holds on the last picture)
   const k = cur === WORDS[0] ? 1 : 1 + 0.1 * (1 - ss(seg(t, cur.t0 - 0.02, cur.t0 + 0.08)));
   const txt = cur.w.replace(/[,.?!;:]+$/, '');
   g.save(); g.translate(540, 1405); g.scale(k, k);
@@ -517,7 +533,7 @@ function frame(t) {
   const s = pose(t);
   st.render();
   capG.clearRect(0, 0, W, H);
-  tokens(capG, t, s); noticeWords(capG, t, s); captions(capG, t);
+  tokens(capG, t, s); noticeWords(capG, t, s); question(capG, t); captions(capG, t);
 }
 // the safe-line checker's way in (tools/safecheck.mjs, never a render): frame t posed but not painted, the parts it
 // measures, and the overlays one at a time
@@ -525,7 +541,7 @@ window.FILM58 = {
   pose: (t) => pose(t),
   parts: () => ({ st, THREE, SET, FIG, PROP, FLEAS, EXTRAS, CARDS, capG }),
   shots: () => SHOTS,
-  overlays: { numbers: (g, t, s) => tokens(g, t, s), 'notice words': (g, t, s) => noticeWords(g, t, s), captions: (g, t) => captions(g, t) },
+  overlays: { numbers: (g, t, s) => tokens(g, t, s), 'notice words': (g, t, s) => noticeWords(g, t, s), question: (g, t) => question(g, t), captions: (g, t) => captions(g, t) },
   end: DUR,
 };
 
