@@ -1,14 +1,24 @@
-// stage56.js: reel 56's own 3D stage, copied from reel 55's (film/stage55.js in the tag source/reel-55-sweden-swapped)
-// and changed for the trial's toon look (brief, point 5): crisp shadows, no film grain, anti-aliasing on, and
-//   + ink: a dark outline wherever the depth jumps (the silhouettes of the sets and props), read from the scene's depth
-//     in the composite pass, about 3 px wide at 1080, so the sets carry the same clean lines as the drawn characters;
-//   + whip: a directional smear for whip pans, one pass, only on the frames that ask for it (look.whip), instead of
-//     rendering sub-frames for motion blur.
-// From 55, unchanged: the 4-sample MSAA scene target with alpha-to-coverage for the cut-out cards, half-resolution
-// ambient occlusion, quarter-resolution light shafts, half-resolution depth of field (skipped when the aperture is 0),
-// bloom, and the output pass (ACES, sRGB, vignette, flash, fade, tint).
-// Pure: render() draws the frame from scratch from the uniforms set for it; nothing accumulates across frames, so any
-// frame renders alone (the seek(t) contract).
+// stage57.js: reel 57's own 3D stage, copied from reel 55's stage55.js (source/reel-55-sweden-swapped) and changed for
+// the 3D-set trial's look (the brief, 29 Nov): toon-like sets with dark outlines, crisp shadows, no film grain, and
+// colours that stay saturated. What changed from 55:
+//   - outlines: the composite draws a dark ink line wherever the depth jumps (silhouettes) or the surface folds (creases,
+//     found as a kink in 1/z, which is flat across any plane), fading out with distance so far hills stay clean;
+//   - tone mapping: Khronos PBR Neutral by default (keeps hues and saturation; ACES turned yellows orange);
+//   - shadows: PCF (crisp) instead of PCF soft;
+//   - grain off by default.
+// The rest is 55's: (55's own notes follow) the lab's clip 16 look (filmic tone mapping,
+// soft shadows, bloom, fog, grain and vignette) plus the four things its README listed as missing, in one hand-built
+// post chain that reads the scene's depth once instead of rendering the scene twice:
+//   1. anti-aliasing: the scene renders into a 4-sample MSAA target, and the paper cut-outs use alpha-to-coverage, so
+//      their die-cut edges are smooth (alpha-test edges stair-step even under MSAA);
+//   2. ambient occlusion: half resolution, depth only (a SAO-style spiral), then a depth-aware blur;
+//   3. light shafts: quarter resolution, sky pixels near the sun blurred toward the sun's place on screen;
+//   4. depth of field: a half-resolution gather (scatter-as-gather, so a sharp face never bleeds into a soft street),
+//      mixed in only where a pixel's blur is bigger than a pixel; skipped entirely when the aperture is 0.
+// Then bloom (UnrealBloomPass, additive) and the output pass: ACES, sRGB, and stage3d's finish (grain, vignette, flash,
+// fade to black, tint) inside the same shader.
+// Pure: render() draws the frame from scratch from the uniforms set for it; the AO noise is a fixed pattern hashed from
+// the pixel's position, nothing accumulates across frames, so any frame renders alone (the seek(t) contract).
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -34,9 +44,9 @@ export function makeStage(root, o = {}) {
   root.appendChild(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(1); renderer.setSize(W, H, false);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = o.exposure ?? 1.0;
+  renderer.toneMapping = o.tone === 'aces' ? THREE.ACESFilmicToneMapping : THREE.NeutralToneMapping; renderer.toneMappingExposure = o.exposure ?? 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;   // crisp shadows
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = o.softShadows ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(o.bg ?? 0x000000);
   if (o.fog) scene.fog = new THREE.FogExp2(o.fog.color, o.fog.density);
@@ -99,30 +109,30 @@ export function makeStage(root, o = {}) {
       gl_FragColor = vec4(acc, 1.0);
     }`, { tMask: { value: rtMask.texture }, uSun: { value: new THREE.Vector2(0.5, 0.5) }, uDensity: { value: 0.9 }, uDecay: { value: 0.965 }, uWeight: { value: 0.06 } });
 
-  // composite: colour x AO (fading out with distance, where fog owns the look) + the shafts + the ink outline where the
-  // depth jumps: the four neighbours uInkPx away; an edge where one is much farther (relative to this pixel's depth)
+  // composite: colour x AO (fading out with distance, where fog owns the look) + the shafts, then the ink outlines (57):
+  // silhouettes where the depth jumps (relative to the nearer side), creases where 1/z kinks (1/z is affine across a
+  // plane in screen space, so flat ground at a grazing angle stays clean); both fade out between uOutNear and uOutFar
   const compMat = mat(COMMON + `uniform sampler2D tColor, tAO, tShaft; uniform float uAO; uniform vec3 uShaftCol; uniform float uAOFar;
-    uniform vec2 uTexel; uniform float uInk, uInkPx, uInkRel; uniform vec3 uInkCol;
+    uniform vec2 uPx; uniform float uOut, uOutNear, uOutFar, uSil0, uSil1, uCre0, uCre1; uniform vec3 uInk;
     void main() {
       vec4 c = texture2D(tColor, vUv); vec2 a = texture2D(tAO, vUv).rg;
       float ao = mix(a.r, 1.0, smoothstep(uAOFar * 0.6, uAOFar, a.g));
       c.rgb *= mix(1.0, ao, uAO);
       c.rgb += texture2D(tShaft, vUv).rgb * uShaftCol;
-      if (uInk > 0.0) {
-        float z = linZ(vUv), e = 0.0;
-        vec2 o = uTexel * uInkPx;
-        float zs[4]; zs[0] = linZ(vUv + vec2(o.x, 0.0)); zs[1] = linZ(vUv - vec2(o.x, 0.0)); zs[2] = linZ(vUv + vec2(0.0, o.y)); zs[3] = linZ(vUv - vec2(0.0, o.y));
-        for (int i = 0; i < 4; i++) e = max(e, (zs[i] - z) / max(z, 0.05));       // a neighbour behind this pixel: we're the near side of an edge
-        float k = smoothstep(uInkRel, uInkRel * 1.8, e) * uInk;
-        c.rgb = mix(c.rgb, uInkCol, k);
+      if (uOut > 0.0) {
+        vec2 dx = vec2(uPx.x, 0.0), dy = vec2(0.0, uPx.y);
+        float zc = linZ(vUv), zl = linZ(vUv - dx), zr = linZ(vUv + dx), zu = linZ(vUv + dy), zd = linZ(vUv - dy);
+        float zmin = min(zc, min(min(zl, zr), min(zu, zd)));
+        float jump = max(max(abs(zl - zc), abs(zr - zc)), max(abs(zu - zc), abs(zd - zc))) / zmin;
+        float wc = 1.0 / zc, kink = (abs(1.0 / zl + 1.0 / zr - 2.0 * wc) + abs(1.0 / zu + 1.0 / zd - 2.0 * wc)) / wc;
+        float e = max(smoothstep(uSil0, uSil1, jump), smoothstep(uCre0, uCre1, kink) * step(zc, cFar * 0.9));
+        e *= uOut * (1.0 - smoothstep(uOutNear, uOutFar, zmin));
+        c.rgb = mix(c.rgb, uInk, e);
       }
       gl_FragColor = vec4(c.rgb, 1.0);
     }`, { ...camU, tColor: { value: rtScene.texture }, tAO: { value: rtAO.texture }, tShaft: { value: rtShaft.texture }, uAO: { value: 1 }, uShaftCol: { value: new THREE.Color(0, 0, 0) }, uAOFar: { value: 60 },
-    uTexel: { value: new THREE.Vector2(1 / W, 1 / H) }, uInk: { value: 1 }, uInkPx: { value: 1.6 }, uInkRel: { value: 0.06 }, uInkCol: { value: new THREE.Color('#2a1c18') } });
-  // the whip: a smear along uDir (in uv), strongest in the middle of the move
-  const whipMat = mat(`varying vec2 vUv; uniform sampler2D tSrc; uniform vec2 uDir;
-    void main() { vec3 s = vec3(0.0); for (int i = 0; i < 24; i++) { float u = float(i) / 23.0 - 0.5; s += texture2D(tSrc, vUv + uDir * u).rgb; } gl_FragColor = vec4(s / 24.0, 1.0); }`,
-  { tSrc: { value: null }, uDir: { value: new THREE.Vector2() } });
+    uPx: { value: new THREE.Vector2(1.5 / W, 1.5 / H) }, uOut: { value: 1 }, uOutNear: { value: 30 }, uOutFar: { value: 90 },
+    uSil0: { value: 0.03 }, uSil1: { value: 0.08 }, uCre0: { value: 0.004 }, uCre1: { value: 0.012 }, uInk: { value: new THREE.Color(0.06, 0.05, 0.08) } });
 
   // 4. depth of field (half res): Gustafsson's single-pass scatter-as-gather; a = how blurred this pixel ends up
   const dofMat = mat(`varying vec2 vUv; uniform sampler2D tComp, tZ; uniform vec2 uTexel; uniform float uFocus, uAperture, uMax;
@@ -149,7 +159,7 @@ export function makeStage(root, o = {}) {
   const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), o.bloom?.strength ?? 0.4, o.bloom?.radius ?? 0.5, o.bloom?.threshold ?? 0.9);
   const output = new OutputPass(); output.renderToScreen = true;
   // stage3d's finish, inside the output pass (display space): grain, vignette, flash, fade to black, tint
-  Object.assign(output.uniforms, { uFrame: { value: 0 }, uGrain: { value: 0 }, uVig: { value: 0.3 }, uFlash: { value: 0 },
+  Object.assign(output.uniforms, { uFrame: { value: 0 }, uGrain: { value: 0 }, uVig: { value: 0.2 }, uFlash: { value: 0 },
     uFlashCol: { value: new THREE.Color(1, 0.97, 0.9) }, uBlack: { value: 0 }, uTint: { value: new THREE.Color(1, 1, 1) }, uTintA: { value: 0 },
     uRes: { value: new THREE.Vector2(W, H) } });
   {
@@ -178,9 +188,9 @@ export function makeStage(root, o = {}) {
     ao: { amount: 1, radius: 0.6, intensity: 1.0, bias: 0.02, far: 60 },
     shafts: { color: new THREE.Color(0, 0, 0), sun: new THREE.Vector3(0, 10, -100), radius: 0.35, density: 0.9, decay: 0.965, weight: 0.06 },
     dof: { focus: 5, aperture: 0, max: 10 },
-    ink: { amount: 1, px: 1.6, rel: 0.06 },
-    whip: new THREE.Vector2(0, 0),
     bloom: { strength: o.bloom?.strength ?? 0.4, radius: o.bloom?.radius ?? 0.5, threshold: o.bloom?.threshold ?? 0.9 },
+    // 57: the ink outlines (see compMat). width in pixels either side; near/far in metres from the camera
+    outline: { amount: 1, width: 1.5, near: 30, far: 90, sil: [0.03, 0.08], crease: [0.004, 0.012], ink: new THREE.Color(0.06, 0.05, 0.08) },
     finish: output.uniforms,
   };
   const tmpV = new THREE.Vector3();
@@ -210,9 +220,11 @@ export function makeStage(root, o = {}) {
       pass(rayMat, rtShaft);
     }
     compMat.uniforms.uAO.value = A.amount; compMat.uniforms.uAOFar.value = A.far;
+    const O = look.outline, cu = compMat.uniforms;
+    cu.uOut.value = O.amount; cu.uPx.value.set(O.width / W, O.width / H); cu.uOutNear.value = O.near; cu.uOutFar.value = O.far;
+    cu.uSil0.value = O.sil[0]; cu.uSil1.value = O.sil[1]; cu.uCre0.value = O.crease[0]; cu.uCre1.value = O.crease[1]; cu.uInk.value.copy(O.ink);
     compMat.uniforms.uShaftCol.value.copy(lit ? S.color : new THREE.Color(0, 0, 0));
     compMat.uniforms.tAO.value = rtAO.texture;
-    compMat.uniforms.uInk.value = look.ink.amount; compMat.uniforms.uInkPx.value = look.ink.px; compMat.uniforms.uInkRel.value = look.ink.rel;
     // 4. depth of field, only when there's an aperture
     const D = look.dof;
     if (D.aperture > 0.001) {
@@ -222,11 +234,6 @@ export function makeStage(root, o = {}) {
       pass(dofMat, rtDof);
       pass(mixMat, rtFinal);
     } else pass(compMat, rtFinal);
-    // the whip: smear rtFinal into rtComp and back (only on frames that ask for it)
-    if (look.whip.lengthSq() > 1e-8) {
-      whipMat.uniforms.tSrc.value = rtFinal.texture; whipMat.uniforms.uDir.value.copy(look.whip); pass(whipMat, rtComp);
-      quad.material = new THREE.MeshBasicMaterial({ map: rtComp.texture }); renderer.setRenderTarget(rtFinal); quad.render(renderer); quad.material.dispose();
-    }
     // bloom onto rtFinal, then out to the canvas
     bloom.strength = look.bloom.strength; bloom.radius = look.bloom.radius; bloom.threshold = look.bloom.threshold;
     bloom.render(renderer, null, rtFinal, 0, false);
