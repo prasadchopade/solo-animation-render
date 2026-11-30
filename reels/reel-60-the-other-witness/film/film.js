@@ -25,7 +25,7 @@
 
   // ------------------------------------------------------------------ the clock: every cue from the placed words
   // Until the voice is placed the estimates stand in (each line's span; a word inside it is placed by its index).
-  const EST = { v01: [0.1, 1.25], v02: [1.6, 2.45], v03: [6.4, 7.1], v04: [7.4, 9.0], v05: [13.4, 14.7], v06: [15.0, 15.7], w07: [16.1, 18.7],
+  const EST = { w11b: [33.2, 33.8], w11e: [34.4, 35.5], v01: [0.1, 1.25], v02: [1.6, 2.45], v03: [6.4, 7.1], v04: [7.4, 9.0], v05: [13.4, 14.7], v06: [15.0, 15.7], w07: [16.1, 18.7],
     v08: [19.1, 19.7], v09: [20.1, 23.3], v09b: [23.6, 26.4], v10: [26.8, 28.6], v11: [29.0, 31.2], w11b: [31.6, 32.8], v11c: [33.2, 36.4],
     v12: [36.9, 38.1], v12b: [38.4, 43.4], v12c: [43.7, 45.0], v12d: [45.5, 46.8], v13: [47.3, 47.6], v13b: [48.1, 49.2] };
   const TXT = { w07: "Number four. I'll never forget that face.", v09: 'She saw him for a blink, and you for three whole seconds.', v11c: "You're not the witness any more. You're number four.", v12b: "A woman picked Herman Atkins after she'd seen his face on a wanted poster from another case." };
@@ -286,7 +286,7 @@
         // her bag hangs at her left hip (screen left from behind): his hand goes to the strap there
         const up = sstep(TT.lift, TT.lift + 0.18, t);
         o = { back: true, yaw: Math.PI - 0.3, bob: walk(t) * 0.6, bag: lifted ? 1 : 0, bagFar: true, farPose: 'grip', hand: [-320, 960],
-          farHand: lifted ? [lerp(340, 250, up), lerp(700, 600, up) + 220 * sstep(TT.lift + 0.18, TT.board + 0.2, t)] : [lerp(320, 340, reachK), lerp(960, 720, reachK)] };
+          farHand: lifted ? [lerp(340, 180, up), lerp(700, 600, up) + 220 * sstep(TT.lift + 0.18, TT.board + 0.2, t)] : [lerp(320, 340, reachK), lerp(960, 720, reachK)] };
       }
       thief(g, x, y, s, o);
     };
@@ -395,8 +395,8 @@
       g.save(); g.translate(off - W, 0); face0(g, t, { z: 1.0 }); g.restore();
       if (u > 0.06 && u < 0.94 && !D.MASK.on) { const r = mulberry32(Math.round(t * 30)); g.fillStyle = 'rgba(255,255,255,0.22)'; for (let i = 0; i < 14; i++) { const y = r() * H; g.fillRect(0, y, W, 6 + r() * 30); } }
     } else face0(g, t, { z: 1 + 0.03 * sstep(w1, w1 + 2.0, t) });
-    if (t < w1 + 0.15) land(g, t, w0 + 0.05, 'HIM: A BLINK', 515, 440, 124, '#fffaf0', { feat: 'a blink', fit: 860 });
-    if (t >= TT.three - 0.05) land(g, t, TT.three, 'YOU: 3 WHOLE SECONDS', 515, 440, 120, '#ffcc1a', { feat: 'three seconds', fit: 860 });
+    if (t < w1 + 0.15) land(g, t, w0 + 0.05, 'HIM: A BLINK', 515, 440, 124, '#fffaf0', { feat: 'a blink', fit: 800 });
+    if (t >= TT.three - 0.05) land(g, t, TT.three, 'YOU: 3 WHOLE SECONDS', 515, 440, 120, '#ffcc1a', { feat: 'three seconds', fit: 800 });
   }
   // her memory: the man she glimpsed, his blue back, and your face on him
   function shotMemory(g, t) {
@@ -446,8 +446,8 @@
     youFront(g, 230, 860, 0.62, { yaw: 0.45, look: [0.4, 0], open: t < TT.blue ? 0.35 + 0.2 * Math.sin(t * 9) : 0.15, brow: 0.6, cup: false, breath: t * 0.4 });
     D.her(g, 800, 740, 0.52, { yaw: TAU - 0.55, bag: 0, legs: false, look: [-0.5, lerp(0, 0.5, blue)], frown: 0.5, brow: -0.2, point: blue, pointAt: [-900, 600], breath: t * 0.3 });
     fs(g, '#a8733f'); g.fillRect(0, 1360, W, 560); ss(g, INK); g.lineWidth = 6; g.beginPath(); g.moveTo(0, 1360); g.lineTo(W, 1360); g.stroke();
-    if (t >= TT.blue - 0.05 && t < at('w11c') - 0.05) land(g, t, TT.blue, 'BLUE.', 515, 420, 120, '#fffaf0', { feat: 'blue' });
-    if (t >= at('w11c') - 0.05 && t < TT.v11c) land(g, t, at('w11c'), 'BLUE. LIKE YOURS.', 515, 420, 120, '#fffaf0', { feat: 'blue' });
+    if (t >= TT.blue - 0.05 && t < at('w11e') - 0.05) land(g, t, TT.blue, 'BLUE.', 515, 420, 120, '#fffaf0', { feat: 'blue' });
+    if (t >= at('w11e') - 0.05 && t < TT.v11c) land(g, t, at('w11e'), 'BLUE. JUST LIKE YOURS.', 515, 420, 120, '#fffaf0', { feat: 'blue', fit: 800 });
   }
   // 7b · "You're number four": you against the lineup's height chart, the board at your chest; the flash on "four"
   function shotMug(g, t) {

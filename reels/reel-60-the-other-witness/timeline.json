@@ -271,7 +271,7 @@
       "type": "idle",
       "gain": 0.22,
       "what": "the room: a ceiling fan, below 250 Hz",
-      "len": 6.83,
+      "len": 7.04,
       "pitch": 0.7
     },
     {
@@ -317,6 +317,13 @@
       "pitch": 1.9
     },
     {
+      "at": 73.48,
+      "type": "tick",
+      "gain": 0.08,
+      "what": "the wall clock (above 4.5 kHz)",
+      "pitch": 1.9
+    },
+    {
       "at": 66.3,
       "type": "whoosh",
       "gain": 0.14,
@@ -324,210 +331,203 @@
       "pitch": 1.5
     },
     {
-      "at": 74.35,
+      "at": 74.77,
       "type": "thunk",
       "gain": 0.5,
       "what": "the cut to the height chart (in the gap between the sentences)",
       "pitch": 0.72
     },
     {
-      "at": 75.296,
+      "at": 75.716,
       "type": "wav",
       "gain": 0.5,
       "what": "the flash on \"four\" (above 4.3 kHz)",
       "file": "audio/fx/shutter_hi.wav"
     },
     {
-      "at": 77.71,
+      "at": 78.13,
       "type": "boom",
       "gain": 0.45,
       "what": "the cut to dark (in the gap)",
       "pitch": 0.55
     },
     {
-      "at": 78.37,
+      "at": 78.79,
       "type": "tick",
       "gain": 0.1,
       "what": "card 1 (above 4.5 kHz)",
       "pitch": 1.7
     },
     {
-      "at": 78.51,
+      "at": 78.93,
       "type": "tick",
       "gain": 0.1,
       "what": "card 2 (above 4.5 kHz)",
       "pitch": 1.7
     },
     {
-      "at": 78.65,
+      "at": 79.07,
       "type": "tick",
       "gain": 0.1,
       "what": "card 3 (above 4.5 kHz)",
       "pitch": 1.7
     },
     {
-      "at": 78.79,
+      "at": 79.21,
       "type": "tick",
       "gain": 0.1,
       "what": "card 4 (above 4.5 kHz)",
       "pitch": 1.7
     },
     {
-      "at": 78.93,
+      "at": 79.35,
       "type": "tick",
       "gain": 0.1,
       "what": "card 5 (above 4.5 kHz)",
       "pitch": 1.7
     },
     {
-      "at": 79.07,
+      "at": 79.49,
       "type": "tick",
       "gain": 0.1,
       "what": "card 6 (above 4.5 kHz)",
       "pitch": 1.7
     },
     {
-      "at": 82.436,
+      "at": 82.856,
       "type": "tick",
       "gain": 0.16,
       "what": "the ring round number 3 (above 4.5 kHz)",
       "pitch": 1.3
     },
     {
-      "at": 89.01,
+      "at": 89.43,
       "type": "riffle",
       "gain": 0.14,
       "what": "the poster laid over them (high)",
       "len": 0.3
     },
     {
-      "at": 95.48,
+      "at": 95.9,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 1 (after \"years\", high)",
       "file": "audio/fx/chalk0.wav"
     },
     {
-      "at": 95.5633,
+      "at": 95.9833,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 2 (after \"years\", high)",
       "file": "audio/fx/chalk1.wav"
     },
     {
-      "at": 95.6467,
+      "at": 96.0667,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 3 (after \"years\", high)",
       "file": "audio/fx/chalk2.wav"
     },
     {
-      "at": 95.73,
+      "at": 96.15,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 4 (after \"years\", high)",
       "file": "audio/fx/chalk0.wav"
     },
     {
-      "at": 95.8133,
+      "at": 96.2333,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 5 (after \"years\", high)",
       "file": "audio/fx/chalk1.wav"
     },
     {
-      "at": 95.8967,
+      "at": 96.3167,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 6 (after \"years\", high)",
       "file": "audio/fx/chalk2.wav"
     },
     {
-      "at": 95.98,
+      "at": 96.4,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 7 (after \"years\", high)",
       "file": "audio/fx/chalk0.wav"
     },
     {
-      "at": 96.0633,
+      "at": 96.4833,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 8 (after \"years\", high)",
       "file": "audio/fx/chalk1.wav"
     },
     {
-      "at": 96.1467,
+      "at": 96.5667,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 9 (after \"years\", high)",
       "file": "audio/fx/chalk2.wav"
     },
     {
-      "at": 96.23,
+      "at": 96.65,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 10 (after \"years\", high)",
       "file": "audio/fx/chalk0.wav"
     },
     {
-      "at": 96.3133,
+      "at": 96.7333,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 11 (after \"years\", high)",
       "file": "audio/fx/chalk1.wav"
     },
     {
-      "at": 96.3967,
+      "at": 96.8167,
       "type": "wav",
       "gain": 0.5,
       "what": "tally mark 12 (after \"years\", high)",
       "file": "audio/fx/chalk2.wav"
     },
     {
-      "at": 96.73,
+      "at": 97.15,
       "type": "thunk",
       "gain": 0.45,
       "what": "\"She's sure it was you\" (in the gap)",
       "pitch": 0.66
     },
     {
-      "at": 100.15,
+      "at": 100.57,
       "type": "wav",
       "gain": 0.55,
       "what": "the lineup again (before \"So.\")",
       "file": "audio/fx/shutter.wav"
     },
     {
-      "at": 105.19,
+      "at": 105.61,
       "type": "tick",
       "gain": 0.16,
       "what": "the clock again, after the last question (above 4.5 kHz)",
       "pitch": 1.6
     },
     {
-      "at": 106.19,
+      "at": 106.61,
       "type": "tick",
       "gain": 0.16,
       "what": "the clock again, after the last question (above 4.5 kHz)",
       "pitch": 1.6
     },
     {
-      "at": 107.19,
+      "at": 107.61,
       "type": "tick",
       "gain": 0.16,
       "what": "the clock again, after the last question (above 4.5 kHz)",
       "pitch": 1.6
     },
     {
-      "at": 108.19,
-      "type": "tick",
-      "gain": 0.16,
-      "what": "the clock again, after the last question (above 4.5 kHz)",
-      "pitch": 1.6
-    },
-    {
-      "at": 109.19,
+      "at": 108.61,
       "type": "tick",
       "gain": 0.16,
       "what": "the clock again, after the last question (above 4.5 kHz)",

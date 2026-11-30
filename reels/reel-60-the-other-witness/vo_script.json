@@ -1,5 +1,5 @@
 {
- "note": "Draft 1's lines. v.. = the narrator (af_heart, task 'takes'); w.. = the woman (af_sarah, task 'cast'). Run 1 (46503445826/46503454992): every line; the woman cast from nine voices. Run 2 (the final's fresh review): the pronouns the twist turns on stressed by hand (v06 'she', v08 'you', v13b 'he'), and her 'Blue. Like yours.' split into two lines so a pause can be set between them (af_sarah only). Run 3: 'Like yours.' creaked (23 %) in run 2 at both speeds; auditioned again with 'Like yours!' and 'Just like yours!' (alternates, not placed unless picked) at 1.0 and 1.04.",
+ "note": "Draft 1's lines. v.. = the narrator (af_heart, task 'takes'); w.. = the woman (af_sarah, task 'cast'). Run 1 (46503445826/46503454992): every line; the woman cast from nine voices. Run 2 (the final's fresh review): the pronouns the twist turns on stressed by hand (v06 'she', v08 'you', v13b 'he'), and her 'Blue. Like yours.' split into two lines so a pause can be set between them (af_sarah only). Run 3: 'Like yours.' creaked (23 %) in run 2 at both speeds; auditioned again with 'Like yours!' and 'Just like yours!' (alternates, not placed unless picked) at 1.0 and 1.04. Placed from run 3: 'Just like yours!' (w11e, af_sarah 1.0, no creak, MOS 4.46); 'Like yours' creaked in every version.",
  "voice": "af_heart",
  "speed": 1.0,
  "ref_text": "The bus stop fills up slowly in the mornings. Shutters rattle up one by one, a radio plays somewhere behind a wall, and the first passengers stand at the kerb counting out their change.",
@@ -60,7 +60,8 @@
   },
   {
    "id": "w11c",
-   "text": "Like yours."
+   "text": "Like yours.",
+   "alt": true
   },
   {
    "id": "w11d",
@@ -69,8 +70,7 @@
   },
   {
    "id": "w11e",
-   "text": "Just like yours!",
-   "alt": true
+   "text": "Just like yours!"
   },
   {
    "id": "v11c",
