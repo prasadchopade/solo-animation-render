@@ -1,0 +1,154 @@
+{
+ "note": "Draft 1's lines (after its cold read). v.. = the narrator (af_heart, task 'takes'); w07 and w11b = the woman, auditioned across female voices (task 'cast').",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "ref_text": "The bus stop fills up slowly in the mornings. Shutters rattle up one by one, a radio plays somewhere behind a wall, and the first passengers stand at the kerb counting out their change.",
+ "lines": [
+  {
+   "id": "v01",
+   "text": "You're the only witness."
+  },
+  {
+   "id": "v02",
+   "text": "Remember his face."
+  },
+  {
+   "id": "v03",
+   "text": "Now pick him."
+  },
+  {
+   "id": "v04",
+   "text": "Whoever you pick goes to prison."
+  },
+  {
+   "id": "v05",
+   "text": "You picked one, didn't you?"
+  },
+  {
+   "id": "v06",
+   "text": "So did she."
+  },
+  {
+   "id": "w07",
+   "text": "Number four. I'll never forget that face."
+  },
+  {
+   "id": "v08",
+   "text": "That's you."
+  },
+  {
+   "id": "v09",
+   "text": "She saw him for a blink, and you for three whole seconds."
+  },
+  {
+   "id": "v09b",
+   "text": "So when she thinks of the thief, it's your face she sees."
+  },
+  {
+   "id": "v10",
+   "text": "And whoever she picks goes to prison."
+  },
+  {
+   "id": "v11",
+   "text": "You tell them it was a man in a blue shirt."
+  },
+  {
+   "id": "w11b",
+   "text": "Blue. Like yours."
+  },
+  {
+   "id": "v11c",
+   "text": "You're not the witness any more. You're number four."
+  },
+  {
+   "id": "v12",
+   "text": "It's happened for real."
+  },
+  {
+   "id": "v12b",
+   "text": "A woman picked Herman Atkins after she'd seen his face on a wanted poster from another case."
+  },
+  {
+   "id": "v12c",
+   "text": "He lost twelve years."
+  },
+  {
+   "id": "v12d",
+   "text": "She's sure it was you."
+  },
+  {
+   "id": "v13",
+   "text": "So."
+  },
+  {
+   "id": "v13b",
+   "text": "Which one was he?"
+  }
+ ],
+ "take": {
+  "id": "af_heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ "cast_lines": [
+  "w07",
+  "w11b"
+ ],
+ "cast": [
+  {
+   "id": "af_sarah",
+   "engine": "kokoro",
+   "voice": "af_sarah",
+   "speed": 1.0
+  },
+  {
+   "id": "af_nicole",
+   "engine": "kokoro",
+   "voice": "af_nicole",
+   "speed": 1.0
+  },
+  {
+   "id": "af_kore",
+   "engine": "kokoro",
+   "voice": "af_kore",
+   "speed": 1.0
+  },
+  {
+   "id": "af_aoede",
+   "engine": "kokoro",
+   "voice": "af_aoede",
+   "speed": 1.0
+  },
+  {
+   "id": "af_bella",
+   "engine": "kokoro",
+   "voice": "af_bella",
+   "speed": 1.0
+  },
+  {
+   "id": "bf_emma",
+   "engine": "kokoro",
+   "voice": "bf_emma",
+   "speed": 1.0
+  },
+  {
+   "id": "bf_isabella",
+   "engine": "kokoro",
+   "voice": "bf_isabella",
+   "speed": 1.0
+  },
+  {
+   "id": "bf_alice",
+   "engine": "kokoro",
+   "voice": "bf_alice",
+   "speed": 1.0
+  },
+  {
+   "id": "hf_beta",
+   "engine": "kokoro",
+   "voice": "hf_beta",
+   "speed": 1.0
+  }
+ ]
+}
