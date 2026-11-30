@@ -1,0 +1,161 @@
+{
+ "note": "Draft 1's lines. v.. = the narrator (af_heart, task 'takes'); w.. = the woman (af_sarah, task 'cast'). Run 1 (46503445826/46503454992): every line; the woman cast from nine voices. Run 2 (the final's fresh review): the pronouns the twist turns on stressed by hand (v06 'she', v08 'you', v13b 'he'), and her 'Blue. Like yours.' split into two lines so a pause can be set between them (af_sarah only). Run 3: 'Like yours.' creaked (23 %) in run 2 at both speeds; auditioned again with 'Like yours!' and 'Just like yours!' (alternates, not placed unless picked) at 1.0 and 1.04. Placed from run 3: 'Just like yours!' (w11e, af_sarah 1.0, no creak, MOS 4.46); 'Like yours' creaked in every version. Run 4 (final 3's fresh review): the narrator's contrast words stressed by hand, auditioned as cast lines (alternates, placed under their own line's id only if picked): v09s 'him'/'you', v09bs and v09bt 'your' (two vowels), v10s 'she' (the callback to v04's 'you'); af_heart at 1.0, 0.96 and 1.04. The woman's lines were cast in runs 1-3 (af_sarah); their files stay in audio/vo_lab/cast/af_sarah.",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "ref_text": "The bus stop fills up slowly in the mornings. Shutters rattle up one by one, a radio plays somewhere behind a wall, and the first passengers stand at the kerb counting out their change.",
+ "lines": [
+  {
+   "id": "v01",
+   "text": "You're the only witness."
+  },
+  {
+   "id": "v02",
+   "text": "Remember his face."
+  },
+  {
+   "id": "v03",
+   "text": "Now pick him."
+  },
+  {
+   "id": "v04",
+   "text": "Whoever you pick goes to prison."
+  },
+  {
+   "id": "v05",
+   "text": "You picked one, didn't you?"
+  },
+  {
+   "id": "v06",
+   "text": "So did she.",
+   "text_kokoro": "So did [she](/ʃˈi/)."
+  },
+  {
+   "id": "w07",
+   "text": "Number four. I'll never forget that face."
+  },
+  {
+   "id": "v08",
+   "text": "That's you.",
+   "text_kokoro": "That's [you](/jˈu/)."
+  },
+  {
+   "id": "v09",
+   "text": "She saw him for a blink, and you for three whole seconds."
+  },
+  {
+   "id": "v09s",
+   "text": "She saw him for a blink, and you for three whole seconds.",
+   "text_kokoro": "She saw [him](/hˈɪm/) for a blink, and [you](/jˈu/) for three whole seconds.",
+   "alt": true
+  },
+  {
+   "id": "v09b",
+   "text": "So when she thinks of the thief, it's your face she sees."
+  },
+  {
+   "id": "v09bt",
+   "text": "So when she thinks of the thief, it's your face she sees.",
+   "text_kokoro": "So when she thinks of the thief, it's [your](/jˈɔɹ/) face she sees.",
+   "alt": true
+  },
+  {
+   "id": "v09bs",
+   "text": "So when she thinks of the thief, it's your face she sees.",
+   "text_kokoro": "So when she thinks of the thief, it's [your](/jˈʊɹ/) face she sees.",
+   "alt": true
+  },
+  {
+   "id": "v10",
+   "text": "And whoever she picks goes to prison."
+  },
+  {
+   "id": "v10s",
+   "text": "And whoever she picks goes to prison.",
+   "text_kokoro": "And whoever [she](/ʃˈi/) picks goes to prison.",
+   "alt": true
+  },
+  {
+   "id": "v11",
+   "text": "You tell them it was a man in a blue shirt."
+  },
+  {
+   "id": "w11b",
+   "text": "Blue."
+  },
+  {
+   "id": "w11c",
+   "text": "Like yours.",
+   "alt": true
+  },
+  {
+   "id": "w11d",
+   "text": "Like yours!",
+   "alt": true
+  },
+  {
+   "id": "w11e",
+   "text": "Just like yours!"
+  },
+  {
+   "id": "v11c",
+   "text": "You're not the witness any more. You're number four."
+  },
+  {
+   "id": "v12",
+   "text": "It's happened for real."
+  },
+  {
+   "id": "v12b",
+   "text": "A woman picked Herman Atkins after she'd seen his face on a wanted poster from another case."
+  },
+  {
+   "id": "v12c",
+   "text": "He lost twelve years."
+  },
+  {
+   "id": "v12d",
+   "text": "She's sure it was you."
+  },
+  {
+   "id": "v13",
+   "text": "So."
+  },
+  {
+   "id": "v13b",
+   "text": "Which one was he?",
+   "text_kokoro": "Which one was [he](/hˈi/)?"
+  }
+ ],
+ "take": {
+  "id": "af_heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ "cast_lines": [
+  "v09s",
+  "v09bs",
+  "v09bt",
+  "v10s"
+ ],
+ "cast": [
+  {
+   "id": "af_heart_100",
+   "engine": "kokoro",
+   "voice": "af_heart",
+   "speed": 1.0
+  },
+  {
+   "id": "af_heart_096",
+   "engine": "kokoro",
+   "voice": "af_heart",
+   "speed": 0.96
+  },
+  {
+   "id": "af_heart_104",
+   "engine": "kokoro",
+   "voice": "af_heart",
+   "speed": 1.04
+  }
+ ]
+}
