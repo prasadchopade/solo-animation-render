@@ -1,0 +1,42 @@
+{
+ "note": "Draft 2 (after the two cold reads, docs/script.md). The narrator: bm_lewis at 1.0 (HQ's brief, 30 Nov; the trial's narrator exception in CLAUDE.md, film 4 of 4). task=takes: every line in bm_lewis at 1.0, 0.96 and 1.04. task=cast: the mother's line in four British women's voices and the narrator, for the ear. Variants voiced for the choice, not all placed: v18 (the question, present) / v18w (would) / v18n + v19n (no question); v21 (the root cause) / v21b (another wording).",
+ "voice": "bm_lewis",
+ "speed": 1.0,
+ "cast": [
+  { "id": "lewis", "engine": "kokoro", "voice": "bm_lewis", "speed": 1.0 },
+  { "id": "emma", "engine": "kokoro", "voice": "bf_emma", "speed": 1.0 },
+  { "id": "isabella", "engine": "kokoro", "voice": "bf_isabella", "speed": 1.0 },
+  { "id": "alice", "engine": "kokoro", "voice": "bf_alice", "speed": 1.0 },
+  { "id": "lily", "engine": "kokoro", "voice": "bf_lily", "speed": 1.0 }
+ ],
+ "cast_lines": ["m13", "m13b"],
+ "ref_text": "The fire burned low in the cottage, and the old clock on the mantel ticked on into the night.",
+ "take": { "id": "lewis", "engine": "kokoro", "voice": "bm_lewis", "speed": 1.0 },
+ "lines": [
+  { "id": "v01", "text": "This paw will grant you three wishes." },
+  { "id": "v02", "text": "The first man to own it wished himself dead." },
+  { "id": "v03", "text": "A sorcerer cursed it, to punish anyone who meddles with fate." },
+  { "id": "v04", "text": "One winter night, an old sailor showed it to a family, and threw it on the fire." },
+  { "id": "v05", "text": "But the father pulled it out." },
+  { "id": "v06", "text": "They needed nothing. So just for fun, he wished for two hundred pounds." },
+  { "id": "v07", "text": "One finger curled shut." },
+  { "id": "v08", "text": "Their son Tom laughed it off, and next morning he went to work at the factory." },
+  { "id": "v09", "text": "That afternoon, a man from the factory knocked." },
+  { "id": "v10", "text": "Tom was dead, pulled into the machines. For their loss, the factory would pay them two hundred pounds." },
+  { "id": "v11", "text": "They buried him two miles away." },
+  { "id": "v12", "text": "A week later, his mother woke up screaming for the paw." },
+  { "id": "m13", "text": "Wish him home!" },
+  { "id": "m13b", "text": "Wish him home." },
+  { "id": "v14", "text": "The father had seen what the machines left of him. But he wished it anyway." },
+  { "id": "v15", "text": "Then, at midnight, someone knocked." },
+  { "id": "v16", "text": "The grave was two miles away. That's how long it took him to walk home." },
+  { "id": "v17", "text": "She ran to let him in, but the bolt was too high." },
+  { "id": "v18", "text": "One wish left. What do you wish for?" },
+  { "id": "v18w", "text": "One wish left. What would you wish for?" },
+  { "id": "v19", "text": "The father whispered his." },
+  { "id": "v18n", "text": "One wish left." },
+  { "id": "v19n", "text": "The father whispered it." },
+  { "id": "v21", "text": "They spent two wishes trying to undo the first: two hundred pounds they never needed." },
+  { "id": "v21b", "text": "It wasn't the machines that killed Tom, or even the paw. It was a wish for money they never needed." }
+ ]
+}
