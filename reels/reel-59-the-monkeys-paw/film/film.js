@@ -245,14 +245,14 @@ const KY = (pos, tgt, fov, focus = 0, ap = 0) => ({ pos, tgt, fov, focus, ap });
 // CK(at, dir, dist, fov, dy, ap): the camera dist metres from point `at` along `dir`, aimed dy metres above/below it.
 // Sizes (fov 40): a head (0.68 m) at 2.4 m is ~690 px tall and ~560 px wide, inside the lines when centred; the paw's
 // card (0.3 m, fov 38) at 1.05 m is ~800 px tall.
-const CK = (at, dir, dist, fov, dy = 0, ap = 0) => { const n = Math.hypot(dir[0], dir[1], dir[2]);
-  return KY([at[0] + dir[0] / n * dist, at[1] + dir[1] / n * dist, at[2] + dir[2] / n * dist], [at[0], at[1] + dy, at[2]], fov, ap ? dist : 0, ap); };
+const CK = (at, dir, dist, fov, dy = 0, ap = 0, focus = null) => { const n = Math.hypot(dir[0], dir[1], dir[2]);
+  return KY([at[0] + dir[0] / n * dist, at[1] + dir[1] / n * dist, at[2] + dir[2] / n * dist], [at[0], at[1] + dy, at[2]], fov, ap ? (focus ?? dist) : 0, ap); };
 const BX = BED[0], BZ = BED[1], GX = GEAR[0], GZ = GEAR[1], VX = GRAVE[0], VZ = GRAVE[1];
 function shotList() {
   const w = word, we = wordEnd, L = [];
   const add = (name, t0, A, B, o = {}) => L.push({ name, t0, A, B: B || A, ...o });
   // v01-v03: the paw held out to you; the firelight's shadow play of its first owner and the sorcerer
-  add('f0', 0, CK([-2.16, 1.18, -0.78], [0.36, 0.05, 1], 2.75, 40, -0.06, 5), CK([-2.16, 1.18, -0.78], [0.36, 0.05, 1], 2.6, 40, -0.06, 5), { light: 'fire', ease: 'out' });
+  add('f0', 0, CK([-2.16, 1.18, -0.78], [0.36, 0.05, 1], 2.75, 40, -0.06, 3, 0.66), CK([-2.16, 1.18, -0.78], [0.36, 0.05, 1], 2.6, 40, -0.06, 3, 0.66), { light: 'fire', ease: 'out' });   // the focus on the paw, the sailor soft behind it
   add('shadowman', w('v02', 'the') - 0.06, CK([-1.2, 2.0, -2.17], [0.04, -0.08, 1], 2.5, 46, -0.04), CK([-1.2, 2.0, -2.17], [0.04, -0.08, 1], 2.3, 46, -0.04), { light: 'fire' });
   add('shadowfall', w('v02', 'dead') - 0.05, CK([-1.2, 1.62, -2.17], [0.04, -0.06, 1], 2.25, 46, 0), CK([-1.2, 1.62, -2.17], [0.04, -0.06, 1], 2.15, 46, 0), { light: 'fire' });
   add('sorcerer', w('v03', 'a') - 0.05, CK([-1.2, 2.02, -2.17], [-0.12, -0.1, 1], 2.45, 46, -0.04), CK([-1.2, 2.02, -2.17], [0.06, -0.08, 1], 2.3, 46, -0.04), { light: 'fire' });
@@ -293,7 +293,7 @@ function shotList() {
   add('nothing', lineEnd('v14') + 0.85, KY([BX + 0.05, 2.25, BZ + 2.75], [BX + 0.05, 1.15, BZ - 1.2], 48), KY([BX + 0.05, 2.22, BZ + 2.63], [BX + 0.05, 1.15, BZ - 1.2], 48), { light: 'candle', candleOut: lineEnd('v14') + 1.1 });
   // v15-v16: midnight; the knock; the lane, two miles from the grave
   add('clock', w('v15', 'then') - 0.1, CK([-1.88, 1.61, -2.15], [0.02, 0.01, 1], 1.7, 34, -0.04), CK([-1.88, 1.61, -2.15], [0.02, 0.01, 1], 1.55, 34, -0.04), { light: 'midnight', cut: true });
-  add('door1', w('v15', 'someone') - 0.06, KY([0.25, 1.45, 0.15], [3.2, 1.15, 0.5], 46), KY([0.5, 1.45, 0.18], [3.2, 1.15, 0.5], 46), { light: 'midnight', knocks: true });
+  add('door1', w('v15', 'someone') - 0.06, KY([0.25, 1.45, 0.15], [3.2, 1.15, 0.36], 46), KY([0.5, 1.45, 0.18], [3.2, 1.15, 0.36], 46), { light: 'midnight', knocks: true });
   add('sign', w('v16', 'the') - 0.06, KY([4.5, 2.0, -2.0], [8.8, 2.15, -2.05], 50), KY([4.7, 2.0, -2.0], [8.8, 2.15, -2.05], 50), { light: 'lane', fog: true });
   add('lanenight', w('v16', "that's") - 0.06, KY([11.0, 1.65, 0.0], [10.2, 1.5, -12.0], 44), KY([10.9, 1.55, -1.6], [10.0, 1.45, -14.0], 44), { light: 'lane', fog: true });
   add('hope', w('v16', 'walk') - 0.2, CK([BX - 0.45, 1.6, BZ - 1.2], [0.18, 0.02, 1], 2.4, 40, -0.06, 3), null, { light: 'dark' });
