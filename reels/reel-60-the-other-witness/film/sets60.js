@@ -75,7 +75,7 @@
     g.fillStyle = '#9fd8f0'; g.fillRect(0, 0, W, H);
     cloud(g, 860, 240, 0.8);
     buildings(g, [[-40, 300, 300, '#f4d6a8', 'MOBILE · RECHARGE', '#e8574a', '#fff4dc'], [260, 260, 200, '#d8e6c9', null],
-      [520, 300, 260, '#efc0a8', 'GUPTA GENERAL STORE', '#ffd34a', '#3a2a1a'], [820, 300, 330, '#d9c6ea', 'XEROX', '#ffffff', '#3b3f8f']], 1240, r);
+      [520, 300, 260, '#efc0a8', 'GUPTA GENERAL STORE', '#ffd34a', '#3a2a1a'], [820, 300, 330, '#d9c6ea', 'PHOTOCOPY', '#ffffff', '#3b3f8f']], 1240, r);
     // the pavement up to the shops, a step, a chai stall far left
     g.fillStyle = '#e3d6bf'; g.fillRect(0, 1240, W, H - 1240);
     g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 1240); g.lineTo(W, 1240); g.stroke();

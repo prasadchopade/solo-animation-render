@@ -4,7 +4,7 @@
 // spins round and stares at you; the bus pulls away with him at the door's glass. "Now pick him. Whoever you pick goes to
 // prison." Six faces. "You picked one, didn't you?" (reel 20's line) "So did she." Her finger on photo 4: you. Her spin
 // from her side lands on frame 0: she saw him for a blink and you for three seconds. Bars. "Blue. Like yours." You're
-// number four. Herman Atkins lost twelve years. "She's sure it was you. So. Which one was he?" (number 2: a gold stud in
+// number four. Herman Atkins lost twelve years. "She's sure it was you. So. Which one was he?" (number 2: a gold hoop in
 // his left ear, a long straight nose). Facts: docs/research.md. Our own drawings; no real person's likeness. 30 fps.
 (() => {
   const { W, H, scene, canvas, clamp, lerp, mulberry32 } = C;
@@ -46,9 +46,9 @@
     T = { ots, v02: at('v02') };
     // the crime, keyed to the cut: he walks in, looks at you, lifts the bag; she spins; he boards; the doors; the bus goes
     T.busIn = ots - 1.6; T.busStop = ots - 0.4; T.doorsOpen = ots - 0.04;
-    T.thIn = ots - 0.05; T.look = ots + 1.05; T.lookEnd = ots + 1.75; T.reach = ots + 1.85; T.lift = ots + 2.1; T.board = ots + 2.25; T.inside = ots + 2.85;
-    T.spin = T.lift + 0.06; T.spinEnd = T.spin + 0.42; T.point = T.spinEnd + 0.08; T.doorsShut = ots + 3.0; T.busGo = ots + 3.35;
-    T.lineup = at('v03') - 0.12; T.whoever = at('v04'); T.ring0 = en('v04') + 0.15; T.ring1 = Math.min(T.ring0 + 4.0, at('v05') - 0.2);
+    T.thIn = ots - 0.05; T.look = ots + 0.62; T.lookEnd = ots + 1.3; T.reach = ots + 1.4; T.lift = ots + 1.62; T.board = ots + 1.77; T.inside = ots + 2.37;
+    T.spin = T.lift + 0.06; T.spinEnd = T.spin + 0.42; T.point = T.spinEnd + 0.08; T.doorsShut = ots + 2.55; T.busGo = ots + 2.9;
+    T.lineup = at('v03') - 0.02; T.whoever = at('v04'); T.ring0 = en('v04') + 0.15; T.ring1 = Math.min(T.ring0 + 4.0, at('v05') - 0.2);
     T.v05 = at('v05'); T.desk = at('v06') - 0.1; T.four = wt('w07', 'number'); T.never = wt('w07', "i'll"); T.v08 = at('v08');
     T.spinShot = at('v09') - 0.12; T.blink = wt('v09', 'blink'); T.three = wt('v09', 'three'); T.memory = at('v09b') - 0.1;
     T.bars = en('v09b') + 0.02; T.table = at('v11') - 0.12; T.blue = at('w11b'); T.board4 = wt('v11c', 'number'); T.v11c = at('v11c'); T.mug = wt('v11c', "you're", 1) - 0.1;
@@ -91,11 +91,16 @@
       g.beginPath(); g.moveTo(-196, 264 + br); g.bezierCurveTo(-250, 340, -170, 430, 0, 440 + br); g.bezierCurveTo(170, 430, 250, 340, 196, 264 + br); g.bezierCurveTo(120, 304, -120, 304, -196, 264 + br); fillInk(g, HOOD.inside, 6);
       for (const k of [-1, 1]) { g.beginPath(); g.moveTo(k * 62, 338 + br); g.quadraticCurveTo(k * 72, 440, k * 58, 530 + br); ink(g, 5); ell(g, k * 58, 540 + br, 9, 14); fillInk(g, '#f4efe4', 4); }
       if (o.board) board4(g, 0, o.boardY ?? (760 + br), 1.0, o.board);
+      if (o.board && o.boardHands) for (const k of [-1, 1]) {
+        const hx = k * 232, hy = (o.boardY ?? 760) + 40 + br;
+        D.limb(g, [k * 330, hy + 560], [hx, hy + 70], 112, 94, HOOD.body);
+        hand(g, [hx, hy + 24], -Math.PI / 2, L.skin, 'grip', { side: -k, size: 1.25 });
+      }
     });
     g.beginPath(); g.moveTo(-74, 140); g.lineTo(-80, 290 + br); g.quadraticCurveTo(0, 330 + br, 80, 290 + br); g.lineTo(74, 140); g.closePath(); fillInk(g, L.skin, 6);
     feat(g, 'you head', () => head(g, L, { yaw: o.yaw ?? 0, look: o.look || [0, 0], open: o.open ?? 0, brow: o.brow ?? 0, blink: o.blink ?? 0, frown: o.frown ?? 0, smile: o.smile ?? 0 }));
     // the right forearm up from the elbow, the hand round the kulhad at the chest
-    if (o.cup !== false) cupHand(g, -150, 466 + br, L);
+    if (o.cup !== false) { g.save(); g.scale(-1, 1); cupHand(g, -150, 466 + br, L); g.restore(); }
     if (o.hands) feat(g, 'you hands', () => o.hands(g, L));
     g.restore();
   }
@@ -161,28 +166,31 @@
     g.save(); g.translate(x, y); g.scale(s, s);
     const L = CAST.thief, back = !!o.back, bob = o.bob || 0;
     g.translate(0, bob);
+    let farW = null;
     feat(g, 'thief body', () => {
       const far = back ? [270, 380] : [-260, 380];
-      arm(g, far, o.farHand || [back ? 320 : -320, 960], { a: 300, b: 290, bend: back ? -1 : 1, sleeve: DENIM.shade, skin: L.skinD, cuff: 0.8, pose: 'open', side: back ? 1 : -1 });
-      const body = () => { g.beginPath(); g.moveTo(-300, 1400); g.lineTo(-292, 480); g.bezierCurveTo(-294, 334, -200, 282, -100, 262); g.lineTo(100, 262); g.bezierCurveTo(200, 282, 294, 334, 292, 480); g.lineTo(300, 1400); g.closePath(); };
+      farW = arm(g, far, o.farHand || [back ? 320 : -320, 960], { a: 300, b: 290, bend: back ? -1 : 1, sleeve: DENIM.shade, skin: L.skinD, cuff: 0.8, pose: o.farPose || 'open', side: back ? 1 : -1 }).w;
+      for (const k of [-1, 1]) { g.beginPath(); g.moveTo(k * 16, 1040); g.lineTo(k * 284, 1040); g.lineTo(k * 268, 1620); g.lineTo(k * 36, 1620); g.closePath(); fillInk(g, '#2d3b58', 6); }   // the jeans
+      const body = () => { g.beginPath(); g.moveTo(-302, 1092); g.lineTo(-292, 480); g.bezierCurveTo(-294, 334, -200, 282, -100, 262); g.lineTo(100, 262); g.bezierCurveTo(200, 282, 294, 334, 292, 480); g.lineTo(302, 1092); g.quadraticCurveTo(0, 1126, -302, 1092); g.closePath(); };
       body(); fillInk(g, DENIM.body, 6); shade(g, body, () => ell(g, back ? 380 : -380, 820, 200, 680), DENIM.shade);
       if (!back) {
         g.beginPath(); g.moveTo(-96, 262); g.lineTo(-30, 470); g.lineTo(30, 470); g.lineTo(96, 262); g.closePath(); fillInk(g, '#f5f2ea', 5);
         for (const k of [-1, 1]) { g.beginPath(); g.moveTo(k * 100, 262); g.lineTo(k * 160, 300); g.lineTo(k * 56, 430); g.closePath(); fillInk(g, DENIM.body, 5); }
-        g.beginPath(); g.moveTo(0, 470); g.lineTo(0, 1400); ink(g, 4); for (let i = 0; i < 5; i++) { ell(g, 24, 540 + i * 150, 9, 9); fillInk(g, '#f5f2ea', 3); }
+        g.beginPath(); g.moveTo(0, 470); g.lineTo(0, 1106); ink(g, 4); for (let i = 0; i < 5; i++) { ell(g, 24, 540 + i * 120, 9, 9); fillInk(g, '#f5f2ea', 3); }
         rr(g, -236, 570, 130, 140, 10); ink(g, 4);
       } else {
         g.beginPath(); g.moveTo(-240, 470); g.quadraticCurveTo(0, 520, 240, 470); ink(g, 4);                       // the yoke seam
-        g.beginPath(); g.moveTo(-100, 266); g.quadraticCurveTo(0, 300, 100, 266); ink(g, 5);
+        g.beginPath(); g.moveTo(-112, 262); g.quadraticCurveTo(0, 316, 112, 262); g.lineTo(98, 244); g.quadraticCurveTo(0, 292, -98, 244); g.closePath(); fillInk(g, DENIM.shade, 5);   // the collar
       }
     });
     g.beginPath(); g.moveTo(-72, 120); g.lineTo(-78, 290); g.quadraticCurveTo(0, 318, 78, 290); g.lineTo(72, 120); g.closePath(); fillInk(g, back ? L.skinD : L.skin, 6);
-    feat(g, 'thief head', () => head(g, L, { yaw: o.yaw ?? 0, look: o.look || [0, 0], smile: o.smile || 0, brow: o.brow || 0, blink: o.blink || 0 }));
+    feat(g, 'thief head', () => head(g, L, { yaw: o.yaw ?? 0, look: o.look || [0, 0], smile: o.smile || 0, brow: o.brow || 0, blink: o.blink || 0, blank: o.blank }));
     feat(g, 'thief body', () => {
       const near = back ? [-270, 380] : [262, 380];
       const H0 = o.hand || [back ? -320 : 320, 960];
       const w = arm(g, near, H0, { a: 300, b: 290, bend: back ? 1 : -1, sleeve: DENIM.body, skin: L.skin, cuff: 0.8, pose: o.pose || 'open', side: back ? -1 : 1 }).w;
-      if ((o.bag ?? 0) > 0) { g.beginPath(); g.moveTo(w[0], w[1]); g.quadraticCurveTo(w[0] + 20, w[1] + 160, w[0] + 10, w[1] + 230); ss(g, D.BAG.strap); g.lineWidth = 18; g.stroke(); bagShape(g, w[0] + 10, w[1] + 300, 1.0, 0.1); }
+      const bw = o.bagFar ? farW : w;
+      if ((o.bag ?? 0) > 0) { g.beginPath(); g.moveTo(bw[0], bw[1]); g.quadraticCurveTo(bw[0] + 20, bw[1] + 160, bw[0] + 10, bw[1] + 230); ss(g, D.BAG.strap); g.lineWidth = 18; g.stroke(); bagShape(g, bw[0] + 10, bw[1] + 300, 1.0, 0.1); }
     });
     g.restore();
   }
@@ -272,11 +280,13 @@
         const lookK = sstep(TT.look - 0.15, TT.look + 0.15, t) * (1 - sstep(TT.lookEnd, TT.lookEnd + 0.2, t));
         o = { yaw: lerp(0.95, 0.06, lookK), look: [lerp(0.5, 0.0, lookK), 0], bob: walk(t) * (1 - lookK * 0.6), hand: [330, 960], farHand: [-340 + 40 * Math.sin(t * 10), 940] };
       } else {
-        x = key(t, [[TT.reach, 220], [TT.lift, 300], [TT.lift + 0.3, 520], [TT.inside, 800]]); y = key(t, [[TT.reach, 640], [TT.lift, 600], [TT.inside, 520]]);
+        x = key(t, [[TT.reach, 220], [TT.lift, 236], [TT.lift + 0.22, 520], [TT.lift + 0.44, 730], [TT.inside, 800]]); y = key(t, [[TT.reach, 640], [TT.lift, 600], [TT.inside, 520]]);
         s = key(t, [[TT.reach, 0.72], [TT.lift, 0.56], [TT.lift + 0.3, 0.48], [TT.inside, 0.46]]);
         const reachK = sstep(TT.reach, TT.lift, t), lifted = t >= TT.lift;
         // her bag hangs at her left hip (screen left from behind): his hand goes to the strap there
-        o = { back: true, yaw: Math.PI - 0.3, bob: walk(t) * 0.6, pose: 'grip', bag: lifted ? 1 : 0, hand: lifted ? [-200, key(t, [[TT.lift, 700], [TT.board, 820]])] : [lerp(-320, -330, reachK) + 560 * reachK * 0 + (lerp(0, 330, reachK)), lerp(960, 760, reachK)] };
+        const up = sstep(TT.lift, TT.lift + 0.18, t);
+        o = { back: true, yaw: Math.PI - 0.3, bob: walk(t) * 0.6, bag: lifted ? 1 : 0, bagFar: true, farPose: 'grip', hand: [-320, 960],
+          farHand: lifted ? [lerp(340, 250, up), lerp(700, 600, up) + 220 * sstep(TT.lift + 0.18, TT.board + 0.2, t)] : [lerp(320, 340, reachK), lerp(960, 720, reachK)] };
       }
       thief(g, x, y, s, o);
     };
@@ -288,7 +298,8 @@
     g.restore();
     // you, over the shoulder (outside the drift, close to the lens), your arm up to point at the bus once she has turned
     const point = sstep(TT.point, TT.point + 0.4, t);
-    youBack(g, 170, 1330, 1.05, { breath: t * 0.35, point, aim: [640, -600] });
+    const doorX = busX + 1230 * 1.15;                                     // the bus door's glass, where he stands
+    youBack(g, 170, 1330, 1.05, { breath: t * 0.35, point, aim: [clamp((doorX - 170) / 1.05, -220, 840), -610] });
     if (window.__COVER) { txt(g, "YOU'RE THE", 515, 386, 118, '#fffaf0', { feat: 'claim' }); txt(g, 'ONLY WITNESS', 515, 528, 156, '#ffcc1a', { feat: 'claim', fit: 860 }); }
   }
 
@@ -300,7 +311,7 @@
     keys.forEach((k, i) => {
       const [x, y] = cardXY(i), pop = o.pop != null ? clamp(hit(t, o.pop + i * 0.05, 'snappy')) : 1;
       if (pop <= 0.001) return;
-      const r = mulberry32(i * 31 + 7), bl = ((t + r() * 9) % (3.1 + i * 0.4)) < 0.12 ? 1 : 0, glance = (o.stare ? 0 : 0.18 * Math.sin(t * (0.5 + i * 0.11) + i * 2));
+      const bl = 0, glance = 0;                                            // still photographs: no blinks, no sideways eyes
       g.save(); const cx = x + CARD.w / 2, cy = y + CARD.h / 2; g.translate(cx, cy); g.scale(lerp(0.6, 1, pop), lerp(0.6, 1, pop)); g.translate(-cx, -cy);
       ga(g, clamp(pop * 3));
       mugshot(g, CAST[k], x, y, CARD.w, CARD.h, i + 1, { s: 0.66, dy: 18, blink: bl, look: [glance, 0], feat: `card ${i + 1} face`, frown: 0.12 });
@@ -319,7 +330,10 @@
   function shotLineup(g, t) {
     const TT = times();
     fs(g, '#f3ecdd'); g.fillRect(0, 0, W, H);
-    lineup(g, t, MINE, { pop: TT.lineup + 0.02, stare: t >= TT.v05 });
+    const zl = 1 + 0.025 * sstep(TT.lineup, TT.desk, t);
+    g.save(); g.translate(515, 980); g.scale(zl, zl); g.translate(-515, -980);
+    lineup(g, t, MINE, { pop: TT.lineup + 0.02, stare: true });
+    g.restore();
     txt(g, 'WHO TOOK HER BAG?', 84, 470, 96, '#1d1915', { align: 'left', stroke: false, feat: 'header' });
     if (t >= TT.ring0 - 0.2 && t < TT.v05) ring(g, t, TT.ring0, TT.ring1, 878, 436, 50);
     if (t >= TT.whoever - 0.05) txt(g, 'WHOEVER YOU PICK GOES TO PRISON.', 515, 1468, 66, '#e2412f', { stroke: false, fit: 860, a: clamp((t - TT.whoever + 0.05) * 8), feat: 'whoever you' });
@@ -352,7 +366,7 @@
     const land_ = clamp((t - (TT.four - 0.3)) / 0.32), lift = sstep(TT.never + 0.25, TT.never + 0.7, t);
     if (lift < 1) {
       const hx = cx + 30, hy = lerp(-200, y4 + 90, outq(land_)) - 500 * lift;
-      feat(g, 'her hand', () => arm(g, [hx + 260, hy - 700], [hx, hy], { a: 420, b: 400, bend: -1, sleeve: D.KURTA.body, skin: CAST.her.skin, cuff: 0.7, pose: 'point', handSize: 1.3, twist: 0 }));
+      feat(g, 'her hand', () => arm(g, [hx + 220, hy - 1450], [hx, hy], { a: 760, b: 740, bend: -1, sleeve: D.KURTA.body, skin: CAST.her.skin, cuff: 0.86, pose: 'point', handSize: 1.3, twist: 0 }));
     }
     g.restore();
     if (t >= TT.four - 0.05 && t < TT.never) land(g, t, TT.four, 'NUMBER FOUR.', 515, 420, 120, '#fffaf0', { feat: 'number four' });
@@ -376,13 +390,13 @@
       const off = u * W;
       g.save(); g.translate(off, 0); bg(g, S.road());
       D.bus(g, -620, 1150, 1.15, { doors: 1 });
-      if (u < 0.3) thief(g, 820, 520, 0.46, { back: true, yaw: Math.PI - 0.3, pose: 'grip', bag: 1, hand: [-200, 820] });
+      if (u < 0.3) thief(g, 820, 520, 0.46, { back: true, yaw: Math.PI - 0.3, bag: 1, bagFar: true, farPose: 'grip', farHand: [250, 820], hand: [-320, 960] });
       g.restore();
       g.save(); g.translate(off - W, 0); face0(g, t, { z: 1.0 }); g.restore();
       if (u > 0.06 && u < 0.94 && !D.MASK.on) { const r = mulberry32(Math.round(t * 30)); g.fillStyle = 'rgba(255,255,255,0.22)'; for (let i = 0; i < 14; i++) { const y = r() * H; g.fillRect(0, y, W, 6 + r() * 30); } }
     } else face0(g, t, { z: 1 + 0.03 * sstep(w1, w1 + 2.0, t) });
-    if (t < w1 + 0.15) land(g, t, w0 + 0.05, 'A BLINK', 515, 440, 130, '#fffaf0', { feat: 'a blink' });
-    if (t >= TT.three - 0.05) land(g, t, TT.three, '3 WHOLE SECONDS', 515, 440, 120, '#ffcc1a', { feat: 'three seconds', fit: 860 });
+    if (t < w1 + 0.15) land(g, t, w0 + 0.05, 'HIM: A BLINK', 515, 440, 124, '#fffaf0', { feat: 'a blink', fit: 860 });
+    if (t >= TT.three - 0.05) land(g, t, TT.three, 'YOU: 3 WHOLE SECONDS', 515, 440, 120, '#ffcc1a', { feat: 'three seconds', fit: 860 });
   }
   // her memory: the man she glimpsed, his blue back, and your face on him
   function shotMemory(g, t) {
@@ -393,7 +407,7 @@
     const zm = 1 + 0.08 * sstep(TT.memory, TT.bars, t);
     g.save(); g.translate(540, 760); g.scale(zm, zm);
     const s = 0.98;
-    thief(g, 0, 0, s, { yaw: 0, look: [0, 0], hand: [300, 980], bag: 1, pose: 'grip' });
+    thief(g, 0, 0, s, { yaw: 0, look: [0, 0], hand: [300, 980], bag: 1, pose: 'grip', blank: true });
     // your face lands on his shoulders
     if (u > 0) {
       g.save(); g.scale(s, s); ga(g, clamp(u * 1.5));
@@ -403,7 +417,6 @@
       g.restore();
     }
     g.restore();
-    if (!D.MASK.on && u < 1) { g.fillStyle = `rgba(232,238,242,${0.6 * (1 - u)})`; ell(g, 540, 760, 220, 290); g.fill(); }   // his own face, a blur
   }
   // 6 · the bars over photo 4
   function bars(g, k) {
@@ -430,10 +443,11 @@
     bg(g, S.station());
     const blue = sstep(TT.blue - 0.15, TT.blue + 0.25, t);
     officer(g, 540, 700, 0.5, { yaw: lerp(-0.2, -0.45, blue), look: [lerp(-0.4, -0.3, blue), lerp(0, 0.7, blue)], frown: 0.3, blink: ((t + 0.7) % 2.9) < 0.11 ? 1 : 0 });
-    D.her(g, 800, 740, 0.52, { yaw: TAU - 0.55, bag: 0, legs: false, look: [-0.5, lerp(0, 0.5, blue)], frown: 0.5, brow: -0.2, point: blue, pointAt: [-900, 600], breath: t * 0.3 });
     youFront(g, 230, 860, 0.62, { yaw: 0.45, look: [0.4, 0], open: t < TT.blue ? 0.35 + 0.2 * Math.sin(t * 9) : 0.15, brow: 0.6, cup: false, breath: t * 0.4 });
+    D.her(g, 800, 740, 0.52, { yaw: TAU - 0.55, bag: 0, legs: false, look: [-0.5, lerp(0, 0.5, blue)], frown: 0.5, brow: -0.2, point: blue, pointAt: [-900, 600], breath: t * 0.3 });
     fs(g, '#a8733f'); g.fillRect(0, 1360, W, 560); ss(g, INK); g.lineWidth = 6; g.beginPath(); g.moveTo(0, 1360); g.lineTo(W, 1360); g.stroke();
-    if (t >= TT.blue - 0.05 && t < TT.v11c) land(g, t, TT.blue, 'BLUE. LIKE YOURS.', 515, 420, 120, '#fffaf0', { feat: 'blue' });
+    if (t >= TT.blue - 0.05 && t < at('w11c') - 0.05) land(g, t, TT.blue, 'BLUE.', 515, 420, 120, '#fffaf0', { feat: 'blue' });
+    if (t >= at('w11c') - 0.05 && t < TT.v11c) land(g, t, at('w11c'), 'BLUE. LIKE YOURS.', 515, 420, 120, '#fffaf0', { feat: 'blue' });
   }
   // 7b · "You're number four": you against the lineup's height chart, the board at your chest; the flash on "four"
   function shotMug(g, t) {
@@ -443,7 +457,7 @@
     const z = 1 + 0.035 * sstep(TT.mug, TT.mug + 2.0, t);
     g.save(); g.translate(540, 900); g.scale(z, z); g.translate(-540, -900);
     const up = clamp(hit(t, TT.mug + 0.05, 'default'));
-    youFront(g, 515, 820, 0.98, { look: [0, 0], open: 0, frown: 0.25, brow: 0.15, cup: false, board: 1, boardY: 560, breath: t * 0.35, blink: Math.max(0, 1 - Math.abs(t - (TT.mug + 1.2)) / 0.07) });
+    youFront(g, 515, 820, 0.98, { look: [0, 0], open: 0, frown: 0.25, brow: 0.15, cup: false, board: 1, boardY: 560, boardHands: true, breath: t * 0.35, blink: Math.max(0, 1 - Math.abs(t - (TT.mug + 1.2)) / 0.07) });
     g.restore();
     // the flash, on "four"
     if (!D.MASK.on && t >= four - 0.05) { const f = Math.exp(-(t - four + 0.05) * 9); g.fillStyle = `rgba(255,255,255,${0.85 * f})`; g.fillRect(0, 0, W, H); }
@@ -477,11 +491,11 @@
         const k = sstep(TT.atkins + 0.35 + i * 0.07, TT.atkins + 0.6 + i * 0.07, t) * (1 - ty);
         if (k <= 0.01) continue;
         const cw = 250, ch = 320, x = 100 + (i % 3) * (cw + 30), y = 600 + Math.floor(i / 3) * (ch + 30);
-        outlineCard(g, x, y, cw, ch, i + 1, i === 2 && t >= picked + 0.2, k * (1 - 0.6 * p));
+        outlineCard(g, x, y, cw, ch, i + 1, i === 2 && t >= picked + 0.2, k * (i === 2 ? 1 : 1 - 0.6 * p));
       }
       // the wanted poster she had seen, from another case, over the lineup
       if (p > 0) {
-        g.save(); ga(g, p * (1 - ty)); g.translate(515, lerp(1060, 960, outq(p))); g.rotate(-0.04);
+        g.save(); ga(g, p * (1 - ty)); g.translate(300, lerp(1150, 1060, outq(p))); g.rotate(-0.05); g.scale(0.7, 0.7);
         feat(g, 'poster', () => {
           rr(g, -230, -320, 460, 560, 6); fillInk(g, '#efe6cf', 7);
           g.font = '700 condensed 110px Bahn'; g.textAlign = 'center'; fs(g, '#1d1915'); g.fillText('WANTED', 0, -205);
@@ -489,12 +503,19 @@
           g.beginPath(); g.moveTo(-150, 220); g.quadraticCurveTo(0, 86, 150, 220); g.stroke();
         });
         g.restore();
+        // the face she knew from the poster, to the face she picked
+        const ar = sstep(poster + 0.25, poster + 0.6, t) * (1 - ty);
+        if (ar > 0.01) { g.save(); ga(g, ar); feat(g, 'poster arrow', () => {
+          const x0 = 390, y0 = 1010, x1 = 760, y1 = 800, cx = 640, cy = 1010;
+          g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, lerp(x0, x1, ar), lerp(y0, y1, ar)); ss(g, '#e2412f'); g.lineWidth = 10; g.lineCap = 'round'; g.setLineDash([22, 16]); g.stroke(); g.setLineDash([]);
+          if (ar > 0.95) { g.save(); g.translate(x1, y1); g.rotate(Math.atan2(y1 - cy, x1 - cx)); g.beginPath(); g.moveTo(10, 0); g.lineTo(-30, -22); g.lineTo(-30, 22); g.closePath(); fs(g, '#e2412f'); g.fill(); g.restore(); }
+        }); g.restore(); }
       }
     }
     if (ty > 0) {
       g.save(); ga(g, ty);
       // twelve marks, drawn in the gap after "years"
-      feat(g, 'tally', () => { ss(g, '#e9e2cf'); g.lineWidth = 12; g.lineCap = 'round'; const n = Math.round(clamp((t - years) / 0.7) * 12);
+      feat(g, 'tally', () => { ss(g, '#e9e2cf'); g.lineWidth = 12; g.lineCap = 'round'; const n = Math.round(clamp((t - years) / 0.5) * 12);
         for (let m = 0; m < n; m++) { const gi = Math.floor(m / 5), k = m % 5, gx = 250 + gi * 220; g.beginPath(); if (k < 4) { g.moveTo(gx + k * 36, 760); g.lineTo(gx + k * 36, 980); } else { g.moveTo(gx - 22, 940); g.lineTo(gx + 132, 800); } g.stroke(); } });
       txt(g, '12 YEARS', 515, 1220, 160, '#ffcc1a', { stroke: false, feat: 'twelve years' });
       txt(g, 'CLEARED BY DNA', 515, 1330, 72, '#e9e2cf', { stroke: false, feat: 'cleared' });

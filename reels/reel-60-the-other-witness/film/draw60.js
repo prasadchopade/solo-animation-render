@@ -14,9 +14,9 @@
   const MASK = { on: false, cur: null, colors: {}, list: [] };
   function maskColor(name) {
     if (!(name in MASK.colors)) {
+      // well-spaced flat colours (a 6x6x6 cube, 40 apart on every channel), never black
       const i = MASK.list.length + 1; MASK.list.push(name);
-      // distinct flat colours, never black: r g b from the index's bits, spread over 0x30-0xff
-      const r = 48 + ((i * 97) % 208), gg = 48 + ((i * 57 + 101) % 208), b = 48 + ((i * 151 + 37) % 208);
+      const r = 50 + 40 * (i % 6), gg = 50 + 40 * (Math.floor(i / 6) % 6), b = 50 + 40 * (Math.floor(i / 36) % 6);
       MASK.colors[name] = `rgb(${r},${gg},${b})`;
     }
     return MASK.colors[name];
@@ -111,7 +111,8 @@
       g.save(); g.translate(x, -2); g.scale(sc * es, es);
       g.beginPath(); g.moveTo(0, -46); g.bezierCurveTo(k * 40, -52, k * 36, 20, k * 6, 44); g.bezierCurveTo(-k * 8, 50, -k * 12, 30, -k * 6, 10); g.closePath(); fillInk(g, L.skin, lw);
       if (c > -0.25) { g.beginPath(); g.moveTo(k * 4, -30); g.bezierCurveTo(k * 26, -30, k * 22, 10, k * 4, 22); ss(g, L.skinD); g.lineWidth = lw * 0.9; g.stroke(); }
-      if (L.earring && k === -1) { ell(g, k * 4, 38, 7, 7); fillInk(g, '#f2c230', lw * 0.6); }
+      // his left ear (screen right when he faces us): a gold hoop through the lobe, big enough to read on a phone
+      if (L.earring && k === 1) feat(g, 'hoop', () => { const hr = 18; g.beginPath(); g.arc(k * 2, 54, hr, 0, TAU); ss(g, INK); g.lineWidth = 14; g.stroke(); g.beginPath(); g.arc(k * 2, 54, hr, 0, TAU); ss(g, '#f5c430'); g.lineWidth = 8; g.stroke(); g.beginPath(); g.arc(k * 2, 54, hr, 3.6, 4.6); ss(g, '#fff6cf'); g.lineWidth = 3.5; g.stroke(); });
       g.restore();
     };
     ear(-1, true); ear(1, true);
@@ -119,7 +120,7 @@
     // the face
     headPath(g, L, yaw); fillInk(g, L.skin, lw);
     shade(g, () => headPath(g, L, yaw), () => { const sx = -KW * 1.34 + 60 * Math.sin(yaw); g.beginPath(); g.ellipse(sx, 30, KW * 0.6, 340, 0, 0, TAU); }, L.skinD);
-    if (!back) {
+    if (!back && !o.blank) {
       const fade = clamp(Math.cos(yaw) * 3);                                  // features fade out as the face turns away
       g.save(); g.globalAlpha *= fade;
       if (L.beard) L.beard(g, L, yaw, lw);
@@ -190,13 +191,13 @@
       const q = SH(L), w = 184 * q.crown + (opts.puff ?? 10), sh = Math.sin(yaw) * 26, top = -264 - (opts.height ?? 26);
       const line = opts.line ?? -150, side = opts.side ?? -40;
       const pts = [[-w - 6, side], [-w - 10, -150], [-w * 0.8, -240], [-w * 0.3 + sh * 0.4, top - 4], [w * 0.3 + sh * 0.4, top - 4], [w * 0.8, -240], [w + 10, -150], [w + 6, side]];
-      const front = back ? [[w * 0.9, -40], [w * 0.4, 40], [-w * 0.4, 40], [-w * 0.9, -40]] : (opts.hairline ? opts.hairline(w, sh, line) : [[w - 30, side - 20], [w * 0.62 + sh, line + 20], [w * 0.2 + sh, line], [-w * 0.2 + sh, line + 6], [-w * 0.62 + sh, line + 26], [-w + 30, side - 20]]);
+      const front = back ? (opts.curls ? [[w * 0.86, 60], [w * 0.5, 170], [-w * 0.5, 170], [-w * 0.86, 60]] : [[w * 0.9, -40], [w * 0.4, 40], [-w * 0.4, 40], [-w * 0.9, -40]]) : (opts.hairline ? opts.hairline(w, sh, line) : [[w - 30, side - 20], [w * 0.62 + sh, line + 20], [w * 0.2 + sh, line], [-w * 0.2 + sh, line + 6], [-w * 0.62 + sh, line + 26], [-w + 30, side - 20]]);
       if (opts.curls) {
         // curls: a mass of small round tufts; only the outside of the mass is inked
         const r = mulberry32(opts.curls), tufts = [];
         for (let i = 0; i < 26; i++) { const u = i / 25, ang = Math.PI * (1.02 + 0.96 * u); tufts.push([Math.cos(ang) * (w + 4) + sh * 0.4, -150 + Math.sin(ang) * ((-150 - top) + 6), 26 + r() * 10]); }
         if (!back) for (let i = 0; i < 9; i++) { const u = i / 8; tufts.push([lerp(-w * 0.78, w * 0.78, u) + sh, line + 12 + (r() - 0.5) * 16, 22 + r() * 8]); }
-        else for (let row = 0; row < 4; row++) for (let i = 0; i < 7; i++) { const u = i / 6; tufts.push([lerp(-w * 0.86, w * 0.86, u) * (1 - row * 0.08) + sh * 0.3, -120 + row * 52, 28 + r() * 8]); }
+        else for (let row = 0; row < 7; row++) for (let i = 0; i < 7; i++) { const u = i / 6, sq = row < 4 ? 1 - row * 0.06 : 0.82 - (row - 4) * 0.12; tufts.push([lerp(-w * 0.88, w * 0.88, u) * sq + sh * 0.3, -120 + row * 46, 28 + r() * 8]); }
         for (const [x, y, rad] of tufts) { ell(g, x, y, rad, rad); ink(g, lw * 2); }
         blob(g, [...pts, ...front]); fs(g, L.hair); g.fill();
         for (const [x, y, rad] of tufts) { ell(g, x, y, rad, rad); fs(g, L.hair); g.fill(); }
@@ -290,10 +291,10 @@
     you: { skin: SKIN.c[0], skinD: SKIN.c[1], hair: '#231a14', shape: { crown: 0.98, cheek: 0.98, jaw: 1.1, chin: 1.15, chinY: -4 }, nose: 'button', noseW: 24,
       ew: 50, eh: 31, ir: 21, brow: 13, browY: 54, browTilt: -3, mw: 38, lash: true, lip: true, hairFront: youHair, hat: beanie },
     // the thief: a narrow face and a pointed chin, short curls, a thin moustache, heavy brows that meet, a long straight
-    // nose, a gold stud in his left ear
+    // nose, a gold hoop in his left ear
     thief: { skin: SKIN.b[0], skinD: SKIN.b[1], hair: '#17110d', shape: { crown: 0.95, cheek: 0.93, jaw: 0.86, chin: 0.78, chinY: 10 }, nose: 'straight', noseW: 24,
       ew: 42, eh: 22, ir: 17, brow: 19, browY: 44, browTilt: 4, monoBrow: true, mw: 42, earring: true, hairFront: curlyCrop(11), must: mustache('thin') },
-    // your lineup. 5 is nearly him (curls, the moustache, the brows that meet, a narrow chin) but has no stud and a rounder
+    // your lineup. 5 is nearly him (curls, the moustache, the brows that meet, a narrow chin) but has no hoop and a rounder
     // nose; 3 has his brows and moustache with straight parted hair; 1 his curls, clean-shaven; 4 curls under glasses
     // and a thick moustache; 6 a beard
     f1: { skin: SKIN.a[0], skinD: SKIN.a[1], hair: '#1a130e', shape: { crown: 1.02, cheek: 1.05, jaw: 1.12, chin: 1.2, chinY: -6 }, nose: 'round', noseW: 28,
