@@ -1,5 +1,5 @@
 {
- "note": "Draft 1's lines. v.. = the narrator (af_heart, task 'takes'); w.. = the woman (af_sarah, task 'cast'). Run 1 (46503445826/46503454992): every line; the woman cast from nine voices. Run 2 (the final's fresh review): the pronouns the twist turns on stressed by hand (v06 'she', v08 'you', v13b 'he'), and her 'Blue. Like yours.' split into two lines so a pause can be set between them (af_sarah only).",
+ "note": "Draft 1's lines. v.. = the narrator (af_heart, task 'takes'); w.. = the woman (af_sarah, task 'cast'). Run 1 (46503445826/46503454992): every line; the woman cast from nine voices. Run 2 (the final's fresh review): the pronouns the twist turns on stressed by hand (v06 'she', v08 'you', v13b 'he'), and her 'Blue. Like yours.' split into two lines so a pause can be set between them (af_sarah only). Run 3: 'Like yours.' creaked (23 %) in run 2 at both speeds; auditioned again with 'Like yours!' and 'Just like yours!' (alternates, not placed unless picked) at 1.0 and 1.04.",
  "voice": "af_heart",
  "speed": 1.0,
  "ref_text": "The bus stop fills up slowly in the mornings. Shutters rattle up one by one, a radio plays somewhere behind a wall, and the first passengers stand at the kerb counting out their change.",
@@ -63,6 +63,16 @@
    "text": "Like yours."
   },
   {
+   "id": "w11d",
+   "text": "Like yours!",
+   "alt": true
+  },
+  {
+   "id": "w11e",
+   "text": "Just like yours!",
+   "alt": true
+  },
+  {
    "id": "v11c",
    "text": "You're not the witness any more. You're number four."
   },
@@ -99,8 +109,9 @@
   "speed": 1.0
  },
  "cast_lines": [
-  "w11b",
-  "w11c"
+  "w11c",
+  "w11d",
+  "w11e"
  ],
  "cast": [
   {
@@ -110,10 +121,10 @@
    "speed": 1.0
   },
   {
-   "id": "af_sarah_096",
+   "id": "af_sarah_104",
    "engine": "kokoro",
    "voice": "af_sarah",
-   "speed": 0.96
+   "speed": 1.04
   }
  ]
 }
