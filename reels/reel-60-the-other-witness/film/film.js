@@ -45,13 +45,13 @@
     const ots = Math.max(1.22, en('v01') + 0.04);
     T = { ots, v02: at('v02') };
     // the crime, keyed to the cut: he walks in, looks at you, lifts the bag; she spins; he boards; the doors; the bus goes
-    T.busIn = ots - 0.4; T.busStop = ots + 0.75; T.doorsOpen = ots + 0.9;
+    T.busIn = ots - 1.6; T.busStop = ots - 0.4; T.doorsOpen = ots - 0.04;
     T.thIn = ots - 0.05; T.look = ots + 1.05; T.lookEnd = ots + 1.75; T.reach = ots + 1.85; T.lift = ots + 2.1; T.board = ots + 2.25; T.inside = ots + 2.85;
     T.spin = T.lift + 0.06; T.spinEnd = T.spin + 0.42; T.point = T.spinEnd + 0.08; T.doorsShut = ots + 3.0; T.busGo = ots + 3.35;
     T.lineup = at('v03') - 0.12; T.whoever = at('v04'); T.ring0 = en('v04') + 0.15; T.ring1 = Math.min(T.ring0 + 4.0, at('v05') - 0.2);
     T.v05 = at('v05'); T.desk = at('v06') - 0.1; T.four = wt('w07', 'number'); T.never = wt('w07', "i'll"); T.v08 = at('v08');
     T.spinShot = at('v09') - 0.12; T.blink = wt('v09', 'blink'); T.three = wt('v09', 'three'); T.memory = at('v09b') - 0.1;
-    T.bars = at('v10') - 0.08; T.table = at('v11') - 0.12; T.blue = at('w11b'); T.board4 = wt('v11c', 'number'); T.v11c = at('v11c'); T.mug = wt('v11c', "you're", 1) - 0.1;
+    T.bars = en('v09b') + 0.02; T.table = at('v11') - 0.12; T.blue = at('w11b'); T.board4 = wt('v11c', 'number'); T.v11c = at('v11c'); T.mug = wt('v11c', "you're", 1) - 0.1;
     T.atkins = at('v12') - 0.15; T.poster = at('v12b'); T.twelve = at('v12c'); T.sure = at('v12d') - 0.12; T.last = at('v13') - 0.12; T.which = at('v13b');
     T.end = tb('end');
     return T;
@@ -73,7 +73,7 @@
   function land(g, t, t0, s, x, y, size, color, o = {}) {
     if (t < t0 - 0.03) return;
     const k = clamp(hit(t, t0, 'snappy'));
-    g.save(); g.translate(x, y); g.scale(lerp(1.18, 1, k), lerp(1.18, 1, k));
+    g.save(); g.translate(x, y); g.scale(lerp(1.1, 1, k), lerp(1.1, 1, k));
     txt(g, s, 0, 0, size, color, { ...o, a: (o.a ?? 1) * clamp((t - t0 + 0.03) * 12) });
     g.restore();
   }
@@ -263,16 +263,16 @@
     const grab = sstep(TT.spinEnd - 0.1, TT.spinEnd + 0.25, t), jolt = t >= TT.lift ? 10 * Math.exp(-(t - TT.lift) * 9) * Math.sin((t - TT.lift) * 40) : 0;
     // him: in from the left toward you, a look into the lens, then the bag, and behind her to the bus door
     const thiefNow = () => {
-      if (!(t >= TT.thIn && !thiefInBus)) return;
+      if (!(t >= TT.thIn && !thiefInBus) || window.__COVER) return;
       const walk = (a) => Math.sin(a * TAU * 1.7) * 10;
       let x, y, s, o;
       if (t < TT.reach) {
         const u = clamp((t - TT.thIn) / (TT.reach - TT.thIn));
-        x = lerp(-60, 200, outq(u)); y = lerp(560, 640, u); s = lerp(0.52, 0.72, outq(u));
+        x = lerp(30, 220, outq(u)); y = lerp(560, 640, u); s = lerp(0.52, 0.72, outq(u));
         const lookK = sstep(TT.look - 0.15, TT.look + 0.15, t) * (1 - sstep(TT.lookEnd, TT.lookEnd + 0.2, t));
         o = { yaw: lerp(0.95, 0.06, lookK), look: [lerp(0.5, 0.0, lookK), 0], bob: walk(t) * (1 - lookK * 0.6), hand: [330, 960], farHand: [-340 + 40 * Math.sin(t * 10), 940] };
       } else {
-        x = key(t, [[TT.reach, 200], [TT.lift, 300], [TT.lift + 0.3, 520], [TT.inside, 800]]); y = key(t, [[TT.reach, 640], [TT.lift, 600], [TT.inside, 520]]);
+        x = key(t, [[TT.reach, 220], [TT.lift, 300], [TT.lift + 0.3, 520], [TT.inside, 800]]); y = key(t, [[TT.reach, 640], [TT.lift, 600], [TT.inside, 520]]);
         s = key(t, [[TT.reach, 0.72], [TT.lift, 0.56], [TT.lift + 0.3, 0.48], [TT.inside, 0.46]]);
         const reachK = sstep(TT.reach, TT.lift, t), lifted = t >= TT.lift;
         // her bag hangs at her left hip (screen left from behind): his hand goes to the strap there
@@ -289,6 +289,7 @@
     // you, over the shoulder (outside the drift, close to the lens), your arm up to point at the bus once she has turned
     const point = sstep(TT.point, TT.point + 0.4, t);
     youBack(g, 170, 1330, 1.05, { breath: t * 0.35, point, aim: [640, -600] });
+    if (window.__COVER) { txt(g, "YOU'RE THE", 515, 386, 118, '#fffaf0', { feat: 'claim' }); txt(g, 'ONLY WITNESS', 515, 528, 156, '#ffcc1a', { feat: 'claim', fit: 860 }); }
   }
 
   // 3 · the lineup
@@ -417,11 +418,11 @@
   function shotBars(g, t) {
     const TT = times();
     shotYou4(g, t);
-    const k = clamp(hit(t, TT.bars + 0.9, 'heavy'));
+    const k = clamp(hit(t, TT.bars + 0.06, 'heavy'));
     if (!D.MASK.on && k > 0) { g.fillStyle = `rgba(10,10,12,${0.3 * k})`; g.fillRect(0, 0, W, H); }
     bars(g, k);
-    if (t >= TT.bars + 0.85) land(g, t, TT.bars + 0.9, 'WHOEVER SHE PICKS', 515, 420, 118, '#fffaf0', { feat: 'whoever she', fit: 850 });
-    if (t >= TT.bars + 0.85) land(g, t, TT.bars + 0.9, 'GOES TO PRISON.', 515, 1490, 118, '#e2412f', { feat: 'whoever she', fit: 850 });
+    if (t >= wt('v10', 'whoever') - 0.05) land(g, t, wt('v10', 'whoever'), 'WHOEVER SHE PICKS', 515, 420, 118, '#fffaf0', { feat: 'whoever she', fit: 800 });
+    if (t >= wt('v10', 'goes') - 0.05) land(g, t, wt('v10', 'goes'), 'GOES TO PRISON.', 515, 1490, 118, '#e2412f', { feat: 'whoever she', fit: 800 });
   }
   // 7 · across the desk: you, the officer, her. "Blue. Like yours." You're number four.
   function shotTable(g, t) {
