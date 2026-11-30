@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Reel 59 cast sheet</title>
+<style>
+  @font-face { font-family: 'Fraunces'; src: url('../../../assets/fonts/Fraunces-Variable.ttf') format('truetype'); font-weight: 100 900; }
+  @font-face { font-family: 'Fredoka'; src: url('../../../assets/fonts/Fredoka-700.woff2') format('woff2'); font-weight: 700; }
+  body { margin: 0; background: #555; } canvas { display: block; }
+</style></head>
+<body><canvas id="s"></canvas>
+<script type="module">
+// review only (never part of a render): every drawing in cast59.js, the heads on their bodies as the film stands them
+import * as K from './cast59.js';
+await document.fonts.load('800 100px Fraunces'); await document.fonts.load('700 40px Fredoka');
+const page = new URLSearchParams(location.search).get('page') || 'people';
+const S = document.getElementById('s'), g = S.getContext('2d');
+const HK = 1.36e-3 / (1.1 / 850);                                    // head px per body px (film.js's KH / KB)
+function fig(x, y, body, head, sc, label) {                          // feet at (x, y)
+  const bw = body.c.width * sc, bh = body.c.height * sc;
+  g.drawImage(body.c, x - bw / 2, y - 1450 * sc, bw, bh);
+  const nx = x, ny = y - 1450 * sc + 600 * sc;
+  const hs = sc * HK, hw = head.c.width * hs, hh = head.c.height * hs;
+  g.drawImage(head.c, nx - hw / 2, ny - hh * head.ay, hw, hh);
+  g.fillStyle = '#fff'; g.font = '600 22px sans-serif'; g.textAlign = 'center'; g.fillText(label, x, y + 30);
+}
+if (page === 'people') {
+  S.width = 3400; S.height = 2300; g.fillStyle = '#6f7a86'; g.fillRect(0, 0, S.width, S.height);
+  const sc = 0.4, row = (y, items) => items.forEach(([b, h, l], i) => fig(170 + i * 300, y, b, h, sc, l));
+  row(560, [[K.fatherBody('stand'), K.fatherHead('smile'), 'father stand smile'], [K.fatherBody('hold'), K.fatherHead('curious'), 'hold curious'], [K.fatherBody('reach'), K.fatherHead('shock'), 'reach shock'],
+    [K.fatherBody('sit'), K.fatherHead('grief'), 'sit grief'], [K.fatherBody('stand', 'night'), K.fatherHead('dread'), 'night dread'], [K.fatherBody('grab', 'night'), K.fatherHead('terror'), 'night grab terror'],
+    [K.fatherBody('kneel', 'night'), K.fatherHead('whisper'), 'night kneel whisper'], [K.fatherBody('kneelhold', 'night'), K.fatherHead('terror'), 'kneelhold'], [K.fatherBody('stand', 'black'), K.fatherHead('hollow'), 'black hollow'],
+    [K.fatherBody('hold', 'night'), K.fatherHead('back'), 'night hold back'], [K.sailorBody('sit'), K.sailorHead('tale'), 'sailor sit tale']]);
+  row(1130, [[K.motherBody('stand'), K.motherHead('laugh'), 'mother laugh'], [K.motherBody('sit'), K.motherHead('calm'), 'sit calm'], [K.motherBody('stand'), K.motherHead('worry'), 'worry'],
+    [K.motherBody('stand'), K.motherHead('shock'), 'shock'], [K.motherBody('cry', 'black'), K.motherHead('grief'), 'black cry grief'], [K.motherBody('stand', 'night'), K.motherHead('wild'), 'night wild'],
+    [K.motherBody('run', 'night'), K.motherHead('hope'), 'night run hope'], [K.motherBody('reach', 'night'), K.motherHead('hope'), 'night reach'], [K.motherBody('stand', 'night'), K.motherHead('wail'), 'night wail'],
+    [K.motherBody('clasp', 'black'), K.motherHead('grief'), 'black clasp'], [K.sailorBody('throw'), K.sailorHead('grim'), 'sailor throw grim']]);
+  row(1700, [[K.tomBody('stand'), K.tomHead('grin'), 'tom grin'], [K.tomBody('laugh'), K.tomHead('laugh'), 'tom laugh'], [K.tomBody('wave'), K.tomHead('wink'), 'tom wave wink'], [K.tomBody('walk'), K.tomHead('grin'), 'tom walk'],
+    [K.clerkBody('knock'), K.clerkHead('grave', true), 'clerk knock'], [K.clerkBody('hat'), K.clerkHead('sorry', false), 'clerk hat sorry'], [K.clerkBody('give'), K.clerkHead('sorry', false), 'clerk give'],
+    [K.workerBody('mole'), K.workerHead('mole'), 'mole'], [K.workerBody('w1'), K.workerHead('w1'), 'worker 1'], [K.workerBody('w2'), K.workerHead('w2'), 'worker 2'], [K.sailorBody('stand'), K.sailorHead('warn'), 'sailor warn']]);
+} else {
+  S.width = 3000; S.height = 1600; g.fillStyle = '#2b2522'; g.fillRect(0, 0, S.width, S.height);
+  const paws = [[[0, 0, 0], 'sailor'], [[0, 0, 0], null], [[0.5, 0, 0], 'father'], [[1, 0, 0], 'father'], [[1, 0.5, 0], null], [[1, 1, 0], null], [[1, 1, 1], null]];
+  paws.forEach(([c, h], i) => { const p = K.pawCanvas(c, h); g.drawImage(p, 20 + i * 420, 20, 400, 400); g.fillStyle = '#fff'; g.font = '22px sans-serif'; g.fillText(`${c.join(',')} ${h || ''}`, 40 + i * 420, 440); });
+  ['man', 'fallen', 'sorcerer'].forEach((k, i) => { g.fillStyle = '#e9c49a'; g.fillRect(20 + i * 320, 480, 300, 400); g.drawImage(K.shadowCanvas(k), 20 + i * 320, 480, 300, 400); });
+  g.drawImage(K.envelopeCanvas(), 1000, 480, 600, 400);
+  g.drawImage(K.signCanvas('CEMETERY 2 MILES', -1), 1650, 480, 800, 200); g.drawImage(K.signCanvas('FACTORY', 1), 1650, 700, 800, 200);
+  g.drawImage(K.clockFace(12, 0), 20, 920, 400, 400); g.drawImage(K.portraitCanvas(), 460, 920, 320, 400);
+}
+window.SHEET_DONE = true;
+</script></body></html>
