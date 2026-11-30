@@ -1,5 +1,5 @@
 {
- "note": "Draft 1's lines. v.. = the narrator (af_heart, task 'takes'); w.. = the woman (af_sarah, task 'cast'). Run 1 (46503445826/46503454992): every line; the woman cast from nine voices. Run 2 (the final's fresh review): the pronouns the twist turns on stressed by hand (v06 'she', v08 'you', v13b 'he'), and her 'Blue. Like yours.' split into two lines so a pause can be set between them (af_sarah only). Run 3: 'Like yours.' creaked (23 %) in run 2 at both speeds; auditioned again with 'Like yours!' and 'Just like yours!' (alternates, not placed unless picked) at 1.0 and 1.04. Placed from run 3: 'Just like yours!' (w11e, af_sarah 1.0, no creak, MOS 4.46); 'Like yours' creaked in every version. Run 4 (final 3's fresh review): the narrator's contrast words stressed by hand, auditioned as cast lines (alternates, placed under their own line's id only if picked): v09s 'him'/'you', v09bs and v09bt 'your' (two vowels), v10s 'she' (the callback to v04's 'you'); af_heart at 1.0, 0.96 and 1.04. The woman's lines were cast in runs 1-3 (af_sarah); their files stay in audio/vo_lab/cast/af_sarah.",
+ "note": "Draft 1's lines. v.. = the narrator (af_heart, task 'takes'); w.. = the woman (af_sarah, task 'cast'). Run 1 (46503445826/46503454992): every line; the woman cast from nine voices. Run 2 (the final's fresh review): the pronouns the twist turns on stressed by hand (v06 'she', v08 'you', v13b 'he'), and her 'Blue. Like yours.' split into two lines so a pause can be set between them (af_sarah only). Run 3: 'Like yours.' creaked (23 %) in run 2 at both speeds; auditioned again with 'Like yours!' and 'Just like yours!' (alternates, not placed unless picked) at 1.0 and 1.04. Placed from run 3: 'Just like yours!' (w11e, af_sarah 1.0, no creak, MOS 4.46); 'Like yours' creaked in every version. Run 4 (final 3's fresh review): the narrator's contrast words stressed by hand, auditioned as cast lines (alternates, placed under their own line's id only if picked): v09s 'him'/'you', v09bs and v09bt 'your' (two vowels), v10s 'she' (the callback to v04's 'you'); af_heart at 1.0, 0.96 and 1.04. The woman's lines were cast in runs 1-3 (af_sarah); their files stay in audio/vo_lab/cast/af_sarah. Run 5: v10s lengthened 'she' but left the pitch accent on 'whoever'; the callback's given words de-stressed by hand so 'she' carries it: v10t ('whoever' unstressed), v10x ('whoever' unstressed, 'picks' secondary).",
  "voice": "af_heart",
  "speed": 1.0,
  "ref_text": "The bus stop fills up slowly in the mornings. Shutters rattle up one by one, a radio plays somewhere behind a wall, and the first passengers stand at the kerb counting out their change.",
@@ -75,6 +75,18 @@
    "alt": true
   },
   {
+   "id": "v10t",
+   "text": "And whoever she picks goes to prison.",
+   "text_kokoro": "And [whoever](/huɛvəɹ/) [she](/ʃˈi/) picks goes to prison.",
+   "alt": true
+  },
+  {
+   "id": "v10x",
+   "text": "And whoever she picks goes to prison.",
+   "text_kokoro": "And [whoever](/huɛvəɹ/) [she](/ʃˈi/) [picks](/pˌɪks/) goes to prison.",
+   "alt": true
+  },
+  {
    "id": "v11",
    "text": "You tell them it was a man in a blue shirt."
   },
@@ -133,10 +145,8 @@
   "speed": 1.0
  },
  "cast_lines": [
-  "v09s",
-  "v09bs",
-  "v09bt",
-  "v10s"
+  "v10t",
+  "v10x"
  ],
  "cast": [
   {
