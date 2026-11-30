@@ -29,6 +29,10 @@
     if (window.__SAFE_BOX) window.__SAFE_BOX(name);
     try { return fn(); } finally { MASK.cur = prev; }
   }
+  // alpha that fades a feature: in mask mode a feature is either there or not (no blended mask colours)
+  const ga = (g, a) => { g.globalAlpha *= MASK.on ? (a > 0.05 ? 1 : 0) : a; };
+  // a background canvas: black in mask mode (it is never a feature)
+  const bg = (g, c, x = 0, y = 0) => { if (MASK.on) { g.save(); g.fillStyle = '#000'; g.fillRect(x, y, c.width, c.height); g.restore(); } else g.drawImage(c, x, y); };
   // a translucent fill in normal mode (shadows, glass) is skipped in mask mode unless it belongs to a feature
   const soft = (g, c) => { if (MASK.on && !MASK.cur) return false; fs(g, c); return true; };
 
@@ -192,6 +196,7 @@
         const r = mulberry32(opts.curls), tufts = [];
         for (let i = 0; i < 26; i++) { const u = i / 25, ang = Math.PI * (1.02 + 0.96 * u); tufts.push([Math.cos(ang) * (w + 4) + sh * 0.4, -150 + Math.sin(ang) * ((-150 - top) + 6), 26 + r() * 10]); }
         if (!back) for (let i = 0; i < 9; i++) { const u = i / 8; tufts.push([lerp(-w * 0.78, w * 0.78, u) + sh, line + 12 + (r() - 0.5) * 16, 22 + r() * 8]); }
+        else for (let row = 0; row < 4; row++) for (let i = 0; i < 7; i++) { const u = i / 6; tufts.push([lerp(-w * 0.86, w * 0.86, u) * (1 - row * 0.08) + sh * 0.3, -120 + row * 52, 28 + r() * 8]); }
         for (const [x, y, rad] of tufts) { ell(g, x, y, rad, rad); ink(g, lw * 2); }
         blob(g, [...pts, ...front]); fs(g, L.hair); g.fill();
         for (const [x, y, rad] of tufts) { ell(g, x, y, rad, rad); fs(g, L.hair); g.fill(); }
@@ -316,7 +321,7 @@
   // ------------------------------------------------------------------ her, standing (head units: the head is 370 wide)
   // o.yaw turns her (PI: her back to us, 0: facing us); o.bag: the bag on her left shoulder (1) or gone (0);
   // o.grab 0..1: her hand flies up to the shoulder where the bag was; o.look, o.open, o.brow, o.frown for the face
-  const KURTA = { body: '#2f6fd0', shade: '#2356a8', print: '#d9e8ff', salwar: '#f1ede4', dupatta: '#f39ac0', dupattaD: '#d97ca4' };
+  const KURTA = { body: '#7b55c7', shade: '#5f3fa4', print: '#e6dcff', salwar: '#f1ede4', dupatta: '#f6c64a', dupattaD: '#d9a52c' };
   const BAG = { body: '#e0337a', shade: '#b51f5f', strap: '#8e1748', clasp: '#f2c230' };
   function bagShape(g, x, y, s = 1, rot = 0) {
     g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
@@ -328,42 +333,60 @@
     });
     g.restore();
   }
+  // her, standing, in head units (the head 370 wide, its centre at 0,0; the feet near y 1900). yaw: PI shows her back,
+  // turning through 3PI/2 (she looks to screen left) to 2PI (she faces you). o: bag (1 on her left shoulder, 0 gone),
+  // grab 0..1 (her left hand flies to the empty shoulder), point (0..1, her right hand points at o.pointAt, a body-unit
+  // target), breath (a phase), look/open/brow/frown/blink for the face, legs (false hides them)
   function her(g, x, y, s, o = {}) {
-    const yaw = o.yaw ?? Math.PI, c = Math.cos(yaw), sn = Math.sin(yaw), wf = 0.72 + 0.28 * Math.abs(c), front = c > 0;
+    const yaw = o.yaw ?? Math.PI, c = Math.cos(yaw), sn = Math.sin(yaw), front = c > 0, wf = 0.74 + 0.26 * Math.abs(c);
+    const L = CAST.her, br = Math.sin((o.breath ?? 0) * TAU) * 6;
     g.save(); g.translate(x, y); g.scale(s, s);
-    // the salwar and her feet (below the kurta)
-    for (const k of [-1, 1]) { rr(g, k * 70 * wf - 52, 1180, 104, 560, 40); fillInk(g, KURTA.salwar, 6); rr(g, k * 70 * wf - 60, 1700, 124, 52, 22); fillInk(g, '#5a3b2a', 6); }
-    // the far arm (behind the body)
-    const arm = (k, lift) => {
-      // k: -1 her right (screen left from the front, screen right from behind)
-      const side = front ? k : -k, sx = side * 300 * wf, sy = 330;
-      const up = lift * 1.0, ex = sx + side * (40 + 30 * up), ey = sy + 330 - 300 * up, hx = sx + side * (10 - 160 * up) * (front ? 1 : 1), hy = sy + 640 - 640 * up;
-      g.beginPath(); g.moveTo(sx - 46, sy); g.quadraticCurveTo(ex - 56, ey, hx - 40, hy); g.lineTo(hx + 40, hy); g.quadraticCurveTo(ex + 56, ey, sx + 46, sy); g.closePath(); fillInk(g, KURTA.body, 6);
-      ell(g, hx, hy + 30, 46, 54); fillInk(g, L_HER.skin, 6);
+    // which screen side is her left: from behind, screen left; from the front, screen right
+    const LS = front ? 1 : -1;
+    const sh = (k) => [k * 268 * wf, 372 + br];                         // k = +1 her left, -1 her right (in her terms)
+    const sx = (k) => k * LS;                                            // her side k on screen: -1 left, +1 right
+    // legs and feet (the salwar, then sandals)
+    if (o.legs !== false) for (const k of [-1, 1]) {
+      const lx = sx(k) * 78 * wf;
+      g.beginPath(); g.moveTo(lx - 60, 1250); g.lineTo(lx - 50, 1830); g.lineTo(lx + 50, 1830); g.lineTo(lx + 64, 1250); g.closePath(); fillInk(g, KURTA.salwar, 6);
+      rr(g, lx - 66, 1820, 132, 54, 24); fillInk(g, '#6a4630', 6);
+    }
+    // the far arm, behind the body (her right from behind is screen right; her left from the front is screen right)
+    const armOf = (k) => {
+      const S0 = [sx(k) * 268 * wf, 372 + br];
+      let T = [sx(k) * 300 * wf, 960 + br];
+      if (k === 1 && (o.grab ?? 0) > 0) { const q = o.grab; T = [lerp(T[0], sx(1) * 150 * wf, q), lerp(T[1], 400, q)]; }
+      if (k === -1 && (o.point ?? 0) > 0) { const q = o.point, P = o.pointAt || [sx(-1) * 700, 300]; T = [lerp(T[0], P[0], q), lerp(T[1], P[1], q)]; }
+      const bend = sx(k) * (k === 1 && (o.grab ?? 0) > 0.3 ? 1 : -1);
+      const pose = k === -1 && (o.point ?? 0) > 0.5 ? 'point' : 'open';
+      arm(g, S0, T, { a: 300, b: 290, bend, sleeve: KURTA.body, skin: L.skin, cuff: 0.55, pose, side: sx(k) });
     };
-    const L_HER = CAST.her;
-    arm(-1, o.grab ?? 0);
-    // the kurta: shoulders to the knees, a little flare
-    const body = () => { g.beginPath(); g.moveTo(-330 * wf, 1240); g.lineTo(-300 * wf, 520); g.bezierCurveTo(-310 * wf, 360, -250 * wf, 300, -120 * wf, 270); g.lineTo(120 * wf, 270); g.bezierCurveTo(250 * wf, 300, 310 * wf, 360, 300 * wf, 520); g.lineTo(330 * wf, 1240); g.closePath(); };
+    // mid-turn, the arm on the far side goes behind the body (facing screen right her right side is near, and left her left)
+    const turning = Math.abs(c) < 0.75, farK = sn > 0 ? 1 : -1;
     feat(g, 'her body', () => {
-      body(); fillInk(g, KURTA.body, 6); shade(g, body, () => ell(g, -420 * wf + sn * 100, 760, 200, 700), KURTA.shade);
-      if (!MASK.on) { const r = mulberry32(7); g.fillStyle = KURTA.print; for (let i = 0; i < 46; i++) { const px = (r() - 0.5) * 520 * wf, py = 320 + r() * 880; ell(g, px, py, 7, 7); g.fill(); } }
-      // the neckline from the front, the dupatta over her left shoulder (either side)
-      if (front) { g.beginPath(); g.moveTo(-70 * wf, 272); g.quadraticCurveTo(0, 380, 70 * wf, 272); fs(g, L_HER.skin); g.fill(); ink(g, 5); }
-      const ds = front ? 1 : -1;
-      g.beginPath(); g.moveTo(ds * 150 * wf, 270); g.bezierCurveTo(ds * 260 * wf, 300, ds * 300 * wf, 600, ds * 250 * wf, 1100); g.lineTo(ds * 150 * wf, 1120); g.bezierCurveTo(ds * 190 * wf, 700, ds * 170 * wf, 420, ds * 60 * wf, 290); g.closePath(); fillInk(g, KURTA.dupatta, 5);
+      if (turning) armOf(farK);
+      // the kurta: sloping shoulders, a waist, flaring to the knees
+      const body = () => { g.beginPath(); g.moveTo(-320 * wf, 1290); g.bezierCurveTo(-300 * wf, 1050, -230 * wf, 900, -230 * wf, 760); g.bezierCurveTo(-240 * wf, 560, -300 * wf, 420, -268 * wf, 352 + br);
+        g.bezierCurveTo(-220 * wf, 300 + br, -140 * wf, 282 + br, -80 * wf, 278 + br); g.lineTo(80 * wf, 278 + br); g.bezierCurveTo(140 * wf, 282 + br, 220 * wf, 300 + br, 268 * wf, 352 + br);
+        g.bezierCurveTo(300 * wf, 420, 240 * wf, 560, 230 * wf, 760); g.bezierCurveTo(230 * wf, 900, 300 * wf, 1050, 320 * wf, 1290); g.closePath(); };
+      body(); fillInk(g, KURTA.body, 6); shade(g, body, () => ell(g, -430 * wf + sn * 120, 800, 220, 760), KURTA.shade);
+      if (!MASK.on) { const r = mulberry32(7); g.fillStyle = KURTA.print; for (let i = 0; i < 52; i++) { const px = (r() - 0.5) * 480 * wf, py = 330 + r() * 940; g.save(); body(); g.clip(); ell(g, px, py, 7, 7); g.fill(); g.restore(); } }
+      if (front) { g.beginPath(); g.moveTo(-76 * wf, 280 + br); g.quadraticCurveTo(0, 400 + br, 76 * wf, 280 + br); fs(g, L.skin); g.fill(); ink(g, 5); }
+      // the dupatta over her left shoulder, falling in front (from the front) or down her back (from behind)
+      const d = sx(1);
+      g.beginPath(); g.moveTo(d * 120 * wf, 282 + br); g.bezierCurveTo(d * 250 * wf, 300, d * 300 * wf, 640, d * 262 * wf, 1150); g.lineTo(d * 150 * wf, 1170); g.bezierCurveTo(d * 190 * wf, 760, d * 170 * wf, 440, d * 50 * wf, 296 + br); g.closePath(); fillInk(g, KURTA.dupatta, 5);
     });
     // the neck and the head
-    g.beginPath(); g.moveTo(-60, 120); g.lineTo(-66, 290); g.quadraticCurveTo(0, 320, 66, 290); g.lineTo(60, 120); g.closePath(); fillInk(g, L_HER.skin, 6);
-    feat(g, 'her head', () => head(g, L_HER, { yaw, look: o.look, open: o.open, brow: o.brow, frown: o.frown, blink: o.blink }));
-    // the bag on her left shoulder (screen left from behind, screen right from the front)
+    g.beginPath(); g.moveTo(-62, 120); g.lineTo(-68, 300 + br); g.quadraticCurveTo(0, 326 + br, 68, 300 + br); g.lineTo(62, 120); g.closePath(); fillInk(g, L.skin, 6);
+    feat(g, 'her head', () => head(g, L, { yaw, look: o.look, open: o.open, brow: o.brow, frown: o.frown, blink: o.blink, smile: o.smile }));
+    // the bag on her left shoulder, hanging at her hip
     if ((o.bag ?? 1) > 0) {
-      const side = front ? 1 : -1, bx = side * 250 * wf, by = 820;
-      g.beginPath(); g.moveTo(side * 200 * wf, 300); g.quadraticCurveTo(side * 300 * wf, 520, bx, by - 60); ss(g, BAG.strap); g.lineWidth = 16; g.stroke(); ink(g, 3);
-      bagShape(g, bx, by, 1.05, side * 0.05);
+      const bx = sx(1) * 300 * wf, by = 900 + br;
+      g.beginPath(); g.moveTo(sx(1) * 170 * wf, 300 + br); g.quadraticCurveTo(sx(1) * 330 * wf, 560, bx, by - 70); ss(g, BAG.strap); g.lineWidth = 18; g.lineCap = 'round'; g.stroke();
+      bagShape(g, bx, by, 1.0, sx(1) * 0.04);
     }
-    // the near arm
-    arm(1, 0);
+    // the near arm(s), in front of the body
+    feat(g, 'her body', () => { if (turning) armOf(-farK); else { armOf(1); armOf(-1); } });
     g.restore();
   }
 
@@ -450,26 +473,35 @@
         g.save(); rr(g, wx, -560, 170, 230, 12); g.clip(); if (soft(g, 'rgba(255,255,255,0.35)')) { g.beginPath(); g.moveTo(wx + 20, -560); g.lineTo(wx + 70, -560); g.lineTo(wx + 10, -380); g.lineTo(wx - 40, -380); g.closePath(); g.fill(); } g.restore();
       }
     });
-    // passengers in the windows (each its own feature: the thief's face is measured)
-    for (const p of o.faces || []) {
-      g.save(); g.beginPath(); for (let i = 0; i < 7; i++) { const wx = 330 + i * 196; if (wx > 1100 && wx < 1340) continue; g.roundRect(wx + 4, -556, 162, 222, 10); } g.clip();
-      g.translate(p.x, -400); g.scale(0.34, 0.34);
+    // a passenger: a bust in the bus, clipped to the windows (or to the doorway), each its own feature
+    const passenger = (p, clipDoor) => {
+      g.save(); g.beginPath();
+      if (clipDoor) g.roundRect(1134, -556, 192, 540, 6);
+      else for (let i = 0; i < 7; i++) { const wx = 330 + i * 196; if (wx > 1100 && wx < 1340) continue; g.roundRect(wx + 4, -556, 162, 222, 10); }
+      g.clip();
+      g.translate(p.x, clipDoor ? -330 : -400); g.scale(clipDoor ? 0.46 : 0.34, clipDoor ? 0.46 : 0.34);
       feat(g, p.feat || 'passenger', () => {
-        g.beginPath(); g.moveTo(-300, 700); g.lineTo(-280, 420); g.bezierCurveTo(-270, 320, -200, 282, -100, 262); g.lineTo(100, 262); g.bezierCurveTo(200, 282, 270, 320, 280, 420); g.lineTo(300, 700); g.closePath(); fillInk(g, p.shirt || '#5a6f8a', 7);
+        g.beginPath(); g.moveTo(-300, 900); g.lineTo(-280, 420); g.bezierCurveTo(-270, 320, -200, 282, -100, 262); g.lineTo(100, 262); g.bezierCurveTo(200, 282, 270, 320, 280, 420); g.lineTo(300, 900); g.closePath(); fillInk(g, p.shirt || '#5a6f8a', 7);
         head(g, p.L, { yaw: p.yaw ?? 0, look: p.look || [0, 0], smile: p.smile || 0, inkScale: 0.8 });
-        if (p.bag) bagShape(g, 60, 520, 1.1, -0.1);
+        if (p.bag) bagShape(g, 80, 560, 1.1, -0.1);
       });
       g.restore();
-    }
+    };
+    for (const p of o.faces || []) if (p.clip !== 'door') passenger(p, false);
     feat(g, 'bus', () => {
-      // the rear door: two panels folding back into the doorway
+      // the rear door: its dark doorway, anyone standing in it, then two glazed panels folding back
       const dx = 1130, dw = 200, open = clamp(o.doors ?? 0);
       rr(g, dx, -560, dw, 548, 8); fillInk(g, '#3d4a55', 6);
       if (open > 0.02) { g.beginPath(); for (let k = 0; k < 4; k++) { g.moveTo(dx + 20, -300 + k * 70); g.lineTo(dx + dw - 20, -300 + k * 70); } ss(g, '#6e7c88'); g.lineWidth = 6; g.stroke(); }
+    });
+    for (const p of o.faces || []) if (p.clip === 'door') passenger(p, true);
+    feat(g, 'bus', () => {
+      const dx = 1130, dw = 200, open = clamp(o.doors ?? 0);
       for (const k of [0, 1]) {
         const pw = (dw / 2) * (1 - 0.78 * open), px = k === 0 ? dx : dx + dw - pw;
-        rr(g, px, -556, pw, 540, 6); fillInk(g, BUS.glassD, 5);
-        rr(g, px + pw * 0.15, -520, pw * 0.7, 240, 6); fillInk(g, BUS.glass, 4);
+        rr(g, px, -556, pw, 540, 6); ink(g, 5);
+        rr(g, px + pw * 0.15, -520, pw * 0.7, 240, 6); if (soft(g, 'rgba(143,198,220,0.35)')) g.fill(); ink(g, 4);
+        rr(g, px + pw * 0.15, -250, pw * 0.7, 210, 6); fs(g, BUS.glassD); g.fill(); ink(g, 4);
       }
       // wheels
       for (const wx of [380, 1540]) { ell(g, wx, 10, 96, 96); fillInk(g, BUS.tyre, 6); ell(g, wx, 10, 46, 46); fillInk(g, BUS.hub, 5); }
@@ -497,5 +529,5 @@
     g.restore();
   }
 
-  window.D60 = { INK, TAU, MASK, maskColor, fs, ss, feat, soft, ell, rr, poly, blob, fillInk, ink, shade, head, hairCap, beanie, BEANIE, CAST, SKIN, sstep, mugshot, her, bagShape, KURTA, BAG, bus, BUS, ik, limb, hand, arm };
+  window.D60 = { INK, TAU, MASK, maskColor, fs, ss, feat, soft, ga, bg, ell, rr, poly, blob, fillInk, ink, shade, head, hairCap, beanie, BEANIE, CAST, SKIN, sstep, mugshot, her, bagShape, KURTA, BAG, bus, BUS, ik, limb, hand, arm };
 })();
