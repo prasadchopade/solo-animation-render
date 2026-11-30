@@ -383,16 +383,21 @@ export function kite(mode = 'painted') {
   }
   // the frame's cross spar, under the body
   stroke(g, [[880, 70], [880, 930]], 11, '#7a5232');
-  // the body: red with a gold belly stripe and scale arcs
-  g.save(); g.beginPath(); dragonPath(g); g.fillStyle = '#c63b2f'; g.fill(); g.clip();
-  g.fillStyle = '#f0c040'; g.beginPath(); g.ellipse(840, 500, 300, 26, 0, 0, TAU); g.fill();
-  g.strokeStyle = 'rgba(110,20,18,0.55)'; g.lineWidth = 5;
-  for (let x = 600; x < 1120; x += 46) for (const y of [470, 530]) { g.beginPath(); g.arc(x, y, 18, 0, Math.PI); g.stroke(); }
-  g.fillStyle = '#f0c040'; g.beginPath(); g.ellipse(1260, 500, 34, 14, 0, 0, TAU); g.fill();
-  g.restore();
-  g.save(); g.beginPath(); dragonPath(g); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke(); g.restore();
-  // painted eyes, staring
-  for (const s of [-1, 1]) { part(g, pEll(1226, 500 + s * 26, 16, 12), '#fffdf7', { lw: 4 }); dot(g, 1232, 500 + s * 26, 6, INK); }
+  // the body: red with a gold belly stripe and scale arcs; its ink outline; the painted eyes, staring
+  const body = (side) => {   // side: null, the whole body; 0, all but the head; 1, the head (right of the neck, x 1140)
+    g.save(); if (side !== null) { g.beginPath(); if (side) g.rect(1140, 0, 400, 1000); else g.rect(-100, 0, 1240, 1000); g.clip(); }
+    g.save(); g.beginPath(); dragonPath(g); g.fillStyle = '#c63b2f'; g.fill(); g.clip();
+    g.fillStyle = '#f0c040'; g.beginPath(); g.ellipse(840, 500, 300, 26, 0, 0, TAU); g.fill();
+    g.strokeStyle = 'rgba(110,20,18,0.55)'; g.lineWidth = 5;
+    for (let x = 600; x < 1120; x += 46) for (const y of [470, 530]) { g.beginPath(); g.arc(x, y, 18, 0, Math.PI); g.stroke(); }
+    g.fillStyle = '#f0c040'; g.beginPath(); g.ellipse(1260, 500, 34, 14, 0, 0, TAU); g.fill();
+    g.restore();
+    g.save(); g.beginPath(); dragonPath(g); g.lineWidth = 9; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke(); g.restore();
+    for (const s of [-1, 1]) { part(g, pEll(1226, 500 + s * 26, 16, 12), '#fffdf7', { lw: 4 }); dot(g, 1232, 500 + s * 26, 6, INK); }
+    g.restore();
+  };
+  // (the checker measures the head on its own, HQ's check of the final, 30 Nov: the reveal must show the face)
+  if (window.__SAFE) { body(0); markBegin(g); body(1); markEnd(g, 'head'); } else body(null);
   // the bridle: three cords from the wing roots and the neck to the knot where the rope ties on
   const knot = [860, 500];
   for (const p of [[900, 430], [900, 570], [1080, 500]]) stroke(g, [p, knot], 4, '#e8dcc0');

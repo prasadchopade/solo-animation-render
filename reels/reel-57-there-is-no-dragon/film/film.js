@@ -589,10 +589,13 @@ function ashbyAt(t, s, u, pos) {
   if (ks) {
     const K = kst === 'close' ? A.kiteP : A.kiteS;
     K.m.position.copy(ks.p); K.m.scale.setScalar(ks.s ?? 1);
+    // the reveal close-up was framed for the painted face on the right: un-mirrored in this shot only (mirrored, its
+    // face went off the left edge: HQ's check of the final, 30 Nov); the kite doesn't move here, so no tail-first flight
+    const unflip = s.id === 'kite-close'; if (unflip) K.m.scale.x *= -1;
     if (ks.flat) { K.m.rotation.set(-Math.PI / 2 + 0.25, 0, ks.yaw ?? 0); }
     else { K.m.lookAt(ks.look); K.m.rotateZ(ks.roll ?? 0); }
     // the rope: from the kite's knot down to the rope knight (or out of frame, low and far)
-    const knot = new THREE.Vector3(0.15 * 7, 0, 0).applyQuaternion(K.m.quaternion).multiplyScalar(ks.s ?? 1).add(K.m.position);   // (the kite is mirrored)
+    const knot = new THREE.Vector3((unflip ? -1 : 1) * 0.15 * 7, 0, 0).applyQuaternion(K.m.quaternion).multiplyScalar(ks.s ?? 1).add(K.m.position);   // (the kite is mirrored, but for the reveal)
     const kr = A.knights.rope;
     const rd = s.ropeDir ?? [30, 20];
     let end = knot.clone().add(new THREE.Vector3(rd[0], -knot.y + 1, rd[1]));
