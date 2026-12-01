@@ -91,7 +91,7 @@
     pray(g, cx, cy, r) {                                         // two hands pressed together, fingers up
       r *= 1.15;
       for (const s of [-1, 1]) {
-        g.save(); g.translate(cx + s * r * 0.16, cy + r * 0.04); g.rotate(s * 0.1);
+        g.save(); g.translate(cx, cy + r * 0.6); g.rotate(-s * 0.06); g.translate(0, -r * 0.56);
         const gr = g.createLinearGradient(-r * 0.4, 0, r * 0.4, 0);
         gr.addColorStop(0, s < 0 ? '#ffd65e' : '#f2b22c'); gr.addColorStop(1, s < 0 ? '#f6be3a' : '#e29c22');
         g.fillStyle = gr; g.beginPath();
@@ -210,7 +210,7 @@
     g.fillStyle = typed ? P.outInk : P.ink2; g.beginPath(); g.moveTo(636, 1466); g.lineTo(680, 1486); g.lineTo(636, 1506); g.lineTo(643, 1486); g.closePath(); g.fill();
   }
   // the credit text, as a notification card (in the heads-up banner and in the shade)
-  const SMS_BODY = 'Rs.50,000.00 credited to your A/c XX4821 by UPI.';
+  const SMS_BODY = 'Rs.50,000.00 credited to your A/c XX7193 by UPI.';
   const SMS_REAL = 'Rs.10.00 debited from A/c XX4821 to Raju Tea Stall. Avl Bal Rs.61,240.50';   // your bank's real last text
   function smsCard(g, x, y, w, o = {}) {
     const pad = 30, sz = o.size || 44, tsz = o.tsize || 46;
@@ -279,9 +279,12 @@
       });
     });
     const yb = y0 + 24 + 3 * (KH + 14);
+    const y3 = y0 + 24 + 2 * (KH + 14);                                    // shift and backspace either side of z…m
+    g.fillStyle = '#262c39'; rrect(g, 16, y3, 86, KH, 12); g.fill(); rrect(g, SW - 102, y3, 86, KH, 12); g.fill();
+    F(g, 40, 600); g.fillStyle = '#c4bfb5'; g.fillText('⇧', 46, y3 + 62); g.fillText('⌫', SW - 78, y3 + 62);
     g.fillStyle = '#262c39'; rrect(g, 16, yb, 120, KH, 12); g.fill(); rrect(g, SW - 136, yb, 120, KH, 12); g.fill();
     g.fillStyle = '#323a4b'; rrect(g, 148, yb, SW - 296, KH, 12); g.fill();
-    F(g, 30, 600); g.fillStyle = '#c4bfb5'; g.fillText('123', 52, yb + 58); const sp = 'space'; g.fillText(sp, SW / 2 - g.measureText(sp).width / 2, yb + 58);
+    F(g, 30, 600); g.fillStyle = '#c4bfb5'; g.fillText('123', 52, yb + 58); const sp = 'space'; g.fillText(sp, SW / 2 - g.measureText(sp).width / 2, yb + 58); g.fillText('return', SW - 122, yb + 58);
   }
   function papaChat(g, t) {
     g.fillStyle = P.scr; g.fillRect(0, 0, SW, SH);
@@ -293,15 +296,16 @@
       { side: 'out', text: 'Papa, who\'s Vinod uncle?', at: E.papa + 0.25 },
       { side: 'in', text: 'Who?', at: E.back },
     ];
-    bubbles(g, t, msgs, 300);
+    const yb = bubbles(g, t, msgs, 300);
+    typingDots(g, t, 28, yb, win(t, E.back + 0.9, END + 1, 0.12, 0.1));    // and he's typing again
     inputBar(g, '', false);
   }
   function callScreen(g, t) {
     const gr = g.createLinearGradient(0, 0, 0, SH); gr.addColorStop(0, '#202839'); gr.addColorStop(1, '#0c0f16');
     g.fillStyle = gr; g.fillRect(0, 0, SW, SH);
     F(g, 30, 600); g.fillStyle = P.ink2; const l = 'Incoming call'; g.fillText(l, SW / 2 - g.measureText(l).width / 2, 250);
-    F(g, 66, 600); g.fillStyle = P.ink; const nw = richW(g, 'Vinod {pray}', 66); rich(g, 'Vinod {pray}', SW / 2 - nw / 2, 340, 66);
-    F(g, 36, 400); g.fillStyle = P.ink2; g.fillText(NUM_VIN, SW / 2 - g.measureText(NUM_VIN).width / 2, 400);
+    F(g, 60, 600); g.fillStyle = P.ink; const nw = g.measureText(NUM_VIN).width; g.fillText(NUM_VIN, SW / 2 - nw / 2, 340);
+    F(g, 34, 400); g.fillStyle = P.ink2; const ml = 'Mobile  ·  India'; g.fillText(ml, SW / 2 - g.measureText(ml).width / 2, 400);
     for (let k = 0; k < 3; k++) {                                         // the ring pulses outward
       const ph = ((t - E.call) * 0.85 + k / 3) % 1;
       g.strokeStyle = `rgba(160,190,255,${(1 - ph) * 0.4})`; g.lineWidth = 6; g.beginPath(); g.arc(SW / 2, 700, 130 + ph * 190, 0, TAU); g.stroke();
@@ -325,7 +329,7 @@
     F(g, 44, 600, 'Brico'); g.fillStyle = '#fff'; g.fillText('Pay', 96, 150);
     g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(58, 112); g.lineTo(38, 132); g.lineTo(58, 152); g.stroke();
     avatar(g, SW / 2, 320, 62, 'unsaved');
-    F(g, 42, 600); g.fillStyle = '#1b1e24'; const nw = richW(g, 'Vinod {pray}', 42); rich(g, 'Vinod {pray}', SW / 2 - nw / 2, 434, 42);
+    F(g, 42, 600); g.fillStyle = '#1b1e24'; const pn = 'VINOD KUMAR'; g.fillText(pn, SW / 2 - g.measureText(pn).width / 2, 434);   // the bank-registered name a pay screen shows
     F(g, 30, 400); g.fillStyle = '#6b7280'; g.fillText(NUM_VIN, SW / 2 - g.measureText(NUM_VIN).width / 2, 478);
     F(g, 124, 700, 'Brico'); g.fillStyle = '#121418'; const a = '₹45,000'; g.fillText(a, SW / 2 - g.measureText(a).width / 2, 640);
     F(g, 30, 400); g.fillStyle = '#6b7280'; const fr = 'from Neem Bank  ··4821'; g.fillText(fr, SW / 2 - g.measureText(fr).width / 2, 700);
@@ -353,10 +357,12 @@
     const y = lerp(-200, 24, k);
     g.save(); g.shadowColor = 'rgba(0,0,0,0.4)'; g.shadowBlur = 24; g.fillStyle = '#20283a'; rrect(g, 20, y, SW - 40, 150, 34); g.fill(); g.restore();
     avatar(g, 92, y + 75, 44, 'unsaved');
-    F(g, 40, 600); g.fillStyle = P.ink; rich(g, 'Vinod {pray}', 156, y + 68, 40);
-    F(g, 28, 400); g.fillStyle = P.ink2; g.fillText('calling…', 156, y + 112);
+    F(g, 38, 600); g.fillStyle = P.ink; g.fillText(NUM_VIN, 156, y + 68);
+    F(g, 28, 400); g.fillStyle = P.ink2; g.fillText('Incoming call', 156, y + 112);
     const run = clamp((t - E.ring2) / (E.rev - E.ring2 - 0.05));         // the ring around his photo runs out
     g.strokeStyle = '#e8423a'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.arc(92, y + 75, 54, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - run)); g.stroke();
+    g.fillStyle = '#2fb067'; g.beginPath(); g.arc(548, y + 75, 40, 0, TAU); g.fill();
+    g.save(); g.translate(548, y + 75); g.rotate(2.36); phoneGlyph(g, 17); g.restore();
     g.fillStyle = '#e8423a'; g.beginPath(); g.arc(640, y + 75, 40, 0, TAU); g.fill();
     g.save(); g.translate(640, y + 75); phoneGlyph(g, 17); g.restore();
   }
@@ -420,7 +426,8 @@
     // under it in the shade, the last text your bank really sent: the chai at 7:42 pm, from its name, with your balance
     const lift = st(t, E.hdr, 'snappy');                                 // dim until "Your bank…": the fake is the one to look at
     g.save(); g.globalAlpha *= lerp(0.42, 1, lift);
-    const r = smsCard(g, 26, y + c.h + 26, SW - 52, { size: 46, tsize: 52, when: 'Messages  ·  7:42 pm', sender: HDR, body: SMS_REAL });
+    const ry = y + c.h + 96;                                              // a gap for the green label
+    const r = smsCard(g, 26, ry, SW - 52, { size: 46, tsize: 52, when: 'Messages  ·  7:42 pm', sender: HDR, body: SMS_REAL });
     g.restore();
     // "Look who sent that text.": the ring round the sender
     const pr = clamp((t - E.ring) / 0.55);
@@ -432,15 +439,17 @@
     }
     ring(g, rcx, rcy, c.tw / 2 + 34, c.tsz * 0.66, sm(pr), 2);
     ring(g, rcx, rcy, c.tw / 2 + 44, c.tsz * 0.76, sm(clamp((t - E.win) / 0.5)), 6);
-    // "Your bank never texts from a phone number": a cross by the phone number, a tick by the bank's name
+    // the words, for anyone watching muted: with the ring, "a phone number" just above the fake's sender
+    const a1 = clamp((t - E.ring - 0.3) / 0.3);
+    if (a1 > 0) {
+      F(g, 54, 700, 'Fred'); g.save(); g.globalAlpha *= a1; g.fillStyle = P.red; g.fillText('a phone number', 52, y - 30); g.restore();
+    }
+    // "Your bank never texts from a phone number": a cross by the phone number; a tick by the bank's name, and its words
     if (t > E.hdr) {
       cross(g, rcx + c.tw / 2 + 74, rcy - 24, 46, sm(clamp((t - E.hdr) / 0.4)));
       tick(g, r.tx + r.tw + 40, r.ty - 22, 58, sm(clamp((t - E.hdr - 0.35) / 0.35)));
-      // the words for it, in each mark's colour, on the time line above each sender (for anyone watching muted)
-      F(g, 44, 700, 'Fred');
-      const a1 = clamp((t - E.hdr - 0.15) / 0.25), a2 = clamp((t - E.hdr - 0.5) / 0.25);
-      g.save(); g.globalAlpha *= a1; g.fillStyle = P.red; const l1 = 'a phone number'; g.fillText(l1, 26 + SW - 52 - 30 - g.measureText(l1).width, y + 30 + 30); g.restore();
-      g.save(); g.globalAlpha *= a2; g.fillStyle = '#2fbf62'; const l2 = "your bank's name"; g.fillText(l2, 26 + SW - 52 - 30 - g.measureText(l2).width, y + c.h + 26 + 30 + 30); g.restore();
+      const a2 = clamp((t - E.hdr - 0.45) / 0.3);
+      F(g, 54, 700, 'Fred'); g.save(); g.globalAlpha *= a2; g.fillStyle = '#2fbf62'; g.fillText("your bank's name", 52, ry - 22); g.restore();
     }
     g.restore();
   }
@@ -451,8 +460,8 @@
   const SK = { deep: '#3a2217', base: '#5c3826', mid: '#7a4a32', lit: '#9d6647', rim: 'rgba(185,208,255,0.6)', nail: '#c19a88', nailHi: '#e2c4b6' };
   function fingertips(g) {                                                 // your fingers round the phone's left edge, in shadow
     g.fillStyle = '#1c100a';                                               // the back of your hand beyond the edge
-    g.beginPath(); g.moveTo(-22, 650); g.bezierCurveTo(-118, 690, -152, 960, -132, 1320); g.lineTo(-22, 1320); g.closePath(); g.fill();
-    for (const [y, w, over, tilt] of [[712, 88, 12, -0.07], [864, 96, 19, -0.02], [1022, 90, 14, 0.05], [1166, 76, 6, 0.11]]) {
+    g.beginPath(); g.moveTo(-22, 700); g.bezierCurveTo(-118, 730, -152, 940, -132, 1180); g.lineTo(-22, 1180); g.closePath(); g.fill();
+    for (const [y, w, over, tilt] of [[748, 96, 14, -0.06], [842, 100, 20, -0.02], [940, 96, 15, 0.03], [1034, 84, 7, 0.08]]) {
       g.save(); g.translate(-22, y + w / 2); g.rotate(tilt);
       const gr = g.createLinearGradient(-100, 0, over, 0); gr.addColorStop(0, '#26150d'); gr.addColorStop(0.72, SK.base); gr.addColorStop(1, SK.mid);
       g.fillStyle = gr; rrect(g, -104, -w / 2, 104 + over, w, w / 2); g.fill();
@@ -485,6 +494,7 @@
     g.strokeStyle = SK.rim; g.lineWidth = 4; g.beginPath(); g.moveTo(...up[1]); g.quadraticCurveTo(up[2][0], up[2][1], tip.x + ux * r1 * 0.6 + nx * r1 * 0.75, tip.y + uy * r1 * 0.6 + ny * r1 * 0.75); g.stroke();
     g.strokeStyle = 'rgba(30,14,8,0.45)'; g.lineWidth = 3;                // the crease at the knuckle
     g.beginPath(); g.moveTo(Kx + nx * rk * 0.6, Ky + ny * rk * 0.6); g.quadraticCurveTo(Kx + ux * 10, Ky + uy * 10, Kx - nx * rk * 0.5, Ky - ny * rk * 0.5); g.stroke();
+    g.fillStyle = SK.base; g.beginPath(); g.ellipse(B.x, B.y, r0 * 1.02, r0 * 0.94, Math.atan2(uy, ux), 0, TAU); g.fill();   // the base, rounded into the palm
     const cx = tip.x - ux * 34, cy = tip.y - uy * 34;                      // the nail
     g.translate(cx, cy); g.rotate(Math.atan2(uy, ux));
     g.fillStyle = SK.nail; g.beginPath(); g.ellipse(0, 0, 50, 40, 0, 0, TAU); g.fill();
@@ -521,7 +531,7 @@
   // the call, the pay screen; for the decision it pulls back to show the whole phone (his second call's ring running out over
   // the amount, the PIN pad, your thumb); in close on the reveal; the bank app; his chat; Papa's chat
   const CY = [[0, 300], [E.b3 - 0.2, 400, 'heavy'], [E.b4 - 0.3, 560, 'heavy'], [E.b5, 660, 'heavy'], [E.call - 0.1, 780],
-    [E.pay, 820], [E.pin, 940], [E.ring2 - 0.1, 700, 'heavy'], [E.rev, 330, 'heavy'], [E.hdr, 455], [E.bank, 600], [E.chat, 915], [E.papa - 0.1, 600], [E.back - 0.05, 600]];
+    [E.pay, 820], [E.pin, 940], [E.ring2 - 0.1, 700, 'heavy'], [E.rev, 330, 'heavy'], [E.hdr, 455], [E.bank, 600], [E.chat, 845], [E.sent + 0.25, 915], [E.papa - 0.1, 600], [E.back - 0.05, 600]];
   const CS = [[0, 1.12], [E.call - 0.1, 1.0], [E.pay, 1.06], [E.ring2 - 0.1, 0.9, 'heavy'], [E.rev, 1.45, 'heavy'], [E.hdr, 1.12], [E.bank, 1.1], [E.chat, 1.0], [E.papa - 0.1, 1.1]];
   const CX = [[0, 360], [E.rev, 372, 'heavy'], [E.hdr, 360]];        // right a touch on the reveal: the body text stays inside 950
   const OPEN = (t) => 1 - sm(clamp((t - 0.5) / 2.1));                 // 1 on frame 0, 0 by 2.6 s: the close opening
@@ -538,7 +548,7 @@
   function cam(t) {
     const b = buzz(t);
     return {
-      cx: M.track(t, CX, 'default') + 40 * sm(clamp((t - E.back - 0.25) / 1.6)), cy: M.track(t, CY, 'default') + 50 * sm(clamp((t - E.back - 0.25) / 1.6)) - 15 * OPEN(t),
+      cx: M.track(t, CX, 'default') + 40 * sm(clamp((t - E.back - 0.25) / 1.6)), cy: M.track(t, CY, 'default') + 100 * sm(clamp((t - E.back - 0.25) / 1.6)) - 15 * OPEN(t),
       s: M.track(t, CS, 'default') + 0.33 * OPEN(t) + 0.3 * sm(clamp((t - E.back - 0.25) / 1.6)),
       r: -0.018 + NR(t * 0.22) * 0.006,
       fx: 548 + NX(t * 0.3) * 7 + b.x, fy: 900 + NY(t * 0.3 + 5) * 7 + Math.sin(t * TAU / 4.4) * 5 + b.y,
@@ -620,6 +630,8 @@
       bankApp(g, t);
       const u = clamp((t - E.bank) / 0.35);                                // "your balance never moved": the marker underlines it
       F(g, 100, 700, 'Brico'); const bw = g.measureText(BAL).width; stroke(g, [[56, 562], [62 + bw, 556]], sm(clamp((t - E.bank - 0.45) / 0.4)), 9);
+      const an = clamp((t - E.bank - 0.8) / 0.3);                          // the note: what the balance proves
+      if (an > 0) { F(g, 54, 700, 'Fred'); g.save(); g.globalAlpha *= an; g.translate(380, 662); g.rotate(-0.05); g.fillStyle = P.red; g.fillText('no +₹50,000', 0, 0); g.restore(); }
       const k = st(t, E.bank, 'snappy'); if (k < 0.999) { g.save(); g.globalAlpha = 1 - k; g.fillStyle = '#090b11'; g.fillRect(0, 0, SW, SH); g.restore(); }
       return u >= 0 ? 'light' : 'dark';
     }
@@ -680,7 +692,11 @@
     g.fillStyle = '#8c6a30'; rrect(g, 170, 960, 690, 250, 46); g.fill();
     g.fillStyle = '#7a5b28'; rrect(g, 150, 1170, 730, 190, 34); g.fill();
     g.fillStyle = '#6c5023'; rrect(g, 120, 1060, 90, 300, 30); g.fill(); rrect(g, 820, 1060, 90, 300, 30); g.fill();
-    papa(g, u);
+    g.fillStyle = '#5a4532'; rrect(g, 800, 1150, 150, 22, 6); g.fill(); g.fillRect(812, 1170, 14, 190); g.fillRect(924, 1170, 14, 190);   // a side table
+    g.fillStyle = '#e9e4da'; rrect(g, 852, 1104, 46, 48, 8); g.fill(); g.fillStyle = '#9a5f34'; g.fillRect(856, 1108, 38, 10);     // a cup of chai
+    g.strokeStyle = 'rgba(230,230,240,0.35)'; g.lineWidth = 3;                                                                     // its steam
+    for (const k of [0, 1]) { const o = Math.sin(u * 4 + k * 2) * 5; g.beginPath(); g.moveTo(866 + k * 18, 1098); g.bezierCurveTo(860 + k * 18 + o, 1070, 880 + k * 18 - o, 1050, 870 + k * 18, 1020); g.stroke(); }
+    g.save(); g.translate(-70, 0); g.translate(500, 1280); g.rotate(-0.025); g.translate(-500, -1280); papa(g, u); g.restore();   // Papa, a little left, leaning
     // the light: the TV's from the left, flickering; the lamp's, warm, from the right
     g.save(); g.globalCompositeOperation = 'soft-light';
     const tv = g.createLinearGradient(100, 0, 780, 0); tv.addColorStop(0, `rgba(110,160,255,${0.85 * fl})`); tv.addColorStop(1, 'rgba(110,160,255,0)');
@@ -692,8 +708,11 @@
     g.fillStyle = vg; g.fillRect(-60, -60, 1200, 2040);
     g.restore();
     // your doorway: the dark frame you look through, its edges catching a little light
-    g.fillStyle = '#0a0c13'; g.beginPath(); g.moveTo(-80, -80); g.lineTo(118, -80); g.lineTo(96, 2100); g.lineTo(-80, 2100); g.closePath(); g.fill();   // your door, open, its edge on
-    g.fillStyle = 'rgba(130,160,225,0.22)'; g.beginPath(); g.moveTo(112, -80); g.lineTo(122, -80); g.lineTo(100, 2100); g.lineTo(90, 2100); g.closePath(); g.fill();
+    const dg = g.createLinearGradient(0, 0, 170, 0); dg.addColorStop(0, '#120d0a'); dg.addColorStop(1, '#2b2017');   // your door, open into your room
+    g.fillStyle = dg; g.beginPath(); g.moveTo(-80, -80); g.lineTo(168, 40); g.lineTo(168, 1790); g.lineTo(-80, 2100); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(0,0,0,0.45)'; g.lineWidth = 4; g.strokeRect(28, 180, 108, 640); g.strokeRect(28, 920, 108, 700);   // its panels
+    g.fillStyle = 'rgba(130,165,230,0.35)'; g.fillRect(164, 40, 6, 1750);                                                   // its edge, lit by the TV
+    g.fillStyle = '#b08a4a'; g.beginPath(); g.arc(140, 1010, 15, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,230,170,0.7)'; g.beginPath(); g.arc(136, 1005, 5, 0, TAU); g.fill();
     g.fillStyle = '#0d1018'; g.fillRect(1004, -80, 160, 2200); g.fillRect(-80, -80, 1240, 124);          // the doorframe
     g.fillStyle = 'rgba(255,170,90,0.18)'; g.fillRect(1000, 44, 5, 2100); g.fillStyle = 'rgba(255,190,120,0.12)'; g.fillRect(118, 40, 886, 5);
   }
