@@ -37,10 +37,10 @@
   E.chat = ws('v08') - 0.3;                      // back to his chat
   E.type0 = ws('v08', 1); E.type1 = ws('v09', 2);    // your reply types in…
   E.sent = ws('v09', 3);                         // …and sends on "call"
-  E.t1 = E.sent + 0.45; E.t2 = E.t1 + 0.6; E.t3 = E.t2 + 0.3; E.t4 = E.t3 + 0.45;   // his typing… on, off, on, off
+  E.t1 = E.sent + 0.4; E.t2 = E.t1 + 0.5; E.t3 = E.t2 + 0.25; E.t4 = E.t3 + 0.35;   // his typing… on, off, on, off
   E.papa = Math.max(E.t4 + 0.05, we('v09') + 0.3);   // Papa's chat; your question sends
-  E.cut = E.papa + 0.7;                          // off the screen: Papa in the next room
-  E.back = Math.min(E.cut + 1.65, END - 2.1);    // back to the phone: "Who?", held at least 2.1 s before the card
+  E.cut = E.papa + 1.15;                         // off the screen: Papa in the next room (after a second to read your question)
+  E.back = Math.min(E.cut + 1.55, END - 2.1);    // back to the phone: "Who?", held at least 2.1 s before the card
   window.EV = E;                                 // for the stills and the reviews
 
   // ---------------------------------------------------------------- palette and type
@@ -291,6 +291,10 @@
     F(g, 30, 400); g.fillStyle = '#6b7280'; g.fillText(NUM_VIN, SW / 2 - g.measureText(NUM_VIN).width / 2, 478);
     F(g, 124, 700, 'Brico'); g.fillStyle = '#121418'; const a = '₹45,000'; g.fillText(a, SW / 2 - g.measureText(a).width / 2, 640);
     F(g, 30, 400); g.fillStyle = '#6b7280'; const fr = 'from Neem Bank  ··4821'; g.fillText(fr, SW / 2 - g.measureText(fr).width / 2, 700);
+    g.strokeStyle = '#d6d2c8'; g.lineWidth = 3; rrect(g, 60, 780, SW - 120, 96, 24); g.stroke();
+    F(g, 34, 400); g.fillStyle = '#9aa0a9'; g.fillText('Add a note', 96, 840);
+    g.fillStyle = P.leaf; rrect(g, 60, 1300, SW - 120, 120, 60); g.fill();
+    F(g, 44, 600, 'Brico'); g.fillStyle = '#fff'; const pb = 'Pay ₹45,000'; g.fillText(pb, SW / 2 - g.measureText(pb).width / 2, 1376);
   }
   function pinPad(g, t, k) {
     if (k <= 0) return;
@@ -458,7 +462,8 @@
       [0, REST],
       [E.decl - 0.45, { x: 490, y: 1300 }],                // to Decline
       [E.decl + 0.25, { x: 600, y: 1330 }],
-      [E.pin + 0.2, { x: 400, y: 1240 }],                  // over the PIN pad, not pressing
+      [E.pay + 0.1, { x: 470, y: 1372 }],                  // to Pay…
+      [E.pin + 0.25, { x: 400, y: 1240 }],                 // …then over the PIN pad, not pressing
       [E.rev, { x: 640, y: 1360 }],                        // the shade comes down: the thumb pulls back
       [E.chat + 0.2, REST],
       [E.sent - 0.35, { x: 655, y: 1490 }],                // to Send
@@ -469,7 +474,7 @@
     const n = noise1(77);
     return { x: x + hov * n(t * 3.1) * 7, y: y + hov * n(t * 2.7 + 4) * 6 };
   }
-  function pressAt(t) { for (const a of [E.decl, E.sent]) if (t > a - 0.06 && t < a + 0.12) return true; return false; }
+  function pressAt(t) { for (const a of [E.decl, E.pin - 0.06, E.sent]) if (t > a - 0.06 && t < a + 0.12) return true; return false; }
 
   // ---------------------------------------------------------------- the camera on the phone
   // where the camera looks (phone units) and how close: the credit text and the chat at first, down the chat as it grows,
@@ -481,7 +486,7 @@
   const NX = noise1(11), NY = noise1(23), NR = noise1(37);
   function buzz(t) {
     let x = 0, y = 0;
-    for (const t0 of [E.b5, E.call, E.call + 0.9, E.ring2]) {
+    for (const t0 of [0, E.b5, E.call, E.call + 0.9, E.ring2]) {
       const u = t - t0; if (u < 0 || u > 0.5) continue;
       const e = Math.exp(-u * 5) * clamp((0.5 - u) / 0.12);
       x += Math.sin(u * TAU * 24) * 7 * e; y += Math.sin(u * TAU * 19 + 1) * 5 * e;
@@ -491,7 +496,8 @@
   function cam(t) {
     const b = buzz(t);
     return {
-      cx: 360, cy: M.track(t, CY, 'default'), s: M.track(t, CS, 'default'),
+      cx: 360, cy: M.track(t, CY, 'default') + 40 * sm(clamp((t - E.back - 0.25) / 2)),
+      s: M.track(t, CS, 'default') - 0.07 * (1 - sm(clamp(t / 4.2))) + 0.2 * sm(clamp((t - E.back - 0.25) / 2)),
       r: -0.018 + NR(t * 0.22) * 0.006,
       fx: 548 + NX(t * 0.3) * 7 + b.x, fy: 900 + NY(t * 0.3 + 5) * 7 + Math.sin(t * TAU / 4.4) * 5 + b.y,
     };
@@ -501,6 +507,7 @@
     g.setTransform(co, si, -si, co, c.fx - (co * c.cx - si * c.cy), c.fy - (si * c.cx + co * c.cy));
   }
   const toFrame = (c, x, y) => { const co = Math.cos(c.r) * c.s, si = Math.sin(c.r) * c.s; return { x: c.fx + co * (x - c.cx) - si * (y - c.cy), y: c.fy + si * (x - c.cx) + co * (y - c.cy) }; };
+  window.FILM_DEBUG = { cam: (t) => cam(t), E, SW, SH };            // for tools/safe_scan.mjs: where the screen is, frame by frame
 
   // ---------------------------------------------------------------- the room: the ceiling, the fan and its shadow
   function room(g, t, c, lum) {
@@ -595,7 +602,7 @@
     if (t < E.call) { statusBar(g, true); notifBanner(g, t); }
     else if (t >= E.chat) statusBar(g, true);
     // a tap's ripple where the thumb presses
-    for (const a of [E.decl, E.sent]) { const u = t - a; if (u > 0 && u < 0.4) { const p = thumbAt(a); g.strokeStyle = `rgba(255,255,255,${0.5 * (1 - u / 0.4)})`; g.lineWidth = 5; g.beginPath(); g.arc(p.x, p.y, 40 + u * 160, 0, TAU); g.stroke(); } }
+    for (const a of [E.decl, E.pin - 0.06, E.sent]) { const u = t - a; if (u > 0 && u < 0.4) { const p = thumbAt(a); g.strokeStyle = `rgba(255,255,255,${0.5 * (1 - u / 0.4)})`; g.lineWidth = 5; g.beginPath(); g.arc(p.x, p.y, 40 + u * 160, 0, TAU); g.stroke(); } }
     const sh = g.createLinearGradient(0, 0, SW, SH);                       // the glass
     sh.addColorStop(0, 'rgba(255,255,255,0.05)'); sh.addColorStop(0.4, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(0, 0, SW, SH);
     g.restore();
