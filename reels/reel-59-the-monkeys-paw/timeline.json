@@ -169,18 +169,18 @@
       "file": "audio/sfx59/paw_drop.wav"
     },
     {
-      "at": 99.6,
+      "at": 99.9,
       "type": "wav",
       "gain": 0.6,
       "what": "the candle gutters out (a breath of air)",
       "file": "audio/sfx59/candle_out.wav"
     },
     {
-      "at": 99.96,
+      "at": 100.26,
       "type": "wav",
       "gain": 0.32,
       "what": "the mantel clock ticking in the dark (above 4.5 kHz)",
-      "file": "audio/sfx59/cut/clock_ticks_49.98.wav"
+      "file": "audio/sfx59/cut/clock_ticks_50.13.wav"
     },
     {
       "at": 105.79,
@@ -342,15 +342,15 @@
     ],
     [
       52.895,
-      0.5
+      1.0
     ],
     [
       53.315,
-      0.5
+      1.0
     ],
     [
       53.735,
-      0.5
+      1.0
     ],
     [
       58.705,

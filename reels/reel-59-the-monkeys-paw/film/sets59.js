@@ -75,9 +75,19 @@ export function buildSet(st, THREE) {
   // floor, rug
   cb(6.6, 0.1, 5.4, floorMat, 0, -0.05, 0, 0, false);
   { const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.6), toon('#ffffff', { map: rugT })); rug.rotation.x = -Math.PI / 2; rug.position.set(-1.1, 0.006, -1.0); put(C, rug, false); }
+  // the room carried on toward the lens for the parlour's wide (its camera stands past the front wall): floor, ceiling,
+  // beams and side walls out to z 7.6, shown only in that shot (film.js), so no edge of the set shows at the frame's top or foot
+  {
+    const ext = new THREE.Group(); C.add(ext); S.parlourExt = ext; ext.visible = false;
+    const add = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); put(ext, o, false); };
+    add(6.6, 0.1, 4.9, floorMat, 0, -0.05, 5.15);
+    add(6.6, 0.12, 4.9, toon('#e8dcc4'), 0, 2.8 + 0.06, 5.15);
+    for (const x of [-2.2, -0.6, 1.0, 2.4]) add(0.2, 0.22, 4.9, toon('#5a3a26'), x, 2.8 - 0.11, 5.15);
+    add(0.2, 2.8, 4.9, wallMat, -3.3, 1.4, 5.15); add(0.2, 2.8, 4.9, wallMat, 3.3, 1.4, 5.15);
+  }
   // walls (interior faces): back with the chimney breast, left with the window, right with the front door, front (hideable)
   const H = 2.8;
-  S.parlour = { back: [], near: [], ceiling: [] };
+  S.parlour = { back: [], near: [], ceiling: [], ext: S.parlourExt };
   // back wall z = -2.6, in pieces round the chimney breast (x -2.2..-0.2)
   S.parlour.back.push(cb(6.6, H, 0.2, wallMat, 0, H / 2, -2.7));
   cb(6.6, 0.9, 0.05, dado, 0, 0.45, -2.58, 0, false);
@@ -431,7 +441,7 @@ export function buildSet(st, THREE) {
     const stoneM = toon('#9a968e');
     for (const [x, z, h, ry] of [[-2.6, -1.0, 0.9, 0.1], [2.4, -1.6, 1.1, -0.15], [-3.6, 2.2, 0.8, 0.3], [3.4, 1.8, 0.75, -0.2], [-1.2, -4.0, 1.0, 0.05], [1.6, -4.4, 0.85, -0.1]]) {
       const s = new THREE.Mesh(new THREE.BoxGeometry(0.6, h, 0.16), stoneM); s.position.set(x, h / 2 - 0.05, z); s.rotation.set(0.05, ry, 0.04); put(Gv, s);
-      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.16, 16, 1, false, 0, Math.PI), stoneM); top.rotation.set(Math.PI / 2, 0, Math.PI / 2); top.position.set(x, h - 0.05, z); top.rotation.y = ry; put(Gv, top);
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.16, 16, 1, false, 0, Math.PI), stoneM); top.rotation.order = 'YZX'; top.rotation.set(Math.PI / 2, ry, Math.PI / 2); top.position.set(x, h - 0.05, z); put(Gv, top);   // the half-disc in the stone's face, round side up
     }
     const trunk = toon('#4a3a32');
     const t = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.28, 4.4, 8), trunk); t.position.set(-4.6, 2.2, -2.6); put(Gv, t);

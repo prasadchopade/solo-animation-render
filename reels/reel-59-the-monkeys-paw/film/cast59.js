@@ -274,8 +274,8 @@ export function motherHead(face = 'laugh') {
     line(g, [[hx - 170, hy - 106], [hx, hy - 150, hx + 170, hy - 106]], 6, '#d9d2c2');
     if (face === 'back') {                                         // from behind: her hair gathered into a bun under the cap
       blob(g, [[hx - 158, hy - 120], [hx + 158, hy - 120], [hx + 170, hy + 60], [hx + 110, hy + 190], [hx - 110, hy + 190], [hx - 170, hy + 60]], hair, hairD, { sx: 0.6 });
-      for (const x of [-110, -50, 10, 70, 120]) line(g, [[hx + x, hy - 90], [hx + x * 0.6, hy + 150]], 5, hairD);
-      ell(g, hx, hy + 60, 64, 56, hair, hairD); line(g, [[hx - 40, hy + 40], [hx + 30, hy + 90]], 5, hairD);
+      for (const x of [-130, -78, -26, 26, 78, 130]) line(g, [[hx + x * 0.9, hy + 182], [hx + x * 1.05, hy + 40, hx + x * 0.3, hy - 64]], 5, hairD);   // swept up
+      ell(g, hx, hy - 70, 60, 40, hair, hairD); line(g, [[hx - 34, hy - 78], [hx + 2, hy - 56, hx + 36, hy - 76]], 4, hairD);       // the bun, high, under the cap
       blob(g, [...frills, [hx + 180, hy - 96], [hx, hy - 150], [hx - 180, hy - 96]], '#fbf8f0', '#d9d2c2', { sx: 0.55 });
       return;
     }
@@ -692,8 +692,8 @@ export function signCanvas(txt, dir = -1) {
 export function clockFace(hour = 12, minute = 0) {
   const c = cv(512, 512), g = c.getContext('2d'); LW = 8;
   ell(g, 256, 256, 236, 236, '#f6efdc', '#ddd2b4', { lw: 14, sx: 0.3 });
-  g.fillStyle = '#2a1d16'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 64px Fraunces';
-  for (let h = 1; h <= 12; h++) { const a = h / 12 * TAU - Math.PI / 2; g.fillText(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][h - 1], 256 + Math.cos(a) * 178, 260 + Math.sin(a) * 178); }
+  g.fillStyle = '#2a1d16'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 48px Fraunces';
+  for (let h = 1; h <= 12; h++) { const a = h / 12 * TAU - Math.PI / 2; g.save(); g.translate(256 + Math.cos(a) * 172, 258 + Math.sin(a) * 172); g.scale(0.78, 1); g.fillText(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][h - 1], 0, 0); g.restore(); }
   const ha = ((hour % 12) + minute / 60) / 12 * TAU - Math.PI / 2, ma = minute / 60 * TAU - Math.PI / 2;
   line(g, [[256, 256], [256 + Math.cos(ha) * 110, 256 + Math.sin(ha) * 110]], 18, '#2a1d16');
   line(g, [[256, 256], [256 + Math.cos(ma) * 160, 256 + Math.sin(ma) * 160]], 11, '#2a1d16');

@@ -290,7 +290,7 @@ function shotList() {
   add('wish2', w('v14', 'but') - 0.06, KY([BX + 0.7, 1.5, BZ + 1.9], [BX + 1.32, 1.36, BZ - 0.55], 48), KY([BX + 0.72, 1.49, BZ + 1.76], [BX + 1.32, 1.38, BZ - 0.55], 48), { light: 'candle', ease: 'out' });
   add('curl2', w('v14', 'anyway') - 0.35, CK([BX + 0.95, 1.38, BZ + 0.15], [0.02, 0.02, 1], 1.08, 38, -0.08, 4), null, { light: 'candle' });
   add('drop', lineEnd('v14') + 0.7, KY([BX + 0.15, 0.6, BZ + 2.05], [BX + 0.85, 0.2, BZ + 0.9], 46), KY([BX + 0.17, 0.58, BZ + 1.99], [BX + 0.85, 0.2, BZ + 0.9], 46), { light: 'candle' });
-  add('nothing', lineEnd('v14') + 1.25, KY([BX + 0.05, 2.25, BZ + 2.75], [BX + 0.05, 1.15, BZ - 1.2], 48), KY([BX + 0.05, 2.22, BZ + 2.63], [BX + 0.05, 1.15, BZ - 1.2], 48), { light: 'candle', candleOut: lineEnd('v14') + 1.4 });
+  add('nothing', lineEnd('v14') + 1.45, KY([BX + 0.05, 2.25, BZ + 2.75], [BX + 0.05, 1.15, BZ - 1.2], 48), KY([BX + 0.05, 2.22, BZ + 2.63], [BX + 0.05, 1.15, BZ - 1.2], 48), { light: 'candle', candleOut: lineEnd('v14') + 1.55 });
   // v15-v16: midnight; the knock; the lane, two miles from the grave
   add('clock', w('v15', 'then') - 0.1, CK([-1.88, 1.61, -2.15], [0.02, 0.01, 1], 1.7, 34, -0.04), CK([-1.88, 1.61, -2.15], [0.02, 0.01, 1], 1.55, 34, -0.04), { light: 'midnight', cut: true });
   add('door1', w('v15', 'someone') - 0.06, KY([-2.05, 1.2, -0.45], [3.2, 1.14, 0.42], 46), KY([-1.92, 1.2, -0.43], [3.2, 1.14, 0.42], 46), { light: 'midnight', knocks: true });   // the whole door in its frame, from left of the table (HQ's gate 4: the close one read as a window)
@@ -335,7 +335,7 @@ function placeWorld(t, s) {
   const G = SET.groups; G.cottage.visible = G.outside.visible = G.bedroom.visible = G.gears.visible = G.grave.visible = false;
   moon.visible = false;
   SET.door.rotation.y = 0; SET.boltTop.position.z = 1.0 - 0.2; SET.boltKnob.position.z = 1.0 - 0.26; SET.gate.rotation.y = 0;
-  SET.props.doorChair.position.set(2.0, 0, 1.9); SET.props.doorChair.rotation.y = 0.4;
+  SET.props.doorChair.position.set(2.0, 0, 1.9); SET.props.doorChair.rotation.y = 0.4; SET.props.doorChair.visible = true;
   SET.props.tomCap.visible = false;
   for (const m of SET.parlour.near) m.visible = true; for (const m of SET.parlour.ceiling) m.visible = true;
   SET.bedNear.visible = true; SET.bedCeil.visible = true;
@@ -364,7 +364,7 @@ function placeWorld(t, s) {
     // the paw held out to you: 0.62 m in front of the lens, a little below its axis, the sailor behind it
     P.paw.draw([0, 0, 0], 'sailor', true);
     const fwd = cam.tgt.clone().sub(cam.pos).normalize();
-    P.paw.at(cam.pos.clone().addScaledVector(fwd, 0.66).add(V3(0, -0.09, 0)), 0.19, cam.pos);
+    P.paw.at(cam.pos.clone().addScaledVector(fwd, 0.66).add(V3(0, -0.08, 0)), 0.19, cam.pos);
   } else if (N === 'shadowman' || N === 'shadowfall') {
     visit({ sailor: ['sit', 'tale'] });
     const k = flick(t, 3), sh = N === 'shadowman' ? 'sh_man' : 'sh_fallen';
@@ -418,7 +418,7 @@ function placeWorld(t, s) {
     smoke(t, SET.factoryTops, 1.6, 6);
   } else if (N === 'clerkgate' || N === 'knock1') {
     if (N === 'clerkgate') { const hes = 0.35 * Math.sin(seg(t, s.t0, s.t1) * Math.PI * 2); FIG.clerk.at(9.0, 0.5 + hes, 'stand', 'grave'); }   // he paces at the gate, deciding
-    else FIG.clerk.at(4.15, 0.55, 'knock', 'grave');
+    else { FIG.clerk.at(4.0, 0.75, 'knock', 'grave'); FIG.clerk.g.scale.x = -1; }   // mirrored: his fist raised toward the door, not away (it read as a wave)
   } else if (N === 'mshock' || N === 'give' || N === 'envelope') {
     FIG.mother.at(1.0, 0.2, 'stand', 'shock', N === 'mshock');
     FIG.father.at(0.15, -0.55, 'stand', N === 'envelope' ? 'shock' : 'dread');
@@ -433,7 +433,7 @@ function placeWorld(t, s) {
     for (const g of SET.gears) g.m.rotation.z = t * sp * g.dir;
   } else if (N === 'grave') {
     FIG.father.at(VX + 1.35, VZ + 0.5, 'bstand', 'hollow'); FIG.mother.at(VX + 0.8, VZ + 0.7, 'bclasp', 'grief');
-    SET.props.umbrella.position.set(1.1, 0, 0.6);
+    SET.props.umbrella.visible = false;                                         // (nobody could hold it: it floated over them)
   } else if (inBed.includes(N)) {
     // the bedroom: the bed's head at z = BZ - 2.3; her side (left), his side (right)
     // sitting up in bed: each card sunk so its hips meet the mattress (the quilt hides the rest)
@@ -478,7 +478,7 @@ function placeWorld(t, s) {
       const climb = N === 'chair';
       FIG.mother.at(2.72, 0.62, 'nreach', 'hope', true, climb ? 0.48 : 0);
       const drag = seg(t, wordEnd('v17', 'high') - 0.25, wordEnd('v17', 'high') + 0.35);
-      SET.props.doorChair.position.set(climb ? 2.72 : lerp(1.9, 2.72, drag), 0, climb ? 0.62 : lerp(1.6, 0.62, drag));
+      SET.props.doorChair.position.set(2.72, 0, 0.62); SET.props.doorChair.visible = climb;   // (no chair sliding in by itself in the bolt shot: she's on it in the next)
       if (climb) { const u = seg(t, s.t0 + 0.2, s.t1); SET.boltTop.position.z = 0.8 - 0.14 * ss(u); SET.boltKnob.position.z = 0.74 - 0.14 * ss(u); }
     }
     SET.props.tomCap.visible = true;
@@ -495,8 +495,10 @@ function placeWorld(t, s) {
     fogLane(t);
     SET.props.tomCap.visible = true;
   }
+  SET.parlour.ext.visible = N === 'parlour';                                    // the room carried on toward the lens in the wide
+  P.paw.m.castShadow = !['pawA', 'pawend'].includes(N);                           // (its shadow on the threshold came out blocky)
   // the bedside candle: lit until it gutters out in the held beat (the 'nothing' shot's candleOut), then dark all night
-  { const cOut = lineEnd('v14') + 1.4, k = 1 - ss(seg(t, cOut, cOut + 0.35)); SET.candleFlame.visible = k > 0.01; SET.candleFlame.scale.set(0.08 * k, 0.16 * (0.4 + 0.6 * k), 1); }
+  { const cOut = lineEnd('v14') + 1.55, k = 1 - ss(seg(t, cOut, cOut + 0.35)); SET.candleFlame.visible = k > 0.01; SET.candleFlame.scale.set(0.08 * k, 0.16 * (0.4 + 0.6 * k), 1); }
   // the parlour table stands between the lens and the front door in the door shot: out of that one frame (it would hide
   // the door's foot and the lamp's light under it; every other angle on the room shows it where it stands)
   SET.props.table.visible = N !== 'door1';
@@ -571,7 +573,8 @@ function captions(g, t) {
   if (cur.t1 <= s0 && t >= s0 && cur !== WORDS[WORDS.length - 1]) return;      // a word already said doesn't ride into the next shot
   const k = cur === WORDS[0] ? 1 : 1 + 0.1 * (1 - ss(seg(t, cur.t0 - 0.02, cur.t0 + 0.08)));
   const txt = cur.w.replace(/[,.?!;:]+$/, '');
-  g.save(); g.translate(540, 1405); g.scale(k, k);
+  const hook = SHOTS && SHOTS.camAt(t).shot.name === 'f0', cy = hook ? 1497 : 1405, ks = hook ? 0.88 : 1;   // the hook's words below his grip on the paw, a touch smaller (the eyes between its fingers stay)
+  g.save(); g.translate(540, cy); g.scale(k * ks, k * ks);
   g.font = '700 112px Fredoka'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
   const wdt = g.measureText(txt).width; if (wdt > 760) { const sc = 760 / wdt; g.scale(sc, sc); }
   g.lineWidth = 22; g.strokeStyle = 'rgba(14,18,34,0.92)'; g.strokeText(txt, 0, 0); g.fillStyle = cur.p === 'm13' ? '#ffd7c2' : '#fffaf0'; g.fillText(txt, 0, 0);
