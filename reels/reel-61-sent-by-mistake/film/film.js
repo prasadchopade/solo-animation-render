@@ -67,6 +67,15 @@
     g.ellipse(cx - r * 0.33, cy + r * dy, r * 0.1, r * 0.16, 0, 0, TAU); g.ellipse(cx + r * 0.33, cy + r * dy, r * 0.1, r * 0.16, 0, 0, TAU); g.fill();
   }
   const EMO = {
+    plead(g, cx, cy, r) {                                        // a pleading face: big shiny eyes, raised brows, a small frown
+      face(g, cx, cy, r);
+      for (const sx of [-1, 1]) {
+        g.fillStyle = '#3a220c'; g.beginPath(); g.ellipse(cx + sx * r * 0.34, cy - r * 0.02, r * 0.24, r * 0.3, 0, 0, TAU); g.fill();
+        g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(cx + sx * r * 0.34 - r * 0.07, cy - r * 0.12, r * 0.09, r * 0.11, 0, 0, TAU); g.fill();
+        g.strokeStyle = '#6a4210'; g.lineWidth = r * 0.08; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + sx * r * 0.18, cy - r * 0.42); g.lineTo(cx + sx * r * 0.5, cy - r * 0.52); g.stroke();
+      }
+      g.strokeStyle = '#4a2c0e'; g.lineWidth = r * 0.1; g.beginPath(); g.arc(cx, cy + r * 0.62, r * 0.2, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke();
+    },
     smile(g, cx, cy, r) {
       face(g, cx, cy, r); eyes(g, cx, cy, r);
       g.strokeStyle = '#4a2c0e'; g.lineWidth = r * 0.12; g.lineCap = 'round';
@@ -88,31 +97,30 @@
       g.bezierCurveTo(cx - r * 1.35, cy - r * 0.1, cx - r * 0.6, cy - r * 1.05, cx, cy - r * 0.38);
       g.bezierCurveTo(cx + r * 0.6, cy - r * 1.05, cx + r * 1.35, cy - r * 0.1, cx, cy + r * 0.85); g.fill();
     },
-    pray(g, cx, cy, r) {                                         // two hands pressed together, fingers up
-      r *= 1.15;
+    pray(g, cx, cy, r) {                                         // two hands pressed at the fingertips, wrists apart
+      r *= 1.12;
       for (const s of [-1, 1]) {
-        g.save(); g.translate(cx, cy + r * 0.6); g.rotate(-s * 0.06); g.translate(0, -r * 0.56);
-        const gr = g.createLinearGradient(-r * 0.4, 0, r * 0.4, 0);
-        gr.addColorStop(0, s < 0 ? '#ffd65e' : '#f2b22c'); gr.addColorStop(1, s < 0 ? '#f6be3a' : '#e29c22');
+        const gr = g.createLinearGradient(cx + s * r * 0.7, 0, cx, 0);
+        gr.addColorStop(0, s < 0 ? '#f4bd38' : '#e6a224'); gr.addColorStop(1, s < 0 ? '#ffd968' : '#f5b934');
         g.fillStyle = gr; g.beginPath();
-        g.moveTo(0, -r * 0.98); g.quadraticCurveTo(s * r * 0.44, -r * 0.94, s * r * 0.42, -r * 0.2);
-        g.lineTo(s * r * 0.38, r * 0.55); g.lineTo(0, r * 0.55); g.closePath(); g.fill();
+        g.moveTo(cx, cy - r * 0.98);
+        g.quadraticCurveTo(cx + s * r * 0.52, cy - r * 0.72, cx + s * r * 0.64, cy + r * 0.2);
+        g.lineTo(cx + s * r * 0.38, cy + r * 0.52); g.lineTo(cx + s * r * 0.05, cy + r * 0.02); g.closePath(); g.fill();
         g.strokeStyle = 'rgba(140,80,6,0.75)'; g.lineWidth = r * 0.07;
-        for (const k of [0.36, 0.68]) { g.beginPath(); g.moveTo(s * r * 0.42 * k, -r * 0.9 + r * 0.06 * k); g.lineTo(s * r * 0.42 * k, -r * 0.36); g.stroke(); }
-        g.fillStyle = '#4b9be0'; rrect(g, s < 0 ? -r * 0.42 : 0, r * 0.5, r * 0.42, r * 0.36, r * 0.06); g.fill();
-        g.restore();
+        g.beginPath(); g.moveTo(cx + s * r * 0.14, cy - r * 0.7); g.lineTo(cx + s * r * 0.32, cy - r * 0.08); g.stroke();
+        g.fillStyle = '#4b9be0'; g.beginPath();
+        g.moveTo(cx + s * r * 0.64, cy + r * 0.2); g.lineTo(cx + s * r * 0.84, cy + r * 0.46); g.lineTo(cx + s * r * 0.54, cy + r * 0.8); g.lineTo(cx + s * r * 0.32, cy + r * 0.54); g.closePath(); g.fill();
       }
-      g.strokeStyle = 'rgba(110,60,6,0.9)'; g.lineWidth = r * 0.08; g.beginPath(); g.moveTo(cx, cy - r * 0.94); g.lineTo(cx, cy + r * 0.58); g.stroke();
     },
   };
-  // text with inline emoji tokens: "Beta {pray}"
+  // text with inline emoji tokens: "beta {plead}"
   const toks = (s) => s.split(/(\{\w+\})/).filter(Boolean);
   const isEmo = (s) => /^\{(\w+)\}$/.exec(s);
   function richW(g, s, size) { let w = 0; for (const k of toks(s)) { const m = isEmo(k); w += m ? size * 1.1 : g.measureText(k).width; } return w; }
   function rich(g, s, x, y, size) {
     for (const k of toks(s)) {
       const m = isEmo(k);
-      if (m) { EMO[m[1]](g, x + size * 0.55, y - size * 0.34, size * 0.46); x += size * 1.1; }
+      if (m) { g.save(); EMO[m[1]](g, x + size * 0.55, y - size * 0.34, size * 0.46); g.restore(); x += size * 1.1; }   // sealed: an emoji never changes the text's colour
       else { g.fillText(k, x, y); x += g.measureText(k).width; }
     }
   }
@@ -140,7 +148,8 @@
       g.fillStyle = '#8a573a'; g.beginPath(); g.ellipse(x, y - r * 0.02, r * 0.44, r * 0.54, 0, 0, TAU); g.fill();
       g.fillStyle = '#b9b7b2'; g.beginPath(); g.ellipse(x - r * 0.42, y - r * 0.2, r * 0.1, r * 0.22, 0, 0, TAU); g.ellipse(x + r * 0.42, y - r * 0.2, r * 0.1, r * 0.22, 0, 0, TAU); g.fill();
       g.strokeStyle = '#1d1d1f'; g.lineWidth = r * 0.07; rrect(g, x - r * 0.36, y - r * 0.14, r * 0.3, r * 0.2, r * 0.06); g.stroke(); rrect(g, x + r * 0.06, y - r * 0.14, r * 0.3, r * 0.2, r * 0.06); g.stroke();
-      g.fillStyle = '#3a3430'; g.beginPath(); g.ellipse(x, y + r * 0.2, r * 0.26, r * 0.08, 0, 0, TAU); g.fill();
+      g.fillStyle = '#8f8a82'; g.beginPath(); g.ellipse(x, y + r * 0.2, r * 0.26, r * 0.08, 0, 0, TAU); g.fill();
+      g.fillStyle = '#a7a39c'; g.beginPath(); g.ellipse(x, y - r * 0.5, r * 0.3, r * 0.1, 0, Math.PI, TAU); g.fill();
     } else {                                                               // an unsaved number: a plain silhouette
       g.fillStyle = '#3a4357'; g.fillRect(x - r, y - r, 2 * r, 2 * r);
       g.fillStyle = '#8994aa'; g.beginPath(); g.arc(x, y - r * 0.18, r * 0.36, 0, TAU); g.fill();
@@ -157,12 +166,22 @@
     if (sub) { F(g, 27, 400); g.fillStyle = P.ink2; g.fillText(sub, 190, 172); }
     g.fillStyle = P.line; g.fillRect(0, 208, SW, 2);
   }
-  // a chat's messages: [{side, text, at}]; returns the y below the last one shown
+  function stackH(g, t, msgs) {                                            // how tall a list of messages stands at t
+    let h = 0;
+    for (const m of msgs) {
+      if (t < m.at - 0.001) continue;
+      if (m.chip) { h += 64; continue; }
+      F(g, BSZ, m.side === 'out' ? 600 : 400); h += wrapRich(g, m.text, BMAX, BSZ).length * BLH + 40 + 18;
+    }
+    return h;
+  }
+  // a chat's messages: [{side, text, at} or {chip, at}]; returns the y below the last one shown
   const BSZ = 44, BLH = 54, BMAX = 500;
   function bubbles(g, t, msgs, y0) {
     let y = y0;
     for (const m of msgs) {
       if (t < m.at - 0.001) continue;
+      if (m.chip) { F(g, 26, 600); g.fillStyle = P.ink3; const cw = g.measureText(m.chip).width; g.fillText(m.chip, SW / 2 - cw / 2, y + 38); y += 64; continue; }
       F(g, BSZ, m.side === 'out' ? 600 : 400);
       const lines = wrapRich(g, m.text, BMAX, BSZ);
       const tw = Math.max(...lines.map((l) => richW(g, l, BSZ)));
@@ -210,7 +229,7 @@
     g.fillStyle = typed ? P.outInk : P.ink2; g.beginPath(); g.moveTo(636, 1466); g.lineTo(680, 1486); g.lineTo(636, 1506); g.lineTo(643, 1486); g.closePath(); g.fill();
   }
   // the credit text, as a notification card (in the heads-up banner and in the shade)
-  const SMS_BODY = 'Rs.50,000.00 credited to your A/c XX7193 by UPI.';
+  const SMS_BODY = 'Rs.50,000.00 credited to your A/c XX4821 by UPI.';
   const SMS_REAL = 'Rs.10.00 debited from A/c XX4821 to Raju Tea Stall. Avl Bal Rs.61,240.50';   // your bank's real last text
   function smsCard(g, x, y, w, o = {}) {
     const pad = 30, sz = o.size || 44, tsz = o.tsize || 46;
@@ -236,13 +255,14 @@
   function vinodChat(g, t, o = {}) {
     g.fillStyle = P.scr; g.fillRect(0, 0, SW, SH);
     const kb = o.reply ? KBU(t) : 0;
-    g.save(); g.translate(0, -330 * kb);                                  // the messages scroll up while the keyboard is up
+    g.save(); g.beginPath(); g.rect(0, 210, SW, SH); g.clip();            // the messages live below the header: nothing of them can show above it
+    g.translate(0, -330 * kb);                                            // they scroll up while the keyboard is up
     F(g, 26, 600); g.fillStyle = P.ink3; const tw = g.measureText('TODAY').width; g.fillText('TODAY', SW / 2 - tw / 2, 262);
     const msgs = [
-      { side: 'in', text: 'Beta, Vinod uncle here {pray} papa\'s friend', at: 0 },
+      { side: 'in', text: 'Beta, Vinod uncle here {smile} papa\'s friend', at: 0 },
       { side: 'in', text: 'I owe papa 5000, he said send it to you', at: 0 },
       { side: 'in', text: 'ARRE I typed 50000 by mistake!!! {sweat}', at: E.b3 },
-      { side: 'in', text: 'Pls send back 45000 beta {pray}{pray} urgent', at: E.b4 },
+      { side: 'in', text: 'Pls send back 45000 beta {plead}{plead} urgent', at: E.b4 },
       { side: 'in', text: 'Beta?? pls', at: E.b5 },
       ...(o.reply ? [{ side: 'out', text: 'Uncle, please call your bank {smile}', at: E.sent }] : []),
     ];
@@ -250,7 +270,7 @@
     const typ = o.reply ? Math.max(win(t, E.t1, E.t2, 0.1, 0.1), win(t, E.t3, E.t4, 0.1, 0.1)) : Math.max(win(t, E.typ1, E.b4 - 0.05, 0.12, 0.05), win(t, E.b4 + 0.35, E.b5 - 0.05, 0.1, 0.05));
     typingDots(g, t, 28, y, typ);
     g.restore();
-    chatHeader(g, 'Vinod {pray}', NUM_VIN + '  ·  not in contacts', 'unsaved');
+    chatHeader(g, 'Vinod', NUM_VIN + '  ·  not in contacts', 'unsaved');
     if (o.reply) {
       const n = clamp((t - E.type0) / (E.type1 - E.type0));
       const full = 'Uncle, please call your bank {smile}'; const parts = full.split(' ');
@@ -282,22 +302,31 @@
     const y3 = y0 + 24 + 2 * (KH + 14);                                    // shift and backspace either side of z…m
     g.fillStyle = '#262c39'; rrect(g, 16, y3, 86, KH, 12); g.fill(); rrect(g, SW - 102, y3, 86, KH, 12); g.fill();
     F(g, 40, 600); g.fillStyle = '#c4bfb5'; g.fillText('⇧', 46, y3 + 62); g.fillText('⌫', SW - 78, y3 + 62);
-    g.fillStyle = '#262c39'; rrect(g, 16, yb, 120, KH, 12); g.fill(); rrect(g, SW - 136, yb, 120, KH, 12); g.fill();
-    g.fillStyle = '#323a4b'; rrect(g, 148, yb, SW - 296, KH, 12); g.fill();
-    F(g, 30, 600); g.fillStyle = '#c4bfb5'; g.fillText('123', 52, yb + 58); const sp = 'space'; g.fillText(sp, SW / 2 - g.measureText(sp).width / 2, yb + 58); g.fillText('return', SW - 122, yb + 58);
+    g.fillStyle = '#262c39'; rrect(g, 16, yb, 110, KH, 12); g.fill(); rrect(g, SW - 126, yb, 110, KH, 12); g.fill();
+    g.fillStyle = '#323a4b'; rrect(g, 136, yb, 72, KH, 12); g.fill(); rrect(g, 218, yb, SW - 436, KH, 12); g.fill(); rrect(g, SW - 208, yb, 72, KH, 12); g.fill();
+    F(g, 30, 600); g.fillStyle = '#c4bfb5'; g.fillText('?123', 38, yb + 58);
+    F(g, 40, 600); g.fillText(',', 164, yb + 56); g.fillText('.', SW - 180, yb + 56); g.fillText('⏎', SW - 92, yb + 60);
   }
   function papaChat(g, t) {
     g.fillStyle = P.scr; g.fillRect(0, 0, SW, SH);
-    chatHeader(g, 'Papa {heart}', 'online', 'papa');
-    F(g, 26, 600); g.fillStyle = P.ink3; const tw = g.measureText('TODAY').width; g.fillText('TODAY', SW / 2 - tw / 2, 262);
     const msgs = [
-      { side: 'in', text: 'Did you eat, beta?', at: 0, fade: 0.55 },
-      { side: 'out', text: 'Yes papa {smile}', at: 0, fade: 0.55 },
+      { chip: 'YESTERDAY', at: 0 },
+      { side: 'in', text: 'Fees paid na?', at: 0 },
+      { side: 'out', text: 'Yes papa', at: 0 },
+      { side: 'in', text: 'Good. Sleep early', at: 0 },
+      { chip: 'TODAY', at: 0 },
+      { side: 'in', text: 'Did you eat, beta?', at: 0 },
+      { side: 'out', text: 'Yes papa {smile}', at: 0 },
       { side: 'out', text: 'Papa, who\'s Vinod uncle?', at: E.papa + 0.25 },
       { side: 'in', text: 'Who?', at: E.back },
     ];
-    const yb = bubbles(g, t, msgs, 300);
-    typingDots(g, t, 28, yb, win(t, E.back + 0.9, END + 1, 0.12, 0.1));    // and he's typing again
+    const typ = win(t, E.back + 0.9, END + 1, 0.12, 0.1);               // and he's typing again
+    const y0 = 1400 - stackH(g, t, msgs) - (t > E.back + 0.9 ? 92 : 0);
+    g.save(); g.beginPath(); g.rect(0, 210, SW, SH); g.clip();
+    const yb = bubbles(g, t, msgs, y0);
+    typingDots(g, t, 28, yb, typ);
+    g.restore();
+    chatHeader(g, 'Papa {heart}', 'online', 'papa');
     inputBar(g, '', false);
   }
   function callScreen(g, t) {
@@ -417,7 +446,7 @@
 
   // ---------------------------------------------------------------- the shade: the credit text comes back, and the reveal
   function shadeReveal(g, t) {
-    const k = st(t, E.rev, 'snappy');
+    const k = st(t, E.rev - 0.08, 'default');
     if (k <= 0.001) return;
     g.save();
     g.fillStyle = `rgba(9,11,17,${k})`; g.fillRect(0, 0, SW, lerp(0, SH, k));
@@ -435,10 +464,12 @@
     const flare = t > E.win ? Math.exp(-(t - E.win) * 2.2) : 0;           // "you win": the ring flares and goes over itself again
     if (flare > 0.01) {
       g.save(); g.shadowColor = 'rgba(255,90,50,0.9)'; g.shadowBlur = 40 * flare; g.globalAlpha = 0.9 * flare;
-      ring(g, rcx, rcy, c.tw / 2 + 40, c.tsz * 0.74, 1, 5); g.restore();
+      ring(g, rcx, rcy, c.tw / 2 + 56, c.tsz * 0.74, 1, 5); g.restore();
     }
-    ring(g, rcx, rcy, c.tw / 2 + 34, c.tsz * 0.66, sm(pr), 2);
-    ring(g, rcx, rcy, c.tw / 2 + 44, c.tsz * 0.76, sm(clamp((t - E.win) / 0.5)), 6);
+    ring(g, rcx, rcy, c.tw / 2 + 50, c.tsz * 0.66, sm(pr), 2);
+    ring(g, rcx, rcy, c.tw / 2 + 60, c.tsz * 0.76, sm(clamp((t - E.win) / 0.5)), 6);
+    const aw = clamp((t - E.win + 0.05) / 0.25) * (1 - clamp((t - E.hdr + 0.1) / 0.2));   // "you win!", gold, in the gap below the fake
+    if (aw > 0) { F(g, 54, 700, 'Fred'); g.save(); g.globalAlpha *= aw; g.fillStyle = '#ffbf2e'; g.fillText('spotted it? you win!', 52, ry - 22); g.restore(); }
     // the words, for anyone watching muted: with the ring, "a phone number" just above the fake's sender
     const a1 = clamp((t - E.ring - 0.3) / 0.3);
     if (a1 > 0) {
@@ -446,7 +477,7 @@
     }
     // "Your bank never texts from a phone number": a cross by the phone number; a tick by the bank's name, and its words
     if (t > E.hdr) {
-      cross(g, rcx + c.tw / 2 + 74, rcy - 24, 46, sm(clamp((t - E.hdr) / 0.4)));
+      cross(g, rcx + c.tw / 2 + 90, rcy - 24, 46, sm(clamp((t - E.hdr) / 0.4)));
       tick(g, r.tx + r.tw + 40, r.ty - 22, 58, sm(clamp((t - E.hdr - 0.35) / 0.35)));
       const a2 = clamp((t - E.hdr - 0.45) / 0.3);
       F(g, 54, 700, 'Fred'); g.save(); g.globalAlpha *= a2; g.fillStyle = '#2fbf62'; g.fillText("your bank's name", 52, ry - 22); g.restore();
@@ -513,14 +544,14 @@
       [E.decl + 0.25, { x: 600, y: 1330 }],
       [E.pay + 0.1, { x: 470, y: 1372 }],                  // to Pay…
       [E.pin + 0.25, { x: 400, y: 1240 }],                 // …then over the PIN pad, not pressing
-      [E.rev, { x: 640, y: 1360 }],                        // the shade comes down: the thumb pulls back
+      [E.rev - 0.55, { x: 660, y: 1430 }],                 // "no": the thumb pulls back off the pad before the shade
       [E.chat + 0.2, REST],
       ...TAPS.map((ch, i) => [E.type0 + i * TAPDT - 0.07, keyAt(ch)]),    // typing: a tap on each of these keys
       [E.sent - 0.3, { x: 655, y: 1486 - KB_H }],          // to Send, above the keyboard
       [E.sent + 0.3, REST],
     ];
     const x = M.track(t, keys.map(([a, v]) => [a, v.x, 'default'])), y = M.track(t, keys.map(([a, v]) => [a, v.y, 'default']));
-    const hov = t > E.pin && t < E.rev ? 1 : 0;               // hesitation: a small tremor while it hovers
+    const hov = t > E.pin && t < E.rev - 0.55 ? 1 : 0;               // hesitation: a small tremor while it hovers
     const n = noise1(77);
     return { x: x + hov * n(t * 3.1) * 7, y: y + hov * n(t * 2.7 + 4) * 6 };
   }
@@ -530,8 +561,8 @@
   // where the camera looks (phone units) and how close: the credit text and the chat at first, down the chat as it grows,
   // the call, the pay screen; for the decision it pulls back to show the whole phone (his second call's ring running out over
   // the amount, the PIN pad, your thumb); in close on the reveal; the bank app; his chat; Papa's chat
-  const CY = [[0, 300], [E.b3 - 0.2, 400, 'heavy'], [E.b4 - 0.3, 560, 'heavy'], [E.b5, 660, 'heavy'], [E.call - 0.1, 780],
-    [E.pay, 820], [E.pin, 940], [E.ring2 - 0.1, 700, 'heavy'], [E.rev, 330, 'heavy'], [E.hdr, 455], [E.bank, 600], [E.chat, 845], [E.sent + 0.25, 915], [E.papa - 0.1, 600], [E.back - 0.05, 600]];
+  const CY = [[0, 300], [E.b3 - 0.2, 400, 'heavy'], [E.b4 - 0.3, 560, 'heavy'], [E.b5, 660, 'heavy'], [E.call - 0.1, 820],
+    [E.pay, 820], [E.pin, 940], [E.ring2 - 0.1, 700, 'heavy'], [E.rev, 420, 'heavy'], [E.hdr, 455], [E.bank, 600], [E.chat, 845], [E.sent + 0.25, 915], [E.papa - 0.1, 840], [E.back - 0.05, 840]];
   const CS = [[0, 1.12], [E.call - 0.1, 1.0], [E.pay, 1.06], [E.ring2 - 0.1, 0.9, 'heavy'], [E.rev, 1.45, 'heavy'], [E.hdr, 1.12], [E.bank, 1.1], [E.chat, 1.0], [E.papa - 0.1, 1.1]];
   const CX = [[0, 360], [E.rev, 372, 'heavy'], [E.hdr, 360]];        // right a touch on the reveal: the body text stays inside 950
   const OPEN = (t) => 1 - sm(clamp((t - 0.5) / 2.1));                 // 1 on frame 0, 0 by 2.6 s: the close opening
@@ -548,8 +579,8 @@
   function cam(t) {
     const b = buzz(t);
     return {
-      cx: M.track(t, CX, 'default') + 40 * sm(clamp((t - E.back - 0.25) / 1.6)), cy: M.track(t, CY, 'default') + 100 * sm(clamp((t - E.back - 0.25) / 1.6)) - 15 * OPEN(t),
-      s: M.track(t, CS, 'default') + 0.33 * OPEN(t) + 0.3 * sm(clamp((t - E.back - 0.25) / 1.6)),
+      cx: M.track(t, CX, 'default') + 40 * sm(clamp((t - E.back - 0.25) / 1.6)), cy: M.track(t, CY, 'default') + 190 * sm(clamp((t - E.back - 0.25) / 1.6)) - 15 * OPEN(t),
+      s: M.track(t, CS, 'default') + 0.33 * OPEN(t) + 0.2 * sm(clamp((t - E.back - 0.25) / 1.6)) + 0.06 * sm(clamp((t - E.ring) / 3)) * (1 - st(t, E.hdr, 'default')),
       r: -0.018 + NR(t * 0.22) * 0.006,
       fx: 548 + NX(t * 0.3) * 7 + b.x, fy: 900 + NY(t * 0.3 + 5) * 7 + Math.sin(t * TAU / 4.4) * 5 + b.y,
     };
@@ -616,13 +647,15 @@
     if (t < E.call) { vinodChat(g, t); return 'dark'; }
     if (t < E.pay) {
       vinodChat(g, t);
-      const k = st(t, E.call, 'snappy'); g.save(); g.translate(0, (1 - k) * SH); callScreen(g, t); g.restore();
+      const k = st(t, E.call, 'snappy'), fade = 1 - clamp((t - E.decl - 0.03) / 0.18);   // in from below; declined, it fades
+      if (fade > 0) { g.save(); g.globalAlpha *= fade; g.translate(0, (1 - k) * SH); callScreen(g, t); g.restore(); }
       return 'dark';
     }
     if (t < E.bank) {
-      payScreen(g, t); pinPad(g, t, st(t, E.pin, 'default')); callBanner(g, t);
-      const k = st(t, E.pay, 'snappy');                                    // the call screen slides away as the pay screen comes
-      if (k < 0.999) { g.save(); g.translate(0, -k * SH); callScreen(g, t); g.restore(); }
+      const k = st(t, E.pay, 'snappy');                                    // the pay sheet slides up over his chat
+      if (k < 0.999) vinodChat(g, t);
+      g.save(); g.translate(0, (1 - k) * SH); payScreen(g, t); g.restore();
+      pinPad(g, t, st(t, E.pin, 'default')); callBanner(g, t);
       shadeReveal(g, t);
       return 'light';
     }
@@ -660,7 +693,6 @@
     const sh = g.createLinearGradient(0, 0, SW, SH);                       // the glass
     sh.addColorStop(0, 'rgba(255,255,255,0.05)'); sh.addColorStop(0.4, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(0, 0, SW, SH);
     g.restore();
-    fingertips(g);
     const tp = thumbAt(t);
     thumb(g, tp, pressAt(t));
     return mode;
@@ -746,7 +778,8 @@
     g.strokeStyle = 'rgba(40,22,14,0.5)'; g.lineWidth = 3; for (const k of [-14, 0, 14]) { g.beginPath(); g.moveTo(650 + k, 1286); g.lineTo(662 + k, 1298); g.stroke(); }
     const py = 1010 - down * 6;
     g.fillStyle = '#16181d'; rrect(g, 452, py - 70, 66, 118, 11); g.fill();
-    if (lit > 0) { g.fillStyle = `rgba(205,222,255,${0.95 * lit})`; rrect(g, 457, py - 64, 56, 104, 8); g.fill(); }
+    g.fillStyle = '#2a2d34'; rrect(g, 462, py - 60, 20, 20, 5); g.fill();   // its camera: we see the phone's back
+    if (lit > 0) { g.strokeStyle = `rgba(205,222,255,${0.55 * lit})`; g.lineWidth = 3; rrect(g, 452, py - 70, 66, 118, 11); g.stroke(); }
     g.fillStyle = '#7a4c34'; g.beginPath(); g.ellipse(486, py + 26, 44, 32, -0.2, 0, TAU); g.fill();   // his fingers round it
     g.strokeStyle = 'rgba(40,22,14,0.5)'; g.lineWidth = 3; for (const k of [-14, 0, 14]) { g.beginPath(); g.moveTo(462, py + 22 + k); g.lineTo(508, py + 16 + k); g.stroke(); }
     // the head: turned down to the phone, then round and up to your door
@@ -765,7 +798,7 @@
     g.lineTo(88, -20); g.bezierCurveTo(90, -84, 50, -106, 0, -104); g.bezierCurveTo(-50, -106, -90, -84, -88, -20); g.closePath(); g.fill();
     g.strokeStyle = 'rgba(190,186,178,0.6)'; g.lineWidth = 3; for (const k of [-30, -6, 18]) { g.beginPath(); g.moveTo(k - 20, -116); g.quadraticCurveTo(k, -126, k + 22, -114); g.stroke(); }
     const ex = fx, ey = -8, gaze = down * 9 - look * 1;
-    g.fillStyle = '#efe8db'; for (const sx of [-40, 40]) { g.beginPath(); g.ellipse(ex + sx, ey, 17, 11 * blink, 0, 0, TAU); g.fill(); }
+    g.fillStyle = '#efe8db'; for (const sx of [-40, 40]) { g.beginPath(); g.ellipse(ex + sx, ey + 2 * down, 17, 11 * blink * (1 - 0.45 * down), 0, 0, TAU); g.fill(); }
     g.fillStyle = '#20140e'; for (const sx of [-40, 40]) { g.beginPath(); g.ellipse(ex + sx + (1 - look) * -5, ey + gaze * 0.6, 8, 8 * blink, 0, 0, TAU); g.fill(); }
     g.strokeStyle = '#1f1f22'; g.lineWidth = 5;                            // glasses, a glint of the TV on the lenses
     rrect(g, ex - 76, ey - 26, 68, 50, 15); g.stroke(); rrect(g, ex + 8, ey - 26, 68, 50, 15); g.stroke();
