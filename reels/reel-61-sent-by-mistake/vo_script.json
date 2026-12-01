@@ -6,7 +6,7 @@
  "take": {"id": "k-heart", "engine": "kokoro", "voice": "af_heart", "speed": 1.0},
  "lines": [
   {"id": "v01", "text": "You just got a text saying fifty thousand rupees hit your account.", "text_kokoro": "You just got a text saying fifty thousand [rupees](/ɹupˈiz/) hit your account."},
-  {"id": "v02", "text": "It's from your dad's friend, he says, and he typed an extra zero."},
+  {"id": "v02", "text": "It's from your dad's friend, he says, and he typed an extra zero.", "text_kokoro": "It's from your dad's friend, he says, and he [typed](/tˈIpt/) an extra zero."},
   {"id": "v03", "text": "All he wants is the extra back."},
   {"id": "v04", "text": "Do you send it?"},
   {"id": "v05", "text": "Look who sent that text."},

@@ -313,7 +313,6 @@
       { chip: 'YESTERDAY', at: 0 },
       { side: 'in', text: 'Fees paid na?', at: 0 },
       { side: 'out', text: 'Yes papa', at: 0 },
-      { side: 'in', text: 'Good. Sleep early', at: 0 },
       { chip: 'TODAY', at: 0 },
       { side: 'in', text: 'Did you eat, beta?', at: 0 },
       { side: 'out', text: 'Yes papa {smile}', at: 0 },
@@ -579,8 +578,8 @@
   function cam(t) {
     const b = buzz(t);
     return {
-      cx: M.track(t, CX, 'default') + 40 * sm(clamp((t - E.back - 0.25) / 1.6)), cy: M.track(t, CY, 'default') + 190 * sm(clamp((t - E.back - 0.25) / 1.6)) - 15 * OPEN(t),
-      s: M.track(t, CS, 'default') + 0.33 * OPEN(t) + 0.2 * sm(clamp((t - E.back - 0.25) / 1.6)) + 0.06 * sm(clamp((t - E.ring) / 3)) * (1 - st(t, E.hdr, 'default')),
+      cx: M.track(t, CX, 'default') + 40 * sm(clamp((t - E.back - 0.25) / 1.6)), cy: M.track(t, CY, 'default') + 60 * sm(clamp((t - E.back - 0.25) / 1.6)) - 15 * OPEN(t),
+      s: M.track(t, CS, 'default') + 0.33 * OPEN(t) + 0.1 * sm(clamp((t - E.back - 0.25) / 1.6)) + 0.06 * sm(clamp((t - E.ring) / 3)) * (1 - st(t, E.hdr, 'default')),
       r: -0.018 + NR(t * 0.22) * 0.006,
       fx: 548 + NX(t * 0.3) * 7 + b.x, fy: 900 + NY(t * 0.3 + 5) * 7 + Math.sin(t * TAU / 4.4) * 5 + b.y,
     };
