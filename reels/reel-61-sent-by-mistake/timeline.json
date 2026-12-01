@@ -29,6 +29,293 @@
   },
   "sfx": [
     {
+      "at": 0.0,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "the ceiling fan: a hum and the blades passing, under 230 Hz",
+      "file": "audio/sfx61/cut/fan_0.00_27.80.wav"
+    },
+    {
+      "at": 58.61,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "the fan again, back in your room",
+      "file": "audio/sfx61/cut/fan_29.30_1.90.wav"
+    },
+    {
+      "at": 0.0,
+      "type": "crickets",
+      "gain": 0.1,
+      "what": "night outside, near 5 kHz",
+      "len": 27.805
+    },
+    {
+      "at": 58.61,
+      "type": "crickets",
+      "gain": 0.1,
+      "what": "night outside, back in your room",
+      "len": 1.8950000000000002
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the text arriving: two bright notes above the voice, done by 0.11 s",
+      "file": "audio/sfx61/chime.wav"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the phone buzzing in your hand with it",
+      "file": "audio/sfx61/buzz1.wav"
+    },
+    {
+      "at": 7.78,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "\"ARRE I typed 50000 by mistake!!!\" lands (in the gap after line 1)",
+      "file": "audio/sfx61/popin.wav"
+    },
+    {
+      "at": 16.24,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "\"Pls send back 45000 beta\" lands (in the gap after line 2)",
+      "file": "audio/sfx61/popin.wav"
+    },
+    {
+      "at": 17.34,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "\"Beta?? pls\" lands, before line 3",
+      "file": "audio/sfx61/popin.wav"
+    },
+    {
+      "at": 17.34,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the buzz with it",
+      "file": "audio/sfx61/buzz1.wav"
+    },
+    {
+      "at": 18.29,
+      "type": "wav",
+      "gain": 0.85,
+      "what": "the call buzzing in your hand",
+      "file": "audio/sfx61/buzz2.wav"
+    },
+    {
+      "at": 20.09,
+      "type": "wav",
+      "gain": 0.85,
+      "what": "still buzzing",
+      "file": "audio/sfx61/buzz2.wav"
+    },
+    {
+      "at": 21.26,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "your thumb on Decline",
+      "file": "audio/sfx61/tap.wav"
+    },
+    {
+      "at": 22.6,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "your thumb on Pay (the PIN pad rises on \"Do you send it?\")",
+      "file": "audio/sfx61/tap.wav"
+    },
+    {
+      "at": 24.49,
+      "type": "wav",
+      "gain": 0.85,
+      "what": "his second call buzzing",
+      "file": "audio/sfx61/buzz2.wav"
+    },
+    {
+      "at": 24.49,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "his second call ringing out, no voice under it",
+      "file": "audio/sfx61/cut/ringtone_12.25_1.13.wav"
+    },
+    {
+      "at": 27.27,
+      "type": "wav",
+      "gain": 0.95,
+      "what": "the hit as the shade comes down, before \"Look who sent that text.\"",
+      "file": "audio/sfx61/hit.wav"
+    },
+    {
+      "at": 28.014,
+      "type": "wav",
+      "gain": 0.28,
+      "what": "the red marker ringing the number, above 4.5 kHz",
+      "file": "audio/sfx61/marker.wav"
+    },
+    {
+      "at": 34.1,
+      "type": "shimmer",
+      "gain": 0.22,
+      "what": "\"you win\": the ring flaring, 5-9 kHz glints",
+      "len": 1.0
+    },
+    {
+      "at": 36.45,
+      "type": "wav",
+      "gain": 0.24,
+      "what": "the cross by the phone number",
+      "file": "audio/sfx61/stroke.wav"
+    },
+    {
+      "at": 37.15,
+      "type": "wav",
+      "gain": 0.24,
+      "what": "the tick by the bank's name",
+      "file": "audio/sfx61/stroke.wav"
+    },
+    {
+      "at": 40.634,
+      "type": "wav",
+      "gain": 0.22,
+      "what": "your bank's app opening",
+      "file": "audio/sfx61/swish.wav"
+    },
+    {
+      "at": 45.784,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 6500
+    },
+    {
+      "at": 46.184,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 6800
+    },
+    {
+      "at": 46.464,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 7100
+    },
+    {
+      "at": 46.804,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 7400
+    },
+    {
+      "at": 47.204,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 6500
+    },
+    {
+      "at": 47.484,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 6800
+    },
+    {
+      "at": 47.824,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 7100
+    },
+    {
+      "at": 48.224,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 7400
+    },
+    {
+      "at": 48.504,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 6500
+    },
+    {
+      "at": 48.844,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 6800
+    },
+    {
+      "at": 49.244,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 7100
+    },
+    {
+      "at": 49.524,
+      "type": "tick",
+      "gain": 0.05,
+      "what": "a key under your thumb, high",
+      "fr": 7400
+    },
+    {
+      "at": 50.11,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "Send",
+      "file": "audio/sfx61/tap.wav"
+    },
+    {
+      "at": 50.17,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "your reply going",
+      "file": "audio/sfx61/swish.wav"
+    },
+    {
+      "at": 53.61,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "Send",
+      "file": "audio/sfx61/tap.wav"
+    },
+    {
+      "at": 53.67,
+      "type": "wav",
+      "gain": 0.38,
+      "what": "\"Papa, who's Vinod uncle?\" going",
+      "file": "audio/sfx61/swish.wav"
+    },
+    {
+      "at": 55.43,
+      "type": "wav",
+      "gain": 0.38,
+      "what": "the TV in the next room, through the wall",
+      "file": "audio/sfx61/cut/tv_27.71_1.59.wav"
+    },
+    {
+      "at": 55.59,
+      "type": "wav",
+      "gain": 0.6,
+      "what": "Papa's phone buzzing on the sofa",
+      "file": "audio/sfx61/buzzfar.wav"
+    },
+    {
+      "at": 58.61,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "\"Who?\" lands",
+      "file": "audio/sfx61/popin.wav"
+    },
+    {
       "at": "end",
       "type": "wav",
       "file": "../../engine/endcard/endcard.wav",

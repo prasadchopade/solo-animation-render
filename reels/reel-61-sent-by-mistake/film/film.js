@@ -205,9 +205,11 @@
   }
   // the credit text, as a notification card (in the heads-up banner and in the shade)
   const SMS_BODY = 'Rs.50,000.00 credited to your A/c XX4821 by UPI.';
+  const SMS_REAL = 'Rs.10.00 debited from A/c XX4821 to Raju Tea Stall. Avl Bal Rs.1,240.50';   // your bank's real last text
   function smsCard(g, x, y, w, o = {}) {
     const pad = 30, sz = o.size || 44, tsz = o.tsize || 46;
-    F(g, sz, 400); const lines = wrapRich(g, SMS_BODY, w - 2 * pad, sz);
+    const sender = o.sender || NUM_SMS, body = o.body || SMS_BODY;
+    F(g, sz, 400); const lines = wrapRich(g, body, w - 2 * pad, sz);
     const h = pad + 34 + 14 + tsz + 12 + lines.length * (sz * 1.22) + pad - 6;
     g.save();
     g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
@@ -217,8 +219,8 @@
     g.beginPath(); g.moveTo(x + pad + 13, y + pad + 21); g.lineTo(x + pad + 9, y + pad + 30); g.lineTo(x + pad + 20, y + pad + 24); g.fill();
     F(g, 28, 400); g.fillStyle = P.cardInk2; g.fillText(o.when || 'Messages  ·  now', x + pad + 56, y + pad + 28);
     const ty = y + pad + 34 + 14 + tsz * 0.8;
-    F(g, tsz, 600); g.fillStyle = P.cardInk; g.fillText(NUM_SMS, x + pad, ty);
-    const tw = g.measureText(NUM_SMS).width;
+    F(g, tsz, 600); g.fillStyle = P.cardInk; g.fillText(sender, x + pad, ty);
+    const tw = g.measureText(sender).width;
     F(g, sz, 400); g.fillStyle = '#272b33';
     lines.forEach((l, i) => rich(g, l, x + pad, ty + 12 + sz * 1.05 + i * sz * 1.22, sz));
     return { h, tx: x + pad, ty, tw, tsz };
@@ -379,6 +381,8 @@
     g.fillStyle = `rgba(9,11,17,${k})`; g.fillRect(0, 0, SW, lerp(0, SH, k));
     const y = lerp(-420, 150, k);
     const c = smsCard(g, 26, y, SW - 52, { size: 46, tsize: 52, when: 'Messages  ·  11:46 pm' });
+    // under it in the shade, the last text your bank really sent: the chai at 7:42 pm, from its name, with your balance
+    const r = smsCard(g, 26, y + c.h + 26, SW - 52, { size: 46, tsize: 52, when: 'Messages  ·  7:42 pm', sender: HDR, body: SMS_REAL });
     // "Look who sent that text.": the ring round the sender
     const pr = clamp((t - E.ring) / 0.55);
     const rcx = c.tx + c.tw / 2, rcy = c.ty - c.tsz * 0.32;
@@ -389,19 +393,10 @@
     }
     ring(g, rcx, rcy, c.tw / 2 + 34, c.tsz * 0.78, sm(pr), 2);
     ring(g, rcx, rcy, c.tw / 2 + 44, c.tsz * 0.9, sm(clamp((t - E.win) / 0.5)), 6);
-    // "Your bank never texts from a phone number": a cross by the phone number, a tick by how a bank's alert is sent
-    const ph = st(t, E.hdr, 'snappy');
-    if (ph > 0.001) {
-      const by = y + c.h + 48;
+    // "Your bank never texts from a phone number": a cross by the phone number, a tick by the bank's name
+    if (t > E.hdr) {
       cross(g, rcx + c.tw / 2 + 74, rcy - 24, 46, sm(clamp((t - E.hdr) / 0.4)));
-      g.save(); g.globalAlpha *= clamp(ph * 3); g.translate(0, (1 - ph) * 40);
-      g.fillStyle = 'rgba(246,243,236,0.14)'; rrect(g, 26, by, SW - 52, 168, 34); g.fill();
-      g.fillStyle = '#e6e2da'; rrect(g, 56, by + 30, 40, 40, 11); g.fill(); leaf(g, 76, by + 50, 12);
-      F(g, 28, 400); g.fillStyle = P.ink2; g.fillText('How Neem Bank texts you', 112, by + 58);
-      F(g, 52, 600); g.fillStyle = P.ink; g.fillText(HDR, 56, by + 130);
-      const hw = g.measureText(HDR).width;
-      tick(g, 56 + hw + 36, by + 110, 58, sm(clamp((t - E.hdr - 0.35) / 0.35)));
-      g.restore();
+      tick(g, r.tx + r.tw + 40, r.ty - 22, 58, sm(clamp((t - E.hdr - 0.35) / 0.35)));
     }
     g.restore();
   }
@@ -481,8 +476,10 @@
   // the call, the pay screen; for the decision it pulls back to show the whole phone (his second call's ring running out over
   // the amount, the PIN pad, your thumb); in close on the reveal; the bank app; his chat; Papa's chat
   const CY = [[0, 300], [E.b3 - 0.2, 400, 'heavy'], [E.b4 - 0.3, 560, 'heavy'], [E.b5, 660, 'heavy'], [E.call - 0.1, 780],
-    [E.pay, 820], [E.pin, 940], [E.ring2 - 0.1, 700, 'heavy'], [E.rev, 330, 'snappy'], [E.hdr, 470], [E.bank, 600], [E.chat, 915], [E.papa - 0.1, 600], [E.back - 0.05, 600]];
-  const CS = [[0, 1.12], [E.call - 0.1, 1.0], [E.pay, 1.06], [E.ring2 - 0.1, 0.9, 'heavy'], [E.rev, 1.3, 'snappy'], [E.hdr, 1.16], [E.bank, 1.1], [E.chat, 1.0], [E.papa - 0.1, 1.1]];
+    [E.pay, 820], [E.pin, 940], [E.ring2 - 0.1, 700, 'heavy'], [E.rev, 330, 'heavy'], [E.hdr, 455], [E.bank, 600], [E.chat, 915], [E.papa - 0.1, 600], [E.back - 0.05, 600]];
+  const CS = [[0, 1.12], [E.call - 0.1, 1.0], [E.pay, 1.06], [E.ring2 - 0.1, 0.9, 'heavy'], [E.rev, 1.45, 'heavy'], [E.hdr, 1.12], [E.bank, 1.1], [E.chat, 1.0], [E.papa - 0.1, 1.1]];
+  const CX = [[0, 360], [E.rev, 372, 'heavy'], [E.hdr, 360]];        // right a touch on the reveal: the body text stays inside 950
+  const OPEN = (t) => 1 - sm(clamp((t - 0.5) / 2.1));                 // 1 on frame 0, 0 by 2.6 s: the close opening
   const NX = noise1(11), NY = noise1(23), NR = noise1(37);
   function buzz(t) {
     let x = 0, y = 0;
@@ -496,8 +493,8 @@
   function cam(t) {
     const b = buzz(t);
     return {
-      cx: 360, cy: M.track(t, CY, 'default') - 20 * sm(clamp((t - E.back - 0.25) / 2)),
-      s: M.track(t, CS, 'default') - 0.07 * (1 - sm(clamp(t / 4.2))) + 0.08 * sm(clamp((t - E.back - 0.25) / 2)),
+      cx: M.track(t, CX, 'default'), cy: M.track(t, CY, 'default') - 20 * sm(clamp((t - E.back - 0.25) / 2)) - 15 * OPEN(t),
+      s: M.track(t, CS, 'default') + 0.33 * OPEN(t) + 0.08 * sm(clamp((t - E.back - 0.25) / 2)),
       r: -0.018 + NR(t * 0.22) * 0.006,
       fx: 548 + NX(t * 0.3) * 7 + b.x, fy: 900 + NY(t * 0.3 + 5) * 7 + Math.sin(t * TAU / 4.4) * 5 + b.y,
     };
