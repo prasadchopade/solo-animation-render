@@ -40,7 +40,7 @@
   E.t1 = E.sent + 0.4; E.t2 = E.t1 + 0.5; E.t3 = E.t2 + 0.25; E.t4 = E.t3 + 0.35;   // his typing… on, off, on, off
   E.papa = Math.max(E.t4 + 0.05, we('v09') + 0.3);   // Papa's chat; your question sends
   E.cut = E.papa + 1.15;                         // off the screen: Papa in the next room (after a second to read your question)
-  E.back = Math.min(E.cut + 1.55, END - 2.1);    // back to the phone: "Who?", held at least 2.1 s before the card
+  E.back = Math.min(E.cut + 1.8, END - 1.9);     // back to the phone: "Who?", held at least 1.9 s before the card
   window.EV = E;                                 // for the stills and the reviews
 
   // ---------------------------------------------------------------- palette and type
@@ -350,25 +350,30 @@
     g.moveTo(-r, -r * 0.35); g.quadraticCurveTo(0, -r * 0.9, r, -r * 0.35); g.lineTo(r, -r * 0.05); g.lineTo(r * 0.55, r * 0.15); g.lineTo(r * 0.45, -r * 0.22);
     g.quadraticCurveTo(0, -r * 0.4, -r * 0.45, -r * 0.22); g.lineTo(-r * 0.55, r * 0.15); g.lineTo(-r, -r * 0.05); g.closePath(); g.fill();
   }
-  function payScreen(g, t) {
+  function payScreen(g, t) {                                               // (the status bar is drawn over it, fixed: it doesn't slide with the sheet)
     g.fillStyle = P.paper; g.fillRect(0, 0, SW, SH);
     g.fillStyle = P.leaf; g.fillRect(0, 0, SW, 210);
-    statusBar(g, true);
     F(g, 44, 600, 'Brico'); g.fillStyle = '#fff'; g.fillText('Pay', 96, 150);
     g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(58, 112); g.lineTo(38, 132); g.lineTo(58, 152); g.stroke();
-    avatar(g, SW / 2, 320, 62, 'unsaved');
-    F(g, 42, 600); g.fillStyle = '#1b1e24'; const pn = 'VINOD KUMAR'; g.fillText(pn, SW / 2 - g.measureText(pn).width / 2, 434);   // the bank-registered name a pay screen shows
-    F(g, 30, 400); g.fillStyle = '#6b7280'; g.fillText(NUM_VIN, SW / 2 - g.measureText(NUM_VIN).width / 2, 478);
-    F(g, 124, 700, 'Brico'); g.fillStyle = '#121418'; const a = '₹45,000'; g.fillText(a, SW / 2 - g.measureText(a).width / 2, 640);
-    F(g, 30, 400); g.fillStyle = '#6b7280'; const fr = 'from Neem Bank  ··4821'; g.fillText(fr, SW / 2 - g.measureText(fr).width / 2, 700);
-    g.strokeStyle = '#d6d2c8'; g.lineWidth = 3; rrect(g, 60, 780, SW - 120, 96, 24); g.stroke();
-    F(g, 34, 400); g.fillStyle = '#9aa0a9'; g.fillText('Add a note', 96, 840);
+    avatar(g, SW / 2, 300, 62, 'unsaved');
+    F(g, 42, 600); g.fillStyle = '#1b1e24'; const pn = 'VINOD KUMAR'; g.fillText(pn, SW / 2 - g.measureText(pn).width / 2, 414);   // the bank-registered name a pay screen shows
+    F(g, 30, 400); g.fillStyle = '#6b7280'; g.fillText(NUM_VIN, SW / 2 - g.measureText(NUM_VIN).width / 2, 456);
+    F(g, 124, 700, 'Brico'); g.fillStyle = '#121418'; const a = '₹45,000'; g.fillText(a, SW / 2 - g.measureText(a).width / 2, 700);
+    F(g, 30, 400); g.fillStyle = '#6b7280'; const fr = 'from Neem Bank  ··4821'; g.fillText(fr, SW / 2 - g.measureText(fr).width / 2, 758);
+    g.strokeStyle = '#d6d2c8'; g.lineWidth = 3; rrect(g, 60, 830, SW - 120, 96, 24); g.stroke();
+    F(g, 34, 400); g.fillStyle = '#9aa0a9'; g.fillText('Add a note', 96, 890);
     g.fillStyle = P.leaf; rrect(g, 60, 1300, SW - 120, 120, 60); g.fill();
     F(g, 44, 600, 'Brico'); g.fillStyle = '#fff'; const pb = 'Pay ₹45,000'; g.fillText(pb, SW / 2 - g.measureText(pb).width / 2, 1376);
   }
+  function askLabel(g, t) {                                                // "Do you send it?": the question on screen for anyone muted, in the marker
+    const a = clamp((t - ws('v04') + 0.02) / 0.2) * (1 - clamp((t - E.rev + 0.12) / 0.12));
+    if (a <= 0) return;
+    F(g, 60, 700, 'Fred'); const q = 'Do you send it?';
+    g.save(); g.globalAlpha *= a; g.translate(SW / 2, 556); g.rotate(-0.03); g.fillStyle = P.red; g.fillText(q, -g.measureText(q).width / 2, 0); g.restore();
+  }
   function pinPad(g, t, k) {
     if (k <= 0) return;
-    const y0 = lerp(SH + 20, 760, k);
+    const y0 = lerp(SH + 20, 800, k);
     g.save(); g.shadowColor = 'rgba(0,0,0,0.25)'; g.shadowBlur = 40; g.fillStyle = '#ffffff'; rrect(g, 0, y0, SW, SH - y0 + 80, 44); g.fill(); g.restore();
     F(g, 38, 600); g.fillStyle = '#1b1e24'; const l = 'Enter UPI PIN'; g.fillText(l, SW / 2 - g.measureText(l).width / 2, y0 + 82);
     for (let i = 0; i < 6; i++) { g.strokeStyle = '#9aa1ad'; g.lineWidth = 4; g.beginPath(); g.arc(SW / 2 - 175 + i * 70, y0 + 150, 15, 0, TAU); g.stroke(); }
@@ -379,7 +384,7 @@
       F(g, 52, 600); g.fillStyle = '#1b1e24'; g.fillText(kk, cx - g.measureText(kk).width / 2, cy + 18);
     });
   }
-  function callBanner(g, t) {                                              // he calls again over the PIN pad: its ring runs out
+  function callBanner(g, t) {                                              // he calls again over the PIN pad, a heads-up banner, until it rings out
     const k = st(t, E.ring2, 'snappy') * (1 - st(t, E.rev - 0.1, 'snappy'));
     if (k <= 0.001) return;
     const y = lerp(-200, 24, k);
@@ -387,8 +392,6 @@
     avatar(g, 92, y + 75, 44, 'unsaved');
     F(g, 38, 600); g.fillStyle = P.ink; g.fillText(NUM_VIN, 156, y + 68);
     F(g, 28, 400); g.fillStyle = P.ink2; g.fillText('Incoming call', 156, y + 112);
-    const run = clamp((t - E.ring2) / (E.rev - E.ring2 - 0.05));         // the ring around his photo runs out
-    g.strokeStyle = '#e8423a'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.arc(92, y + 75, 54, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - run)); g.stroke();
     g.fillStyle = '#2fb067'; g.beginPath(); g.arc(548, y + 75, 40, 0, TAU); g.fill();
     g.save(); g.translate(548, y + 75); g.rotate(2.36); phoneGlyph(g, 17); g.restore();
     g.fillStyle = '#e8423a'; g.beginPath(); g.arc(640, y + 75, 40, 0, TAU); g.fill();
@@ -467,7 +470,7 @@
     }
     ring(g, rcx, rcy, c.tw / 2 + 50, c.tsz * 0.66, sm(pr), 2);
     ring(g, rcx, rcy, c.tw / 2 + 60, c.tsz * 0.76, sm(clamp((t - E.win) / 0.5)), 6);
-    const aw = clamp((t - E.win + 0.05) / 0.25) * (1 - clamp((t - E.hdr + 0.1) / 0.2));   // "you win!", gold, in the gap below the fake
+    const aw = clamp((t - E.win + 0.05) / 0.25) * (1 - clamp((t - E.hdr - 0.25) / 0.2));  // "you win!", gold, in the gap below the fake, until its green label takes the spot
     if (aw > 0) { F(g, 54, 700, 'Fred'); g.save(); g.globalAlpha *= aw; g.fillStyle = '#ffbf2e'; g.fillText('spotted it? you win!', 52, ry - 22); g.restore(); }
     // the words, for anyone watching muted: with the ring, "a phone number" just above the fake's sender
     const a1 = clamp((t - E.ring - 0.3) / 0.3);
@@ -538,7 +541,7 @@
   const TAPDT = (E.type1 - E.type0) / TAPS.length;
   function thumbAt(t) {
     const keys = [
-      [0, REST],
+      [0, { x: 630, y: 1110 }],                            // resting on the screen's lower right while you read: in shot as the camera pulls back
       [E.decl - 0.45, { x: 490, y: 1300 }],                // to Decline
       [E.decl + 0.25, { x: 600, y: 1330 }],
       [E.pay + 0.1, { x: 470, y: 1372 }],                  // to Pay…
@@ -548,13 +551,14 @@
       ...TAPS.map((ch, i) => [E.type0 + i * TAPDT - 0.07, keyAt(ch)]),    // typing: a tap on each of these keys
       [E.sent - 0.3, { x: 655, y: 1486 - KB_H }],          // to Send, above the keyboard
       [E.sent + 0.3, REST],
+      [E.papa - 0.3, { x: 655, y: 1486 }],                 // Papa's chat: Send (no keyboard), and it stays down there, off the new messages
     ];
     const x = M.track(t, keys.map(([a, v]) => [a, v.x, 'default'])), y = M.track(t, keys.map(([a, v]) => [a, v.y, 'default']));
     const hov = t > E.pin && t < E.rev - 0.55 ? 1 : 0;               // hesitation: a small tremor while it hovers
     const n = noise1(77);
     return { x: x + hov * n(t * 3.1) * 7, y: y + hov * n(t * 2.7 + 4) * 6 };
   }
-  function pressAt(t) { for (const a of [E.decl, E.pin - 0.06, E.sent, ...TAPS.map((c, i) => E.type0 + i * TAPDT + 0.02)]) if (t > a - 0.06 && t < a + 0.12) return true; return false; }
+  function pressAt(t) { for (const a of [E.decl, E.pin - 0.06, E.sent, E.papa + 0.2, ...TAPS.map((c, i) => E.type0 + i * TAPDT + 0.02)]) if (t > a - 0.06 && t < a + 0.12) return true; return false; }
 
   // ---------------------------------------------------------------- the camera on the phone
   // where the camera looks (phone units) and how close: the credit text and the chat at first, down the chat as it grows,
@@ -562,8 +566,8 @@
   // the amount, the PIN pad, your thumb); in close on the reveal; the bank app; his chat; Papa's chat
   const CY = [[0, 300], [E.b3 - 0.2, 400, 'heavy'], [E.b4 - 0.3, 560, 'heavy'], [E.b5, 660, 'heavy'], [E.call - 0.1, 820],
     [E.pay, 820], [E.pin, 940], [E.ring2 - 0.1, 700, 'heavy'], [E.rev, 420, 'heavy'], [E.hdr, 455], [E.bank, 600], [E.chat, 845], [E.sent + 0.25, 915], [E.papa - 0.1, 840], [E.back - 0.05, 840]];
-  const CS = [[0, 1.12], [E.call - 0.1, 1.0], [E.pay, 1.06], [E.ring2 - 0.1, 0.9, 'heavy'], [E.rev, 1.45, 'heavy'], [E.hdr, 1.12], [E.bank, 1.1], [E.chat, 1.0], [E.papa - 0.1, 1.1]];
-  const CX = [[0, 360], [E.rev, 372, 'heavy'], [E.hdr, 360]];        // right a touch on the reveal: the body text stays inside 950
+  const CS = [[0, 1.12], [E.call - 0.1, 1.0], [E.pay, 1.06], [E.ring2 - 0.1, 0.9, 'heavy'], [E.rev, 1.38, 'heavy'], [E.hdr, 1.12], [E.bank, 1.1], [E.chat, 1.0], [E.papa - 0.1, 1.1]];
+  const CX = [[0, 360], [E.rev, 366, 'heavy'], [E.hdr, 360]];        // the reveal: the ring clear of the left edge, the body text inside 950
   const OPEN = (t) => 1 - sm(clamp((t - 0.5) / 2.1));                 // 1 on frame 0, 0 by 2.6 s: the close opening
   const NX = noise1(11), NY = noise1(23), NR = noise1(37);
   function buzz(t) {
@@ -579,7 +583,7 @@
     const b = buzz(t);
     return {
       cx: M.track(t, CX, 'default') + 40 * sm(clamp((t - E.back - 0.25) / 1.6)), cy: M.track(t, CY, 'default') + 60 * sm(clamp((t - E.back - 0.25) / 1.6)) - 15 * OPEN(t),
-      s: M.track(t, CS, 'default') + 0.33 * OPEN(t) + 0.1 * sm(clamp((t - E.back - 0.25) / 1.6)) + 0.06 * sm(clamp((t - E.ring) / 3)) * (1 - st(t, E.hdr, 'default')),
+      s: M.track(t, CS, 'default') + 0.33 * OPEN(t) + 0.1 * sm(clamp((t - E.back - 0.25) / 1.6)) + 0.04 * sm(clamp((t - E.ring) / 3)) * (1 - st(t, E.hdr, 'default')),
       r: -0.018 + NR(t * 0.22) * 0.006,
       fx: 548 + NX(t * 0.3) * 7 + b.x, fy: 900 + NY(t * 0.3 + 5) * 7 + Math.sin(t * TAU / 4.4) * 5 + b.y,
     };
@@ -648,12 +652,14 @@
       vinodChat(g, t);
       const k = st(t, E.call, 'snappy'), fade = 1 - clamp((t - E.decl - 0.03) / 0.18);   // in from below; declined, it fades
       if (fade > 0) { g.save(); g.globalAlpha *= fade; g.translate(0, (1 - k) * SH); callScreen(g, t); g.restore(); }
+      statusBar(g, true);                                                  // the status bar stays put over whatever slides
       return 'dark';
     }
     if (t < E.bank) {
       const k = st(t, E.pay, 'snappy');                                    // the pay sheet slides up over his chat
       if (k < 0.999) vinodChat(g, t);
-      g.save(); g.translate(0, (1 - k) * SH); payScreen(g, t); g.restore();
+      g.save(); g.translate(0, (1 - k) * SH); payScreen(g, t); askLabel(g, t); g.restore();
+      statusBar(g, true);
       pinPad(g, t, st(t, E.pin, 'default')); callBanner(g, t);
       shadeReveal(g, t);
       return 'light';
@@ -688,7 +694,7 @@
     if (t < E.call) { statusBar(g, true); notifBanner(g, t); }
     else if (t >= E.chat) statusBar(g, true);
     // a tap's ripple where the thumb presses
-    for (const a of [E.decl, E.pin - 0.06, E.sent]) { const u = t - a; if (u > 0 && u < 0.4) { const p = thumbAt(a); g.strokeStyle = `rgba(255,255,255,${0.5 * (1 - u / 0.4)})`; g.lineWidth = 5; g.beginPath(); g.arc(p.x, p.y, 40 + u * 160, 0, TAU); g.stroke(); } }
+    for (const a of [E.decl, E.pin - 0.06, E.sent, E.papa + 0.2]) { const u = t - a; if (u > 0 && u < 0.4) { const p = thumbAt(a); g.strokeStyle = `rgba(255,255,255,${0.5 * (1 - u / 0.4)})`; g.lineWidth = 5; g.beginPath(); g.arc(p.x, p.y, 40 + u * 160, 0, TAU); g.stroke(); } }
     const sh = g.createLinearGradient(0, 0, SW, SH);                       // the glass
     sh.addColorStop(0, 'rgba(255,255,255,0.05)'); sh.addColorStop(0.4, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(0, 0, SW, SH);
     g.restore();
@@ -703,14 +709,19 @@
   function papaShot(g, t) {
     const u = t - E.cut;
     g.setTransform(1, 0, 0, 1, 0, 0);
-    const z = 1 + 0.14 * sm(clamp(u / 1.6));
+    const z = 1 + 0.14 * sm(clamp(u / 1.8));
     g.translate(560, 800); g.scale(z, z); g.translate(-560, -800);
     const fl = 0.8 + 0.2 * (0.5 + 0.5 * Math.sin(u * 21)) * (0.6 + 0.4 * Math.sin(u * 6.3 + 1));   // the TV's flicker
     g.fillStyle = '#272d3c'; g.fillRect(-60, -60, 1200, 2040);                                     // the back wall
-    // a wall calendar (a picture of hills over the month) and a clock at 11:47
+    // the free calendar from the corner shop on its nail (December, Sundays in red), and a clock at 11:47
+    g.strokeStyle = '#1a1712'; g.lineWidth = 2; g.beginPath(); g.moveTo(292, 362); g.lineTo(335, 330); g.lineTo(378, 362); g.stroke();
+    g.fillStyle = '#2a241d'; g.beginPath(); g.arc(335, 330, 4, 0, TAU); g.fill();
     g.fillStyle = '#ece5d6'; rrect(g, 250, 360, 170, 250, 6); g.fill();
-    g.fillStyle = '#8fb6d4'; g.fillRect(262, 372, 146, 86); g.fillStyle = '#5e8a5a'; g.beginPath(); g.moveTo(262, 458); g.lineTo(312, 404); g.lineTo(352, 440); g.lineTo(382, 412); g.lineTo(408, 436); g.lineTo(408, 458); g.closePath(); g.fill();
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { g.fillStyle = r === 0 && c === 1 ? '#c4473a' : '#b9b1a2'; g.fillRect(266 + c * 23, 478 + r * 28, 16, 18); }
+    g.fillStyle = '#b8392e'; g.fillRect(250, 366, 170, 48);
+    F(g, 15, 700); g.fillStyle = '#fff4e0'; const sh1 = 'GUPTA GENERAL STORE'; g.fillText(sh1, 335 - g.measureText(sh1).width / 2, 386);
+    F(g, 12, 400); const sh2 = 'Kirana · Dairy · 2026'; g.fillText(sh2, 335 - g.measureText(sh2).width / 2, 405);
+    F(g, 22, 700); g.fillStyle = '#2b2620'; const mo = 'DECEMBER'; g.fillText(mo, 335 - g.measureText(mo).width / 2, 444);
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { g.fillStyle = c === 0 ? '#c4473a' : '#8d8576'; g.fillRect(263 + c * 21, 458 + r * 28, 14, 16); }
     g.fillStyle = '#e8e2d4'; g.beginPath(); g.arc(800, 470, 46, 0, TAU); g.fill();
     g.strokeStyle = '#3b3328'; g.lineWidth = 6; g.stroke();
     const ha = ((11 + 47 / 60) / 12) * TAU - Math.PI / 2, ma = (47 / 60) * TAU - Math.PI / 2;
@@ -723,6 +734,12 @@
     g.fillStyle = '#8c6a30'; rrect(g, 170, 960, 690, 250, 46); g.fill();
     g.fillStyle = '#7a5b28'; rrect(g, 150, 1170, 730, 190, 34); g.fill();
     g.fillStyle = '#6c5023'; rrect(g, 120, 1060, 90, 300, 30); g.fill(); rrect(g, 820, 1060, 90, 300, 30); g.fill();
+    for (const dx of [262, 765]) {                                                                  // crochet covers on its back
+      g.fillStyle = '#e6decb'; rrect(g, dx - 60, 962, 120, 52, 8); g.fill();
+      for (let k = 0; k < 6; k++) { g.beginPath(); g.arc(dx - 50 + k * 20, 1013, 10, 0, Math.PI); g.fill(); }        // the scalloped edge
+      g.fillStyle = 'rgba(140,106,48,0.55)';
+      for (let r = 0; r < 2; r++) for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(dx - 42 + k * 20 + r * 4, 978 + r * 18, 4, 0, TAU); g.fill(); }   // its holes
+    }
     g.fillStyle = '#5a4532'; rrect(g, 800, 1150, 150, 22, 6); g.fill(); g.fillRect(812, 1170, 14, 190); g.fillRect(924, 1170, 14, 190);   // a side table
     g.fillStyle = '#e9e4da'; rrect(g, 852, 1104, 46, 48, 8); g.fill(); g.fillStyle = '#9a5f34'; g.fillRect(856, 1108, 38, 10);     // a cup of chai
     g.strokeStyle = 'rgba(230,230,240,0.35)'; g.lineWidth = 3;                                                                     // its steam
@@ -749,8 +766,8 @@
   }
   function papa(g, u) {
     const lit = clamp((u - 0.02) / 0.08);                                  // your message lands: his phone lights
-    const read = sm(clamp((u - 0.1) / 0.22)), look = sm(clamp((u - 0.72) / 0.36));
-    const puz = sm(clamp((u - 0.88) / 0.26)), blink = Math.abs(u - 1.38) < 0.05 ? 0.12 : 1;
+    const read = sm(clamp((u - 0.06) / 0.2)), look = sm(clamp((u - 0.95) / 0.3));   // he reads it (lids down, eyes on the phone), then looks up at your door
+    const puz = sm(clamp((u - 1.05) / 0.25)), blink = Math.abs(u - 1.62) < 0.05 ? 0.12 : 1;
     const down = read * (1 - look);
     // legs, then the body in a cardigan over a cream shirt
     g.fillStyle = '#474b54'; rrect(g, 380, 1240, 170, 260, 60); g.fill(); rrect(g, 560, 1240, 170, 260, 60); g.fill();
@@ -782,8 +799,8 @@
     g.fillStyle = '#7a4c34'; g.beginPath(); g.ellipse(486, py + 26, 44, 32, -0.2, 0, TAU); g.fill();   // his fingers round it
     g.strokeStyle = 'rgba(40,22,14,0.5)'; g.lineWidth = 3; for (const k of [-14, 0, 14]) { g.beginPath(); g.moveTo(462, py + 22 + k); g.lineTo(508, py + 16 + k); g.stroke(); }
     // the head: turned down to the phone, then round and up to your door
-    const hx = 560 - down * 6, hy = 752 + down * 10, tilt = -0.07 * puz + 0.04 * down;
-    const fx = lerp(-30, 0, look);
+    const hx = 560 - down * 6, hy = 752 + down * 14, tilt = -0.11 * puz + 0.05 * down;   // puzzled, his head cocks
+    const fx = lerp(-16, 0, look);
     g.save(); g.translate(hx, hy); g.rotate(tilt);
     if (look > 0.5) { g.fillStyle = '#6e432e'; g.beginPath(); g.ellipse(-96, 8, 17, 30, 0.1, 0, TAU); g.fill(); }
     g.fillStyle = '#6e432e'; g.beginPath(); g.ellipse(96 - look * 6, 8, 19, 32, -0.1, 0, TAU); g.fill();   // the ear
@@ -796,18 +813,25 @@
     g.beginPath(); g.moveTo(-100, -6); g.bezierCurveTo(-112, -90, -60, -134, 0, -136); g.bezierCurveTo(60, -134, 112, -90, 100, -6);
     g.lineTo(88, -20); g.bezierCurveTo(90, -84, 50, -106, 0, -104); g.bezierCurveTo(-50, -106, -90, -84, -88, -20); g.closePath(); g.fill();
     g.strokeStyle = 'rgba(190,186,178,0.6)'; g.lineWidth = 3; for (const k of [-30, -6, 18]) { g.beginPath(); g.moveTo(k - 20, -116); g.quadraticCurveTo(k, -126, k + 22, -114); g.stroke(); }
-    const ex = fx, ey = -8, gaze = down * 9 - look * 1;
-    g.fillStyle = '#efe8db'; for (const sx of [-40, 40]) { g.beginPath(); g.ellipse(ex + sx, ey + 2 * down, 17, 11 * blink * (1 - 0.45 * down), 0, 0, TAU); g.fill(); }
-    g.fillStyle = '#20140e'; for (const sx of [-40, 40]) { g.beginPath(); g.ellipse(ex + sx + (1 - look) * -5, ey + gaze * 0.6, 8, 8 * blink, 0, 0, TAU); g.fill(); }
+    const ex = fx, ey = -8 + 4 * down;
+    for (const sx of [-40, 40]) {                                          // the eyes: lids lowered over the phone; puzzled, one narrows
+      const ry = 11 * blink * (sx > 0 ? 1 - 0.3 * puz : 1 + 0.08 * puz), lid = ey - ry + 2 * ry * 0.55 * down;
+      g.save(); g.beginPath(); g.ellipse(ex + sx, ey, 17, ry, 0, 0, TAU); g.clip();
+      g.fillStyle = '#efe8db'; g.fillRect(ex + sx - 18, ey - 13, 36, 26);
+      g.fillStyle = '#20140e'; g.beginPath(); g.arc(ex + sx - 4 * down + 2 * puz, ey + 5 * down, 8, 0, TAU); g.fill();
+      if (down > 0.02) { g.fillStyle = '#7f5038'; g.fillRect(ex + sx - 18, ey - 13, 36, lid - (ey - 13)); }
+      g.restore();
+      if (down > 0.02) { g.strokeStyle = `rgba(30,16,10,${0.85 * down})`; g.lineWidth = 3; g.beginPath(); g.moveTo(ex + sx - 17, lid); g.quadraticCurveTo(ex + sx, lid + 3, ex + sx + 17, lid); g.stroke(); }
+    }
     g.strokeStyle = '#1f1f22'; g.lineWidth = 5;                            // glasses, a glint of the TV on the lenses
     rrect(g, ex - 76, ey - 26, 68, 50, 15); g.stroke(); rrect(g, ex + 8, ey - 26, 68, 50, 15); g.stroke();
     g.beginPath(); g.moveTo(ex - 8, ey - 6); g.quadraticCurveTo(ex, ey - 12, ex + 8, ey - 6); g.stroke();
     g.beginPath(); g.moveTo(ex + 76, ey - 6); g.lineTo(92 - look * 6, ey - 2); g.stroke();
     g.strokeStyle = 'rgba(160,195,255,0.5)'; g.lineWidth = 4; for (const sx of [-60, 24]) { g.beginPath(); g.moveTo(ex + sx, ey + 10); g.lineTo(ex + sx + 20, ey - 14); g.stroke(); }
-    g.fillStyle = '#7d7a74';                                               // brows: knit while he reads, up and puzzled when he looks
-    const bL = -down * 4 + puz * -16, bR = -down * 2 + puz * -8;
+    g.fillStyle = '#7d7a74';                                               // brows: knit while he reads; puzzled, one up and one down
+    const bL = -down * 4 - puz * 20, bR = -down * 2 + puz * 5, kn = down * 8 + puz * 6;
     g.beginPath(); g.moveTo(ex - 78, ey - 40 + bL * 0.4); g.quadraticCurveTo(ex - 46, ey - 56 + bL, ex - 14, ey - 38 + bL + down * 8); g.lineTo(ex - 16, ey - 30 + bL + down * 8); g.quadraticCurveTo(ex - 46, ey - 46 + bL, ex - 78, ey - 32 + bL * 0.4); g.closePath(); g.fill();
-    g.beginPath(); g.moveTo(ex + 14, ey - 38 + bR + down * 8); g.quadraticCurveTo(ex + 46, ey - 56 + bR, ex + 78, ey - 42 + bR * 0.4); g.lineTo(ex + 78, ey - 34 + bR * 0.4); g.quadraticCurveTo(ex + 46, ey - 46 + bR, ex + 16, ey - 30 + bR + down * 8); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(ex + 14, ey - 38 + bR + kn); g.quadraticCurveTo(ex + 46, ey - 56 + bR, ex + 78, ey - 42 + bR * 0.4); g.lineTo(ex + 78, ey - 34 + bR * 0.4); g.quadraticCurveTo(ex + 46, ey - 46 + bR, ex + 16, ey - 30 + bR + kn); g.closePath(); g.fill();
     g.fillStyle = '#6a4029'; g.beginPath(); g.moveTo(ex - 4, ey + 4); g.quadraticCurveTo(ex + 22 - look * 14, ey + 46, ex + 12 - look * 8, ey + 56); g.quadraticCurveTo(ex - 6, ey + 62, ex - 20, ey + 54); g.closePath(); g.fill();   // nose
     g.fillStyle = '#3d3834';                                               // the moustache, salt and pepper
     g.beginPath(); g.moveTo(ex - 52, ey + 84); g.bezierCurveTo(ex - 36, ey + 56, ex - 8, ey + 60, ex, ey + 66); g.bezierCurveTo(ex + 8, ey + 60, ex + 36, ey + 56, ex + 54, ey + 84);
@@ -817,8 +841,8 @@
     g.beginPath(); g.moveTo(ex - 30, ey + 50); g.quadraticCurveTo(ex - 50, ey + 74, ex - 58, ey + 96); g.stroke();
     g.beginPath(); g.moveTo(ex + 30, ey + 50); g.quadraticCurveTo(ex + 50, ey + 74, ex + 58, ey + 96); g.stroke();
     g.lineWidth = 2.5; for (const sx of [-40, 40]) { g.beginPath(); g.moveTo(ex + sx - 14, ey + 18); g.quadraticCurveTo(ex + sx, ey + 24, ex + sx + 14, ey + 18); g.stroke(); }
-    g.fillStyle = '#3b2016';                                               // the mouth: shut, then a puzzled little "o"
-    g.beginPath(); g.ellipse(ex, ey + 100, 16 - puz * 6, 3 + puz * 7, 0, 0, TAU); g.fill();
+    g.strokeStyle = '#3b2016'; g.lineWidth = 6; g.lineCap = 'round';      // the mouth: shut; puzzled, a small frown pulled to one side ("hm?")
+    g.beginPath(); g.moveTo(ex - 16 + 12 * puz, ey + 100 + puz); g.quadraticCurveTo(ex + 10 * puz, ey + 102 - 7 * puz, ex + 15 + 4 * puz, ey + 99 + 6 * puz); g.stroke();
     g.save(); g.beginPath(); g.moveTo(0, -128);                            // rims: the TV's blue on his left, the lamp's warmth on his right
     g.bezierCurveTo(70, -128, 102, -76, 98, -10); g.bezierCurveTo(96, 52, 70, 104, 22 + fx * 0.3, 124);
     g.bezierCurveTo(4, 132, -24, 130, -42 + fx * 0.3, 118); g.bezierCurveTo(-82, 96, -100, 48, -98, -10); g.bezierCurveTo(-100, -76, -70, -128, 0, -128); g.clip();
