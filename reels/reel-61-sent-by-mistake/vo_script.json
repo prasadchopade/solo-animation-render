@@ -1,0 +1,21 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "take": {"id": "k-heart", "engine": "kokoro", "voice": "af_heart", "speed": 1.0},
+ "lines": [
+  { "id": "v01", "text": "You just got a text saying fifty thousand rupees hit your account.",
+    "text_kokoro": "You just got a text saying fifty thousand [rupees](/ɹupˈiz/) hit your account." },
+  { "id": "v01b", "text": "You just got a text saying fifty thousand rupees landed in your account.",
+    "text_kokoro": "You just got a text saying fifty thousand [rupees](/ɹupˈiz/) landed in your account." },
+  { "id": "v02", "text": "It's from your dad's friend, he says, and he typed an extra zero." },
+  { "id": "v03", "text": "All he wants is the extra back." },
+  { "id": "v04", "text": "Do you send it?" },
+  { "id": "v05", "text": "Look who sent that text." },
+  { "id": "v06", "text": "If you spotted the number, you win.",
+    "text_kokoro": "If you [spotted](/spˈɑtᵻd/) the number, you win." },
+  { "id": "v07", "text": "Your bank never texts from a phone number, and your balance never moved." },
+  { "id": "v08", "text": "Never send it back yourself." },
+  { "id": "v09", "text": "Tell them to ask their bank." },
+  { "id": "v09b", "text": "Tell them to call their bank." }
+ ]
+}
