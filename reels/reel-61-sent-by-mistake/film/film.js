@@ -481,8 +481,8 @@
   // the call, the pay screen; for the decision it pulls back to show the whole phone (his second call's ring running out over
   // the amount, the PIN pad, your thumb); in close on the reveal; the bank app; his chat; Papa's chat
   const CY = [[0, 300], [E.b3 - 0.2, 400, 'heavy'], [E.b4 - 0.3, 560, 'heavy'], [E.b5, 660, 'heavy'], [E.call - 0.1, 780],
-    [E.pay, 640], [E.pin, 940], [E.ring2 - 0.1, 700, 'heavy'], [E.rev, 330, 'snappy'], [E.hdr, 470], [E.bank, 600], [E.chat, 1040], [E.papa - 0.1, 640], [E.back - 0.05, 650]];
-  const CS = [[0, 1.12], [E.call - 0.1, 1.0], [E.pay, 1.06], [E.ring2 - 0.1, 0.9, 'heavy'], [E.rev, 1.3, 'snappy'], [E.hdr, 1.16], [E.bank, 1.1], [E.chat, 1.08], [E.papa - 0.1, 1.1]];
+    [E.pay, 820], [E.pin, 940], [E.ring2 - 0.1, 700, 'heavy'], [E.rev, 330, 'snappy'], [E.hdr, 470], [E.bank, 600], [E.chat, 915], [E.papa - 0.1, 600], [E.back - 0.05, 600]];
+  const CS = [[0, 1.12], [E.call - 0.1, 1.0], [E.pay, 1.06], [E.ring2 - 0.1, 0.9, 'heavy'], [E.rev, 1.3, 'snappy'], [E.hdr, 1.16], [E.bank, 1.1], [E.chat, 1.0], [E.papa - 0.1, 1.1]];
   const NX = noise1(11), NY = noise1(23), NR = noise1(37);
   function buzz(t) {
     let x = 0, y = 0;
@@ -496,8 +496,8 @@
   function cam(t) {
     const b = buzz(t);
     return {
-      cx: 360, cy: M.track(t, CY, 'default') + 40 * sm(clamp((t - E.back - 0.25) / 2)),
-      s: M.track(t, CS, 'default') - 0.07 * (1 - sm(clamp(t / 4.2))) + 0.2 * sm(clamp((t - E.back - 0.25) / 2)),
+      cx: 360, cy: M.track(t, CY, 'default') - 20 * sm(clamp((t - E.back - 0.25) / 2)),
+      s: M.track(t, CS, 'default') - 0.07 * (1 - sm(clamp(t / 4.2))) + 0.08 * sm(clamp((t - E.back - 0.25) / 2)),
       r: -0.018 + NR(t * 0.22) * 0.006,
       fx: 548 + NX(t * 0.3) * 7 + b.x, fy: 900 + NY(t * 0.3 + 5) * 7 + Math.sin(t * TAU / 4.4) * 5 + b.y,
     };
