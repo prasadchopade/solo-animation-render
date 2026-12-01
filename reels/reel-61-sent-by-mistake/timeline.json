@@ -78,21 +78,21 @@
       "file": "audio/sfx61/popin.wav"
     },
     {
-      "at": 16.24,
+      "at": 12.83,
+      "type": "tick",
+      "gain": 0.12,
+      "what": "\"Pls send back 45000 beta\" lands during line 2: a high tick, not the bloop (the band is the voice)",
+      "fr": 6200
+    },
+    {
+      "at": 16.3,
       "type": "wav",
       "gain": 0.32,
-      "what": "\"Pls send back 45000 beta\" lands (in the gap after line 2)",
+      "what": "\"Beta?? pls\" lands, in the gap after line 2",
       "file": "audio/sfx61/popin.wav"
     },
     {
-      "at": 17.34,
-      "type": "wav",
-      "gain": 0.32,
-      "what": "\"Beta?? pls\" lands, before line 3",
-      "file": "audio/sfx61/popin.wav"
-    },
-    {
-      "at": 17.34,
+      "at": 16.3,
       "type": "wav",
       "gain": 0.75,
       "what": "the buzz with it",
@@ -183,88 +183,67 @@
       "file": "audio/sfx61/swish.wav"
     },
     {
-      "at": 45.784,
+      "at": 45.824,
       "type": "tick",
       "gain": 0.05,
       "what": "a key under your thumb, high",
       "fr": 6500
     },
     {
-      "at": 46.184,
+      "at": 46.2769,
       "type": "tick",
       "gain": 0.05,
       "what": "a key under your thumb, high",
       "fr": 6800
     },
     {
-      "at": 46.464,
+      "at": 46.7298,
       "type": "tick",
       "gain": 0.05,
       "what": "a key under your thumb, high",
       "fr": 7100
     },
     {
-      "at": 46.804,
+      "at": 47.1827,
       "type": "tick",
       "gain": 0.05,
       "what": "a key under your thumb, high",
       "fr": 7400
     },
     {
-      "at": 47.204,
+      "at": 47.6356,
       "type": "tick",
       "gain": 0.05,
       "what": "a key under your thumb, high",
       "fr": 6500
     },
     {
-      "at": 47.484,
+      "at": 48.0884,
       "type": "tick",
       "gain": 0.05,
       "what": "a key under your thumb, high",
       "fr": 6800
     },
     {
-      "at": 47.824,
+      "at": 48.5413,
       "type": "tick",
       "gain": 0.05,
       "what": "a key under your thumb, high",
       "fr": 7100
     },
     {
-      "at": 48.224,
+      "at": 48.9942,
       "type": "tick",
       "gain": 0.05,
       "what": "a key under your thumb, high",
       "fr": 7400
     },
     {
-      "at": 48.504,
+      "at": 49.4471,
       "type": "tick",
       "gain": 0.05,
       "what": "a key under your thumb, high",
       "fr": 6500
-    },
-    {
-      "at": 48.844,
-      "type": "tick",
-      "gain": 0.05,
-      "what": "a key under your thumb, high",
-      "fr": 6800
-    },
-    {
-      "at": 49.244,
-      "type": "tick",
-      "gain": 0.05,
-      "what": "a key under your thumb, high",
-      "fr": 7100
-    },
-    {
-      "at": 49.524,
-      "type": "tick",
-      "gain": 0.05,
-      "what": "a key under your thumb, high",
-      "fr": 7400
     },
     {
       "at": 50.11,
