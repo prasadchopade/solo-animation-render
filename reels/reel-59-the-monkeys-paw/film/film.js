@@ -85,7 +85,7 @@ function curlAt(t) {
   const c1 = lineEnd('v06') + 0.08, c2 = wordEnd('v14', 'anyway') - 0.1, c3 = wordEnd('v19', 'his') + 0.05, open = lineEnd('v21') + 0.55;
   const fold = (t0, d = 0.55) => ss(seg(t, t0, t0 + d));
   const un = (i) => 1 - ss(seg(t, open + i * 0.22, open + 0.65 + i * 0.22));
-  return [fold(c1) * un(0), fold(c2) * un(1), fold(c3) * un(2)];
+  return [fold(c2) * un(1), fold(c1) * un(0), fold(c3) * un(2)];   // [ring, middle, index]: the middle folds first (two fingers side by side read as a peace sign)
 }
 function pawCard() {
   // one canvas at one size for the whole film: three.js keeps a texture's first allocation, so a canvas that changed
@@ -166,7 +166,7 @@ function setLight(t, s) {
   if (s.candleOut != null) { const k = 1 - ss(seg(t, s.candleOut, s.candleOut + 0.35)); pA.intensity *= k; pB.intensity *= k; }
 }
 // the street lamp, at the very end: it gutters (a few dips, a pure function of t)
-const lampFlick = (t) => { const a = Math.sin(t * 23.0) * Math.sin(t * 7.3 + 0.4), d = Math.max(0, Math.sin(t * 1.9 + 0.6)) > 0.93 ? 0.35 : 1; return clamp(0.82 + 0.18 * a, 0.5, 1) * d; };
+const lampFlick = (t) => { const a = Math.sin(t * 23.0) * Math.sin(t * 7.3 + 0.4), z = Math.sin(t * 1.9 + 0.6), d = 1 - 0.38 * ss(clamp((z - 0.9) / 0.08, 0, 1)); return clamp(0.82 + 0.18 * a, 0.5, 1) * d; };   // soft dips (a hard step read as a glitch)
 
 // ------------------------------------------------------------------ build
 function canvasOf(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
@@ -290,7 +290,7 @@ function shotList() {
   add('wish2', w('v14', 'but') - 0.06, KY([BX + 0.7, 1.5, BZ + 1.9], [BX + 1.32, 1.36, BZ - 0.55], 48), KY([BX + 0.72, 1.49, BZ + 1.76], [BX + 1.32, 1.38, BZ - 0.55], 48), { light: 'candle', ease: 'out' });
   add('curl2', w('v14', 'anyway') - 0.35, CK([BX + 0.95, 1.38, BZ + 0.15], [0.02, 0.02, 1], 1.08, 38, -0.08, 4), null, { light: 'candle' });
   add('drop', lineEnd('v14') + 0.7, KY([BX + 0.15, 0.6, BZ + 2.05], [BX + 0.85, 0.2, BZ + 0.9], 46), KY([BX + 0.17, 0.58, BZ + 1.99], [BX + 0.85, 0.2, BZ + 0.9], 46), { light: 'candle' });
-  add('nothing', lineEnd('v14') + 1.45, KY([BX + 0.05, 2.25, BZ + 2.75], [BX + 0.05, 1.15, BZ - 1.2], 48), KY([BX + 0.05, 2.22, BZ + 2.63], [BX + 0.05, 1.15, BZ - 1.2], 48), { light: 'candle', candleOut: lineEnd('v14') + 1.55 });
+  add('nothing', lineEnd('v14') + 1.45, KY([BX + 0.3, 2.25, BZ + 3.55], [BX + 0.3, 1.15, BZ - 1.2], 56), KY([BX + 0.3, 2.23, BZ + 3.5], [BX + 0.3, 1.15, BZ - 1.2], 56), { light: 'candle', candleOut: lineEnd('v14') + 1.55 });
   // v15-v16: midnight; the knock; the lane, two miles from the grave
   add('clock', w('v15', 'then') - 0.1, CK([-1.88, 1.61, -2.15], [0.02, 0.01, 1], 1.7, 34, -0.04), CK([-1.88, 1.61, -2.15], [0.02, 0.01, 1], 1.55, 34, -0.04), { light: 'midnight', cut: true });
   add('door1', w('v15', 'someone') - 0.06, KY([-2.05, 1.2, -0.45], [3.2, 1.14, 0.42], 46), KY([-1.92, 1.2, -0.43], [3.2, 1.14, 0.42], 46), { light: 'midnight', knocks: true });   // the whole door in its frame, from left of the table (HQ's gate 4: the close one read as a window)
@@ -372,11 +372,12 @@ function placeWorld(t, s) {
     m.material.opacity = 0.78 + 0.1 * (k - 0.84);
   } else if (N === 'parlour' || N === 'throw') {
     const thr = word('v04', 'threw') - 0.15;
-    visit({ sailor: t >= thr - 0.3 ? ['throw', 'warn'] : ['sit', 'grim'], father: ['sit', 'curious'], tom: ['stand', 'grin'], mother: ['stand', 'worry'] });
-    if (t >= thr - 0.3) FIG.sailor.at(-2.15, -1.3, 'throw', 'warn');
+    const up = N === 'throw' && t >= thr - 0.3;                                   // (in the wide he stays seated: he rose for four frames before the cut)
+    visit({ sailor: up ? ['throw', 'warn'] : ['sit', 'grim'], father: ['sit', 'curious'], tom: ['stand', 'grin'], mother: ['stand', 'worry'] });
+    if (up) FIG.sailor.at(-2.15, -1.3, 'throw', 'warn');
     // the paw: in his hand, then flung in an arc into the fire
     P.paw.draw([0, 0, 0], null, false);
-    const hand = FIG.sailor.point(...(t >= thr - 0.3 ? HAND.throw : [600, 940]));
+    const hand = FIG.sailor.point(...(up ? HAND.throw : [600, 940]));
     const u = seg(t, thr, thr + 0.42), fire = V3(-1.2, 0.33, -2.18);
     if (u <= 0) P.paw.at(hand, 0.24, cam.pos);
     else if (u < 1) { const p = hand.clone().lerp(fire, u); p.y += Math.sin(u * Math.PI) * 0.45; P.paw.at(p, 0.24, cam.pos, u * 6); }
@@ -397,7 +398,7 @@ function placeWorld(t, s) {
     if (N === 'wish1') { FIG.mother.g.visible = false; FIG.tom.g.visible = false; }        // his moment alone in the frame
     P.paw.draw(curl, null, false);
     if (N === 'family') P.paw.at(FIG.father.point(560, 980), 0.2, cam.pos);
-    else P.paw.at(FIG.father.point(...HAND.hold), 0.24, cam.pos);
+    else P.paw.at(FIG.father.point(...HAND.hold), 0.24, cam.pos, N === 'freeze' ? -1.25 : 0);   // after the first fold, tilted, claws out: two fingers up by his face read as a peace sign
   } else if (N === 'curl1') {
     visit({ father: ['hold', 'shock'], mother: ['stand', 'worry'] }); FIG.sailor.g.visible = false; FIG.father.at(-0.2, -0.3, 'hold', 'shock');
     FIG.mother.g.visible = false; FIG.tom.g.visible = false;
@@ -446,13 +447,13 @@ function placeWorld(t, s) {
       FIG.father.at(BX + 1.25, BZ - 0.55, 'nhold', 'terror');
       P.paw.draw(curl, N === 'curl2' ? 'father' : null, N === 'curl2');
       if (N === 'curl2') P.paw.at(V3(BX + 0.95, 1.27, BZ + 0.15), 0.3, cam.pos);
-      else P.paw.at(FIG.father.point(...HAND.hold), 0.24, cam.pos);
+      else P.paw.at(FIG.father.point(...HAND.hold), 0.24, cam.pos, 1.2);   // its claws turned in toward his head (two fingers up by his face read as a peace sign)
     } else if (N === 'drop') {
       FIG.father.at(BX + 1.25, BZ - 0.55, 'nstand', 'terror');
       const t0 = s.t0, u = seg(t, t0 + 0.05, t0 + 0.4); P.paw.draw(curl, null, false);
       const p = V3(lerp(BX + 1.05, BX + 0.85, u), lerp(1.25, 0.06, u * u), lerp(BZ - 0.3, BZ + 0.9, u)); P.paw.at(p, 0.24, cam.pos, u * 0.35);   // (its fingers kept toward the lens as it falls: rolled further, it read as a stick)
       if (u >= 1) { P.paw.m.rotation.set(-Math.PI / 2 + 0.35, 0, 0.6); P.paw.m.position.set(BX + 0.85, 0.05, BZ + 0.9); }
-    } else if (N === 'nothing') night('nstand', 'dread', 'nstand', 'hollow');
+    } else if (N === 'nothing') { night('nstand', 'dread', 'nstand', 'hollow'); FIG.father.at(BX + 0.95, BZ - 0.55, 'nstand', 'hollow'); }   // still standing, by the bed, where the paw fell
     else if (N === 'hope') night('nstand', 'terror', 'nstand', 'hope');
     else if (N === 'kneel' || N === 'onefinger' || N === 'last' || N === 'whisper' || N === 'curl3') {
       // on his knees on the floor by the bed, groping in the dark; he finds the paw where it fell
@@ -484,9 +485,10 @@ function placeWorld(t, s) {
     SET.props.tomCap.visible = true;
   } else if (['open', 'road', 'wail', 'pawA', 'money', 'pawend'].includes(N)) {
     const t0 = SHOTS.shots.find((q) => q.name === 'open').t0, u = ss(seg(t, t0 + 0.3, t0 + 0.95));
-    SET.boltTop.position.z = 0.66; SET.boltKnob.position.z = 0.6; SET.door.rotation.y = -1.55 * u;
+    const ub = ss(seg(t, t0, t0 + 0.22));                                        // the bolt drawn back the last of the way, then the door swings
+    SET.boltTop.position.z = 0.66 - 0.12 * ub; SET.boltKnob.position.z = 0.6 - 0.12 * ub; SET.door.rotation.y = -1.55 * u;
     if (N === 'wail') FIG.mother.at(3.55, 0.5, 'nstand', 'wail');
-    else if (N === 'road') FIG.mother.at(3.3, 0.35, 'nback', 'back');          // in the silence: past her back, the empty road
+    // (road: nobody in the frame; what she sees through the open door: the empty road. Her back read as a face twice)
     else if (N === 'pawend' || N === 'pawA') {                                                   // where he let it fall: on the threshold, propped on its knuckles
       P.paw.draw(curl, null, true);
       P.paw.m.visible = true; P.paw.m.scale.setScalar(0.95); P.paw.m.position.set(2.95, 0.15, 0.55); P.paw.m.lookAt(cam.pos.x, 0.3, cam.pos.z); P.paw.m.rotateX(-0.3);
@@ -604,7 +606,7 @@ function pose(t) {
   for (const a of [PROP.signCem, PROP.signFac]) for (const k of [4, 5]) a.material[k].emissiveIntensity = ['lane', 'door'].includes(s.light) ? 0.22 : 0.35;
   // the knocking shakes the door a little (a pure function of t: each knock's moment from the cue list)
   if (s.knocks) { const kk = knockShake(t); SET.door.position.x = 3.22 - 0.04 * kk; SET.door.rotation.y -= 0.017 * kk; } else SET.door.position.x = 3.22;   // each blow shudders it inward on its hinge
-  look.ao.amount = 0.8; look.ao.radius = 0.6;
+  look.ao.amount = s.light === 'grey' ? 0.4 : 0.8; look.ao.radius = s.light === 'grey' ? 0.3 : 0.6;   // (in the grey daylight it left soot-like halos on the pale wall)
   look.dof.aperture = cam.focus > 0.05 ? cam.ap : 0; look.dof.focus = Math.max(0.05, cam.focus); look.dof.max = 12;
   look.whip.px = cam.whip; look.whip.dir.set(1, 0);
   look.outline.far = 60;

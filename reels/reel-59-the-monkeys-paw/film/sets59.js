@@ -186,7 +186,7 @@ export function buildSet(st, THREE) {
       const line = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.014, DW - 0.04), new THREE.MeshBasicMaterial({ color: '#ffd27a', fog: false, transparent: true }));
       line.position.set(3.2, 0.007, DZ); glow.add(line);
       const sc = document.createElement('canvas'); sc.width = 64; sc.height = 8; const sg = sc.getContext('2d');
-      const gr = sg.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, 'rgba(255,190,100,0)'); gr.addColorStop(0.75, 'rgba(255,190,100,0.35)'); gr.addColorStop(1, 'rgba(255,205,120,0.85)');
+      const gr = sg.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, 'rgba(255,190,100,0)'); gr.addColorStop(0.8, 'rgba(255,190,100,0.12)'); gr.addColorStop(1, 'rgba(255,205,120,0.45)');
       sg.fillStyle = gr; sg.fillRect(0, 0, 64, 8);
       const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace;
       const spill = new THREE.Mesh(new THREE.PlaneGeometry(0.55, DW - 0.02), new THREE.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
