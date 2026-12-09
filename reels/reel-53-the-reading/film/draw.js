@@ -292,7 +292,7 @@
     const back = () => { g.beginPath(); g.moveTo(-0.3, 0.03); g.bezierCurveTo(-0.38, -0.3, -0.41, -0.7, -0.38, -0.95); g.bezierCurveTo(-0.15, -1.04, 0.2, -1.05, 0.41, -0.97); g.bezierCurveTo(0.45, -0.72, 0.4, -0.42, 0.33, -0.2); g.quadraticCurveTo(0.32, -0.04, 0.3, 0.03); g.closePath(); };
     back(); g.fillStyle = lg(g, 0, -1, 0, 0.1, [0, hi], [0.6, skin], [1, mix(skin, '#3a1d10', 0.07)]); g.fill(); g.strokeStyle = out; g.lineWidth = lw; g.stroke();
     for (let i = 0; i < 4; i++) { const bx = F[i][0], by = F[i][1] + 0.07; ell(g, bx, by, 0.06, 0.035); g.fillStyle = 'rgba(255,236,220,0.25)'; g.fill(); g.strokeStyle = rgba(out, 0.16); g.lineWidth = 0.01; g.beginPath(); g.moveTo(bx * 0.45, -0.22); g.lineTo(bx * 0.95, by + 0.04); g.stroke(); }
-    if (o.band) { g.fillStyle = rgba(mix(skin, '#fbe2cc', 0.6), 0.9 * o.band); g.beginPath(); g.moveTo(-0.33, 0.02); g.quadraticCurveTo(0, -0.02, 0.33, 0.02); g.lineTo(0.33, 0.17); g.quadraticCurveTo(0, 0.13, -0.33, 0.17); g.closePath(); g.fill(); }
+    if (o.band) { g.fillStyle = rgba(mix(skin, '#ffe9d8', 0.68), o.band); g.beginPath(); g.moveTo(-0.33, 0.04); g.quadraticCurveTo(0, 0.0, 0.33, 0.04); g.lineTo(0.33, 0.24); g.quadraticCurveTo(0, 0.2, -0.33, 0.24); g.closePath(); g.fill(); g.strokeStyle = rgba(mix(skin, '#5a2a18', 0.3), 0.35 * o.band); g.lineWidth = 0.008; g.stroke(); }
     g.restore();
     if (o.watch) watch(g, x + Math.sin(ang) * -0.03 * s, y + Math.cos(ang) * 0.1 * s * (o.fs ?? 0.86), ang, s * 0.6, {});
   }
@@ -416,8 +416,11 @@
     // the neck, the ears, the head
     g.fillStyle = mix(skin, '#000000', 0.12); R(g, -70, 60, 140, 170, 50); g.fill();
     for (const k of [-1, 1]) { ell(g, k * 158, -10, 26, 44, k * 0.1); g.fillStyle = skin; g.fill(); }
-    ell(g, 0, -40, 160, 200); g.fillStyle = lg(g, 0, -240, 0, 160, [0, mix(hair, '#ffffff', 0.08)], [1, hair]); g.fill();
-    g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 5; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 30, -230); g.quadraticCurveTo(i * 44, -60, i * 34, 140); g.stroke(); }
+    ell(g, 0, -40, 158, 196); g.fillStyle = mix(skin, '#000000', 0.05); g.fill();                                   // the skull
+    g.beginPath(); g.moveTo(-162, -20); g.bezierCurveTo(-170, -250, 170, -250, 162, -20); g.bezierCurveTo(158, 60, 120, 110, 60, 118); g.quadraticCurveTo(0, 104, -60, 118); g.bezierCurveTo(-120, 110, -158, 60, -162, -20); g.closePath();
+    g.fillStyle = lg(g, 0, -240, 0, 120, [0, mix(hair, '#ffffff', 0.1)], [1, hair]); g.fill();                     // the hair, cut above the nape
+    g.strokeStyle = 'rgba(255,200,140,0.22)'; g.lineWidth = 7; g.beginPath(); g.arc(0, -40, 150, -PI * 0.95, -PI * 0.55); g.stroke();   // the lantern's rim light
+    g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 4; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 30, -220); g.quadraticCurveTo(i * 40, -80, i * 30, 90); g.stroke(); }
     if (o.tail) { g.beginPath(); g.moveTo(-34, 100); g.bezierCurveTo(-60, 250, -30, 380, 10, 430); g.bezierCurveTo(40, 380, 60, 250, 34, 100); g.closePath(); g.fillStyle = hair; g.fill(); ell(g, 0, 104, 30, 16); g.fillStyle = o.tie || '#e65a7a'; g.fill(); }
   }
 

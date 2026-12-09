@@ -107,7 +107,7 @@
   // a quote of his, a word at a time as he says it (o.full: all of it, for the montage, where he isn't heard)
   function quote(g, pid, t, o = {}) {
     const ws = WD(pid); if (!ws.length) return;
-    const size = o.size || 54, maxW = 840, x0 = o.x ?? 515, y0 = o.y ?? 330;
+    const size = o.size || 62, maxW = 860, x0 = o.x ?? 515, y0 = o.y ?? 330;
     g.save(); g.font = `700 semi-condensed ${size}px Bahn`; g.textBaseline = 'alphabetic'; if ('letterSpacing' in g) g.letterSpacing = '0px';
     const items = ws.map((w, i) => ({ s: (i === 0 ? '“' : '') + w.w + (i === ws.length - 1 ? '”' : ''), t0: w.t0 }));
     const lines = [[]]; let lw = 0; const sp = g.measureText(' ').width;
@@ -231,22 +231,21 @@
     // his arms: the right to her hand (then to his knee), the left resting on his knee
     const hisR = [lerp(herHand[0] + 14, 470, rel), lerp(herHand[1] + 20, 1230, rel)];
     // her left arm (behind his hand), her body, her right hand on her heart
+    woman(g, Pw, t);
+    heartHand(g, Pw);
     if (wk < 0.35) {
       const sh = toW(Pw, [200, 70]), el = toW(Pw, [lerp(250, 240, rel), lerp(340, 330, rel)]);
       g.save(); D.tube(g, sh, el, 46 * Pw.s, 42 * Pw.s); g.fillStyle = '#e8ad22'; g.fill(); g.strokeStyle = 'rgba(120,80,0,0.5)'; g.lineWidth = 2; g.stroke(); D.tube(g, el, herHand, 42 * Pw.s, 34 * Pw.s); g.fillStyle = '#f0b929'; g.fill(); g.stroke(); g.restore();
       D.backHand(g, herHand[0], herHand[1], lerp(-2.4, -0.3, rel), 110 * Pw.s, { skin: MEN.woman.skin, left: true, curl: lerp(0.45, 0.2, rel), spread: 0.1 });
     }
-    woman(g, Pw, t);
-    heartHand(g, Pw);
     // the bracelet: on her wrist at frame 0; his thumb hooks it and it goes up his cuff as she rises
-    const sl = clamp((t - T.slip) / 0.85);
-    if (sl < 1) {
-      const p0 = [herHand[0] + 8, herHand[1] + 14], p1 = [hisR[0] + 4, hisR[1] + 10], p2 = [hisR[0] - 8, hisR[1] - 22];
-      const q = sl < 0.55 ? [lerp(p0[0], p1[0], mj(sl / 0.55)), lerp(p0[1], p1[1], mj(sl / 0.55))] : [lerp(p1[0], p2[0], mj((sl - 0.55) / 0.45)), lerp(p1[1], p2[1], mj((sl - 0.55) / 0.45))];
-      D.bracelet(g, q[0], q[1], 15 * (1 - 0.35 * sl), 8 * (1 - 0.35 * sl), -0.5);
-    }
+    const sl = clamp((t - T.slip) / 0.9);
+    const bp0 = [herHand[0] + 2, herHand[1] + 4], bp1 = [hisR[0] + 18, hisR[1] + 30], bp2 = [hisR[0] - 4, hisR[1] - 8];
+    const bq = sl < 0.55 ? [lerp(bp0[0], bp1[0], mj(sl / 0.55)), lerp(bp0[1], bp1[1], mj(sl / 0.55))] : [lerp(bp1[0], bp2[0], mj((sl - 0.55) / 0.45)), lerp(bp1[1], bp2[1], mj((sl - 0.55) / 0.45))];
+    if (sl >= 0.55 && sl < 1) D.bracelet(g, bq[0], bq[1], 19 * (1 - 0.4 * sl), 10 * (1 - 0.4 * sl), -0.5);   // going in under the cuff
     hisArm(g, P, -1, hisR, { open: true });
     D.backHand(g, hisR[0] + 6, hisR[1] + 8, lerp(-2.5, -3.0, rel), 62, { skin: RSK, left: false, curl: lerp(0.55, 0.3, rel), spread: 0.1 });
+    if (sl < 0.55) D.bracelet(g, bq[0], bq[1], 19, 10, -0.5);                                                   // round her wrist, then in his fingers
     hisArm(g, P, 1, [700, 1232]);
     D.backHand(g, 706, 1240, 2.85, 62, { skin: RSK, left: true, curl: 0.3, spread: 0.1 });
     D.lantern(g, 540, 600, 0.62, 0.04 * Math.sin(t * 1.3));
@@ -375,12 +374,15 @@
     const P = { x: 610, y: 980 + 2 * Lf.breath, s: 0.58, breath: Lf.breath, tilt: Lf.tilt, look: [-6, 13], hy: 12, smile: 0.5, close: blink(t, 2.2, 3.4) };
     P.op = talk(t, ['p01b']);
     reader(g, P);
-    // his left hand under the man's palm, his right on the man's other wrist (the same method, for anyone who looks)
-    D.sleeve(g, [770, 1150], [700, 1330], 40, 46);
-    D.palmUp(g, 640, 1330, -PI / 2 - 0.1, 112, { skin: RSK, left: true, fs: 0.75, lines: 0, curl: 0.25 });
-    D.palmUp(g, 600, 1390, -0.25, 140, { skin: '#6e4430', fs: 0.82, lines: 1 });
-    D.sleeve(g, [440, 1150], [420, 1320], 40, 46);
-    D.backHand(g, 430, 1340, -2.0, 110, { skin: RSK, left: false, curl: 0.3 });
+    // his reading finger on the man's palm; his other hand on the man's other wrist (the same method, for anyone who looks)
+    D.cushion(g, 640, 1395, 250, 96);
+    D.palmUp(g, 640, 1430, -0.12, 132, { skin: '#6e4430', fs: 0.84, lines: 1 });
+    const ca = Math.cos(-0.12), sa = Math.sin(-0.12), pp = (q) => [640 + (q[0] * ca - q[1] * 0.84 * sa) * 132, 1430 + (q[0] * sa + q[1] * 0.84 * ca) * 132];
+    const tip = pp(path2(clamp((t - at('p01b')) / (en('p01b') - at('p01b'))), HEART)), pa = -2.5, hs = 96, off = D.pointTip(0, 0, pa, hs, { left: true }), wr = [tip[0] - off[0], tip[1] - off[1]];
+    hisArm(g, P, 1, [wr[0] + Math.sin(pa) * 10, wr[1] - Math.cos(pa) * 10], { open: true });
+    D.pointHand(g, wr[0], wr[1], pa, hs, { skin: RSK, left: true });
+    hisArm(g, P, -1, [452, 1318], { open: true });
+    D.backHand(g, 458, 1326, 2.3, 100, { skin: RSK, left: false, curl: 0.3, spread: 0.08 });
     // the next man, from behind, on the near side of the rug
     g.save(); g.translate(300, 1430); g.scale(0.62, 0.62); D.backPerson(g, { top: '#7b8794', hair: '#120e0c', skin: '#6e4430', hood: true }); g.restore();
     g.restore();
@@ -410,39 +412,40 @@
     stallBack(g, t, close ? 5 : 2);
     if (!close) {
       // the friend, candy floss in hand, on the right
-      const Pf = { x: 800, y: 1080 + 2 * Lf.breath, s: 0.5 };
+      const Pf = { x: 790, y: 1120 + 2 * Lf.breath, s: 0.64 };
       g.save(); g.translate(Pf.x, Pf.y); g.scale(Pf.s, Pf.s);
       D.frontBody(g, { top: '#e0543a', skin: MEN.friend.skin, w: 0.95 });
-      g.save(); g.translate(0, -292); D.head(g, MEN.friend, { look: [-14, 0], smile: 0.6 + 0.3 * Math.sin(t * 2), close: blink(t, 4.2, 3.1), light: [-140, -120, 0.15] }); g.restore();
-      D.limb(g, [-200, 60], [-240, 330], [-120, 260], 44, '#e0543a');
-      g.save(); g.translate(-120, 220); ell(g, 0, -170, 110, 95); g.fillStyle = '#ff9fcb'; g.fill(); ell(g, -30, -200, 60, 50); g.fillStyle = '#ffc8e2'; g.fill(); g.strokeStyle = '#efe6d0'; g.lineWidth = 12; g.beginPath(); g.moveTo(0, -80); g.lineTo(10, 60); g.stroke(); g.restore();
-      D.backHand(g, -110, 250, -2.0, 120, { skin: MEN.friend.skin, left: false, curl: 0.7 });
+      g.save(); g.translate(0, -292); D.head(g, MEN.friend, { look: [-16, 2], smile: 0.55 + 0.25 * Math.sin(t * 2), close: blink(t, 4.2, 3.1), light: [-140, -120, 0.15] }); g.restore();
+      D.tube(g, [-200, 70], [-250, 340], 44, 40); g.fillStyle = '#c94a32'; g.fill(); D.tube(g, [-250, 340], [-140, 250], 40, 34); g.fillStyle = '#e0543a'; g.fill();
+      g.save(); g.translate(-140, 200); ell(g, 0, -190, 120, 100); g.fillStyle = '#ff9fcb'; g.fill(); ell(g, -34, -222, 66, 54); g.fillStyle = '#ffc8e2'; g.fill(); g.strokeStyle = '#efe6d0'; g.lineWidth = 12; g.beginPath(); g.moveTo(0, -90); g.lineTo(8, 60); g.stroke(); g.restore();
+      D.backHand(g, -130, 250, -2.0, 120, { skin: MEN.friend.skin, left: false, curl: 0.7 });
       g.restore();
       // the woman: hand to her heart, then out, telling it
-      const Pw = { x: 390, y: 1040 + 2 * Lf.breath, s: 0.6, tilt: 0.04 * Math.sin(t * 1.4) };
-      Pw.op = talk(t, ['w02']); Pw.smile = 0.85 - 0.3 * Pw.op; Pw.browUp = 0.55; Pw.look = [14, -2]; Pw.close = blink(t, 1.9, 2.9);
+      const Pw = { x: 380, y: 1080 + 2 * Lf.breath, s: 0.78, tilt: 0.04 * Math.sin(t * 1.4), legs: false };
+      Pw.op = talk(t, ['w02']); Pw.smile = 0.85 - 0.3 * Pw.op; Pw.browUp = 0.6; Pw.look = [16, -2]; Pw.close = blink(t, 1.9, 2.9);
       woman(g, Pw, t);
       g.save(); g.translate(Pw.x, Pw.y); g.scale(Pw.s, Pw.s);
-      const gest = win(t, atW('w02', /kinder/), atW('w02', /kinder/) + 0.3, en('w02'), en('w02') + 0.4);
-      D.limb(g, [-200, 60], [-200, 320], [lerp(-40, -120, gest), lerp(170, 120, gest)], 46, '#f0b929');
-      D.backHand(g, lerp(-20, -110, gest), lerp(150, 90, gest), lerp(-2.3, -1.4, gest), 120, { skin: MEN.woman.skin, left: false, curl: lerp(0.15, 0.05, gest) });
-      // her left hand at her bag's strap: the bare wrist, for anyone who looks
-      D.limb(g, [200, 60], [250, 330], [150, 420], 46, '#f0b929');
-      D.backHand(g, 140, 430, -1.2, 110, { skin: MEN.woman.skin, left: true, curl: 0.6 });
+      const k0 = atW('w02', /kinder/), gest = win(t, k0, k0 + 0.3, en('w02'), en('w02') + 0.4);
+      D.tube(g, [-200, 70], [-240, 330], 46, 42); g.fillStyle = '#e8ad22'; g.fill();
+      D.tube(g, [-240, 330], [lerp(-60, -150, gest), lerp(220, 120, gest)], 42, 36); g.fillStyle = '#f0b929'; g.fill();
+      D.backHand(g, lerp(-50, -150, gest), lerp(215, 100, gest), lerp(0.75, -0.9, gest), 120, { skin: MEN.woman.skin, left: false, curl: lerp(0.12, 0.05, gest), spread: lerp(0.1, 0.5, gest) });
+      // her left hand on her bag's strap: the wrist bare, for anyone who looks
+      D.tube(g, [200, 70], [250, 340], 46, 42); g.fillStyle = '#e8ad22'; g.fill(); D.tube(g, [250, 340], [170, 470], 42, 36); g.fillStyle = '#f0b929'; g.fill();
+      D.backHand(g, 160, 480, -0.5, 115, { skin: MEN.woman.skin, left: true, curl: 0.65 });
       g.restore();
     } else {
-      // close: her face, her left wrist raised, her right fingers on the bare skin
-      const Pw = { x: 560, y: 1150, s: 1.0, tilt: -0.04 };
+      // close: her face; her left hand up at her chest, the wrist bare; her right forefinger on the bare skin
+      const Pw = { x: 540, y: 1010, s: 0.95, tilt: -0.04, legs: false };
       const shock = sstep(T.s7 - 0.1, at('w03') + 0.1, t);
-      Pw.op = talk(t, ['w03']) + 0.08 * shock; Pw.smile = lerp(0.6, -0.1, shock); Pw.browUp = 0.9 * shock; Pw.browIn = 0.5 * shock; Pw.look = [lerp(0, -8, shock), lerp(0, 26, shock)]; Pw.frown = 0.3 * shock;
+      Pw.op = talk(t, ['w03']) + 0.06 * shock; Pw.smile = lerp(0.6, -0.15, shock); Pw.browUp = 0.85 * shock; Pw.browIn = 0.45 * shock; Pw.look = [lerp(0, -9, shock), lerp(0, 12, shock)]; Pw.frown = 0.3 * shock;
       woman(g, Pw, t);
-      // her left forearm across, wrist bare; her right hand's fingers on it
-      g.save();
-      D.limb(g, [760, 1180], [880, 1560], [520, 1420], 56, '#f0b929');
-      D.backHand(g, 500, 1420, -2.9, 190, { skin: MEN.woman.skin, left: false, curl: 0.35 });
-      D.limb(g, [300, 1180], [240, 1600], [470, 1470], 56, '#f0b929');
-      D.backHand(g, 480, 1460, -0.6 - 0.2 * shock, 160, { skin: MEN.woman.skin, left: true, curl: 0.25 });
-      g.restore();
+      const lift = mj((t - T.s7) / 0.3), J = '#f0b929', JD = '#e3a81f';
+      const wr = [lerp(560, 445, lift), lerp(1640, 1330, lift)];
+      D.limb(g, [728, 1080], [790, 1420], wr, 44, JD);
+      D.backHand(g, wr[0] + 6, wr[1] - 4, -0.2, 160, { skin: MEN.woman.skin, left: true, curl: 0.3, spread: 0.12 });
+      const fg = mj((t - T.s7 - 0.12) / 0.3), fw = [lerp(250, 312, fg), lerp(1700, 1465, fg)];
+      D.limb(g, [352, 1080], [250, 1520], fw, 44, J);
+      D.pointHand(g, fw[0], fw[1], 0.95, 150, { skin: MEN.woman.skin, reach: 0.62 });
     }
     g.restore();
   }
@@ -463,16 +466,16 @@
     g.fillStyle = '#1f5f63'; g.fillRect(0, 0, W, H);
     g.save(); g.filter = 'blur(3px)'; g.strokeStyle = 'rgba(240,228,200,0.4)'; g.lineWidth = 8; for (let a = 0; a < 5; a++) for (let b = 0; b < 7; b++) { g.save(); g.translate(120 + a * 220 + (b % 2) * 110, 200 + b * 260); g.rotate(PI / 4); g.strokeRect(-40, -40, 80, 80); g.restore(); } g.restore();
     g.fillStyle = rg(g, 540, 1000, 100, 900, [0, 'rgba(255,190,110,0.18)'], [1, 'rgba(0,0,0,0.35)']); g.fillRect(0, 0, W, H);
-    // his left hand under theirs, his thumb on the palm; their sleeve from the bottom
-    const yR = [560 + (i % 2 ? 30 : -20), 1400];
-    D.sleeve(g, [1100, 1150], [760, 1230], 70, 76);
-    D.palmUp(g, yR[0] + 60, yR[1] - 190, -PI / 2 - 0.05, 170, { skin: RSK, left: true, fs: 0.8, lines: 0, curl: 0.25 });
-    D.sleeve(g, [yR[0] + 60, 2050], [yR[0] + 10, yR[1] + 50], 80, 72, { col: h.sleeve, dk: mix(h.sleeve, '#000000', 0.35), cuff: mix(h.sleeve, '#000000', 0.1) });
-    D.palmUp(g, yR[0], yR[1], -0.06, 230, { skin: h.skin, fs: 0.86, lines: 1 });
-    if (h.ring) { g.save(); g.translate(yR[0] - 0.11 * 230, yR[1] - 1.2 * 230 * 0.86); ell(g, 0, 0, 26, 10); g.strokeStyle = '#f2cf5e'; g.lineWidth = 8; g.stroke(); g.restore(); }
-    // his thumb across the heart line
-    const base = [yR[0] + 0.62 * 230, yR[1] - 0.5 * 230 * 0.86], tip = [yR[0] + lerp(0.2, -0.1, u) * 230, yR[1] - 0.78 * 230 * 0.86];
-    D.capsule(g, base[0], base[1], tip[0], tip[1], 52, 40); g.fillStyle = RSK; g.fill(); g.strokeStyle = mix(RSK, '#2a1208', 0.48); g.lineWidth = 3; g.stroke();
+    // their palm up, their sleeve from the bottom; his reading finger on it, along the heart line
+    const yR = [520 + (i % 2 ? 40 : -20), 1500], ps = 250;
+    D.armFront(g, [yR[0] + 80, 2150], [yR[0] + 40, 1820], [yR[0] + 14, yR[1] + 40], 96, 90, 80, { col: h.sleeve, dk: mix(h.sleeve, '#000000', 0.35), cuffCol: mix(h.sleeve, '#000000', 0.1) });
+    D.palmUp(g, yR[0], yR[1], -0.06, ps, { skin: h.skin, fs: 0.86, lines: 1 });
+    if (h.ring) { const rp = [yR[0] - 0.11 * ps, yR[1] - 1.22 * ps * 0.86]; ell(g, rp[0], rp[1], 26, 9); g.strokeStyle = '#f2cf5e'; g.lineWidth = 9; g.stroke(); }
+    if (h.nail) for (const f of [[-0.32, -0.93, 0.58], [-0.11, -1.0, 0.76], [0.11, -1.02, 0.84], [0.33, -0.97, 0.76]]) { ell(g, yR[0] + (f[0] + 0.0) * ps, yR[1] + (f[1] - f[2] + 0.06) * ps * 0.86, 13, 9); g.fillStyle = h.nail; g.fill(); }
+    const ca = Math.cos(-0.06), sa = Math.sin(-0.06), pp = (q) => [yR[0] + (q[0] * ca - q[1] * 0.86 * sa) * ps, yR[1] + (q[0] * sa + q[1] * 0.86 * ca) * ps];
+    const tip = pp(path2(u, HEART)), pa = -2.5, hs = 150, off = D.pointTip(0, 0, pa, hs, { left: true }), wr = [tip[0] - off[0], tip[1] - off[1]];
+    D.armFront(g, [1180, 900], [1060, 1120], [wr[0] + Math.sin(pa) * 14, wr[1] - Math.cos(pa) * 14], 60, 54, 48, { knit: true, open: true });
+    D.pointHand(g, wr[0], wr[1], pa, hs, { skin: RSK, left: true });
     g.restore();
     quote(g, 'p01', t, { full: true, y: 330 });
     // "word for word", stamped as she says it
@@ -488,8 +491,8 @@
     g.save(); g.translate(0, lerp(-700, 0, up)); g.filter = `blur(${lerp(10, 0, up)}px)`; shotLast(g, Math.max(t, T.s9), T, true); g.restore();
     // your left forearm across the frame, the wrist bare with its pale band
     g.translate(0, 1100 * up);
-    D.yourSleeve(g, [-120, 1500], [370, 1180], 92, 86);
-    D.backHand(g, 390, 1170, 1.35 + 0.02 * Math.sin(t * 2), 260, { skin: '#a87452', left: true, band: 1, curl: 0.15 });
+    yourArm(g, [-160, 1330], [405, 1155], 96, 84);
+    D.backHand(g, 500, 1145, 1.5 + 0.02 * Math.sin(t * 2), 280, { skin: YSK, left: true, band: 1, curl: 0.18, spread: 0.12 });
     g.restore();
   }
 
@@ -499,11 +502,14 @@
     const z = 1 + (behind ? 0 : 0.42 * mj((tt - T.eyes + 0.2) / 2.2)), fx = 560, fy = lerp(1000, 820, behind ? 0 : mj((tt - T.eyes + 0.2) / 2.2));
     g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-fx, -fy);
     fairWide(g, tt);
-    // the season's thief, far back at a stall across the way: small, soft, his cap's brim to us
-    g.save(); g.filter = 'blur(2px)'; g.translate(905, 985); g.scale(0.16, 0.16); D.frontBody(g, { top: '#2f8f7a', skin: MEN.thief.skin, w: 0.9 });
-    g.translate(0, -292); D.head(g, MEN.thief, { look: [-10, 0], smile: 0.3 });
-    g.fillStyle = '#8e2433'; g.beginPath(); g.moveTo(-200, -150); g.bezierCurveTo(-200, -330, 200, -330, 200, -150); g.closePath(); g.fill(); g.fillStyle = '#5c1520'; ell(g, -60, -150, 190, 36, -0.08); g.fill();
+    // the season's thief, far back at a stall across the way on the left: small, soft, his cap's brim to us (not while you look
+    // at your wrist: a known thief in shot as a theft comes out gets the credit for it)
+    if (!behind) {
+    g.save(); g.filter = 'blur(1.6px)'; g.translate(150, 1012); g.scale(0.17, 0.17); D.frontBody(g, { top: '#2f8f7a', skin: MEN.thief.skin, w: 0.9 });
+    g.translate(0, -292); D.head(g, MEN.thief, { look: [12, 0], smile: 0.3 });
+    g.fillStyle = '#8e2433'; g.beginPath(); g.moveTo(-196, -150); g.bezierCurveTo(-200, -340, 200, -340, 196, -150); g.closePath(); g.fill(); g.fillStyle = '#5c1520'; ell(g, 50, -150, 200, 38, 0.08); g.fill();
     g.restore();
+    }
     groundNear(g);
     D.rug(g, [[150, 1520], [930, 1520], [790, 1190], [290, 1190]]);
     D.board(g, 845, 1065, 0.62, -0.06);
@@ -511,13 +517,14 @@
     const P = { x: 560, y: 965 + 2 * Lf.breath, s: 0.42, breath: Lf.breath, tilt: Lf.tilt * (1 - eyes), look: [lerp(-10, 0, eyes), lerp(14, -1, eyes)], hy: lerp(10, 0, eyes), smile: 0.45 + 0.1 * eyes, close: eyes > 0.5 ? 0 : blink(tt, 5.1, 3.2) };
     P.op = talk(tt, ['p00b']);
     reader(g, P);
-    // his hands: the left takes her right hand; the right reaches for her other
-    D.sleeve(g, [650, 1080], [640, 1215], 26, 30);
-    D.palmUp(g, 610, 1222, -PI / 2, 66, { skin: RSK, left: true, fs: 0.75, lines: 0, curl: 0.25 });
-    D.palmUp(g, 560, 1250, -0.4, 74, { skin: '#9c6a4a', fs: 0.82, lines: 1 });
-    const reach = mj((tt - at('p00b') - 0.1) / 0.5);
-    D.sleeve(g, [470, 1080], [lerp(440, 410, reach), lerp(1200, 1235, reach)], 26, 30);
-    D.palmUp(g, lerp(430, 400, reach), lerp(1205, 1240, reach), PI + 0.2, 60, { skin: RSK, left: true, fs: 0.8, lines: 0.4 });
+    // his hands: out to her, palms up, as they were to you ("Both hands, please.")
+    const outH = mj((tt - at('p00b') + 0.25) / 0.45);
+    for (const side of [-1, 1]) {
+      const w = [lerp(560 + side * 70, 560 + side * 88, outH), lerp(1235, 1262, outH)];
+      hisArm(g, P, side, [w[0] - side * 4, w[1] - 12], { open: true });
+      if (outH > 0.3) D.palmUp(g, w[0], w[1], PI - side * 0.25, 62, { skin: RSK, left: side > 0 ? false : true, fs: 0.8, lines: 0.5, curl: 0.12 });
+      else D.backHand(g, w[0], w[1] + 6, side < 0 ? 2.85 : -2.85, 62, { skin: RSK, left: side > 0, curl: 0.3, spread: 0.1 });
+    }
     // the next person, from behind: a purple jacket, a ponytail
     g.save(); g.translate(380, 1470); g.scale(0.5, 0.5); D.backPerson(g, { top: '#6b4fa0', hair: '#24160f', skin: '#9c6a4a', tail: true }); g.restore();
     D.lantern(g, 540, 600, 0.62, 0.04 * Math.sin(tt * 1.3));
