@@ -481,8 +481,8 @@
     g.restore();
     quote(g, 'p01', t, { full: true, y: 330 });
     // "word for word", stamped as she says it
-    const ww = clamp((t - T.wfw + 0.05) / 0.2);
-    if (ww > 0) { g.save(); const sc = lerp(1.25, 1, mj(ww)); g.translate(515, 760); g.scale(sc, sc); g.globalAlpha = mj(ww) * (1 - sstep(T.s7 - 0.25, T.s7, t)); paint(g, 'WORD FOR WORD', 0, 0, 128, '#ffd75e', { edge: 'rgba(40,18,6,0.95)', sw: 0.11 }); g.restore(); }
+    const ww = clamp((t - T.wfw + 0.26) / 0.2);           // lands 0.06 s before "word", in the comma, with the drum (score.py)
+    if (ww > 0) { g.save(); const sc = lerp(1.1, 1, mj(ww)); g.translate(515, 760); g.scale(sc, sc); g.globalAlpha = mj(ww) * (1 - sstep(T.s7 - 0.25, T.s7, t)); paint(g, 'WORD FOR WORD', 0, 0, 128, '#ffd75e', { edge: 'rgba(40,18,6,0.95)', sw: 0.11 }); g.restore(); }
   }
 
   // ================================================================ shot 8: your own wrist, bare; then your eyes go back to the rug

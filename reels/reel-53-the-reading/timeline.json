@@ -29,6 +29,146 @@
   },
   "sfx": [
     {
+      "at": 0.4,
+      "type": "chain",
+      "gain": 0.22,
+      "what": "her bracelet slipping up his cuff",
+      "len": 0.7,
+      "pitch": 1.0
+    },
+    {
+      "at": 0.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 2.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 4.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 6.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 8.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 10.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 12.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 14.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 16.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 18.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 20.06,
+      "type": "tick",
+      "gain": 0.55,
+      "what": "your watch ticking on your wrist",
+      "pitch": 2.0,
+      "pan": 0.25
+    },
+    {
+      "at": 13.58,
+      "type": "shimmer",
+      "gain": 0.2,
+      "what": "his finger tracing your heart line",
+      "len": 2.71,
+      "pitch": 1.0
+    },
+    {
+      "at": 21.55,
+      "type": "clink",
+      "gain": 0.26,
+      "what": "the clasp of your watch opening",
+      "pitch": 1.2,
+      "pan": 0.2
+    },
+    {
+      "at": 69.21,
+      "type": "boom",
+      "gain": 0.85,
+      "what": "your bare wrist",
+      "pitch": 0.78
+    },
+    {
+      "at": 82.06,
+      "type": "tick",
+      "gain": 0.4675,
+      "what": "your watch ticking in his cuff",
+      "pitch": 2.0
+    },
+    {
+      "at": 84.06,
+      "type": "tick",
+      "gain": 0.4675,
+      "what": "your watch ticking in his cuff",
+      "pitch": 2.0
+    },
+    {
+      "at": 86.06,
+      "type": "tick",
+      "gain": 0.4675,
+      "what": "your watch ticking in his cuff",
+      "pitch": 2.0
+    },
+    {
       "at": "end",
       "type": "wav",
       "file": "../../engine/endcard/endcard.wav",
