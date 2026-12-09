@@ -1,38 +1,564 @@
-// STARTER REEL — replace the hook with your scenes (everything before the 'end' mark). It renders as-is so a fresh reel
-// works end to end, and it ends with the shared Root Cause end card like every reel.
-// House style (a full film: git show archive/reels-source-2026-11-04:reels/reel-1-ai171-short/film/film.js): graphics in y 290–1180, words in the text zone y 1200–1520,
-// x ≥ 80, key content x ≤ 940 (YouTube's buttons sit on the right, its title on the bottom 20 %).
-// Every scene is a pure function of t: no timers, no Math.random, nothing mutated in run().
+// Reel 53 · The Reading. Tests desk. You're next in the queue for a palm reader at a night fair; frame 0 sets the task: score him out
+// of five. "Both hands, please." He reads your right palm, three things that fit almost everyone, and while he looks into your eyes
+// his other hand takes your watch off your left wrist and up his cuff, in plain view. "So, honestly, what's his score?" Then the
+// same words to the next man, the woman still quoting hers, the reason (v03), her bracelet, your bare wrist, the score line (v04), and
+// the next person: "Both hands, please." His eyes lift to you. Script: docs/script.md (draft 3). Facts: docs/research.md.
+// Every action is keyed to a placed word (film/words.js): the voice sets the clock. Drawings: film/draw.js.
+// Copied from reel 49 (tag source/reel-49-the-con, film/film.js), by name: mj, key, k1, life, win, handShadow; the brief names
+// reel 49's thiefFace, uncleRig and stall as the reference for the faces, arms and stall (redrawn here for a night fair).
+// 30 fps. Every frame is a pure function of t, sealed in save()/restore().
 (() => {
-  const { put, scene, canvas, seg } = C;
-  const K = window.KIT, U = window.UI;
-  const { tb, cam, clear, drift } = K;
-  C.fonts = ['700 condensed 100px Bahn', '600 semi-condensed 64px Bahn', '700 semi-condensed 46px Bahn', '400 30px Bahn', '400 30px Mono', '700 30px Mono'];
-  const X0 = 80;
+  const { W, H, scene, canvas, clamp, lerp, mulberry32 } = C;
+  const K = window.KIT, D = window.DRAW, U = window.UI;
+  const { TAU, PI, sstep, txt, paint, R, ell, lg, rg, mix, rgba, MEN } = D;
+  C.fonts = ['700 condensed 100px Bahn', '700 semi-condensed 46px Bahn', '600 semi-condensed 64px Bahn'];
 
-  // 1 · hook: frame 0 already reads; the second line lands on a beat
+  // ------------------------------------------------------------------ motion helpers (reel 49, from 42: mj, key, k1, life, win)
+  const mj = (u) => { u = clamp(u); return u * u * u * (u * (u * 6 - 15) + 10); };
+  const key = (t, ks) => {
+    const n = ks.length; if (t <= ks[0][0]) return ks[0].slice(1); if (t >= ks[n - 1][0]) return ks[n - 1].slice(1);
+    let i = 0; while (i < n - 2 && t > ks[i + 1][0]) i++;
+    const a = ks[i], b = ks[i + 1], h = b[0] - a[0]; if (h <= 1e-9) return b.slice(1);
+    const u = (t - a[0]) / h, u2 = u * u, u3 = u2 * u, out = [];
+    const slope = (k, j) => {
+      if (k <= 0 || k >= n - 1) return 0;
+      const h0 = ks[k][0] - ks[k - 1][0], h1 = ks[k + 1][0] - ks[k][0]; if (h0 <= 1e-9 || h1 <= 1e-9) return 0;
+      const d0 = (ks[k][j] - ks[k - 1][j]) / h0, d1 = (ks[k + 1][j] - ks[k][j]) / h1;
+      if (d0 * d1 <= 0) return 0;
+      const w1 = 2 * h1 + h0, w2 = h1 + 2 * h0; return (w1 + w2) / (w1 / d0 + w2 / d1);
+    };
+    for (let j = 1; j < a.length; j++) out.push((2 * u3 - 3 * u2 + 1) * a[j] + (u3 - 2 * u2 + u) * h * slope(i, j) + (-2 * u3 + 3 * u2) * b[j] + (u3 - u2) * h * slope(i + 1, j));
+    return out;
+  };
+  const k1 = (t, ks) => key(t, ks)[0];
+  function life(seed, t, k = 1) {
+    const s = (hz, ph) => Math.sin(TAU * (hz * t + ph));
+    const b = s(0.26, seed * 0.37), w1 = s(0.09, seed * 0.71), h1 = s(0.19, seed * 0.53), h2 = s(0.31, seed * 0.17 + 0.4);
+    return { breath: b * k, lean: (0.011 * b + 0.015 * w1) * k, look: (h1 * 0.6 + h2 * 0.4) * k, tilt: 0.02 * w1 * k };
+  }
+  const win = (t, a, b, c, d) => mj((t - a) / (b - a)) * (1 - mj((t - c) / (d - c)));
+  const settle = (u) => { u = clamp(u); return u >= 1 ? 1 : 1 - Math.exp(-5.5 * u) * Math.cos(7.5 * u) * (1 - u * 0.5); };
+  const on2 = (t) => Math.floor(t * 15 + 1e-6) / 15;      // people are posed on twos; the camera moves on ones
+  function handShadow(g, x, y, ang, s, a = 0.24) {        // reel 49: a soft shadow under a hand on a surface
+    const cx = x + Math.cos(ang) * s * 0.42 + 8, cy = y + Math.sin(ang) * s * 0.42 + 12;
+    g.save(); g.translate(cx, cy); g.rotate(ang); g.fillStyle = rg(g, 0, 0, 4, s * 0.5, [0, 'rgba(20,10,8,' + a + ')'], [1, 'rgba(20,10,8,0)']); g.scale(1, 0.55); g.beginPath(); g.arc(0, 0, s * 0.5, 0, TAU); g.fill(); g.restore();
+  }
+  const blink = (t, seed, every = 3.3) => { const ph = (t + seed * 1.37) % every; return ph < 0.06 ? ph / 0.06 : ph < 0.14 ? 1 - (ph - 0.06) / 0.08 : 0; };
+  const path2 = (u, pts) => { const n = pts.length - 1, f = clamp(u) * n, i = Math.min(n - 1, Math.floor(f)), v = f - i; return [lerp(pts[i][0], pts[i + 1][0], v), lerp(pts[i][1], pts[i + 1][1], v)]; };
+
+  // ------------------------------------------------------------------ the clock: every action keyed to a placed word
+  const WD = (p) => K.words(p);
+  const at = (p, i = 0) => { const w = WD(p); return w.length ? w[Math.min(i, w.length - 1)].t0 : 0; };
+  const en = (p) => { const w = WD(p); return w.length ? w[w.length - 1].t1 : 0; };
+  const atW = (p, re, k = 0) => { const w = WD(p).filter((x) => re.test(x.w.toLowerCase())); return w.length ? w[Math.min(k, w.length - 1)].t0 : at(p); };
+  // the mouth: open on each word, more on long ones
+  function talk(t, pids) {
+    let op = 0;
+    for (const p of pids) for (const w of WD(p)) {
+      if (t < w.t0 - 0.02 || t > w.t1 + 0.04) continue;
+      const u = clamp((t - w.t0) / Math.max(0.08, w.t1 - w.t0)), len = w.w.replace(/[^a-z]/gi, '').length;
+      op = Math.max(op, (0.16 + Math.min(0.2, len * 0.025)) * Math.sin(PI * u) + 0.03);
+    }
+    return op;
+  }
+  let T = null;
+  function times() {
+    if (T) return T;
+    T = {};
+    T.rise = 0.0;                                            // the woman rises from his rug (frame 0 is her half-risen)
+    T.slip = 0.15;                                           // her bracelet slides up his cuff as she rises (in plain view)
+    T.let = 1.05;                                            // he lets go of her hand
+    T.walk = en('v01') - 1.3;                                // she comes toward you
+    T.sit0 = en('w01') + 0.05;                               // you step forward and sit
+    T.s2 = T.sit0 + 0.42;                                    // the reading
+    T.both = at('p00') - 0.25;                               // his hands come up, palms up
+    T.give = en('p00') + 0.02;                               // your hands go into his
+    T.held = T.give + 0.5;
+    T.trace = at('p01');
+    T.look = at('p02') - 0.12;                               // his eyes up to yours
+    T.lift = at('p02') + 0.3;                                // his right hand to your watch, off, up his cuff
+    T.back = T.lift + 1.15;                                  // his hand back on your hand
+    T.down = en('p02') + 0.1;                                // eyes back down to your palm
+    T.close = atW('p03', /choice/) - 0.1;                    // he folds your fingers over your palm
+    T.leave = at('p03') + 0.2;                               // your left hand back to your lap, out of shot
+    T.ask = at('v02') - 0.05;
+    T.stand = en('v02') + 1.6;                               // 1.6 s to answer, then up
+    T.s4 = T.stand + 0.45;                                   // the next man
+    T.s5 = en('p01b') + 0.15;                                // the stall: the woman still quoting
+    T.s6 = en('w02') + 0.2;                                  // the montage
+    T.wfw = atW('v03', /^word/);                             // "word for word"
+    T.s7 = en('v03') + 0.1;                                  // her cry
+    T.s8 = en('w03') + 0.12;                                 // your wrist
+    T.tilt = en('v04') - 0.75;                               // your eyes back to the rug
+    T.s9 = en('v04') + 0.12;
+    T.eyes = atW('p00b', /please/) - 0.05;                   // his eyes lift to you
+    T.end = K.tb('end');
+    return T;
+  }
+
+  // ------------------------------------------------------------------ text: the task, his quotes, the pick
+  function taskText(g, t, T) {
+    const a = 1 - sstep(T.walk + 0.6, T.walk + 1.1, t);
+    if (a <= 0) return;
+    g.save(); g.globalAlpha = a;
+    paint(g, 'SCORE HIM 0–5', 515, 400, 126, '#fff1d6', { edge: 'rgba(40,18,6,0.95)', sw: 0.11 });
+    g.restore();
+  }
+  // a quote of his, a word at a time as he says it (o.full: all of it, for the montage, where he isn't heard)
+  function quote(g, pid, t, o = {}) {
+    const ws = WD(pid); if (!ws.length) return;
+    const size = o.size || 54, maxW = 840, x0 = o.x ?? 515, y0 = o.y ?? 330;
+    g.save(); g.font = `700 semi-condensed ${size}px Bahn`; g.textBaseline = 'alphabetic'; if ('letterSpacing' in g) g.letterSpacing = '0px';
+    const items = ws.map((w, i) => ({ s: (i === 0 ? '“' : '') + w.w + (i === ws.length - 1 ? '”' : ''), t0: w.t0 }));
+    const lines = [[]]; let lw = 0; const sp = g.measureText(' ').width;
+    for (const it of items) { const w = g.measureText(it.s).width; if (lw + w > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ ...it, w }); lw += w + sp; }
+    const lh = size * 1.12, fade = o.fade ?? 1;
+    lines.forEach((ln, j) => {
+      const tw = ln.reduce((s, it) => s + it.w, 0) + sp * (ln.length - 1); let x = x0 - tw / 2; const y = y0 + j * lh;
+      for (const it of ln) {
+        const u = o.full ? 1 : clamp((t - it.t0 + 0.06) / 0.16);
+        if (u > 0) {
+          g.globalAlpha = u * fade; const dy = (1 - mj(u)) * 14;
+          g.fillStyle = 'rgba(8,6,20,0.65)'; g.fillText(it.s, x + 3, y + dy + 4);
+          g.lineJoin = 'round'; g.strokeStyle = 'rgba(10,8,24,0.9)'; g.lineWidth = size * 0.12; g.strokeText(it.s, x, y + dy);
+          g.fillStyle = '#fff3dc'; g.fillText(it.s, x, y + dy);
+        }
+        x += it.w + sp;
+      }
+    });
+    g.restore();
+  }
+  function pickUI(g, t, T) {
+    const u = clamp((t - T.ask) / 0.3); if (u <= 0) return;
+    const out = 1 - sstep(T.stand - 0.1, T.stand + 0.2, t);
+    g.save(); g.globalAlpha = mj(u) * out;
+    paint(g, 'HIS SCORE?', 515, 360, 92, '#fff1d6', { edge: 'rgba(40,18,6,0.95)', sw: 0.11 });
+    for (let i = 0; i <= 5; i++) {
+      const x = 155 + i * 146, y = 490, d = clamp((t - T.ask - 0.05 * i) / 0.25);
+      g.save(); g.translate(x, y + (1 - mj(d)) * 20); g.globalAlpha *= d;
+      ell(g, 0, -34, 56, 56); g.fillStyle = 'rgba(30,18,10,0.55)'; g.fill(); g.strokeStyle = 'rgba(255,236,200,0.75)'; g.lineWidth = 4; g.stroke();
+      paint(g, String(i), 0, 0, 92, '#ffe9bd', { edge: 'rgba(40,18,6,0.95)', sw: 0.1, seed: i });
+      g.restore();
+    }
+    // the time to answer: a painted line that runs out from both ends to the middle
+    const left = 1 - clamp((t - en('v02')) / 1.6), half = 360 * left;
+    if (left > 0) { g.strokeStyle = 'rgba(255,233,189,0.85)'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(515 - half, 572); g.lineTo(515 + half, 572); g.stroke(); }
+    g.restore();
+  }
+
+  // ------------------------------------------------------------------ the palm reader, seated, facing us: legs, body, head; the arms
+  // and hands are drawn by each shot (they hold other people's hands). P: {x, y (the neck's base), s (scale), look, op, close, ...}
+  function reader(g, P) {
+    g.save(); g.translate(P.x, P.y); g.scale(P.s, P.s);
+    D.crossLegs(g);
+    D.readerBody(g, { k: P.breath || 0 });
+    g.save(); g.translate(P.hx || 0, -292 + (P.hy || 0)); g.rotate(P.tilt || 0);
+    D.readerHead(g, { op: P.op || 0, close: P.close || 0, look: P.look || [0, 0], smile: P.smile ?? 0.45, browUp: P.browUp || 0, glint: P.glint ?? 0.35, light: [-120, -160, 0.2] });
+    g.restore();
+    g.restore();
+  }
+  const RSK = MEN.reader.skin, YSK = '#a87452';
+  // your own forearm (POV): denim, from the frame's bottom edge to the wrist
+  const yourArm = (g, from, Wr, w0, w1) => D.armFront(g, from, [lerp(from[0], Wr[0], 0.5), lerp(from[1], Wr[1], 0.5)], Wr, w0, (w0 + w1) / 2, w1, { col: '#4a6c99', dk: '#2a3f5f', cuffCol: '#3f6090' });
+  const toW = (P, p) => [P.x + p[0] * P.s, P.y + p[1] * P.s];     // his units to the screen
+  // an arm of his: shoulder and elbow from his units, the wrist on the screen
+  function hisArm(g, P, side, Wr, o = {}) {
+    const S = toW(P, [side * 228, 70]), E = toW(P, [side * (300 + (o.out || 0)), 300 + (o.drop || 0)]);
+    D.armFront(g, S, E, Wr, 50 * P.s / 0.74, 44 * P.s / 0.74, 40 * P.s / 0.74, { knit: true, open: o.open, litFirst: side < 0 });
+  }
+  // the mouth: who's talking, when
+  // ------------------------------------------------------------------ the woman (new): legs, body, head; her arms by pose
+  function woman(g, P, t) {
+    const L = MEN.woman;
+    g.save(); g.translate(P.x, P.y); g.scale(P.s, P.s); g.rotate(P.lean || 0);
+    if (P.legs !== false) D.legsStanding(g, P.stride || 0, { col: '#2f3e5c' });
+    D.frontBody(g, { top: '#f0b929', open: true, tee: '#fbf6ee', skin: L.skin, w: 0.92 });
+    g.save(); g.translate(0, -292); g.rotate(P.tilt || 0);
+    D.head(g, L, { op: P.op || 0, close: P.close || 0, look: P.look || [0, 0], smile: P.smile ?? 0.8, browUp: P.browUp || 0, browIn: P.browIn || 0, frown: P.frown || 0, light: [140, -120, 0.18] });
+    g.restore();
+    g.restore();
+  }
+  // her right hand on her heart (in her units)
+  function heartHand(g, P) {
+    g.save(); g.translate(P.x, P.y); g.scale(P.s, P.s); g.rotate(P.lean || 0);
+    D.tube(g, [-205, 70], [-250, 330], 46, 42); g.fillStyle = '#e8ad22'; g.fill(); g.strokeStyle = 'rgba(120,80,0,0.5)'; g.lineWidth = 4; g.stroke();
+    D.tube(g, [-250, 330], [-70, 230], 42, 36); g.fillStyle = '#f0b929'; g.fill(); g.stroke();
+    D.backHand(g, -60, 225, 0.75, 120, { skin: MEN.woman.skin, left: false, curl: 0.12, spread: 0.1 });
+    g.restore();
+  }
+
+  // ------------------------------------------------------------------ the fair behind, for the wide shots (queue and last look)
+  function fairWide(g, t, o = {}) {
+    const far = D.fairFar(), px = o.px || 0;
+    g.drawImage(far, -210 - px * 0.25, -260);
+    g.save(); g.beginPath(); g.rect(0, 0, W, 905); g.clip(); g.globalAlpha = 0.9; D.ferris(g, 860 - px * 0.25, 520, 250, t * 0.06, t, 1); g.restore();
+    D.bulbString(g, -40, 560, 620, 520, 40, 14, t, 1, 5);
+    D.bulbString(g, 560, 500, 1120, 610, 45, 13, t, 3, 5);
+  }
+  function groundNear(g) {
+    g.fillStyle = lg(g, 0, 1100, 0, 1920, [0, '#2a2026'], [1, '#141014']); g.fillRect(0, 1100, W, 820);
+    g.fillStyle = rg(g, 540, 1280, 40, 600, [0, 'rgba(255,170,90,0.28)'], [1, 'rgba(255,170,90,0)']); g.fillRect(0, 900, W, 1020);
+  }
+
+  // ================================================================ shot 1: the queue. The woman, just up from his rug, amazed; he
+  // keeps her hand a beat (her bracelet goes up his cuff); she comes past you; you step forward and sit.
+  function shotQueue(g, t, T) {
+    const sit = mj((t - T.sit0) / (T.s2 - T.sit0));
+    const z = 1 + 0.05 * sstep(0, T.sit0, t) + 0.55 * sit, fx = 560, fy = lerp(1010, 1260, sit);
+    g.save(); g.translate(540, 1010 + 120 * sit); g.scale(z, z); g.translate(-fx, -fy);
+    fairWide(g, t);
+    groundNear(g);
+    D.rug(g, [[150, 1520], [930, 1520], [790, 1190], [290, 1190]]);
+    D.board(g, 845, 1065, 0.62, -0.06);
+    // him
+    const Lf = life(2, t), P = { x: 560, y: 965 + 2 * Lf.breath, s: 0.42, breath: Lf.breath, tilt: Lf.tilt };
+    const lookUp = sstep(T.let + 0.3, T.let + 0.8, t);
+    P.look = [lerp(-14, 0, lookUp) + 3 * Lf.look, lerp(-2, 2, lookUp)];
+    P.smile = 0.6; P.close = blink(t, 1.2, 3.8);
+    reader(g, P);
+    // the woman: up, turned to us, her left hand still in his right; then she comes toward you and past on your left
+    const wk = clamp((t - T.walk) / (T.sit0 - T.walk)), ww = Math.pow(wk, 1.7);
+    const Ws = 0.46 * (1 + 2.4 * Math.pow(wk, 2.2)), Wx = lerp(300, -130, Math.pow(wk, 1.5)), Wy = lerp(905, 1200, Math.pow(wk, 1.9));
+    const Pw = { x: Wx, y: Wy + 6 * Math.abs(Math.sin(wk * PI * 5)) * (wk > 0 ? 1 : 0), s: Ws, lean: 0.02 * Math.sin(t * 0.9), tilt: 0.05 * Math.sin(t * 1.1), stride: wk > 0 ? Math.sin(wk * PI * 5) : 0 };
+    Pw.op = Math.max(talk(t, ['w01']), 0.2 * (1 - sstep(1.4, 2.2, t)));
+    Pw.smile = 0.75; Pw.browUp = 0.8 + 0.2 * win(t, at('w01') - 0.2, at('w01'), en('w01'), en('w01') + 0.3);
+    Pw.look = wk > 0.2 ? [-12, 0] : [lerp(18, 0, sstep(1.4, 2.0, t)), -2];
+    Pw.close = blink(t, 3.1, 4.1);
+    const rel = sstep(T.let, T.let + 0.45, t);                       // he lets go
+    const herWr = toW(Pw, [lerp(150, 210, rel), lerp(470, 560, rel)]);
+    const held = [lerp(452, 430, rel), lerp(1150, 1190, rel)];
+    const herHand = [lerp(held[0] - 6, herWr[0], rel), lerp(held[1] - 4, herWr[1], rel)];
+    // his arms: the right to her hand (then to his knee), the left resting on his knee
+    const hisR = [lerp(herHand[0] + 14, 470, rel), lerp(herHand[1] + 20, 1230, rel)];
+    // her left arm (behind his hand), her body, her right hand on her heart
+    if (wk < 0.35) {
+      const sh = toW(Pw, [200, 70]), el = toW(Pw, [lerp(250, 240, rel), lerp(340, 330, rel)]);
+      g.save(); D.tube(g, sh, el, 46 * Pw.s, 42 * Pw.s); g.fillStyle = '#e8ad22'; g.fill(); g.strokeStyle = 'rgba(120,80,0,0.5)'; g.lineWidth = 2; g.stroke(); D.tube(g, el, herHand, 42 * Pw.s, 34 * Pw.s); g.fillStyle = '#f0b929'; g.fill(); g.stroke(); g.restore();
+      D.backHand(g, herHand[0], herHand[1], lerp(-2.4, -0.3, rel), 110 * Pw.s, { skin: MEN.woman.skin, left: true, curl: lerp(0.45, 0.2, rel), spread: 0.1 });
+    }
+    woman(g, Pw, t);
+    heartHand(g, Pw);
+    // the bracelet: on her wrist at frame 0; his thumb hooks it and it goes up his cuff as she rises
+    const sl = clamp((t - T.slip) / 0.85);
+    if (sl < 1) {
+      const p0 = [herHand[0] + 8, herHand[1] + 14], p1 = [hisR[0] + 4, hisR[1] + 10], p2 = [hisR[0] - 8, hisR[1] - 22];
+      const q = sl < 0.55 ? [lerp(p0[0], p1[0], mj(sl / 0.55)), lerp(p0[1], p1[1], mj(sl / 0.55))] : [lerp(p1[0], p2[0], mj((sl - 0.55) / 0.45)), lerp(p1[1], p2[1], mj((sl - 0.55) / 0.45))];
+      D.bracelet(g, q[0], q[1], 15 * (1 - 0.35 * sl), 8 * (1 - 0.35 * sl), -0.5);
+    }
+    hisArm(g, P, -1, hisR, { open: true });
+    D.backHand(g, hisR[0] + 6, hisR[1] + 8, lerp(-2.5, -3.0, rel), 62, { skin: RSK, left: false, curl: lerp(0.55, 0.3, rel), spread: 0.1 });
+    hisArm(g, P, 1, [700, 1232]);
+    D.backHand(g, 706, 1240, 2.85, 62, { skin: RSK, left: true, curl: 0.3, spread: 0.1 });
+    D.lantern(g, 540, 600, 0.62, 0.04 * Math.sin(t * 1.3));
+    g.restore();
+    taskText(g, t, T);
+  }
+
+  // ================================================================ shot 2: the reading (and the pick). Seated, close.
+  // At rest on the screen: his neck's base (540, 860), scale 0.74; the cushion on the rug by his left knee; your right palm up on
+  // it, wrist (735, 1455); your left hand flat on his right knee, wrist (318, 1462), the watch on it; his right hand over the back
+  // of your hand; his left hand reads, the index finger on your palm.
+  const S2 = { yourR: [735, 1455], yourL: [318, 1462], cush: [748, 1395] };
+  const PALM = { s: 182, fs: 0.84, ang: -0.12 };
+  const palmPt = (wr, p) => { const ca = Math.cos(PALM.ang), sa = Math.sin(PALM.ang); return [wr[0] + (p[0] * ca - p[1] * PALM.fs * sa) * PALM.s, wr[1] + (p[0] * sa + p[1] * PALM.fs * ca) * PALM.s]; };
+  const HEART = [[0.17, -0.84], [-0.02, -0.79], [-0.22, -0.77], [-0.4, -0.75]], LIFE = [[0.42, -0.63], [0.27, -0.52], [0.16, -0.32], [0.15, -0.1]];
+  function shotReading(g, t, T) {
+    const Lf = life(5, t);
+    // the camera: settle in, a slow push; up a touch for his look; in on your palm and his face for the third line; back and down for
+    // the pick, so the score sits above his head
+    const into = mj((t - T.s2) / 0.5), up = win(t, T.look - 0.2, T.look + 0.4, T.down - 0.1, T.down + 0.5), inn = win(t, T.leave, T.leave + 1.6, T.ask - 0.4, T.ask + 0.2), pk = sstep(T.ask - 0.4, T.ask + 0.2, t);
+    const z = lerp(0.94, 1, into) + 0.035 * sstep(T.trace, T.look, t) + 0.025 * up + 0.12 * inn - 0.1 * pk;
+    const fx = 540 + 80 * inn, fy = 1010 - 70 * up - 30 * inn - 110 * pk;
+    g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-fx, -fy);
+    g.drawImage(D.bokeh(), -160 + 0.15 * (fx - 540), -160 + 0.15 * (fy - 1010));
+    g.fillStyle = rg(g, 180, 380, 40, 900, [0, 'rgba(255,170,90,0.18)'], [1, 'rgba(255,170,90,0)']); g.fillRect(-200, -200, 1480, 2300);
+    // him
+    const P = { x: 540, y: 860 + 3 * on2(Lf.breath), s: 0.74, breath: Lf.breath, tilt: Lf.tilt * 0.6 };
+    const atYou = Math.max(win(t, T.both - 0.3, T.both, T.give, T.give + 0.3), win(t, T.look, T.look + 0.22, T.down, T.down + 0.3), sstep(T.ask - 0.3, T.ask, t));
+    P.look = [2 * Lf.look * (1 - atYou) - 6 * (1 - atYou), lerp(14, -1, atYou)];
+    P.hy = lerp(16, 0, atYou);
+    P.op = talk(t, ['p00', 'p01', 'p02', 'p03']);
+    P.smile = 0.5 + 0.15 * atYou - 0.25 * P.op;
+    P.browUp = 0.15 * atYou + 0.3 * sstep(T.ask, T.ask + 0.4, t);
+    P.close = blink(t, 0.7, 3.6) * (1 - win(t, T.look - 0.2, T.look, T.down, T.down + 0.2)) * (1 - sstep(T.ask - 0.2, T.ask, t));
+    P.glint = 0.3 + 0.25 * Math.sin(t * 0.7);
+    reader(g, P);
+    D.cushion(g, S2.cush[0], S2.cush[1], 360, 130);
+    // ---- phases
+    const out = win(t, T.both, T.both + 0.45, T.give + 0.1, T.give + 0.4);            // his hands held out, palms up
+    const inH = mj((t - T.give) / 0.55);                                               // yours arrive
+    const leave = mj((t - T.leave) / 0.7);                                             // he lets go of your left; it goes to your lap
+    const yR = [lerp(900, S2.yourR[0], inH), lerp(2150, S2.yourR[1], inH)];
+    const yL = [lerp(lerp(160, S2.yourL[0], inH), 230, leave), lerp(lerp(2150, S2.yourL[1], inH), 2150, leave)];
+    // the lift (keyed to p02): his right hand from the back of your hand down to the watch, a pinch, back up with it; the watch slides
+    // up his cuff; his hand back on your hand
+    const ph = t - T.lift, dn = mj(ph / 0.28), pinch = clamp((ph - 0.28) / 0.14), upU = mj((ph - 0.42) / 0.42), inCuff = mj((ph - 0.84) / 0.3), backU = mj((ph - 1.0) / 0.35);
+    const restW = [262, 1318], downW = [252, 1392], pulledW = [236, 1296];
+    let hW = restW, hA = 2.02, hCurl = 0.12;
+    if (inH < 1) { hW = [lerp(lerp(430, 410, out), restW[0], inH), lerp(lerp(1300, 1270, out), restW[1], inH)]; }
+    if (ph > 0 && ph < 1.35) {
+      if (ph < 0.28) hW = [lerp(restW[0], downW[0], dn), lerp(restW[1], downW[1], dn)];
+      else if (ph < 0.42) { hW = downW; hCurl = 0.12 + 0.35 * pinch; }
+      else if (ph < 1.0) { hW = [lerp(downW[0], pulledW[0], upU), lerp(downW[1], pulledW[1], upU)]; hCurl = 0.47; }
+      else { hW = [lerp(pulledW[0], restW[0], backU), lerp(pulledW[1], restW[1], backU)]; hCurl = lerp(0.47, 0.12, backU); }
+    }
+    if (leave > 0) { hW = [lerp(restW[0], 330, leave), lerp(restW[1], 1250, leave)]; hA = lerp(2.02, 2.6, leave); hCurl = lerp(0.12, 0.35, leave); }
+    const tipOfHand = (w, a, s, fs = 0.86) => [w[0] + Math.sin(a) * 1.55 * s * fs, w[1] - Math.cos(a) * 1.55 * s * fs];
+    const fingersAt = tipOfHand(hW, hA, 150);
+    const taken = ph > 0.3, gone = ph > 1.12;
+    // the watch's place: on your wrist; in his fingertips; up his cuff
+    const wristW = [S2.yourL[0] + Math.sin(0.36) * -0.03 * 170, S2.yourL[1] + 0.1 * 170 * 0.86];
+    let wP = wristW, wK = 1;
+    if (taken) wP = ph < 0.84 ? [fingersAt[0] - 4, fingersAt[1] + 10] : [lerp(fingersAt[0] - 4, hW[0], inCuff), lerp(fingersAt[1] + 10, hW[1] - 10, inCuff)];
+    if (taken) wK = 1 - 0.25 * inCuff;
+    // your left forearm and hand, flat on his knee (the watch on it until he takes it; the pale band after)
+    if (leave < 1) {
+      yourArm(g, [150, 2000], [yL[0] - 6, yL[1] + 30], 76, 62);
+      handShadow(g, yL[0] + 40, yL[1] - 110, -1.2, 190, 0.22);
+      D.backHand(g, yL[0], yL[1], 0.36, 170, { skin: YSK, left: true, curl: 0.12, spread: 0.12, band: gone ? 1 : 0 });
+      if (!taken && inH > 0) D.watch(g, wristW[0], wristW[1], 0.36, 170 * 0.6, {});
+    }
+    // the watch going up his cuff: under the sleeve
+    if (taken && ph >= 0.84 && ph < 1.2) D.watch(g, wP[0], wP[1], 0.2, 170 * 0.6 * wK, { open: 1 });
+    // his right arm and hand
+    if (out > 0.01 && inH < 0.5) {
+      const w = [lerp(430, 405, out), lerp(1300, 1280, out)];
+      hisArm(g, P, -1, [w[0] - 10, w[1] - 30], { open: true });
+      D.palmUp(g, w[0], w[1], PI + 0.25, 140, { skin: RSK, left: true, fs: 0.8, lines: 0.5, curl: 0.12 });
+    } else {
+      hisArm(g, P, -1, [hW[0] + Math.sin(hA) * 12, hW[1] - Math.cos(hA) * 12], { open: true });
+      D.backHand(g, hW[0], hW[1], hA, 150, { skin: RSK, left: false, curl: hCurl, spread: 0.08 });
+    }
+    // the watch in his fingertips
+    if (taken && ph < 0.84) D.watch(g, wP[0], wP[1], 0.36 - 0.5 * upU, 170 * 0.6, { open: pinch });
+    // your right forearm and palm, on the cushion
+    yourArm(g, [960, 2050], [yR[0] + 16, yR[1] + 34], 78, 64);
+    D.palmUp(g, yR[0], yR[1], PALM.ang, PALM.s, { skin: YSK, fs: PALM.fs, lines: 1 });
+    // his left hand: held out (p00), then reading: the index finger along your heart line (p01), resting through the look (p02), along
+    // your life line (p03), then lifted off as he waits for your score
+    if (out > 0.01 && inH < 0.5) {
+      const w = [lerp(650, 675, out), lerp(1300, 1280, out)];
+      hisArm(g, P, 1, [w[0] + 10, w[1] - 30], { open: true });
+      D.palmUp(g, w[0], w[1], PI - 0.25, 140, { skin: RSK, left: false, fs: 0.8, lines: 0.5, curl: 0.12 });
+    } else {
+      let tip;
+      const tr1 = clamp((t - T.trace - 0.1) / (en('p01') - T.trace - 0.1)), tr3 = clamp((t - at('p03') - 0.1) / (en('p03') - at('p03') - 0.3));
+      if (t < en('p01')) tip = path2(mj(tr1), HEART);
+      else if (t < at('p03')) tip = HEART[3];
+      else tip = path2(mj(tr3), LIFE);
+      const lift = sstep(en('p03') + 0.1, en('p03') + 0.6, t);
+      let scr = palmPt(yR, tip);
+      const comeIn = mj((t - T.give) / 0.6);
+      scr = [lerp(860, scr[0], comeIn) + 30 * lift, lerp(1120, scr[1], comeIn) - 110 * lift];
+      const pa = -2.5 + 0.12 * Math.sin(t * 0.8) * 0, hs = 128;
+      const tipOff = D.pointTip(0, 0, pa, hs, { left: true }), wr = [scr[0] - tipOff[0], scr[1] - tipOff[1]];
+      hisArm(g, P, 1, [wr[0] + Math.sin(pa) * 14, wr[1] - Math.cos(pa) * 14], { open: true });
+      D.pointHand(g, wr[0], wr[1], pa, hs, { skin: RSK, left: true, reach: lerp(0.82, 0.62, lift) });
+    }
+    g.restore();
+    // his three lines, a word at a time, top of frame (the watch's path is low on the left)
+    if (t < at('p02') - 0.15) quote(g, 'p01', t, { fade: 1 - sstep(en('p01') + 0.25, at('p02') - 0.15, t) });
+    else if (t < at('p03') - 0.15) quote(g, 'p02', t, { fade: 1 - sstep(en('p02') + 0.25, at('p03') - 0.15, t) });
+    else quote(g, 'p03', t, { fade: 1 - sstep(T.ask - 0.3, T.ask, t) });
+    pickUI(g, t, T);
+  }
+
+  // ================================================================ shot 4: you stand and look back: the same words to the next man
+  function shotNext(g, t, T) {
+    const Lf = life(8, t), u = mj((t - T.stand) / 0.45);
+    g.save();
+    if (t < T.s4) { g.translate(0, -900 * u); shotReading(g, t, T); g.restore(); return; }   // the rise out of the reading
+    const z = 1 + 0.04 * sstep(T.s4, T.s5, t);
+    g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000);
+    g.drawImage(D.bokeh(), -160, -200);
+    g.fillStyle = rg(g, 200, 400, 40, 900, [0, 'rgba(255,170,90,0.16)'], [1, 'rgba(255,170,90,0)']); g.fillRect(0, 0, W, H);
+    const P = { x: 610, y: 980 + 2 * Lf.breath, s: 0.58, breath: Lf.breath, tilt: Lf.tilt, look: [-6, 13], hy: 12, smile: 0.5, close: blink(t, 2.2, 3.4) };
+    P.op = talk(t, ['p01b']);
+    reader(g, P);
+    // his left hand under the man's palm, his right on the man's other wrist (the same method, for anyone who looks)
+    D.sleeve(g, [770, 1150], [700, 1330], 40, 46);
+    D.palmUp(g, 640, 1330, -PI / 2 - 0.1, 112, { skin: RSK, left: true, fs: 0.75, lines: 0, curl: 0.25 });
+    D.palmUp(g, 600, 1390, -0.25, 140, { skin: '#6e4430', fs: 0.82, lines: 1 });
+    D.sleeve(g, [440, 1150], [420, 1320], 40, 46);
+    D.backHand(g, 430, 1340, -2.0, 110, { skin: RSK, left: false, curl: 0.3 });
+    // the next man, from behind, on the near side of the rug
+    g.save(); g.translate(300, 1430); g.scale(0.62, 0.62); D.backPerson(g, { top: '#7b8794', hair: '#120e0c', skin: '#6e4430', hood: true }); g.restore();
+    g.restore();
+    quote(g, 'p01b', t, { fade: 1 - sstep(en('p01b') + 0.1, T.s5, t) });
+  }
+
+  // ================================================================ shots 5 and 7: the candy floss stall. The woman, still glowing,
+  // tells her friend; then she reaches to pay and her fingers find a bare wrist.
+  function stallBack(g, t, blur) {
+    g.save(); if (blur) g.filter = `blur(${blur}px)`;
+    g.drawImage(D.bokeh(), -200, -260);
+    // the stall: pink and white awning, a lit counter, the machine's pink cloud
+    for (let s = 0; s < 8; s++) { g.fillStyle = s % 2 ? '#fff2f4' : '#ff7eb0'; g.beginPath(); g.moveTo(s * 150 - 40, 230); g.lineTo((s + 1) * 150 - 40, 230); g.lineTo((s + 1) * 150 - 20, 400); g.lineTo(s * 150 - 20, 400); g.closePath(); g.fill(); }
+    g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, 392, W, 16);
+    for (let i = 0; i < 12; i++) D.bulb(g, 30 + i * 92, 420, 6, '#ffe2a0', 0.85 + 0.15 * Math.sin(t * 3 + i));
+    g.fillStyle = lg(g, 0, 420, 0, 980, [0, '#ffd9a0'], [1, '#c77a52']); g.fillRect(0, 420, W, 560);
+    g.fillStyle = '#5a2a3a'; g.fillRect(0, 900, W, 140);
+    ell(g, 860, 760, 150, 110); g.fillStyle = 'rgba(255,170,210,0.9)'; g.fill(); ell(g, 820, 720, 90, 70); g.fillStyle = 'rgba(255,205,230,0.85)'; g.fill();
+    g.fillStyle = '#e8e8f0'; R(g, 740, 820, 240, 120, 30); g.fill();
+    g.restore();
+  }
+  function shotStall(g, t, T) {
+    const Lf = life(11, t), close = t >= T.s7;
+    g.save();
+    const z = close ? 1.0 + 0.05 * sstep(T.s7, T.s8, t) : 1 + 0.03 * sstep(T.s5, T.s6, t);
+    g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000);
+    stallBack(g, t, close ? 5 : 2);
+    if (!close) {
+      // the friend, candy floss in hand, on the right
+      const Pf = { x: 800, y: 1080 + 2 * Lf.breath, s: 0.5 };
+      g.save(); g.translate(Pf.x, Pf.y); g.scale(Pf.s, Pf.s);
+      D.frontBody(g, { top: '#e0543a', skin: MEN.friend.skin, w: 0.95 });
+      g.save(); g.translate(0, -292); D.head(g, MEN.friend, { look: [-14, 0], smile: 0.6 + 0.3 * Math.sin(t * 2), close: blink(t, 4.2, 3.1), light: [-140, -120, 0.15] }); g.restore();
+      D.limb(g, [-200, 60], [-240, 330], [-120, 260], 44, '#e0543a');
+      g.save(); g.translate(-120, 220); ell(g, 0, -170, 110, 95); g.fillStyle = '#ff9fcb'; g.fill(); ell(g, -30, -200, 60, 50); g.fillStyle = '#ffc8e2'; g.fill(); g.strokeStyle = '#efe6d0'; g.lineWidth = 12; g.beginPath(); g.moveTo(0, -80); g.lineTo(10, 60); g.stroke(); g.restore();
+      D.backHand(g, -110, 250, -2.0, 120, { skin: MEN.friend.skin, left: false, curl: 0.7 });
+      g.restore();
+      // the woman: hand to her heart, then out, telling it
+      const Pw = { x: 390, y: 1040 + 2 * Lf.breath, s: 0.6, tilt: 0.04 * Math.sin(t * 1.4) };
+      Pw.op = talk(t, ['w02']); Pw.smile = 0.85 - 0.3 * Pw.op; Pw.browUp = 0.55; Pw.look = [14, -2]; Pw.close = blink(t, 1.9, 2.9);
+      woman(g, Pw, t);
+      g.save(); g.translate(Pw.x, Pw.y); g.scale(Pw.s, Pw.s);
+      const gest = win(t, atW('w02', /kinder/), atW('w02', /kinder/) + 0.3, en('w02'), en('w02') + 0.4);
+      D.limb(g, [-200, 60], [-200, 320], [lerp(-40, -120, gest), lerp(170, 120, gest)], 46, '#f0b929');
+      D.backHand(g, lerp(-20, -110, gest), lerp(150, 90, gest), lerp(-2.3, -1.4, gest), 120, { skin: MEN.woman.skin, left: false, curl: lerp(0.15, 0.05, gest) });
+      // her left hand at her bag's strap: the bare wrist, for anyone who looks
+      D.limb(g, [200, 60], [250, 330], [150, 420], 46, '#f0b929');
+      D.backHand(g, 140, 430, -1.2, 110, { skin: MEN.woman.skin, left: true, curl: 0.6 });
+      g.restore();
+    } else {
+      // close: her face, her left wrist raised, her right fingers on the bare skin
+      const Pw = { x: 560, y: 1150, s: 1.0, tilt: -0.04 };
+      const shock = sstep(T.s7 - 0.1, at('w03') + 0.1, t);
+      Pw.op = talk(t, ['w03']) + 0.08 * shock; Pw.smile = lerp(0.6, -0.1, shock); Pw.browUp = 0.9 * shock; Pw.browIn = 0.5 * shock; Pw.look = [lerp(0, -8, shock), lerp(0, 26, shock)]; Pw.frown = 0.3 * shock;
+      woman(g, Pw, t);
+      // her left forearm across, wrist bare; her right hand's fingers on it
+      g.save();
+      D.limb(g, [760, 1180], [880, 1560], [520, 1420], 56, '#f0b929');
+      D.backHand(g, 500, 1420, -2.9, 190, { skin: MEN.woman.skin, left: false, curl: 0.35 });
+      D.limb(g, [300, 1180], [240, 1600], [470, 1470], 56, '#f0b929');
+      D.backHand(g, 480, 1460, -0.6 - 0.2 * shock, 160, { skin: MEN.woman.skin, left: true, curl: 0.25 });
+      g.restore();
+    }
+    g.restore();
+  }
+
+  // ================================================================ shot 6: hand after hand, palm up in his, all the same words
+  const HANDS = [
+    { skin: '#d8ae8c', sleeve: '#7a5a3a', ring: false, nail: null },          // an old man, a brown cardigan
+    { skin: '#8a5a40', sleeve: '#e06fa0', ring: false, nail: '#3fc6b6' },     // a teenager, pink, teal nails
+    { skin: '#5a3826', sleeve: '#2a2a30', ring: false, nail: null },          // a young man, black
+    { skin: '#c4936e', sleeve: '#3f8a5a', ring: true, nail: '#c23a4a' },      // a woman, green, a ring
+    { skin: '#6e4430', sleeve: '#f07a2a', ring: false, nail: null },          // a worker, a high-vis sleeve
+  ];
+  function shotMontage(g, t, T) {
+    const n = HANDS.length, d = (T.s7 - T.s6) / n, i = Math.min(n - 1, Math.floor((t - T.s6) / d)), u = (t - T.s6 - i * d) / d, h = HANDS[i];
+    g.save();
+    const z = 1 + 0.06 * u; g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000);
+    // the rug from above, soft
+    g.fillStyle = '#1f5f63'; g.fillRect(0, 0, W, H);
+    g.save(); g.filter = 'blur(3px)'; g.strokeStyle = 'rgba(240,228,200,0.4)'; g.lineWidth = 8; for (let a = 0; a < 5; a++) for (let b = 0; b < 7; b++) { g.save(); g.translate(120 + a * 220 + (b % 2) * 110, 200 + b * 260); g.rotate(PI / 4); g.strokeRect(-40, -40, 80, 80); g.restore(); } g.restore();
+    g.fillStyle = rg(g, 540, 1000, 100, 900, [0, 'rgba(255,190,110,0.18)'], [1, 'rgba(0,0,0,0.35)']); g.fillRect(0, 0, W, H);
+    // his left hand under theirs, his thumb on the palm; their sleeve from the bottom
+    const yR = [560 + (i % 2 ? 30 : -20), 1400];
+    D.sleeve(g, [1100, 1150], [760, 1230], 70, 76);
+    D.palmUp(g, yR[0] + 60, yR[1] - 190, -PI / 2 - 0.05, 170, { skin: RSK, left: true, fs: 0.8, lines: 0, curl: 0.25 });
+    D.sleeve(g, [yR[0] + 60, 2050], [yR[0] + 10, yR[1] + 50], 80, 72, { col: h.sleeve, dk: mix(h.sleeve, '#000000', 0.35), cuff: mix(h.sleeve, '#000000', 0.1) });
+    D.palmUp(g, yR[0], yR[1], -0.06, 230, { skin: h.skin, fs: 0.86, lines: 1 });
+    if (h.ring) { g.save(); g.translate(yR[0] - 0.11 * 230, yR[1] - 1.2 * 230 * 0.86); ell(g, 0, 0, 26, 10); g.strokeStyle = '#f2cf5e'; g.lineWidth = 8; g.stroke(); g.restore(); }
+    // his thumb across the heart line
+    const base = [yR[0] + 0.62 * 230, yR[1] - 0.5 * 230 * 0.86], tip = [yR[0] + lerp(0.2, -0.1, u) * 230, yR[1] - 0.78 * 230 * 0.86];
+    D.capsule(g, base[0], base[1], tip[0], tip[1], 52, 40); g.fillStyle = RSK; g.fill(); g.strokeStyle = mix(RSK, '#2a1208', 0.48); g.lineWidth = 3; g.stroke();
+    g.restore();
+    quote(g, 'p01', t, { full: true, y: 330 });
+    // "word for word", stamped as she says it
+    const ww = clamp((t - T.wfw + 0.05) / 0.2);
+    if (ww > 0) { g.save(); const sc = lerp(1.25, 1, mj(ww)); g.translate(515, 760); g.scale(sc, sc); g.globalAlpha = mj(ww) * (1 - sstep(T.s7 - 0.25, T.s7, t)); paint(g, 'WORD FOR WORD', 0, 0, 128, '#ffd75e', { edge: 'rgba(40,18,6,0.95)', sw: 0.11 }); g.restore(); }
+  }
+
+  // ================================================================ shot 8: your own wrist, bare; then your eyes go back to the rug
+  function shotWrist(g, t, T) {
+    const up = mj((t - T.tilt) / 0.75);
+    g.save();
+    // behind: the last look's rug, soft, rising into view as you look up
+    g.save(); g.translate(0, lerp(-700, 0, up)); g.filter = `blur(${lerp(10, 0, up)}px)`; shotLast(g, Math.max(t, T.s9), T, true); g.restore();
+    // your left forearm across the frame, the wrist bare with its pale band
+    g.translate(0, 1100 * up);
+    D.yourSleeve(g, [-120, 1500], [370, 1180], 92, 86);
+    D.backHand(g, 390, 1170, 1.35 + 0.02 * Math.sin(t * 2), 260, { skin: '#a87452', left: true, band: 1, curl: 0.15 });
+    g.restore();
+  }
+
+  // ================================================================ shot 9: the last look. The next person sits; "Both hands, please."
+  function shotLast(g, t, T, behind = false) {
+    const Lf = life(13, t), tt = Math.max(t, T.s9);
+    const z = 1 + (behind ? 0 : 0.42 * mj((tt - T.eyes + 0.2) / 2.2)), fx = 560, fy = lerp(1000, 820, behind ? 0 : mj((tt - T.eyes + 0.2) / 2.2));
+    g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-fx, -fy);
+    fairWide(g, tt);
+    // the season's thief, far back at a stall across the way: small, soft, his cap's brim to us
+    g.save(); g.filter = 'blur(2px)'; g.translate(905, 985); g.scale(0.16, 0.16); D.frontBody(g, { top: '#2f8f7a', skin: MEN.thief.skin, w: 0.9 });
+    g.translate(0, -292); D.head(g, MEN.thief, { look: [-10, 0], smile: 0.3 });
+    g.fillStyle = '#8e2433'; g.beginPath(); g.moveTo(-200, -150); g.bezierCurveTo(-200, -330, 200, -330, 200, -150); g.closePath(); g.fill(); g.fillStyle = '#5c1520'; ell(g, -60, -150, 190, 36, -0.08); g.fill();
+    g.restore();
+    groundNear(g);
+    D.rug(g, [[150, 1520], [930, 1520], [790, 1190], [290, 1190]]);
+    D.board(g, 845, 1065, 0.62, -0.06);
+    const eyes = sstep(T.eyes, T.eyes + 0.35, tt);
+    const P = { x: 560, y: 965 + 2 * Lf.breath, s: 0.42, breath: Lf.breath, tilt: Lf.tilt * (1 - eyes), look: [lerp(-10, 0, eyes), lerp(14, -1, eyes)], hy: lerp(10, 0, eyes), smile: 0.45 + 0.1 * eyes, close: eyes > 0.5 ? 0 : blink(tt, 5.1, 3.2) };
+    P.op = talk(tt, ['p00b']);
+    reader(g, P);
+    // his hands: the left takes her right hand; the right reaches for her other
+    D.sleeve(g, [650, 1080], [640, 1215], 26, 30);
+    D.palmUp(g, 610, 1222, -PI / 2, 66, { skin: RSK, left: true, fs: 0.75, lines: 0, curl: 0.25 });
+    D.palmUp(g, 560, 1250, -0.4, 74, { skin: '#9c6a4a', fs: 0.82, lines: 1 });
+    const reach = mj((tt - at('p00b') - 0.1) / 0.5);
+    D.sleeve(g, [470, 1080], [lerp(440, 410, reach), lerp(1200, 1235, reach)], 26, 30);
+    D.palmUp(g, lerp(430, 400, reach), lerp(1205, 1240, reach), PI + 0.2, 60, { skin: RSK, left: true, fs: 0.8, lines: 0.4 });
+    // the next person, from behind: a purple jacket, a ponytail
+    g.save(); g.translate(380, 1470); g.scale(0.5, 0.5); D.backPerson(g, { top: '#6b4fa0', hair: '#24160f', skin: '#9c6a4a', tail: true }); g.restore();
+    D.lantern(g, 540, 600, 0.62, 0.04 * Math.sin(tt * 1.3));
+    g.restore();
+  }
+
+  // ================================================================ the film
   scene({
-    name: 'hook', from: 'hook', to: 'end',
+    name: 'film', from: 'hook', to: 'end',
+    build(root, S) { S.g = canvas(root); },
+    run(t, b, S) {
+      const g = S.g, T = times();
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]); g.filter = 'none'; g.clearRect(0, 0, W, H);
+      g.fillStyle = '#0b0d1a'; g.fillRect(0, 0, W, H);
+      g.save();
+      if (t < T.s2) shotQueue(g, t, T);
+      else if (t < T.stand) shotReading(g, t, T);
+      else if (t < T.s5) shotNext(g, t, T);
+      else if (t < T.s6) shotStall(g, t, T);
+      else if (t < T.s7) shotMontage(g, t, T);
+      else if (t < T.s8) shotStall(g, t, T);
+      else if (t < T.s9) shotWrist(g, t, T);
+      else shotLast(g, t, T);
+      g.restore();
+    },
+  });
+  scene({
+    name: 'fx', from: 'hook', to: 'end',
     build(root, S) {
-      S.g = canvas(root); U.under(root);
-      S.eye = U.mono(root, 'YOUR SERIES · EPISODE 1', X0, 296, 30);
-      S.l1 = U.line(root, 'Your hook', { x: X0, y: 560, size: 200 });
-      S.l2 = U.line(root, 'goes here.', { x: X0, y: 750, size: 200, color: 'var(--accent)' });
+      const cv = C.el('canvas', { width: W, height: H, style: `width:${W}px;height:${H}px;mix-blend-mode:overlay;opacity:0.05` }, root);
+      S.g = cv.getContext('2d'); S.tiles = K.grainTiles();
     },
     run(t, b, S) {
-      const g = S.g; clear(g);
-      const d = drift(t, 6);
-      cam(g, { s: 1 + 0.04 * seg(t, 'hook', 'end'), x: d.x, y: d.y });
-      U.grid(g, 0.06);
-      put(S.eye, { o: 1 });
-      U.rise(t, S.l1, [-0.4, -0.35]);                 // released before t = 0, so frame 0 reads
-      U.rise(t, S.l2, [tb('w2'), tb('w2') + 0.08]);
+      const f = Math.round(t * 30), r = mulberry32(1000 + f), g = S.g;
+      K.clear(g);
+      const pat = g.createPattern(S.tiles[f % 4], 'repeat'), ox = Math.floor(r() * 256), oy = Math.floor(r() * 256);
+      g.save(); g.translate(-ox, -oy); g.fillStyle = pat; g.fillRect(0, 0, W + 256, H + 256); g.restore();
     },
   });
 
-  // every reel ends with the Root Cause end card ('end' → 'done', 3.0 s, engine/endcard): keep these three lines
+  // every reel ends with the Root Cause end card ('end' → 'done', 3.0 s, engine/endcard)
   U.endcard();
-  U.captions('all');   // every narration phrase in the caption band, until 'end' (none until vo_schedule.json has phrases)
-  U.grain();           // film grain until 'end' (the end card stays clean)
   C.start();
 })();

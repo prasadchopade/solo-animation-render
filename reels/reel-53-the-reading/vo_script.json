@@ -1,35 +1,83 @@
 {
  "voice": "af_heart",
  "speed": 1.0,
- "note": "Draft 3 (9 Dec). Narrator v-lines: af_heart takes. Characters from the cast run: the palm reader (p-lines: six male voices that read cleanly in reel 25's audition) and the woman (w-lines: five female voices). w03 and w03b are two wordings of her cry; the cast picks one. p00 and p01 are each heard twice in the film, from the same read.",
+ "note": "Draft 3 (9 Dec). Narrator v-lines: af_heart takes (run 1, all clean). Characters from cast run 1 (audio/vo_lab/cast/report.md): the palm reader am_onyx (clean on p01-p03; p00 creaked 8.9 %), the woman bf_isabella (clean on w01, w02, w03). Cast run 2 re-reads only p00 in am_onyx at three paces, for a clean take. p00 and p01 are each heard twice in the film, from the same read.",
  "ref_text": "The lanterns swayed over the fair, and somewhere a carousel was playing.",
  "lines": [
-  { "id": "v01", "text": "You're next, and he's been right about everyone tonight, so score him out of five." },
-  { "id": "w01", "text": "How did he know that?" },
-  { "id": "p00", "text": "Both hands, please." },
-  { "id": "p01", "text": "You're kinder to others than you are to yourself." },
-  { "id": "p02", "text": "Very few people know the real you." },
-  { "id": "p03", "text": "And there's a choice you made that you still wonder about." },
-  { "id": "v02", "text": "So, honestly, what's his score?" },
-  { "id": "w02", "text": "He said I'm kinder to others than I am to myself!" },
-  { "id": "v03", "text": "He tells everyone the same three things, word for word, because they fit almost everyone." },
-  { "id": "w03", "text": "Where's my bracelet?" },
-  { "id": "w03b", "text": "My bracelet! It's gone!" },
-  { "id": "v04", "text": "And whatever score you gave him, even a zero, his other hand has your watch." }
+  {
+   "id": "v01",
+   "text": "You're next, and he's been right about everyone tonight, so score him out of five."
+  },
+  {
+   "id": "w01",
+   "text": "How did he know that?"
+  },
+  {
+   "id": "p00",
+   "text": "Both hands, please."
+  },
+  {
+   "id": "p01",
+   "text": "You're kinder to others than you are to yourself."
+  },
+  {
+   "id": "p02",
+   "text": "Very few people know the real you."
+  },
+  {
+   "id": "p03",
+   "text": "And there's a choice you made that you still wonder about."
+  },
+  {
+   "id": "v02",
+   "text": "So, honestly, what's his score?"
+  },
+  {
+   "id": "w02",
+   "text": "He said I'm kinder to others than I am to myself!"
+  },
+  {
+   "id": "v03",
+   "text": "He tells everyone the same three things, word for word, because they fit almost everyone."
+  },
+  {
+   "id": "w03",
+   "text": "Where's my bracelet?"
+  },
+  {
+   "id": "w03b",
+   "text": "My bracelet! It's gone!"
+  },
+  {
+   "id": "v04",
+   "text": "And whatever score you gave him, even a zero, his other hand has your watch."
+  }
  ],
- "take": { "id": "af_heart", "engine": "kokoro", "voice": "af_heart" },
- "cast_lines": ["p00", "p01", "p02", "p03", "w01", "w02", "w03", "w03b"],
+ "take": {
+  "id": "af_heart",
+  "engine": "kokoro",
+  "voice": "af_heart"
+ },
+ "cast_lines": [
+  "p00"
+ ],
  "cast": [
-  { "id": "am_michael", "engine": "kokoro", "voice": "am_michael" },
-  { "id": "am_onyx", "engine": "kokoro", "voice": "am_onyx" },
-  { "id": "am_adam", "engine": "kokoro", "voice": "am_adam" },
-  { "id": "bm_fable", "engine": "kokoro", "voice": "bm_fable" },
-  { "id": "bm_daniel", "engine": "kokoro", "voice": "bm_daniel" },
-  { "id": "bm_lewis", "engine": "kokoro", "voice": "bm_lewis" },
-  { "id": "af_sarah", "engine": "kokoro", "voice": "af_sarah" },
-  { "id": "af_bella", "engine": "kokoro", "voice": "af_bella" },
-  { "id": "af_nicole", "engine": "kokoro", "voice": "af_nicole" },
-  { "id": "bf_emma", "engine": "kokoro", "voice": "bf_emma" },
-  { "id": "bf_isabella", "engine": "kokoro", "voice": "bf_isabella" }
+  {
+   "id": "am_onyx_r2",
+   "engine": "kokoro",
+   "voice": "am_onyx"
+  },
+  {
+   "id": "am_onyx_s096",
+   "engine": "kokoro",
+   "voice": "am_onyx",
+   "speed": 0.96
+  },
+  {
+   "id": "am_onyx_s104",
+   "engine": "kokoro",
+   "voice": "am_onyx",
+   "speed": 1.04
+  }
  ]
 }
