@@ -198,8 +198,10 @@
     D.bulbString(g, 560, 500, 1120, 610, 45, 13, t, 3, 5);
   }
   function groundNear(g) {
-    g.fillStyle = lg(g, 0, 1100, 0, 1920, [0, '#2a2026'], [1, '#141014']); g.fillRect(0, 1100, W, 820);
-    g.fillStyle = rg(g, 540, 1280, 40, 600, [0, 'rgba(255,170,90,0.28)'], [1, 'rgba(255,170,90,0)']); g.fillRect(0, 900, W, 1020);
+    // wider than the frame on every side: the cameras zoom out and pan (the review: navy strips at the edges once the floor was
+    // drawn in the reading shots)
+    g.fillStyle = lg(g, 0, 1100, 0, 1920, [0, '#2a2026'], [1, '#141014']); g.fillRect(-700, 1100, W + 1400, 1500);
+    g.fillStyle = rg(g, 540, 1280, 40, 600, [0, 'rgba(255,170,90,0.28)'], [1, 'rgba(255,170,90,0)']); g.fillRect(-700, 900, W + 1400, 1700);
   }
 
   // ================================================================ shot 1: the queue. Close on the two of them from frame 0: she's
@@ -212,8 +214,9 @@
     g.save(); g.translate(540, 760); g.scale(1.3, 1.3); g.translate(-540, -760); fairWide(g, t); g.restore();
     groundNear(g);
     D.rug(g, [[40, 1640], [1060, 1640], [880, 1210], [230, 1210]]);
-    // the sign fades in the first frames of the push to the reading: at full size its lettering went past 950 (the review: 990)
-    g.save(); g.globalAlpha = 1 - clamp((sit - 0.3) / 0.25); D.board(g, 830, 1030, 0.46, -0.05); g.restore();
+    // the sign: where frame 0 reads PALMS READ whole (at 830 it went behind his shoulder: the second review). It fades in the
+    // first frames of the push to the reading, gone before its lettering could reach 950 (the first review: 990)
+    g.save(); g.globalAlpha = 1 - clamp((sit - 0.05) / 0.2); D.board(g, 868, 1030, 0.46, -0.05); g.restore();
     // him
     const Lf = life(2, t), P = { x: 625, y: 995 + 2 * Lf.breath, s: 0.62, breath: Lf.breath, tilt: Lf.tilt };
     const lookUp = sstep(T.let + 0.25, T.let + 0.65, t);
@@ -388,6 +391,9 @@
     g.fillStyle = rg(g, 200, 400, 40, 900, [0, 'rgba(255,170,90,0.16)'], [1, 'rgba(255,170,90,0)']); g.fillRect(0, 0, W, H);
     // the season's thief, once, far back in the crowd of lights on the left: small and soft, his cap's brim to us. Here, where
     // nothing is taken or found (the review: in the last look he arrived 0.13 s after "…has your watch")
+    g.save(); g.filter = 'blur(3px)'; g.globalAlpha = 0.85;                         // a far stall across the way: awning, lit back wall
+    for (let k = 0; k < 4; k++) { g.fillStyle = k % 2 ? '#f4f1ea' : '#3a78c8'; g.fillRect(28 + k * 46, 958, 46, 30); }
+    g.fillStyle = lg(g, 0, 988, 0, 1100, [0, '#ffd9a0'], [1, '#b9714c']); g.fillRect(28, 988, 184, 112); g.restore();
     g.save(); g.filter = 'blur(3px)'; g.globalAlpha = 0.85; g.translate(118, 1062); g.scale(0.15, 0.15); D.frontBody(g, { top: '#2f8f7a', skin: MEN.thief.skin, w: 0.9 });
     g.translate(0, -292); D.head(g, MEN.thief, { look: [12, 0], smile: 0.3 });
     g.fillStyle = '#8e2433'; g.beginPath(); g.moveTo(-196, -150); g.bezierCurveTo(-200, -340, 200, -340, 196, -150); g.closePath(); g.fill(); g.fillStyle = '#5c1520'; ell(g, 50, -150, 200, 38, 0.08); g.fill();
