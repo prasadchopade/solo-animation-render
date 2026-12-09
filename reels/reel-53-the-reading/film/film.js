@@ -75,6 +75,7 @@
     T.give = en('p00') + 0.02;                               // your hands go into his
     T.held = T.give + 0.5;
     T.trace = at('p01');
+    T.ins0 = at('p01') - 0.12; T.ins1 = en('p01') + 0.14;   // the cut-in to your palm for his first line
     T.look = at('p02') - 0.12;                               // his eyes up to yours
     T.lift = at('p02') + 0.3;                                // his right hand to your watch, off, up his cuff
     T.back = T.lift + 1.15;                                  // his hand back on your hand
@@ -83,7 +84,7 @@
     T.leave = at('p03') + 0.2;                               // your left hand back to your lap, out of shot
     T.ask = at('v02') - 0.05;
     T.stand = en('v02') + 1.6;                               // 1.6 s to answer, then up
-    T.s4 = T.stand + 0.45;                                   // the next man
+    T.s4 = T.stand + 0.12;                                   // the next man: a cut as you stand
     T.s5 = en('p01b') + 0.15;                                // the stall: the woman still quoting
     T.s6 = en('w02') + 0.2;                                  // the montage
     T.wfw = atW('v03', /^word/);                             // "word for word"
@@ -266,8 +267,9 @@
     // the camera: settle in, a slow push; up a touch for his look; in on your palm and his face for the third line; back and down for
     // the pick, so the score sits above his head
     const into = mj((t - T.s2) / 0.5), up = win(t, T.look - 0.2, T.look + 0.4, T.down - 0.1, T.down + 0.5), inn = win(t, T.leave, T.leave + 1.6, T.ask - 0.4, T.ask + 0.2), pk = sstep(T.ask - 0.4, T.ask + 0.2, t);
-    const z = lerp(0.94, 1, into) + 0.035 * sstep(T.trace, T.look, t) + 0.025 * up + 0.12 * inn - 0.1 * pk;
-    const fx = 540 + 80 * inn, fy = 1010 - 70 * up - 30 * inn - 110 * pk;
+    let z = lerp(0.94, 1, into) + 0.035 * sstep(T.trace, T.look, t) + 0.025 * up + 0.12 * inn - 0.1 * pk;
+    let fx = 540 + 80 * inn, fy = 1010 - 70 * up - 30 * inn - 110 * pk;
+    if (t >= T.ins0 && t < T.ins1) { const u = (t - T.ins0) / (T.ins1 - T.ins0); z = 2.05 + 0.12 * u; fx = 712 - 10 * u; fy = 1296 - 8 * u; }   // the insert: your palm, his finger
     g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-fx, -fy);
     g.drawImage(D.bokeh(), -160 + 0.15 * (fx - 540), -160 + 0.15 * (fy - 1010));
     g.fillStyle = rg(g, 180, 380, 40, 900, [0, 'rgba(255,170,90,0.18)'], [1, 'rgba(255,170,90,0)']); g.fillRect(-200, -200, 1480, 2300);
@@ -366,7 +368,7 @@
   function shotNext(g, t, T) {
     const Lf = life(8, t), u = mj((t - T.stand) / 0.45);
     g.save();
-    if (t < T.s4) { g.translate(0, -900 * u); shotReading(g, t, T); g.restore(); return; }   // the rise out of the reading
+    if (t < T.s4) { shotReading(g, t, T); g.restore(); return; }                         // a cut, not a rise (a rise showed the frame's empty edge)
     const z = 1 + 0.04 * sstep(T.s4, T.s5, t);
     g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000);
     g.drawImage(D.bokeh(), -160, -200);
