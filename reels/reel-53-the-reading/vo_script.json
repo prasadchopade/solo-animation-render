@@ -1,12 +1,12 @@
 {
  "voice": "af_heart",
  "speed": 1.0,
- "note": "Draft 3 (9 Dec). Narrator v-lines: af_heart takes (run 1, all clean). Characters from cast run 1 (audio/vo_lab/cast/report.md): the palm reader am_onyx (clean on p01-p03; p00 creaked 8.9 %), the woman bf_isabella (clean on w01, w02, w03). Cast run 2 re-reads only p00 in am_onyx at three paces, for a clean take. p00 and p01 are each heard twice in the film, from the same read.",
+ "note": "Draft 4 (9 Dec, after HQ's motion-test-1 notes: 'Both hands, please.' to about 4 s). v01 is shorter; cast run 3 reads it in af_heart at three paces (placed like a character line). Narrator v02-v04: af_heart takes (run 1, all clean). The palm reader am_onyx (p01-p03 run 1; p00 run 2 at 0.96), the woman bf_isabella (run 1). p00 and p01 are each heard twice in the film, from the same read.",
  "ref_text": "The lanterns swayed over the fair, and somewhere a carousel was playing.",
  "lines": [
   {
    "id": "v01",
-   "text": "You're next, and he's been right about everyone tonight, so score him out of five."
+   "text": "You're next, so score him out of five."
   },
   {
    "id": "w01",
@@ -59,24 +59,24 @@
   "voice": "af_heart"
  },
  "cast_lines": [
-  "p00"
+  "v01"
  ],
  "cast": [
   {
-   "id": "am_onyx_r2",
+   "id": "af_heart_v1",
    "engine": "kokoro",
-   "voice": "am_onyx"
+   "voice": "af_heart"
   },
   {
-   "id": "am_onyx_s096",
+   "id": "af_heart_v1_s096",
    "engine": "kokoro",
-   "voice": "am_onyx",
+   "voice": "af_heart",
    "speed": 0.96
   },
   {
-   "id": "am_onyx_s104",
+   "id": "af_heart_v1_s104",
    "engine": "kokoro",
-   "voice": "am_onyx",
+   "voice": "af_heart",
    "speed": 1.04
   }
  ]
