@@ -1,7 +1,7 @@
 {
  "voice": "af_heart",
  "speed": 1.0,
- "note": "Draft 4 (9 Dec, after HQ's motion-test-1 notes: 'Both hands, please.' to about 4 s). v01 is shorter; cast run 3 reads it in af_heart at three paces (placed like a character line). Narrator v02-v04: af_heart takes (run 1, all clean). The palm reader am_onyx (p01-p03 run 1; p00 run 2 at 0.96), the woman bf_isabella (run 1). p00 and p01 are each heard twice in the film, from the same read.",
+ "note": "Draft 4 (9 Dec, after HQ's motion-test-1 notes: 'Both hands, please.' to about 4 s). v01 is shorter; cast run 3 reads it in af_heart at three paces (placed like a character line). Narrator v02-v04: af_heart takes (run 1, all clean). The palm reader am_onyx (p01-p03 run 1; p00 run 2 at 0.96), the woman bf_isabella (run 1). p00 and p01 are each heard twice in the film, from the same read. Cast run 4 (the user's motion-test-2 note: she says 'kinder' wrong): Kokoro's British spelling-to-sound read it /kˈɪndə/, 'KIN-der' as in kindergarten; w02 now plans /kˈIndə/, 'KIND-er', and bf_isabella reads it at three paces.",
  "ref_text": "The lanterns swayed over the fair, and somewhere a carousel was playing.",
  "lines": [
   {
@@ -34,7 +34,8 @@
   },
   {
    "id": "w02",
-   "text": "He said I'm kinder to others than I am to myself!"
+   "text": "He said I'm kinder to others than I am to myself!",
+   "text_kokoro": "He said I'm [kinder](/kˈIndə/) to others than I am to myself!"
   },
   {
    "id": "v03",
@@ -59,24 +60,24 @@
   "voice": "af_heart"
  },
  "cast_lines": [
-  "v01"
+  "w02"
  ],
  "cast": [
   {
-   "id": "af_heart_v1",
+   "id": "bf_isabella_k",
    "engine": "kokoro",
-   "voice": "af_heart"
+   "voice": "bf_isabella"
   },
   {
-   "id": "af_heart_v1_s096",
+   "id": "bf_isabella_k_s096",
    "engine": "kokoro",
-   "voice": "af_heart",
+   "voice": "bf_isabella",
    "speed": 0.96
   },
   {
-   "id": "af_heart_v1_s104",
+   "id": "bf_isabella_k_s104",
    "engine": "kokoro",
-   "voice": "af_heart",
+   "voice": "bf_isabella",
    "speed": 1.04
   }
  ]
