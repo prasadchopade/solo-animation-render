@@ -69,13 +69,13 @@
       if (o.lipFill) { g.strokeStyle = o.lipFill; g.lineWidth = 5; g.beginPath(); g.moveTo(-w * 0.7, cy + 6 + sm * 4); g.quadraticCurveTo(0, cy + 16 + sm * 10, w * 0.7, cy + 6 + sm * 4); g.stroke(); }
       return;
     }
-    const w = lerp(36, 92, sstep(0, 0.35, op)) - 13 * sstep(0.6, 1, op), top = 3 + 70 * Math.pow(op, 1.1), bot = 3 + 128 * Math.pow(op, 1.15);
+    const oh = o.oh || 0, w = (lerp(36, 92, sstep(0, 0.35, op)) - 13 * sstep(0.6, 1, op)) * (1 - 0.5 * oh), top = 3 + 70 * Math.pow(op, 1.1) + 10 * oh, bot = 3 + 128 * Math.pow(op, 1.15);
     const shape = () => { g.beginPath(); g.moveTo(-w, cy); g.bezierCurveTo(-w * 0.74, cy - top * 1.33, w * 0.74, cy - top * 1.33, w, cy); g.bezierCurveTo(w * 0.88, cy + bot * 1.3, -w * 0.88, cy + bot * 1.3, -w, cy); g.closePath(); };
     g.save(); shape(); g.fillStyle = lg(g, 0, cy - top, 0, cy + bot, [0, '#7c1d27'], [0.45, '#4a0d16'], [1, '#2a060c']); g.fill(); shape(); g.clip();
     const tongueY = cy + bot * 0.82, trx = w * 0.72, try_ = bot * 0.38;
     ell(g, 0, tongueY, trx, try_); g.fillStyle = lg(g, 0, tongueY - try_, 0, tongueY + try_, [0, '#ea7b82'], [1, '#b13b4a']); g.fill();
-    const tb1 = Math.min(1, op * 2.6), hT = 26 * tb1, cyT = cy - top;
-    g.fillStyle = '#f7f2e4'; ell(g, 0, cyT, w * 0.8, hT); g.fill();
+    const tb1 = Math.min(1, op * 2.6) * (1 - oh), hT = 26 * tb1, cyT = cy - top;
+    if (tb1 > 0.02) { g.fillStyle = '#f7f2e4'; ell(g, 0, cyT, w * 0.8, hT); g.fill(); }
     g.restore();
     shape(); g.strokeStyle = lip; g.lineWidth = lerp(4.5, 11, sstep(0, 0.7, op)); g.lineJoin = 'round'; g.stroke();
   }
@@ -137,7 +137,7 @@
     if (o.light) { g.fillStyle = rg(g, o.light[0], o.light[1], 20, 420, [0, `rgba(255,196,120,${o.light[2] ?? 0.22})`], [1, 'rgba(255,196,120,0)']); g.fillRect(-300, -300, 600, 700); }
     g.restore();
     const my = 118 + drop * 0.2;
-    mouth(g, my, op, { lip: L.lip || '#83503f', w0: 44, frown: o.frown ?? 0, smile: o.smile ?? 0, lipFill: L.lip ? mix(L.lip, '#ffffff', 0.1) : null });
+    mouth(g, my, op, { lip: L.lip || '#83503f', w0: 44, frown: o.frown ?? 0, smile: o.smile ?? 0, oh: o.oh || 0, lipFill: L.lip ? mix(L.lip, '#ffffff', 0.1) : null });
     if (L.must) {
       const big = L.must === 'thick', th = big ? 24 : 13, w = big ? 62 : 52;
       g.fillStyle = L.mustC || L.hair; g.beginPath(); g.moveTo(0, 74); g.bezierCurveTo(-18, 66, -w * 0.72, 70, -w, my - 10 + (big ? 4 : 0)); g.bezierCurveTo(-w * 0.7, 74 + th, -24, 76 + th, 0, 84 + th * 0.3); g.bezierCurveTo(24, 76 + th, w * 0.7, 74 + th, w, my - 10 + (big ? 4 : 0)); g.bezierCurveTo(w * 0.72, 70, 18, 66, 0, 74); g.closePath(); g.fill();
@@ -294,7 +294,7 @@
     for (let i = 0; i < 4; i++) { const bx = F[i][0], by = F[i][1] + 0.07; ell(g, bx, by, 0.06, 0.035); g.fillStyle = 'rgba(255,236,220,0.25)'; g.fill(); g.strokeStyle = rgba(out, 0.16); g.lineWidth = 0.01; g.beginPath(); g.moveTo(bx * 0.45, -0.22); g.lineTo(bx * 0.95, by + 0.04); g.stroke(); }
     if (o.band) { g.fillStyle = rgba(mix(skin, '#ffe9d8', 0.68), o.band); g.beginPath(); g.moveTo(-0.33, 0.04); g.quadraticCurveTo(0, 0.0, 0.33, 0.04); g.lineTo(0.33, 0.24); g.quadraticCurveTo(0, 0.2, -0.33, 0.24); g.closePath(); g.fill(); g.strokeStyle = rgba(mix(skin, '#5a2a18', 0.3), 0.35 * o.band); g.lineWidth = 0.008; g.stroke(); }
     g.restore();
-    if (o.watch) watch(g, x + Math.sin(ang) * -0.03 * s, y + Math.cos(ang) * 0.1 * s * (o.fs ?? 0.86), ang, s * 0.6, {});
+    if (o.watch) watch(g, x - Math.sin(ang) * 0.1 * s * (o.fs ?? 0.86), y + Math.cos(ang) * 0.1 * s * (o.fs ?? 0.86), ang + PI / 2, s * 0.6, { len: 0.72 });   // the strap across the wrist
   }
   // his reading hand: palm down, the index finger out, the other three folded under, the thumb along them. Fingers toward −y.
   function pointHand(g, x, y, ang, s, o = {}) {
@@ -334,9 +334,9 @@
   function watch(g, x, y, ang, s, o = {}) {
     g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
     if (o.clipTop != null) { g.beginPath(); g.rect(-2, o.clipTop, 4, 4); g.clip(); }
-    const op = o.open || 0;
-    const strap = (sgn) => { g.beginPath(); g.moveTo(-0.26, sgn * 0.3); g.bezierCurveTo(-0.27, sgn * (0.6 + 0.3 * op), -0.26 + 0.2 * op * sgn, sgn * (0.85 + 0.25 * op), -0.24 + 0.3 * op * sgn, sgn * (1.02 + 0.2 * op)); g.lineTo(0.24 + 0.3 * op * sgn, sgn * (1.02 + 0.2 * op)); g.bezierCurveTo(0.26 + 0.2 * op * sgn, sgn * (0.85 + 0.25 * op), 0.27, sgn * (0.6 + 0.3 * op), 0.26, sgn * 0.3); g.closePath(); };
-    for (const sgn of [-1, 1]) { strap(sgn); g.fillStyle = lg(g, -0.3, 0, 0.3, 0, [0, '#3f2414'], [0.5, '#5e3820'], [1, '#3a2012']); g.fill(); g.strokeStyle = '#26140a'; g.lineWidth = 0.025; g.stroke(); g.strokeStyle = 'rgba(230,200,160,0.35)'; g.lineWidth = 0.012; g.setLineDash([0.04, 0.035]); g.beginPath(); g.moveTo(-0.19, sgn * 0.34); g.lineTo(-0.19, sgn * 0.98); g.moveTo(0.19, sgn * 0.34); g.lineTo(0.19, sgn * 0.98); g.stroke(); g.setLineDash([]); }
+    const op = o.open || 0, L = o.len ?? 1.02, k = (v) => 0.3 + (v - 0.3) * (L - 0.3) / 0.72;
+    const strap = (sgn) => { g.beginPath(); g.moveTo(-0.26, sgn * 0.3); g.bezierCurveTo(-0.27, sgn * k(0.6 + 0.3 * op), -0.26 + 0.2 * op * sgn, sgn * k(0.85 + 0.25 * op), -0.24 + 0.3 * op * sgn, sgn * k(1.02 + 0.2 * op)); g.lineTo(0.24 + 0.3 * op * sgn, sgn * k(1.02 + 0.2 * op)); g.bezierCurveTo(0.26 + 0.2 * op * sgn, sgn * k(0.85 + 0.25 * op), 0.27, sgn * k(0.6 + 0.3 * op), 0.26, sgn * 0.3); g.closePath(); };
+    for (const sgn of [-1, 1]) { strap(sgn); g.fillStyle = lg(g, -0.3, 0, 0.3, 0, [0, '#3f2414'], [0.5, '#5e3820'], [1, '#3a2012']); g.fill(); g.strokeStyle = '#26140a'; g.lineWidth = 0.025; g.stroke(); g.strokeStyle = 'rgba(230,200,160,0.35)'; g.lineWidth = 0.012; g.setLineDash([0.04, 0.035]); g.beginPath(); g.moveTo(-0.19, sgn * 0.34); g.lineTo(-0.19, sgn * k(0.98)); g.moveTo(0.19, sgn * 0.34); g.lineTo(0.19, sgn * k(0.98)); g.stroke(); g.setLineDash([]); }
     // lugs, case, bezel, crown
     g.fillStyle = '#c9a03e'; R(g, -0.3, -0.42, 0.6, 0.84, 0.12); g.fill();
     ell(g, 0, 0, 0.42, 0.42); g.fillStyle = lg(g, -0.4, -0.4, 0.4, 0.4, [0, '#fbe7a1'], [0.45, '#e2b84f'], [1, '#9c7422']); g.fill(); g.strokeStyle = '#6e4f12'; g.lineWidth = 0.022; g.stroke();

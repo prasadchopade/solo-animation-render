@@ -67,10 +67,10 @@
     T = {};
     T.rise = 0.0;                                            // the woman rises from his rug (frame 0 is her half-risen)
     T.slip = 0.15;                                           // her bracelet slides up his cuff as she rises (in plain view)
-    T.let = 1.05;                                            // he lets go of her hand
-    T.walk = en('v01') - 1.3;                                // she comes toward you
-    T.sit0 = en('w01') + 0.05;                               // you step forward and sit
-    T.s2 = T.sit0 + 0.42;                                    // the reading
+    T.let = 0.9;                                             // he lets go of her hand
+    T.walk = Math.max(1.7, at('w01') - 0.75);                // she comes toward you
+    T.sit0 = en('w01') + 0.02;                               // you step forward and sit
+    T.s2 = T.sit0 + 0.34;                                    // the reading
     T.both = at('p00') - 0.25;                               // his hands come up, palms up
     T.give = en('p00') + 0.02;                               // your hands go into his
     T.held = T.give + 0.5;
@@ -99,7 +99,7 @@
 
   // ------------------------------------------------------------------ text: the task, his quotes, the pick
   function taskText(g, t, T) {
-    const a = 1 - sstep(T.walk + 0.6, T.walk + 1.1, t);
+    const a = 1 - sstep(T.sit0 - 0.3, T.sit0 + 0.1, t);
     if (a <= 0) return;
     g.save(); g.globalAlpha = a;
     paint(g, 'SCORE HIM 0–5', 515, 400, 126, '#fff1d6', { edge: 'rgba(40,18,6,0.95)', sw: 0.11 });
@@ -159,6 +159,7 @@
     g.restore();
   }
   const RSK = MEN.reader.skin, YSK = '#a87452';
+  const JK = '#2f6fd6', JKD = '#2558b0';                       // her cobalt jacket (HQ: yellow merged with his mustard at frame 0)
   // your own forearm (POV): denim, from the frame's bottom edge to the wrist
   const yourArm = (g, from, Wr, w0, w1) => D.armFront(g, from, [lerp(from[0], Wr[0], 0.5), lerp(from[1], Wr[1], 0.5)], Wr, w0, (w0 + w1) / 2, w1, { col: '#4a6c99', dk: '#2a3f5f', cuffCol: '#3f6090' });
   const toW = (P, p) => [P.x + p[0] * P.s, P.y + p[1] * P.s];     // his units to the screen
@@ -171,19 +172,19 @@
   // ------------------------------------------------------------------ the woman (new): legs, body, head; her arms by pose
   function woman(g, P, t) {
     const L = MEN.woman;
-    g.save(); g.translate(P.x, P.y); g.scale(P.s, P.s); g.rotate(P.lean || 0);
+    g.save(); g.translate(P.x, P.y); g.scale(P.s * (P.sx ?? 1), P.s); g.rotate(P.lean || 0);
     if (P.legs !== false) D.legsStanding(g, P.stride || 0, { col: '#2f3e5c' });
-    D.frontBody(g, { top: '#f0b929', open: true, tee: '#fbf6ee', skin: L.skin, w: 0.92 });
+    D.frontBody(g, { top: JK, open: true, tee: '#fbf6ee', skin: L.skin, w: 0.92 });
     g.save(); g.translate(0, -292); g.rotate(P.tilt || 0);
-    D.head(g, L, { op: P.op || 0, close: P.close || 0, look: P.look || [0, 0], smile: P.smile ?? 0.8, browUp: P.browUp || 0, browIn: P.browIn || 0, frown: P.frown || 0, light: [140, -120, 0.18] });
+    D.head(g, L, { op: P.op || 0, close: P.close || 0, look: P.look || [0, 0], smile: P.smile ?? 0.8, browUp: P.browUp || 0, browIn: P.browIn || 0, frown: P.frown || 0, oh: P.oh || 0, light: [140, -120, 0.18] });
     g.restore();
     g.restore();
   }
   // her right hand on her heart (in her units)
   function heartHand(g, P) {
-    g.save(); g.translate(P.x, P.y); g.scale(P.s, P.s); g.rotate(P.lean || 0);
-    D.tube(g, [-205, 70], [-250, 330], 46, 42); g.fillStyle = '#e8ad22'; g.fill(); g.strokeStyle = 'rgba(120,80,0,0.5)'; g.lineWidth = 4; g.stroke();
-    D.tube(g, [-250, 330], [-70, 230], 42, 36); g.fillStyle = '#f0b929'; g.fill(); g.stroke();
+    g.save(); g.translate(P.x, P.y); g.scale(P.s * (P.sx ?? 1), P.s); g.rotate(P.lean || 0);
+    D.tube(g, [-205, 70], [-250, 330], 46, 42); g.fillStyle = JKD; g.fill(); g.strokeStyle = 'rgba(10,30,80,0.5)'; g.lineWidth = 4; g.stroke();
+    D.tube(g, [-250, 330], [-70, 230], 42, 36); g.fillStyle = JK; g.fill(); g.stroke();
     D.backHand(g, -60, 225, 0.75, 120, { skin: MEN.woman.skin, left: false, curl: 0.12, spread: 0.1 });
     g.restore();
   }
@@ -201,55 +202,54 @@
     g.fillStyle = rg(g, 540, 1280, 40, 600, [0, 'rgba(255,170,90,0.28)'], [1, 'rgba(255,170,90,0)']); g.fillRect(0, 900, W, 1020);
   }
 
-  // ================================================================ shot 1: the queue. The woman, just up from his rug, amazed; he
-  // keeps her hand a beat (her bracelet goes up his cuff); she comes past you; you step forward and sit.
+  // ================================================================ shot 1: the queue. Close on the two of them from frame 0: she's
+  // just up from his rug, turning from him to you, hand on her heart; he keeps her hand a beat (her bracelet goes up his cuff); she
+  // comes past you; you step forward and sit. The camera pushes in on him from the first frame.
   function shotQueue(g, t, T) {
     const sit = mj((t - T.sit0) / (T.s2 - T.sit0));
-    const z = 1 + 0.05 * sstep(0, T.sit0, t) + 0.55 * sit, fx = 560, fy = lerp(1010, 1260, sit);
-    g.save(); g.translate(540, 1010 + 120 * sit); g.scale(z, z); g.translate(-fx, -fy);
-    fairWide(g, t);
+    const z = 1 + 0.12 * mj(t / Math.max(1, T.sit0)) + 0.5 * sit, fx = lerp(560, 620, mj(t / 3)), fy = lerp(1000, 1230, sit);
+    g.save(); g.translate(540, 1000 + 100 * sit); g.scale(z, z); g.translate(-fx, -fy);
+    g.save(); g.translate(540, 760); g.scale(1.3, 1.3); g.translate(-540, -760); fairWide(g, t); g.restore();
     groundNear(g);
-    D.rug(g, [[150, 1520], [930, 1520], [790, 1190], [290, 1190]]);
-    D.board(g, 845, 1065, 0.62, -0.06);
+    D.rug(g, [[40, 1640], [1060, 1640], [880, 1210], [230, 1210]]);
+    D.board(g, 868, 1030, 0.46, -0.05);
     // him
-    const Lf = life(2, t), P = { x: 560, y: 965 + 2 * Lf.breath, s: 0.42, breath: Lf.breath, tilt: Lf.tilt };
-    const lookUp = sstep(T.let + 0.3, T.let + 0.8, t);
-    P.look = [lerp(-14, 0, lookUp) + 3 * Lf.look, lerp(-2, 2, lookUp)];
-    P.smile = 0.6; P.close = blink(t, 1.2, 3.8);
+    const Lf = life(2, t), P = { x: 625, y: 995 + 2 * Lf.breath, s: 0.62, breath: Lf.breath, tilt: Lf.tilt };
+    const lookUp = sstep(T.let + 0.25, T.let + 0.65, t);
+    P.look = [lerp(-16, 0, lookUp) + 3 * Lf.look * lookUp, lerp(-2, 2, lookUp)];
+    P.smile = 0.6; P.close = blink(t, 1.2, 3.8) * (t > 1.2 ? 1 : 0);
     reader(g, P);
-    // the woman: up, turned to us, her left hand still in his right; then she comes toward you and past on your left
-    const wk = clamp((t - T.walk) / (T.sit0 - T.walk)), ww = Math.pow(wk, 1.7);
-    const Ws = 0.46 * (1 + 2.4 * Math.pow(wk, 2.2)), Wx = lerp(300, -130, Math.pow(wk, 1.5)), Wy = lerp(905, 1200, Math.pow(wk, 1.9));
-    const Pw = { x: Wx, y: Wy + 6 * Math.abs(Math.sin(wk * PI * 5)) * (wk > 0 ? 1 : 0), s: Ws, lean: 0.02 * Math.sin(t * 0.9), tilt: 0.05 * Math.sin(t * 1.1), stride: wk > 0 ? Math.sin(wk * PI * 5) : 0 };
-    Pw.op = Math.max(talk(t, ['w01']), 0.2 * (1 - sstep(1.4, 2.2, t)));
-    Pw.smile = 0.75; Pw.browUp = 0.8 + 0.2 * win(t, at('w01') - 0.2, at('w01'), en('w01'), en('w01') + 0.3);
-    Pw.look = wk > 0.2 ? [-12, 0] : [lerp(18, 0, sstep(1.4, 2.0, t)), -2];
-    Pw.close = blink(t, 3.1, 4.1);
-    const rel = sstep(T.let, T.let + 0.45, t);                       // he lets go
+    // her: turned toward him at frame 0, round to the lens by 0.6 s; up from the rug; then toward you and past on your left
+    const wk = clamp((t - T.walk) / (T.sit0 - T.walk)), turn = mj(t / 0.6);
+    const Ws = 0.6 * (1 + 1.6 * Math.pow(wk, 2.0)), Wx = lerp(300, -120, Math.pow(wk, 1.5)), Wy = lerp(lerp(950, 905, mj(t / 0.8)), 1180, Math.pow(wk, 1.8));
+    const Pw = { x: Wx, y: Wy + 5 * Math.abs(Math.sin(wk * PI * 4)) * (wk > 0 ? 1 : 0), s: Ws, lean: 0.02 * Math.sin(t * 0.9) + 0.05 * (1 - turn), tilt: 0.05 * Math.sin(t * 1.1) + 0.08 * (1 - turn), stride: wk > 0 ? Math.sin(wk * PI * 4) : 0, sx: lerp(0.8, 1, turn) };
+    Pw.op = Math.max(talk(t, ['w01']), 0.22 * (1 - sstep(1.2, 1.8, t)));
+    Pw.smile = 0.8; Pw.browUp = 0.85 + 0.15 * win(t, at('w01') - 0.2, at('w01'), en('w01'), en('w01') + 0.3);
+    Pw.look = wk > 0.15 ? [-12, 0] : [lerp(20, 0, turn), -2];
+    Pw.close = blink(t, 3.1, 4.1) * (t > 1 ? 1 : 0);
+    const rel = sstep(T.let, T.let + 0.4, t);                        // he lets go
     const herWr = toW(Pw, [lerp(150, 210, rel), lerp(470, 560, rel)]);
-    const held = [lerp(452, 430, rel), lerp(1150, 1190, rel)];
+    const held = [lerp(512, 500, rel), lerp(1210, 1250, rel)];
     const herHand = [lerp(held[0] - 6, herWr[0], rel), lerp(held[1] - 4, herWr[1], rel)];
-    // his arms: the right to her hand (then to his knee), the left resting on his knee
-    const hisR = [lerp(herHand[0] + 14, 470, rel), lerp(herHand[1] + 20, 1230, rel)];
-    // her left arm (behind his hand), her body, her right hand on her heart
+    const hisR = [lerp(herHand[0] + 16, 540, rel), lerp(herHand[1] + 22, 1300, rel)];
     woman(g, Pw, t);
     heartHand(g, Pw);
-    if (wk < 0.35) {
+    if (wk < 0.3) {
       const sh = toW(Pw, [200, 70]), el = toW(Pw, [lerp(250, 240, rel), lerp(340, 330, rel)]);
-      g.save(); D.tube(g, sh, el, 46 * Pw.s, 42 * Pw.s); g.fillStyle = '#e8ad22'; g.fill(); g.strokeStyle = 'rgba(120,80,0,0.5)'; g.lineWidth = 2; g.stroke(); D.tube(g, el, herHand, 42 * Pw.s, 34 * Pw.s); g.fillStyle = '#f0b929'; g.fill(); g.stroke(); g.restore();
+      g.save(); D.tube(g, sh, el, 46 * Pw.s, 42 * Pw.s); g.fillStyle = JKD; g.fill(); g.strokeStyle = 'rgba(10,30,80,0.5)'; g.lineWidth = 2; g.stroke(); D.tube(g, el, herHand, 42 * Pw.s, 34 * Pw.s); g.fillStyle = JK; g.fill(); g.stroke(); g.restore();
       D.backHand(g, herHand[0], herHand[1], lerp(-2.4, -0.3, rel), 110 * Pw.s, { skin: MEN.woman.skin, left: true, curl: lerp(0.45, 0.2, rel), spread: 0.1 });
     }
-    // the bracelet: on her wrist at frame 0; his thumb hooks it and it goes up his cuff as she rises
-    const sl = clamp((t - T.slip) / 0.9);
-    const bp0 = [herHand[0] + 2, herHand[1] + 4], bp1 = [hisR[0] + 18, hisR[1] + 30], bp2 = [hisR[0] - 4, hisR[1] - 8];
+    // the bracelet: round her wrist at frame 0, in his fingers, then up his cuff, all inside the first second
+    const sl = clamp((t - T.slip) / 0.85);
+    const bp0 = [herHand[0] + 2, herHand[1] + 4], bp1 = [hisR[0] + 22, hisR[1] + 36], bp2 = [hisR[0] - 6, hisR[1] - 10];
     const bq = sl < 0.55 ? [lerp(bp0[0], bp1[0], mj(sl / 0.55)), lerp(bp0[1], bp1[1], mj(sl / 0.55))] : [lerp(bp1[0], bp2[0], mj((sl - 0.55) / 0.45)), lerp(bp1[1], bp2[1], mj((sl - 0.55) / 0.45))];
-    if (sl >= 0.55 && sl < 1) D.bracelet(g, bq[0], bq[1], 19 * (1 - 0.4 * sl), 10 * (1 - 0.4 * sl), -0.5);   // going in under the cuff
+    if (sl >= 0.55 && sl < 1) D.bracelet(g, bq[0], bq[1], 25 * (1 - 0.4 * sl), 13 * (1 - 0.4 * sl), -0.5);
     hisArm(g, P, -1, hisR, { open: true });
-    D.backHand(g, hisR[0] + 6, hisR[1] + 8, lerp(-2.5, -3.0, rel), 62, { skin: RSK, left: false, curl: lerp(0.55, 0.3, rel), spread: 0.1 });
-    if (sl < 0.55) D.bracelet(g, bq[0], bq[1], 19, 10, -0.5);                                                   // round her wrist, then in his fingers
-    hisArm(g, P, 1, [700, 1232]);
-    D.backHand(g, 706, 1240, 2.85, 62, { skin: RSK, left: true, curl: 0.3, spread: 0.1 });
-    D.lantern(g, 540, 600, 0.62, 0.04 * Math.sin(t * 1.3));
+    D.backHand(g, hisR[0] + 8, hisR[1] + 10, lerp(-2.5, -3.0, rel), 88, { skin: RSK, left: false, curl: lerp(0.55, 0.3, rel), spread: 0.1 });
+    if (sl < 0.55) D.bracelet(g, bq[0], bq[1], 25, 13, -0.5);
+    hisArm(g, P, 1, [800, 1300]);
+    D.backHand(g, 808, 1310, 2.85, 88, { skin: RSK, left: true, curl: 0.3, spread: 0.1 });
+    D.lantern(g, 560, 560, 0.7, 0.04 * Math.sin(t * 1.3));
     g.restore();
     taskText(g, t, T);
   }
@@ -258,7 +258,7 @@
   // At rest on the screen: his neck's base (540, 860), scale 0.74; the cushion on the rug by his left knee; your right palm up on
   // it, wrist (735, 1455); your left hand flat on his right knee, wrist (318, 1462), the watch on it; his right hand over the back
   // of your hand; his left hand reads, the index finger on your palm.
-  const S2 = { yourR: [735, 1455], yourL: [318, 1462], cush: [748, 1395] };
+  const S2 = { yourR: [735, 1455], yourL: [318, 1362], cush: [748, 1395] };
   const PALM = { s: 182, fs: 0.84, ang: -0.12 };
   const palmPt = (wr, p) => { const ca = Math.cos(PALM.ang), sa = Math.sin(PALM.ang); return [wr[0] + (p[0] * ca - p[1] * PALM.fs * sa) * PALM.s, wr[1] + (p[0] * sa + p[1] * PALM.fs * ca) * PALM.s]; };
   const HEART = [[0.17, -0.84], [-0.02, -0.79], [-0.22, -0.77], [-0.4, -0.75]], LIFE = [[0.42, -0.63], [0.27, -0.52], [0.16, -0.32], [0.15, -0.1]];
@@ -294,7 +294,7 @@
     // the lift (keyed to p02): his right hand from the back of your hand down to the watch, a pinch, back up with it; the watch slides
     // up his cuff; his hand back on your hand
     const ph = t - T.lift, dn = mj(ph / 0.28), pinch = clamp((ph - 0.28) / 0.14), upU = mj((ph - 0.42) / 0.42), inCuff = mj((ph - 0.84) / 0.3), backU = mj((ph - 1.0) / 0.35);
-    const restW = [262, 1318], downW = [252, 1392], pulledW = [236, 1296];
+    const restW = [262, 1218], downW = [252, 1292], pulledW = [236, 1196];
     let hW = restW, hA = 2.02, hCurl = 0.12;
     if (inH < 1) { hW = [lerp(lerp(430, 410, out), restW[0], inH), lerp(lerp(1300, 1270, out), restW[1], inH)]; }
     if (ph > 0 && ph < 1.35) {
@@ -303,12 +303,12 @@
       else if (ph < 1.0) { hW = [lerp(downW[0], pulledW[0], upU), lerp(downW[1], pulledW[1], upU)]; hCurl = 0.47; }
       else { hW = [lerp(pulledW[0], restW[0], backU), lerp(pulledW[1], restW[1], backU)]; hCurl = lerp(0.47, 0.12, backU); }
     }
-    if (leave > 0) { hW = [lerp(restW[0], 330, leave), lerp(restW[1], 1250, leave)]; hA = lerp(2.02, 2.6, leave); hCurl = lerp(0.12, 0.35, leave); }
+    if (leave > 0) { hW = [lerp(restW[0], 330, leave), lerp(restW[1], 1150, leave)]; hA = lerp(2.02, 2.6, leave); hCurl = lerp(0.12, 0.35, leave); }
     const tipOfHand = (w, a, s, fs = 0.86) => [w[0] + Math.sin(a) * 1.55 * s * fs, w[1] - Math.cos(a) * 1.55 * s * fs];
     const fingersAt = tipOfHand(hW, hA, 150);
     const taken = ph > 0.3, gone = ph > 1.12;
     // the watch's place: on your wrist; in his fingertips; up his cuff
-    const wristW = [S2.yourL[0] + Math.sin(0.36) * -0.03 * 170, S2.yourL[1] + 0.1 * 170 * 0.86];
+    const wristW = [S2.yourL[0] - Math.sin(0.36) * 0.1 * 170 * 0.86, S2.yourL[1] + Math.cos(0.36) * 0.1 * 170 * 0.86];
     let wP = wristW, wK = 1;
     if (taken) wP = ph < 0.84 ? [fingersAt[0] - 4, fingersAt[1] + 10] : [lerp(fingersAt[0] - 4, hW[0], inCuff), lerp(fingersAt[1] + 10, hW[1] - 10, inCuff)];
     if (taken) wK = 1 - 0.25 * inCuff;
@@ -317,10 +317,10 @@
       yourArm(g, [150, 2000], [yL[0] - 6, yL[1] + 30], 76, 62);
       handShadow(g, yL[0] + 40, yL[1] - 110, -1.2, 190, 0.22);
       D.backHand(g, yL[0], yL[1], 0.36, 170, { skin: YSK, left: true, curl: 0.12, spread: 0.12, band: gone ? 1 : 0 });
-      if (!taken && inH > 0) D.watch(g, wristW[0], wristW[1], 0.36, 170 * 0.6, {});
+      if (!taken && inH > 0) D.watch(g, wristW[0], wristW[1], 0.36 + PI / 2, 170 * 0.6, { len: 0.72 });
     }
     // the watch going up his cuff: under the sleeve
-    if (taken && ph >= 0.84 && ph < 1.2) D.watch(g, wP[0], wP[1], 0.2, 170 * 0.6 * wK, { open: 1 });
+    if (taken && ph >= 0.84 && ph < 1.2) D.watch(g, wP[0], wP[1], 0.2 + PI / 2, 170 * 0.6 * wK, { open: 1, len: 0.72 });
     // his right arm and hand
     if (out > 0.01 && inH < 0.5) {
       const w = [lerp(430, 405, out), lerp(1300, 1280, out)];
@@ -331,7 +331,7 @@
       D.backHand(g, hW[0], hW[1], hA, 150, { skin: RSK, left: false, curl: hCurl, spread: 0.08 });
     }
     // the watch in his fingertips
-    if (taken && ph < 0.84) D.watch(g, wP[0], wP[1], 0.36 - 0.5 * upU, 170 * 0.6, { open: pinch });
+    if (taken && ph < 0.84) D.watch(g, wP[0], wP[1], 0.36 + PI / 2 - 0.5 * upU, 170 * 0.6, { open: pinch, len: 0.72 });
     // your right forearm and palm, on the cushion
     yourArm(g, [960, 2050], [yR[0] + 16, yR[1] + 34], 78, 64);
     D.palmUp(g, yR[0], yR[1], PALM.ang, PALM.s, { skin: YSK, fs: PALM.fs, lines: 1 });
@@ -409,8 +409,8 @@
   function shotStall(g, t, T) {
     const Lf = life(11, t), close = t >= T.s7;
     g.save();
-    const z = close ? 1.0 + 0.05 * sstep(T.s7, T.s8, t) : 1 + 0.03 * sstep(T.s5, T.s6, t);
-    g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000);
+    const z = close ? 1.0 + 0.05 * sstep(T.s7, T.s8, t) : 1 + 0.1 * sstep(T.s5, T.s6, t), fxs = close ? 540 : lerp(600, 470, sstep(T.s5, T.s6, t));
+    g.translate(540, 1000); g.scale(z, z); g.translate(-fxs, -1000);
     stallBack(g, t, close ? 5 : 2);
     if (!close) {
       // the friend, candy floss in hand, on the right
@@ -428,20 +428,20 @@
       woman(g, Pw, t);
       g.save(); g.translate(Pw.x, Pw.y); g.scale(Pw.s, Pw.s);
       const k0 = atW('w02', /kinder/), gest = win(t, k0, k0 + 0.3, en('w02'), en('w02') + 0.4);
-      D.tube(g, [-200, 70], [-240, 330], 46, 42); g.fillStyle = '#e8ad22'; g.fill();
-      D.tube(g, [-240, 330], [lerp(-60, -150, gest), lerp(220, 120, gest)], 42, 36); g.fillStyle = '#f0b929'; g.fill();
+      D.tube(g, [-200, 70], [-240, 330], 46, 42); g.fillStyle = JKD; g.fill();
+      D.tube(g, [-240, 330], [lerp(-60, -150, gest), lerp(220, 120, gest)], 42, 36); g.fillStyle = JK; g.fill();
       D.backHand(g, lerp(-50, -150, gest), lerp(215, 100, gest), lerp(0.75, -0.9, gest), 120, { skin: MEN.woman.skin, left: false, curl: lerp(0.12, 0.05, gest), spread: lerp(0.1, 0.5, gest) });
       // her left hand on her bag's strap: the wrist bare, for anyone who looks
-      D.tube(g, [200, 70], [250, 340], 46, 42); g.fillStyle = '#e8ad22'; g.fill(); D.tube(g, [250, 340], [170, 470], 42, 36); g.fillStyle = '#f0b929'; g.fill();
+      D.tube(g, [200, 70], [250, 340], 46, 42); g.fillStyle = JKD; g.fill(); D.tube(g, [250, 340], [170, 470], 42, 36); g.fillStyle = JK; g.fill();
       D.backHand(g, 160, 480, -0.5, 115, { skin: MEN.woman.skin, left: true, curl: 0.65 });
       g.restore();
     } else {
       // close: her face; her left hand up at her chest, the wrist bare; her right forefinger on the bare skin
       const Pw = { x: 540, y: 1010, s: 0.95, tilt: -0.04, legs: false };
       const shock = sstep(T.s7 - 0.1, at('w03') + 0.1, t);
-      Pw.op = talk(t, ['w03']) + 0.06 * shock; Pw.smile = lerp(0.6, -0.15, shock); Pw.browUp = 0.85 * shock; Pw.browIn = 0.45 * shock; Pw.look = [lerp(0, -9, shock), lerp(0, 12, shock)]; Pw.frown = 0.3 * shock;
+      Pw.op = Math.max(talk(t, ['w03']) * 0.8, 0.12 * shock); Pw.oh = shock; Pw.smile = lerp(0.5, -0.3, shock); Pw.browUp = 1.1 * shock; Pw.browIn = 0.4 * shock; Pw.close = -0.28 * shock; Pw.look = [lerp(0, -9, shock), lerp(0, 12, shock)]; Pw.frown = 0.4 * shock;
       woman(g, Pw, t);
-      const lift = mj((t - T.s7) / 0.3), J = '#f0b929', JD = '#e3a81f';
+      const lift = mj((t - T.s7) / 0.3), J = JK, JD = JKD;
       const wr = [lerp(560, 445, lift), lerp(1640, 1330, lift)];
       D.limb(g, [728, 1080], [790, 1420], wr, 44, JD);
       D.backHand(g, wr[0] + 6, wr[1] - 4, -0.2, 160, { skin: MEN.woman.skin, left: true, curl: 0.3, spread: 0.12 });
