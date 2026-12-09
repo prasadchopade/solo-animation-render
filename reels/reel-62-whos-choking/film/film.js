@@ -150,7 +150,7 @@
     block(g, () => cutPoly(g, [[hx - wid, 520 + (1 - wid / 72) * -16], [hx, 498], [hx, 830], [hx - wid, 806 + (1 - wid / 72) * 10]], 0.8, 232), '#8d5a36', { lw: 4.5 });
     if (wid > 30) { g.beginPath(); g.arc(hx - wid + 10, 660, 4.5, 0, TAU); g.fillStyle = PAL.gold; g.fill(); g.strokeStyle = PAL.ink; g.lineWidth = 2.5; g.stroke(); }
   }
-  const doorOpen = (t) => { const w = wt(t); return key(w, [[T.momUp + 1.0, 0], [T.momUp + 1.6, 0.92], [T.momOut + 0.4, 0.92], [T.momOut + 1.6, 0.35]]); };
+  const doorOpen = (t) => { const w = wt(t); return key(w, [[T.momUp + 1.0, 0], [T.momUp + 1.6, 0.92], [T.momOut + 0.4, 0.92], [T.momOut + 1.6, 0.6]]); };
 
   // the table in one-point perspective: far edge y 860, near edge below the frame
   const TB = { fy: 880, fx0: 360, fx1: 720, ny: 2050, nx0: -400, nx1: 1480 };
@@ -224,7 +224,7 @@
   // seat anchors (screen, camera scale 1): the head's centre and its size (s: head width / 100)
   const SEAT = {
     dad: { x: 150, y: 1190, s: 2.0 }, girl: { x: 298, y: 812, s: 1.45 }, gpa: { x: 540, y: 716, s: 1.3 },
-    mom: { x: 782, y: 812, s: 1.45 }, boy: { x: 846, y: 1222, s: 1.85 },
+    mom: { x: 782, y: 812, s: 1.45 }, boy: { x: 832, y: 1222, s: 1.85 },
   };
   function place(g, S, fn) { g.save(); g.translate(S.x, S.y); g.scale(S.s, S.s); fn(); g.restore(); }
   const ARM = { L1: 82, L2: 76, w: 30, hs: 0.78 };
@@ -232,6 +232,8 @@
   function chairBack(g, x, y, s, seed) {
     g.save(); g.translate(x, y); g.scale(s, s);
     for (const sd of [-1, 1]) block(g, () => cutPoly(g, [[sd * 96 - 9, -10], [sd * 96 + 9, -14], [sd * 96 + 10, 110], [sd * 96 - 10, 110]], 0.8, seed + sd), PAL.wood, { lw: 4.5 });
+    for (const x of [-44, 0, 44]) block(g, () => cutPoly(g, [[x - 7, 4], [x + 7, 4], [x + 7, 110], [x - 7, 110]], 0.6, seed + 20 + x), PAL.wood, { lw: 4 });
+    block(g, () => cutPoly(g, [[-104, 96], [104, 96], [104, 114], [-104, 114]], 0.6, seed + 30), PAL.woodD, { lw: 4 });
     block(g, () => cutPath(g, [[-112, -4], [-60, -30], [0, -38], [60, -30], [112, -4], [104, 26], [0, 10], [-104, 26]], 1, seed + 5), PAL.wood, { lw: 4.5 });
     gouge(g, () => cutPath(g, [[-112, -4], [-60, -30], [0, -38], [60, -30], [112, -4], [104, 26], [0, 10], [-104, 26]], 0, seed + 5), [-115, -40, 115, 30], { ang: 0.05, gap: 9, len: 30, w: 2.2, dens: 0.5, seed: seed + 6, col: PAL.woodD });
     g.restore();
@@ -331,7 +333,7 @@
   function drawMom(g, t) {
     const P = FAM.mom, M = momPose(t), w = wt(t), S = SEAT.mom;
     chairBack(g, S.x, S.y + 128 * S.s, S.s, 350);
-    if (M.gone) { napkin(g, S.x + 10, S.y + 118 * S.s, S.s); return; }
+    if (M.gone) { napkin(g, S.x + 18, S.y + 96 * S.s, S.s); return; }
     const br = breath(w, 0.6, 0.7) * 0.25;               // hardly breathing: a small, fast, shallow rise
     const x = S.x + M.walk * 120 + M.turnAway * 18, y = S.y - M.rise * 62 - M.walk * 18, s = S.s * (1 - M.walk * 0.1);
     g.save();
@@ -349,8 +351,10 @@
   }
   function napkin(g, x, y, s) {
     g.save(); g.translate(x, y); g.scale(s, s);
-    block(g, () => cutPath(g, [[-40, -10], [10, -26], [44, -8], [30, 16], [-20, 20]], 1.2, 361), '#fbf6ea', { lw: 4 });
-    g.strokeStyle = PAL.red; g.lineWidth = 3; g.beginPath(); g.moveTo(-30, 8); g.lineTo(28, -6); g.stroke();
+    // her napkin, dropped over the back of her chair: folded over the rail, hanging down in front of the slats
+    block(g, () => cutPoly(g, [[-38, -8], [36, -10], [40, 40], [46, 88], [-30, 96], [-40, 44]], 1, 361), PAL.cloth, { lw: 4.5 });
+    g.strokeStyle = PAL.red; g.lineWidth = 5; g.beginPath(); g.moveTo(-40, 56); g.quadraticCurveTo(0, 50, 40, 58); g.stroke();
+    g.strokeStyle = PAL.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-38, 10); g.lineTo(38, 8); g.moveTo(6, 14); g.lineTo(10, 90); g.stroke();
     g.restore();
   }
 
@@ -462,7 +466,7 @@
       const isBig = BIG.includes(c);
       const u = w - c; if (u < 0 || u > 0.55) continue;
       const k = (u < 0.08 ? u / 0.08 : 1) * (1 - ss(0.38, 0.55, u));
-      soundWord(g, 'HACK!', 345 + (H32(5, c * 100 | 0, 0) - 0.5) * 30, 1150 - (isBig ? 20 : 0), isBig ? 62 : 46, { k: k * (1 + 0.15 * (1 - k)), rot: -0.18 + H32(7, c * 100 | 0, 0) * 0.2, seed: (c * 100 | 0) + 300 });
+      soundWord(g, 'HACK!', 345 + (H32(5, c * 100 | 0, 0) - 0.5) * 30, 1150 - (isBig ? 20 : 0), isBig ? 78 : 48, { k: k * (1 + 0.15 * (1 - k)), rot: -0.18 + H32(7, c * 100 | 0, 0) * 0.2, seed: (c * 100 | 0) + 300 });
     }
     const sn = W_(T.snore), u = w - sn;
     if (u > -0.05 && u < 1.6) { const k = ss(-0.05, 0.12, u) * (1 - ss(1.2, 1.6, u)); soundWord(g, 'SNNRK!', 540, 560, 58, { k, rot: 0.08, seed: 77, bg: PAL.cloth, col: PAL.blue }); }
@@ -606,7 +610,7 @@
     const k = h / 1000, sx = hx + 30 * k, sy = hy - 330 * k;
     let st = 0; for (const tb of [T.blow1, T.blow2]) { const u = t - tb; st = Math.max(st, u > -0.16 && u < 0 ? ss(-0.16, -0.02, u) : u >= 0 && u < 0.22 ? 1 - ss(0.05, 0.22, u) : 0); }
     const wind = ss(T.blow1 - 0.5, T.blow1 - 0.2, t);
-    const wx = sx + 80 * k, wy = sy - 130 * k * wind - 30 * k, tx = sh.sx + 28 * k, ty = sh.sy - 22 * k;
+    const wx = sx + 60 * k, wy = sy - 70 * k * wind - 40 * k, tx = sh.sx + 28 * k, ty = sh.sy - 22 * k;
     const x = lerp(wx, tx, st), y = lerp(wy, ty, st);
     return [[(sx + x) / 2 + 60 * k, (sy + y) / 2 - 20 * k], [x, y]];
   }
@@ -643,21 +647,21 @@
       const bIn = sm(T.hall - 0.2, T.c04[0] - 0.1, t);
       const turnBack = ss(T.c05[0] - 0.25, T.c05[0], t);
       const bx = lerp(300, 440, bIn) - turnBack * 10, by = lerp(1300, 905, bIn), bh = lerp(700, 380, bIn);
-      const glassOn = t < T.nod + 0.25;
+      const glassOn = t < T.nod + 0.05;
       const bs = sideFigure(g, { kind: 'boy', hx: bx, hy: by, h: bh, bend: 0.05, dir: 1, neck: 0.1, rimDx: 6, rimDy: -4,
         armNear: glassOn ? [[bx + 40 * bh / 380, by - 210 * bh / 380], [bx + 70 * bh / 380, by - 250 * bh / 380]] : [[bx + 30, by - 200 * bh / 380], [bx + 40, by - 130 * bh / 380]],
         hair: (gg, x, y, r) => { gg.beginPath(); gg.moveTo(x - r * 0.2, y - r); gg.lineTo(x + r * 0.1, y - r * 1.45); gg.lineTo(x + r * 0.35, y - r * 0.9); gg.fillStyle = PAL.ink; gg.fill(); } });
       if (glassOn) { g.save(); g.translate(bx + 76 * bh / 380, by - 262 * bh / 380); g.scale(bh / 380 * 0.5, bh / 380 * 0.5); g.beginPath(); g.moveTo(-20, -70); g.lineTo(20, -70); g.lineTo(16, 0); g.lineTo(-16, 0); g.closePath(); g.fillStyle = 'rgba(214,230,232,0.6)'; g.fill(); g.strokeStyle = PAL.paper; g.lineWidth = 4; g.stroke(); g.restore(); }
       else if (t < T.nod + 0.9) {                         // the glass falls and breaks on the runner
-        const u = clamp((t - T.nod - 0.25) / 0.32), gx = bx + 76, gy = lerp(by - 250, by + 170, u * u);
+        const u = clamp((t - T.nod - 0.05) / 0.3), gx = bx + 76, gy = lerp(by - 250, by + 170, u * u);
         if (u < 1) { g.save(); g.translate(gx, gy); g.rotate(u * 2.2); g.scale(0.5, 0.5); g.beginPath(); g.moveTo(-20, -70); g.lineTo(20, -70); g.lineTo(16, 0); g.lineTo(-16, 0); g.closePath(); g.strokeStyle = PAL.paper; g.lineWidth = 4; g.stroke(); g.restore(); }
-        else for (let i = 0; i < 7; i++) { const a = i * 0.9, r = 20 + (t - T.nod - 0.57) * 260 * (0.5 + H32(9, i, 0)); stroke(g, gx + Math.cos(a) * r, gy + Math.sin(a) * r * 0.3, gx + Math.cos(a) * (r + 14), gy + Math.sin(a) * (r + 14) * 0.3, 4, PAL.paper); }
+        else for (let i = 0; i < 7; i++) { const a = i * 0.9, r = 20 + (t - T.nod - 0.35) * 260 * (0.5 + H32(9, i, 0)); stroke(g, gx + Math.cos(a) * r, gy + Math.sin(a) * r * 0.3, gx + Math.cos(a) * (r + 14), gy + Math.sin(a) * (r + 14) * 0.3, 4, PAL.paper); }
       }
       if (t > T.c05[0] - 0.05 && t < T.c05[1] + 0.4) soundWord(g, 'DAD!', bs.hxh - 90, bs.hyh - 90, 56, { k: 1 - ss(T.c05[1], T.c05[1] + 0.4, t), rot: -0.12, seed: 450 });
     } else {
       // the light is on: the three of them, close, in colour. Mom upright, a hand on her chest, breathing hard; Dad's hand on her
       // back; the boy holding her round the waist.
-      const br = 0.5 + 0.5 * Math.sin((t - T.light) * TAU * 0.9), calm = ss(T.light + 1.5, T.light + 3.5, t);
+      const br = 0.5 + 0.5 * Math.sin((t - T.light) * TAU * 0.9), calm = ss(T.light + 2.8, T.light + 5.5, t);
       const P = FAM.mom, D = FAM.dad, B = FAM.boy;
       // Dad behind her, on the right
       g.save(); g.translate(690, 640); g.scale(1.25, 1.25);

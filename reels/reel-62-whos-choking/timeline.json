@@ -29,6 +29,215 @@
   },
   "sfx": [
     {
+      "at": 8.52,
+      "type": "wav",
+      "file": "audio/fx/cough_s0.wav",
+      "gain": 0.55,
+      "what": "Dad's small cough, in a gap"
+    },
+    {
+      "at": 14.95,
+      "type": "wav",
+      "file": "audio/fx/cough_s1.wav",
+      "gain": 0.55,
+      "what": "Dad's small cough, in a gap"
+    },
+    {
+      "at": 18.57,
+      "type": "wav",
+      "file": "audio/fx/cough_b0.wav",
+      "gain": 0.95,
+      "what": "Dad's coughing fit (no words under it)"
+    },
+    {
+      "at": 19.41,
+      "type": "wav",
+      "file": "audio/fx/cough_b1.wav",
+      "gain": 0.75,
+      "what": "Dad's coughing fit (no words under it)"
+    },
+    {
+      "at": 20.27,
+      "type": "wav",
+      "file": "audio/fx/cough_b2.wav",
+      "gain": 0.95,
+      "what": "Dad's coughing fit (no words under it)"
+    },
+    {
+      "at": 21.17,
+      "type": "wav",
+      "file": "audio/fx/cough_b3.wav",
+      "gain": 0.75,
+      "what": "Dad's coughing fit (no words under it)"
+    },
+    {
+      "at": 22.01,
+      "type": "wav",
+      "file": "audio/fx/cough_b4.wav",
+      "gain": 0.95,
+      "what": "Dad's coughing fit (no words under it)"
+    },
+    {
+      "at": 23.01,
+      "type": "wav",
+      "file": "audio/fx/cough_b5.wav",
+      "gain": 0.75,
+      "what": "Dad's coughing fit (no words under it)"
+    },
+    {
+      "at": 24.13,
+      "type": "wav",
+      "file": "audio/fx/cough_b0.wav",
+      "gain": 0.95,
+      "what": "Dad's coughing fit (no words under it)"
+    },
+    {
+      "at": 25.07,
+      "type": "wav",
+      "file": "audio/fx/cough_b1.wav",
+      "gain": 0.75,
+      "what": "Dad's coughing fit (no words under it)"
+    },
+    {
+      "at": 18.67,
+      "type": "wav",
+      "file": "audio/fx/rattle.wav",
+      "gain": 0.45,
+      "what": "Dad's glass rattling on the table in the fit"
+    },
+    {
+      "at": 7.736,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.5,
+      "what": "the clock, 9 left (above 4.5 kHz, a knock below 150 Hz)"
+    },
+    {
+      "at": 9.736,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.5,
+      "what": "the clock, 8 left (above 4.5 kHz, a knock below 150 Hz)"
+    },
+    {
+      "at": 11.736,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.5,
+      "what": "the clock, 7 left (above 4.5 kHz, a knock below 150 Hz)"
+    },
+    {
+      "at": 13.736,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.5,
+      "what": "the clock, 6 left (above 4.5 kHz, a knock below 150 Hz)"
+    },
+    {
+      "at": 15.736,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.5,
+      "what": "the clock, 5 left (above 4.5 kHz, a knock below 150 Hz)"
+    },
+    {
+      "at": 17.736,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.5,
+      "what": "the clock, 4 left (above 4.5 kHz, a knock below 150 Hz)"
+    },
+    {
+      "at": 19.736,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.5,
+      "what": "the clock, 3 left (above 4.5 kHz, a knock below 150 Hz)"
+    },
+    {
+      "at": 21.736,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.5,
+      "what": "the clock, 2 left (above 4.5 kHz, a knock below 150 Hz)"
+    },
+    {
+      "at": 23.736,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.5,
+      "what": "the clock, 1 left (above 4.5 kHz, a knock below 150 Hz)"
+    },
+    {
+      "at": 25.736,
+      "type": "wav",
+      "file": "audio/fx/ding.wav",
+      "gain": 0.8,
+      "what": "time: the clock closes, the freeze (everything else stops)"
+    },
+    {
+      "at": 30.366,
+      "type": "wav",
+      "file": "audio/fx/scrape.wav",
+      "gain": 0.5,
+      "what": "a chair scraped back in the rush (under 300 Hz)"
+    },
+    {
+      "at": 33.826,
+      "type": "wav",
+      "file": "audio/fx/clink1.wav",
+      "gain": 0.45,
+      "what": "the boy grabs Dad's glass (in the gap after 'noise.')"
+    },
+    {
+      "at": 45.486,
+      "type": "wav",
+      "file": "audio/fx/snore.wav",
+      "gain": 0.9,
+      "what": "Grandpa's snore (the quiet one breathes)"
+    },
+    {
+      "at": 68.266,
+      "type": "wav",
+      "file": "audio/fx/smash.wav",
+      "gain": 0.8,
+      "what": "the glass the boy was carrying, on the runner (before \"Dad!\")"
+    },
+    {
+      "at": 70.926,
+      "type": "wav",
+      "file": "audio/fx/blow0.wav",
+      "gain": 0.95,
+      "what": "back blow one"
+    },
+    {
+      "at": 71.926,
+      "type": "wav",
+      "file": "audio/fx/blow1.wav",
+      "gain": 1.0,
+      "what": "back blow two"
+    },
+    {
+      "at": 72.966,
+      "type": "wav",
+      "file": "audio/fx/plik.wav",
+      "gain": 0.5,
+      "what": "the piece hits the mirror"
+    },
+    {
+      "at": 73.206,
+      "type": "wav",
+      "file": "audio/fx/gasp.wav",
+      "gain": 1.0,
+      "what": "her first breath"
+    },
+    {
+      "at": 73.806,
+      "type": "switch",
+      "gain": 0.7,
+      "what": "the hall light comes on"
+    },
+    {
       "at": "end",
       "type": "wav",
       "file": "../../engine/endcard/endcard.wav",
