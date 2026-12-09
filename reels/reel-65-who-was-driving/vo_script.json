@@ -1,0 +1,35 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "lines": [
+  { "id": "n01", "text": "You're about to be asked who was driving this car." },
+  { "id": "n02", "text": "But first, you need to get to that rider." },
+  { "id": "s01", "text": "Are you okay? Don't move!" },
+  { "id": "o01", "text": "You saw it. Who was driving?" },
+  { "id": "n03", "text": "And whoever you name gets charged." },
+  { "id": "s02", "text": "It was me. I was driving." },
+  { "id": "n04", "text": "Whoever you named, the face you saw at that wheel was hers, four seconds too late." },
+  { "id": "n05", "text": "Your brain filled those four seconds with the next face it saw, so it felt like you saw her drive." },
+  { "id": "n06", "text": "But one thing in that car can tell who was driving." },
+  { "id": "n07", "text": "A driver's belt crosses this shoulder, and the mark is on his." },
+  { "id": "n07b", "text": "A driver's belt crosses this shoulder, and the mark is on his.", "text_kokoro": "A driver's belt crosses this shoulder, and the mark is on [his](/hˈɪz/)." },
+  { "id": "n08", "text": "He'd been drinking and she hadn't, so they swapped, and what you saw backs them up." },
+  { "id": "n08b", "text": "He'd been drinking and she hadn't, so they swapped, and what you saw backs them up.", "text_kokoro": "[He'd](/hˈid/) been drinking and [she](/ʃˈi/) hadn't, so they swapped, and what you saw backs them up." },
+  { "id": "n09", "text": "If you saw them cross, you're the only real witness." }
+ ],
+ "ref_text": "The morning was quiet, and the road was still empty. A dog crossed slowly, looked both ways, and lay down in the sun beside the gate.",
+ "cast_lines": ["s01", "s02", "o01"],
+ "cast": [
+  { "id": "af_sarah", "engine": "kokoro", "voice": "af_sarah" },
+  { "id": "af_bella", "engine": "kokoro", "voice": "af_bella" },
+  { "id": "af_nicole", "engine": "kokoro", "voice": "af_nicole" },
+  { "id": "af_kore", "engine": "kokoro", "voice": "af_kore" },
+  { "id": "bf_emma", "engine": "kokoro", "voice": "bf_emma" },
+  { "id": "am_onyx", "engine": "kokoro", "voice": "am_onyx" },
+  { "id": "am_michael", "engine": "kokoro", "voice": "am_michael" },
+  { "id": "am_adam", "engine": "kokoro", "voice": "am_adam" },
+  { "id": "bm_lewis", "engine": "kokoro", "voice": "bm_lewis" },
+  { "id": "bm_daniel", "engine": "kokoro", "voice": "bm_daniel" }
+ ],
+ "take": { "id": "af_heart", "engine": "kokoro", "voice": "af_heart" }
+}
