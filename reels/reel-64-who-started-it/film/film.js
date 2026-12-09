@@ -493,9 +493,10 @@
     const u = Math.min(E.elbow - 0.32, E.elbow - 1.9 + (t - E.her));
     const cam = handheld(t + 20, 0.4);
     const big = renderSide(u, { layer: 'vidS2', zoom: 1.28, px: 40, py: 80 }); blit(g, big, 10);
-    // the café table and her cup
-    g.fillStyle = '#e9e2d4'; g.fillRect(0, 1580, W, 400); g.fillStyle = '#cfc6b2'; g.fillRect(0, 1580, W, 16);
-    rr(g, 110, 1500, 150, 110, 22); fillInk(g, '#f4f1ea', 6); ell(g, 185, 1508, 66, 18); g.fillStyle = '#8a5a34'; g.fill(); ink(g, 5);
+    // her bus stop: the shelter's glass and post at the left, the bench under her, her bag on it
+    g.fillStyle = 'rgba(178,212,210,0.38)'; g.fillRect(0, 0, 250, 1620); g.fillStyle = '#5f7e79'; g.fillRect(236, 0, 30, 1700);
+    rr(g, -30, 1610, W + 60, 70, 14); fillInk(g, '#8d9497', 6); g.fillStyle = '#6f7679'; g.fillRect(-30, 1650, W + 60, 30);
+    rr(g, 90, 1470, 230, 160, 34); fillInk(g, '#6b4a33', 6); line(g, [[140, 1470], [170, 1400], [250, 1400], [280, 1470]], 9, '#4a3324');
     // her phone (white), her hand, her bracelet
     const px = 600 + cam.x, py = 900 + cam.y, ps = 0.52;
     const V = renderSide(u, { layer: 'vidS' });
