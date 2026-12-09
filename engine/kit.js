@@ -1,4 +1,4 @@
-// kit.js — illustration + layout helpers for the AI171 short. Every function is a pure function of its arguments:
+// kit.js — illustration + layout helpers for every reel (first written for the AI171 short). Every function is a pure function of its arguments:
 // nothing here keeps state between frames (render contract). Canvas drawings take explicit camera transforms.
 (() => {
   const C = window.C, M = window.Motion;

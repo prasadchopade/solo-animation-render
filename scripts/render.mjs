@@ -1,12 +1,12 @@
-// Render the film: drives window.seek(t) in headless Chromium, pipes frames to ffmpeg. Run from the project root.
+// Render the film: drives window.seek(t) in headless Chromium, pipes frames to ffmpeg. Run from the reel's folder.
 //
-//   node scripts/render.mjs --sheet [--fmt 9x16] [--phase 0.25]  one frame per beat → review/sheets/sheet_<fmt>.jpg (+ _phone.jpg at 360 px)
-//   node scripts/render.mjs --at 1.2,3.4 [--fmt 1x1]              stills → review/stills/<fmt>/t<sec>.png
-//   node scripts/render.mjs --draft [--all]                       30 fps, no blur, CRF 22 → renders/draft_<fmt>.mp4 (for review rounds)
-//   node scripts/render.mjs [--fmt 16x9 | --all]                  final: 60 fps, H.264 yuv420p CRF 16 → renders/<fmt>.mp4 (add --blur 1 for adaptive 180° motion blur)
-//   node scripts/render.mjs --range 3,5 [--blur 1]                a clip of seconds 3–5 → renders/clip_<fmt>_3-5.mp4 (motion checks)
-//   node scripts/render.mjs --mux [--all]                         re-mux the current audio/mix.wav into existing renders without re-rendering
-//   node scripts/render.mjs --verify [--all]                      determinism check: 12 probes, cold vs after seeking elsewhere
+//   node ../../scripts/render.mjs --sheet [--fmt 9x16] [--phase 0.25]  one frame per beat → review/sheets/sheet_<fmt>.jpg (+ _phone.jpg at 360 px)
+//   node ../../scripts/render.mjs --at 1.2,3.4 [--fmt 1x1]              stills → review/stills/<fmt>/t<sec>.png
+//   node ../../scripts/render.mjs --draft [--all]                       30 fps, no blur, CRF 22 → renders/draft_<fmt>.mp4 (for review rounds)
+//   node ../../scripts/render.mjs [--fmt 16x9 | --all]                  final at the film's own fps, H.264 yuv420p CRF 16 → renders/<fmt>.mp4 (add --blur 1 for adaptive 180° motion blur)
+//   node ../../scripts/render.mjs --range 3,5 [--blur 1]                a clip of seconds 3–5 → renders/clip_<fmt>_3-5.mp4 (motion checks)
+//   node ../../scripts/render.mjs --mux [--all]                         re-mux the current audio/mix.wav into existing renders without re-rendering
+//   node ../../scripts/render.mjs --verify [--all]                      determinism check: 12 probes, cold vs after seeking elsewhere
 //   options: --fps N  --blur 0|1 (default 0: blur is off since 2026-10-16; it cost ~40 % of a cloud final)  --crf N  --audio path (default audio/mix.wav if present)
 //            --workers N  render the video in N browsers at once: 1-s chunks (--chunk S), each encoded as a part, joined without
 //                         re-encoding (--keep-parts keeps renders/.parts_<fmt>/ for inspection)
@@ -40,7 +40,7 @@ try { ({ chromium } = require('playwright')); } catch {
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i < 0 ? d : (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
 const has = (k) => argv.includes(`--${k}`);
-// no flags = a full 60 fps final, so a typo or --help must never fall through to one: print the usage and stop
+// no flags = a full final at the film's own fps, so a typo or --help must never fall through to one: print the usage and stop
 const FLAGS = ['all', 'at', 'audio', 'blur', 'blurlog', 'chunk', 'crf', 'draft', 'fmt', 'fps', 'hashes', 'keep-parts', 'mux', 'phase', 'range', 'sheet', 'verify', 'worker', 'workers'];
 const bad = argv.filter((a) => a.startsWith('-') && !FLAGS.includes(a.replace(/^--/, '')) && !/^-?\d/.test(a));
 if (bad.length) {

@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Sent by Mistake</title>
+<title>Who's Choking?</title>
 <style>
   /* Display + UI: Barlow (SIL OFL) — Condensed Bold for display, Semi Condensed for UI/captions. Data: Inconsolata (SIL OFL).
      Free licences, so the film renders identically on any machine (cloud runners included). 'Bahn' / 'Mono' are aliases. */
@@ -12,9 +12,6 @@
   @font-face { font-family: 'Bahn'; src: url(../../../assets/fonts/Barlow-Regular.ttf) format('truetype'); font-weight: 400; font-stretch: 100%; }
   @font-face { font-family: 'Bahn'; src: url(../../../assets/fonts/Barlow-SemiBold.ttf) format('truetype'); font-weight: 600; font-stretch: 100%; }
   @font-face { font-family: 'Mono'; src: url(../../../assets/fonts/Inconsolata.ttf) format('truetype'); font-weight: 200 900; font-stretch: 50% 200%; }
-  /* reel 61: the bank app's numbers (Bricolage Grotesque, OFL) and the red marker's notes (Fredoka, OFL) */
-  @font-face { font-family: 'Brico'; src: url(../../../assets/fonts/BricolageGrotesque-Variable.ttf) format('truetype'); font-weight: 200 800; }
-  @font-face { font-family: 'Fred'; src: url(../../../assets/fonts/Fredoka-700.woff2) format('woff2'); font-weight: 700; }
   :root {
     /* one accent (signal red) + its tonal ramp; everything else is warm neutral on blue-black */
     --bg: #07090c; --bg-2: #0e1217; --ink: #ece8e1; --ink-2: #8d949c; --ink-3: #3b434c; --line: #1c232b;
@@ -27,7 +24,7 @@
   .scene { position: absolute; inset: 0; overflow: hidden; }
   .abs { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
   .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; }
-  /* display: Bahnschrift Bold Condensed, upper case */
+  /* display: Barlow Condensed Bold (loaded as 'Bahn'), upper case */
   .display { font-family: 'Bahn'; font-weight: 700; font-stretch: 75%; letter-spacing: -0.005em; line-height: 0.92;
              white-space: nowrap; text-transform: uppercase; }
   .ui { font-family: 'Bahn'; font-weight: 600; font-stretch: 88%; letter-spacing: 0; line-height: 1.08; }
