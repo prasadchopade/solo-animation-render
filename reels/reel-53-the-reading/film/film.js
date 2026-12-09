@@ -488,11 +488,16 @@
   // ================================================================ shot 8: your own wrist, bare; then your eyes go back to the rug
   function shotWrist(g, t, T) {
     const up = mj((t - T.tilt) / 0.75);
+    // a slow push-in on the bare band through the hold (HQ: the hold ran 4.5 s with little motion); the soft rug behind moves
+    // less and is back at 1 when the tilt lands, so the cut to the last look doesn't jump
+    const push = sstep(T.s8, T.tilt + 0.4, t), zb = 1 + 0.05 * push * (1 - up), zf = 1 + 0.2 * push;
     g.save();
     // behind: the last look's rug, soft, rising into view as you look up
-    g.save(); g.translate(0, lerp(-700, 0, up)); g.filter = `blur(${lerp(10, 0, up)}px)`; shotLast(g, Math.max(t, T.s9), T, true); g.restore();
+    g.save(); g.translate(540, 1000); g.scale(zb, zb); g.translate(-540, -1000);
+    g.translate(0, lerp(-700, 0, up)); g.filter = `blur(${lerp(10, 0, up)}px)`; shotLast(g, Math.max(t, T.s9), T, true); g.restore();
     // your left forearm across the frame, the wrist bare with its pale band
     g.translate(0, 1100 * up);
+    g.translate(455 - 85 * push, 1150); g.scale(zf, zf); g.translate(-455, -1150);    // drifts left as it grows: the fingertips stay inside 950
     yourArm(g, [-160, 1330], [405, 1155], 96, 84);
     D.backHand(g, 500, 1145, 1.5 + 0.02 * Math.sin(t * 2), 280, { skin: YSK, left: true, band: 1, curl: 0.18, spread: 0.12 });
     g.restore();
