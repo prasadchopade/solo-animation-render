@@ -224,7 +224,7 @@
   // seat anchors (screen, camera scale 1): the head's centre and its size (s: head width / 100)
   const SEAT = {
     dad: { x: 150, y: 1190, s: 2.0 }, girl: { x: 298, y: 812, s: 1.45 }, gpa: { x: 540, y: 716, s: 1.3 },
-    mom: { x: 782, y: 812, s: 1.45 }, boy: { x: 858, y: 1222, s: 1.85 },
+    mom: { x: 782, y: 812, s: 1.45 }, boy: { x: 846, y: 1222, s: 1.85 },
   };
   function place(g, S, fn) { g.save(); g.translate(S.x, S.y); g.scale(S.s, S.s); fn(); g.restore(); }
   const ARM = { L1: 82, L2: 76, w: 30, hs: 0.78 };
@@ -379,9 +379,9 @@
     const a = 1 - ss(T.frz1 - 0.2, T.frz1 + 0.35, t);
     if (a <= 0.01) return;
     g.save(); g.globalAlpha = a;
-    block(g, () => cutPoly(g, [[86, 290], [994, 294], [988, 420], [92, 424]], 1.6, 301), PAL.red, { lw: 6 });
-    cutText(g, "WHO'S CHOKING?", 590, 396, 118, { col: PAL.paper, lw: 0 });
-    ring(g, t, 152, 357);
+    block(g, () => cutPoly(g, [[78, 292], [942, 296], [936, 420], [84, 424]], 1.6, 301), PAL.red, { lw: 6 });
+    cutText(g, "WHO'S CHOKING?", 572, 394, 110, { col: PAL.paper, lw: 0 });
+    ring(g, t, 144, 358);
     g.restore();
   }
   // the clock: a paper disc in the banner's left end, a red wedge that runs out from ring0 to ring1

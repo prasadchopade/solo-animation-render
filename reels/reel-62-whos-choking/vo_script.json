@@ -1,35 +1,125 @@
 {
  "voice": "af_heart",
  "speed": 1.0,
- "note": "Reel 62 Who's Choking?, script draft 2.1 (9 Dec). Narration n01–n07 in af_heart (takes at 1.0 / 0.96 / 1.04). Characters c01–c05 from a cast run: the boy (c01, c04, c05), the daughter (c02), Dad (c03). 'cannot' in n05, not 'can't', so it can't be heard as 'can' beside n03's 'can cough'.",
+ "note": "Reel 62 Who's Choking?, script draft 2.1 (9 Dec). Narration n01–n07 in af_heart (takes at 1.0 / 0.96 / 1.04). Characters c01–c05 from a cast run: the boy (c01, c04, c05), the daughter (c02), Dad (c03). 'cannot' in n05, not 'can't', so it can't be heard as 'can' beside n03's 'can cough'. 9 Dec: n05 re-voiced as 'choking badly' (HQ's nit: the sources' 'severe'); only n05's takes are copied from that run.",
  "ref_text": "The lamps were warm over the long table, and the family passed the potatoes while the candles burned low.",
  "lines": [
-  { "id": "n01", "text": "You're at dinner with someone who's choking, and you've got ten seconds to find them." },
-  { "id": "n02", "text": "Time's up. Who did you pick?" },
-  { "id": "n03", "text": "Everyone ran to the noise. But if he can cough, he can breathe." },
-  { "id": "n04", "text": "And the quiet one?" },
-  { "id": "n05", "text": "Someone who's really choking cannot cough or talk, and might slip away so nobody sees." },
-  { "id": "n06", "text": "So where's number four?" },
-  { "id": "n07", "text": "She walked out while everyone watched him." },
-  { "id": "c01", "text": "Grandpa's asleep, so can I have his potatoes?" },
-  { "id": "c02", "text": "No way! Stop it!" },
-  { "id": "c03", "text": "Wrong pipe! I'm fine!" },
-  { "id": "c04", "text": "Mom? Are you choking?" },
-  { "id": "c05", "text": "Dad!" }
+  {
+   "id": "n01",
+   "text": "You're at dinner with someone who's choking, and you've got ten seconds to find them."
+  },
+  {
+   "id": "n02",
+   "text": "Time's up. Who did you pick?"
+  },
+  {
+   "id": "n03",
+   "text": "Everyone ran to the noise. But if he can cough, he can breathe."
+  },
+  {
+   "id": "n04",
+   "text": "And the quiet one?"
+  },
+  {
+   "id": "n05",
+   "text": "Someone who's choking badly cannot cough or talk, and might slip away so nobody sees."
+  },
+  {
+   "id": "n06",
+   "text": "So where's number four?"
+  },
+  {
+   "id": "n07",
+   "text": "She walked out while everyone watched him."
+  },
+  {
+   "id": "c01",
+   "text": "Grandpa's asleep, so can I have his potatoes?"
+  },
+  {
+   "id": "c02",
+   "text": "No way! Stop it!"
+  },
+  {
+   "id": "c03",
+   "text": "Wrong pipe! I'm fine!"
+  },
+  {
+   "id": "c04",
+   "text": "Mom? Are you choking?"
+  },
+  {
+   "id": "c05",
+   "text": "Dad!"
+  }
  ],
- "cast_lines": ["c01", "c02", "c03", "c04", "c05"],
+ "cast_lines": [
+  "c01",
+  "c02",
+  "c03",
+  "c04",
+  "c05"
+ ],
  "cast": [
-  { "id": "k-puck", "engine": "kokoro", "voice": "am_puck" },
-  { "id": "k-echo", "engine": "kokoro", "voice": "am_echo" },
-  { "id": "k-sky", "engine": "kokoro", "voice": "af_sky" },
-  { "id": "k-nicole", "engine": "kokoro", "voice": "af_nicole" },
-  { "id": "k-sarah", "engine": "kokoro", "voice": "af_sarah" },
-  { "id": "k-nova", "engine": "kokoro", "voice": "af_nova" },
-  { "id": "k-jessica", "engine": "kokoro", "voice": "af_jessica" },
-  { "id": "k-bella", "engine": "kokoro", "voice": "af_bella" },
-  { "id": "k-michael", "engine": "kokoro", "voice": "am_michael" },
-  { "id": "k-adam", "engine": "kokoro", "voice": "am_adam" },
-  { "id": "k-onyx", "engine": "kokoro", "voice": "am_onyx" }
+  {
+   "id": "k-puck",
+   "engine": "kokoro",
+   "voice": "am_puck"
+  },
+  {
+   "id": "k-echo",
+   "engine": "kokoro",
+   "voice": "am_echo"
+  },
+  {
+   "id": "k-sky",
+   "engine": "kokoro",
+   "voice": "af_sky"
+  },
+  {
+   "id": "k-nicole",
+   "engine": "kokoro",
+   "voice": "af_nicole"
+  },
+  {
+   "id": "k-sarah",
+   "engine": "kokoro",
+   "voice": "af_sarah"
+  },
+  {
+   "id": "k-nova",
+   "engine": "kokoro",
+   "voice": "af_nova"
+  },
+  {
+   "id": "k-jessica",
+   "engine": "kokoro",
+   "voice": "af_jessica"
+  },
+  {
+   "id": "k-bella",
+   "engine": "kokoro",
+   "voice": "af_bella"
+  },
+  {
+   "id": "k-michael",
+   "engine": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "k-adam",
+   "engine": "kokoro",
+   "voice": "am_adam"
+  },
+  {
+   "id": "k-onyx",
+   "engine": "kokoro",
+   "voice": "am_onyx"
+  }
  ],
- "take": { "id": "k-heart", "engine": "kokoro", "voice": "af_heart" }
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart"
+ }
 }
