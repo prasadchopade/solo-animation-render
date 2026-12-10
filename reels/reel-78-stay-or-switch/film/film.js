@@ -150,16 +150,20 @@
   // the host through the setup (arm targets are relative to his feet, in his own scale)
   function hostPose(t) {
     const toLocal = (p) => ({ x: (p.x - HOST.x) / HOST.s, y: (p.y - HOST.y) / HOST.s });
+    // a gesture toward something far away keeps the elbow soft: the hand goes 120 px from the shoulder, toward it
+    const SHR = { x: -44, y: -384 };
+    const toward = (p, r = 120) => { const dx = p.x - SHR.x, dy = p.y - SHR.y, d = Math.hypot(dx, dy) || 1; return { x: SHR.x + dx / d * r, y: SHR.y + dy / d * r }; };
     const kn = toLocal(knob3), pulled = toLocal({ x: knob3.x - 70, y: knob3.y + 20 });
-    const rest = { x: -64, y: -250 }, present = { x: -175, y: -330 };
-    const d1 = toLocal({ x: doorC(0).x + 20, y: DY + 260 }), d2 = toLocal({ x: doorC(1).x + 30, y: DY + 250 });
+    const rest = { x: -64, y: -250 }, present = toward(toLocal({ x: doorC(1).x, y: DY + 300 }));
+    const d1 = toward(toLocal({ x: doorC(0).x, y: DY + 300 })), d2 = toward(toLocal({ x: doorC(1).x, y: DY + 300 }));
     const keys = [[0, rest], [tA.car - 0.3, rest], [tA.car, present], [tA.carOut, rest], [tA.reach0, rest], [tA.grip, kn],
       [tA.open + 0.3, pulled], [tA.open + 0.8, rest], [tA.stay - 0.35, rest], [tA.stay + 0.05, d1], [tA.sw - 0.05, d1], [tA.sw + 0.25, d2],
       [tA.ring1, d2], [tA.ring1 + 0.5, rest]];
     const r = { x: key(t, keys.map(([k, v]) => [k, v.x])), y: key(t, keys.map(([k, v]) => [k, v.y])) };
     const rPose = t >= tA.grip - 0.05 && t < tA.open + 0.35 ? 'grip' : 'open';
+    // the mic comes up to just under his chin for his line, the arm along his side: it never crosses his face
     const micUp = sm(t, tA.stay - 0.45, tA.stay - 0.1) * (1 - sm(t, tA.ring1 + 0.2, tA.ring1 + 0.6));
-    const l = { x: lerp(22, 8, micUp), y: lerp(-318, -430, micUp) };
+    const l = { x: lerp(22, 28, micUp), y: lerp(-318, -342, micUp) };
     const turn = key(t, [[0, 0.55], [tA.hostTurn, 0.55], [tA.hostTurn + 0.45, -0.1], [tA.reach0, -0.1], [tA.grip, -0.35], [tA.open + 0.6, -0.2], [tA.stay - 0.3, -0.05]]);
     let mouth = 0;
     for (const w of WBY.h01) if (t >= w.t0 - 0.02 && t < w.t1) { const ph = (t - w.t0) / Math.max(0.05, w.t1 - w.t0); mouth = ph < 0.2 ? 1 : ph < 0.75 ? 3 : 2; }
