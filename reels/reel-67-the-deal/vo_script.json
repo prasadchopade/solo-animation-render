@@ -1,0 +1,112 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "ref_text": "I've been doing this job a long time, and I can tell you one thing for free. Nobody walks in here planning to stay. Take a seat, have some water, and we'll talk.",
+ "cast_lines": [
+  "d01",
+  "d02",
+  "d03",
+  "d04",
+  "d05"
+ ],
+ "cast": [
+  {
+   "id": "k-michael",
+   "engine": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "k-onyx",
+   "engine": "kokoro",
+   "voice": "am_onyx"
+  },
+  {
+   "id": "k-adam",
+   "engine": "kokoro",
+   "voice": "am_adam"
+  }
+ ],
+ "take": [
+  { "id": "k-heart", "engine": "kokoro", "voice": "af_heart" },
+  { "id": "k-michael", "engine": "kokoro", "voice": "am_michael" },
+  { "id": "k-onyx", "engine": "kokoro", "voice": "am_onyx" },
+  { "id": "k-adam", "engine": "kokoro", "voice": "am_adam" }
+ ],
+ "lines": [
+  {
+   "id": "d01",
+   "who": "detective",
+   "text": "Your friend just signed this."
+  },
+  {
+   "id": "d02",
+   "who": "detective",
+   "text": "He says the robbery was your idea."
+  },
+  {
+   "id": "n01",
+   "who": "narrator",
+   "text": "You two only walked past that shop, and they booked you anyway."
+  },
+  {
+   "id": "d03",
+   "who": "detective",
+   "text": "Sign against him, and you go home tonight."
+  },
+  {
+   "id": "d04",
+   "who": "detective",
+   "text": "Stay quiet, and you take all of it."
+  },
+  {
+   "id": "n02",
+   "who": "narrator",
+   "text": "Do you sign?"
+  },
+  {
+   "id": "d05",
+   "who": "detective",
+   "text": "Take your time."
+  },
+  {
+   "id": "n03",
+   "who": "narrator",
+   "text": "But look at what your friend signed."
+  },
+  {
+   "id": "n04",
+   "who": "narrator",
+   "text": "It's the receipt for his phone and his keys."
+  },
+  {
+   "id": "n05",
+   "who": "narrator",
+   "text": "There was no confession, and in America, police are allowed to lie like that."
+  },
+  {
+   "id": "n06",
+   "who": "narrator",
+   "text": "So if you read it, you knew they had nothing."
+  },
+  {
+   "id": "n07",
+   "who": "narrator",
+   "text": "But if you signed, you just handed them a friend who never said a word."
+  },
+  {
+   "id": "n08",
+   "who": "narrator",
+   "text": "And it's true. Whatever you picked, you signed something tonight."
+  },
+  {
+   "id": "n09",
+   "who": "narrator",
+   "text": "Now it's his turn to read it."
+  },
+  {
+   "id": "n10",
+   "who": "narrator",
+   "text": "Try this on your friend. Don't mention the paper."
+  }
+ ]
+}
