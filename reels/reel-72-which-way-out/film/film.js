@@ -108,7 +108,7 @@
   function jamCam(t) {
     const d = K.drift(t, 2.5, 0.3), u = mj((t - T.jam) / 5);
     // from the middle of the hall, standing height, square on to the two lobby doors; a slow push in
-    return WD.camera({ x: 0.1, y: 4.15, z: 16.6 + 0.5 * u, yaw: PI, f: 700, cx: 540 + d.x, cy: 930 + d.y });
+    return WD.camera({ x: 0.1, y: 3.95, z: 16.15 + 0.25 * u, yaw: PI, f: 900, cx: 540 + d.x, cy: 1010 + d.y });
   }
   function backHall(g, c, t, o = {}) {
     WD.backRoom(g, c, t, { open: 1 });
@@ -184,7 +184,8 @@
     const Y = youDown(t), fy = WD.floorY(Y.z);
     const head = c.P([Y.x, fy + 1.36, Y.z]); if (!head) return;
     const R = 0.118 * head.k, bob = -Math.abs(Math.sin(PI * Y.steps)) * 0.1 * R, sway = 0.03 * Math.sin(PI * Y.steps);
-    CH.carry(g, { x: head.x + 1.05 * R, y: head.y + 0.6 * R, R, bob, sway, reach: 1 - 0.3 * ease(T.door - 1.0, T.door, t), look: 0.35, lit: clamp(1.6 - Y.z / 3) });
+    const foot = c.P([Y.x, fy, Y.z]);
+    CH.carry(g, { x: head.x + 1.05 * R, y: head.y + 0.6 * R, R, bob, sway, reach: 1 - 0.3 * ease(T.door - 1.0, T.door, t), look: 0.35, lit: clamp(1.6 - Y.z / 3), ground: foot ? foot.y : null, phase: PI * Y.steps });
   }
 
   // ------------------------------------------------------------------ shot 7: the door, square on. Your hand on the bar; it bangs open on the night

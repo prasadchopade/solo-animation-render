@@ -233,6 +233,17 @@
     g.save(); g.translate(o.x, o.y + (o.bob || 0)); g.rotate(o.sway || 0); g.scale(R, R);
     const green = o.lit || 0;
     const hood = '#263463', hoodD = '#18224a', hoodL = '#33468a';
+    // your legs (dark jeans), hips to the floor, walking toward us: a stride with knees bending forward; drawn first
+    if (o.ground != null) {
+      const gy = (o.ground - o.y - (o.bob || 0)) / R, ph = o.phase || 0;
+      for (const k of [-1, 1]) {
+        const a = ph + (k > 0 ? PI : 0), lift = Math.max(0, Math.sin(a)) * 0.9, fwd = Math.cos(a) * 0.35;
+        const hip = [k * 0.75, 6.4], foot = [k * (0.95 + fwd * 0.3), gy - lift];
+        const [kn] = ik(hip, foot, (gy - 6.4) * 0.52, (gy - 6.4) * 0.52, k > 0 ? -1 : 1);
+        limb(g, hip, kn, foot, 1.05, 0.88, 0.72, k > 0 ? '#1b2036' : '#232a45');
+        g.fillStyle = '#0c0e18'; g.beginPath(); g.ellipse(foot[0], foot[1] + 0.12, 0.62, 0.3 - lift * 0.08, 0, 0, TAU); g.fill();
+      }
+    }
     // your shoulders and chest (the hoodie), bent forward under the smoke
     g.fillStyle = hoodD; g.beginPath(); g.moveTo(-2.6, 7); g.lineTo(-2.5, 1.9); g.quadraticCurveTo(-2.3, 0.35, -0.9, 0.05); g.lineTo(0.9, 0.05); g.quadraticCurveTo(2.3, 0.35, 2.5, 1.9); g.lineTo(2.6, 7); g.closePath(); g.fill();
     g.fillStyle = hood; g.beginPath(); g.moveTo(-2.2, 7); g.lineTo(-2.15, 2.1); g.quadraticCurveTo(-2.0, 0.6, -0.8, 0.35); g.lineTo(0.8, 0.35); g.quadraticCurveTo(2.0, 0.6, 2.15, 2.1); g.lineTo(2.2, 7); g.closePath(); g.fill();
