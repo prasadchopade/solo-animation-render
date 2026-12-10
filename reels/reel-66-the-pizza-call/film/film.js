@@ -514,18 +514,16 @@
     g.restore();
     overlays(g, t);
   }
-  // the words a muted viewer needs, in screen space, each line typed in on its own first word (never ahead of it):
-  // the narrator's key words and your lines in white (the narrator speaks for you), hers in amber, his in the TV's blue; quotes for what's said on the call
+  // the words a muted viewer needs, in screen space, each line typed in on its own first word (never ahead of it). Not every spoken line:
+  // only the lines that carry the test and the story (the clue's exchange, his question, your request, her last line, the pick's question)
+  // and the narrator's key words; the CAD notes are the screen. White for you and the narrator, amber for her, the TV's blue for him
   const CW = { you: '#f3efe6', her: PAL.line, him: '#8fb0ff' };
   function overlays(g, t) {
     const L = (text, a, b, x, y, size, col, seed) => ({ text, a, b, x, y, size, col, seed });
     const Q = [
-      L('"A LARGE, TO', at('c01') - 0.04, en('c01') + 0.3, 540, 1010, 54, CW.her, 3),
-      L('FOURTEEN MILL ROAD."', wd('c01', 'fourteen') - 0.04, en('c01') + 0.3, 540, 1068, 54, CW.her, 4),
       L('"THIS LINE IS', wd('n02', 'this') - 0.04, en('n02') + 0.2, 540, 1010, 54, CW.you, 7),
       L('FOR EMERGENCIES."', wd('n02', 'for') - 0.04, en('n02') + 0.2, 540, 1068, 54, CW.you, 8),
-      L('"YES."', at('c02') - 0.04, en('c03') + 0.3, 540, 996, 72, CW.her, 9),
-      L('"AND EXTRA OLIVES."', at('c03') - 0.04, en('c03') + 0.3, 540, 1068, 56, CW.her, 10),
+      L('"YES."', at('c02') - 0.04, en('c02') + 0.3, 540, 1040, 80, CW.her, 9),
       L('HANG UP AND FREE THE LINE?', at('n03') - 0.04, en('n03') + 0.5, 540, 1004, 50, CW.you, 11),
       L('OR KEEP HER TALKING?', wd('n03', 'or') - 0.04, en('n03') + 0.5, 540, 1060, 50, CW.you, 13),
       L('SHE SAID YES', wd('n04', 'she') - 0.04, en('n04') + 0.3, 540, 1040, 80, CW.you, 12),
@@ -533,11 +531,8 @@
       L('A SECRET CODE', wd('n05', 'secret') - 0.04, T.kitchen + 0.3, 540, 430, 96, CW.you, 67),
       L('"WHO ARE YOU', at('m01') - 0.04, en('m01') + 0.3, 742, 352, 54, CW.him, 21),
       L('TALKING TO?"', wd('m01', 'talking') - 0.04, en('m01') + 0.3, 742, 409, 54, CW.him, 22),
-      L('"THE PIZZA PLACE."', at('c04') - 0.04, en('c04') + 0.35, 300, 540, 58, CW.her, 33),
       L('"CAN YOU PUT THE PHONE DOWN,', wd('n08', 'can') - 0.04, en('n08') + 0.25, 540, 1000, 50, CW.you, 38),
       L('WITHOUT HANGING UP?"', wd('n08', 'without') - 0.04, en('n08') + 0.25, 540, 1054, 50, CW.you, 39),
-      L('"YES. THANKS. BYE."', at('c05') - 0.04, en('c05') + 0.4, 300, 540, 58, CW.her, 40),
-      L('"WHO\'S THAT?"', at('m02') - 0.04, en('m02') + 0.05, 520, 780, 60, CW.him, 41),
       L('"THAT\'S THE PIZZA."', at('c06') - 0.04, en('c06') + 0.55, 540, 340, 66, CW.her, 44),
     ];
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
