@@ -1,0 +1,159 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "n01",
+   "text": "You're the only one watching, so remember that car."
+  },
+  {
+   "id": "n02",
+   "text": "He'll be okay."
+  },
+  {
+   "id": "n03",
+   "text": "And by morning, the police have found four cars just like it."
+  },
+  {
+   "id": "o04",
+   "text": "Which one was it?"
+  },
+  {
+   "id": "n05",
+   "text": "Whoever owns it gets arrested."
+  },
+  {
+   "id": "n06",
+   "text": "It was the red one."
+  },
+  {
+   "id": "n07",
+   "text": "I know, it looked brown."
+  },
+  {
+   "id": "n08",
+   "text": "Those deep-orange lamps give out light of just one colour, so under them, all four of these cars are the same brown."
+  },
+  {
+   "id": "n09",
+   "text": "Even that STOP sign looked brown, until the headlights hit it.",
+   "text_kokoro": "Even that stop sign looked brown, until the headlights hit it."
+  },
+  {
+   "id": "n10",
+   "text": "And the car showed its real colour once, for a split second, as it passed the ATM."
+  },
+  {
+   "id": "n11",
+   "text": "If you caught that, the police get the right car."
+  },
+  {
+   "id": "n12",
+   "text": "Say brown, and this is the man they wake up."
+  },
+  {
+   "id": "w13",
+   "text": "It's been parked here all night!"
+  },
+  {
+   "id": "n14",
+   "text": "They take him anyway, and the red car drives right past."
+  },
+  {
+   "id": "n15",
+   "text": "And tonight, when it drives past you again, you'll still see brown."
+  }
+ ],
+ "ref_text": "The car was parked outside all night.",
+ "cast_lines": [
+  "o04",
+  "w13"
+ ],
+ "cast": [
+  {
+   "id": "af_nova",
+   "engine": "kokoro",
+   "voice": "af_nova"
+  },
+  {
+   "id": "af_alloy",
+   "engine": "kokoro",
+   "voice": "af_alloy"
+  },
+  {
+   "id": "af_jessica",
+   "engine": "kokoro",
+   "voice": "af_jessica"
+  },
+  {
+   "id": "af_aoede",
+   "engine": "kokoro",
+   "voice": "af_aoede"
+  },
+  {
+   "id": "af_river",
+   "engine": "kokoro",
+   "voice": "af_river"
+  },
+  {
+   "id": "af_nicole",
+   "engine": "kokoro",
+   "voice": "af_nicole"
+  },
+  {
+   "id": "bf_alice",
+   "engine": "kokoro",
+   "voice": "bf_alice"
+  },
+  {
+   "id": "bf_lily",
+   "engine": "kokoro",
+   "voice": "bf_lily"
+  },
+  {
+   "id": "am_adam",
+   "engine": "kokoro",
+   "voice": "am_adam"
+  },
+  {
+   "id": "bm_fable",
+   "engine": "kokoro",
+   "voice": "bm_fable"
+  },
+  {
+   "id": "bm_daniel",
+   "engine": "kokoro",
+   "voice": "bm_daniel"
+  },
+  {
+   "id": "bm_george",
+   "engine": "kokoro",
+   "voice": "bm_george"
+  },
+  {
+   "id": "am_eric",
+   "engine": "kokoro",
+   "voice": "am_eric"
+  },
+  {
+   "id": "am_liam",
+   "engine": "kokoro",
+   "voice": "am_liam"
+  },
+  {
+   "id": "am_fenrir",
+   "engine": "kokoro",
+   "voice": "am_fenrir"
+  },
+  {
+   "id": "am_puck",
+   "engine": "kokoro",
+   "voice": "am_puck"
+  }
+ ],
+ "take": {
+  "id": "af_heart",
+  "engine": "kokoro",
+  "voice": "af_heart"
+ }
+}
