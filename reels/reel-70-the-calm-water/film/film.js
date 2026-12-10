@@ -122,7 +122,7 @@
     o.guardChairDone = t >= S.whistle - 0.1;
     // the mum: on the wet sand; at the whistle she runs to the water's edge, then along it to meet them
     o.mum = { x: -2.4, y: -0.55 };
-    if (t >= S.c1) o.mum = { x: lerp(-2.4, -1.4, ramp(t, S.c1, S.c1 + 1)), y: lerp(-0.55, 0.1, ramp(t, S.c1, S.c1 + 1)), call: 1 };
+    if (t >= S.c1) o.mum = { x: lerp(-2.4, -2.9, ramp(t, S.c1, S.c1 + 1)), y: lerp(-0.55, 0.05, ramp(t, S.c1, S.c1 + 1)), call: 1 };
     return o;
   }
   // runs: feet and hands on a cycle (phase ph); dir +1 running to the screen's right
@@ -150,7 +150,7 @@
   function ballAt(g, cam, b, t) {
     const [X, Y] = Wd.P(cam, b.x, b.y, (b.z || 0) + 0.25), s = Wd.scaleAt(cam, b.y);
     if (!b.air) Wd.ripples(g, cam, b.x, b.y, t, 0.38, 1.3, 7, 0.9);
-    F.ball(g, X, Y, 0.27 * s, t * (b.air ? 6 : 0.6), F.lwFor(s) * 0.8);
+    F.ball(g, X, Y, Math.max(11, 0.27 * s), t * (b.air ? 6 : 0.6), Math.max(2, F.lwFor(s) * 0.8));
   }
   function numbers(g, cam, t) {
     const S = times(), mv = ramp(t, S.move, S.move + 3.0), fade = 1 - ramp(t, S.label + 1.6, S.label + 2.4);
@@ -260,7 +260,7 @@
     // the chair (and her on it until the whistle)
     items.push({ y: CHAIR[1], d: () => {
       const [cx, cy, s] = chair(g, cam, ...CHAIR);
-      if (!o.guardChairDone) F.draw(g, cx, cy + 0.62 * s, s, 'guard', { facing: 'back', feet: { l: [-0.16, 0.28], r: [0.16, 0.28] }, hands: { l: [-0.24, 0.62], r: [0.24, 0.62] }, look: t > S.slide ? clamp((t - S.slide) * 0.6) * 0.5 : 0.1 * sin(t * 0.4) });
+      if (!o.guardChairDone) F.draw(g, cx, cy + 0.62 * s, s, 'guard', { facing: 'back', feet: { l: [-0.16, 0.25], r: [0.16, 0.25] }, hands: { l: [-0.2, 0.5], r: [0.2, 0.5] }, bend: { l: -1, r: 1 }, look: t > S.slide ? clamp((t - S.slide) * 0.6) * 0.5 : 0.1 * sin(t * 0.4) });
     } });
     // the season's thief, small, on the dry sand to the left under an umbrella, with his chai: the end only, far from the channel
     if (end) {
@@ -334,9 +334,11 @@
       items.push({ y: -2.5, d: () => {                                             // the mum, kneeling, her son held tight, his face over her shoulder
         const [X, Y] = Wd.P(cam, 2.3, -2.5), s = Wd.scaleAt(cam, -2.5), lw = F.lwFor(s);
         const breathe = 0.012 * sin(t * 2.4);
+        F.rounded(g, [[X - 0.36 * s, Y - 0.3 * s], [X + 0.38 * s, Y - 0.3 * s], [X + 0.46 * s, Y + 0.02 * s], [X - 0.44 * s, Y + 0.02 * s]], F.CAST.mum.top, lw);
+        for (const q of [-1, 1]) F.blob(g, X + q * 0.17 * s, Y - 0.02 * s, 0.07 * s, 0.045 * s, '#c79068', lw);
         F.draw(g, X + 0.02 * s, Y + 0.58 * s, s, 'mum', { facing: 'back', hands: { l: [-0.12, 1.08], r: [0.2, 1.12] }, wade: 0.58, ring: false, lean: 0.04 });
-        F.head(g, X - 0.17 * s, Y - (0.86 + breathe) * s, 0.112 * s, F.CAST.boy, { facing: 'front', look: 0.1, brow: -1, features: 1, mouth: 0 }, lw);
-        for (const q of [-1, 1]) F.blob(g, X + (0.02 + q * 0.13) * s, Y - 0.62 * s, 0.05 * s, 0.06 * s, F.CAST.boy.skin, lw);
+        F.head(g, X - 0.2 * s, Y - (0.78 + breathe) * s, 0.112 * s, F.CAST.boy, { facing: 'front', look: 0.1, brow: -1, features: 1, mouth: 0 }, lw);
+        for (const q of [-1, 1]) F.blob(g, X + (0.0 + q * 0.06) * s, Y - 0.86 * s, 0.045 * s, 0.05 * s, F.CAST.boy.skin, lw);
       } });
       const splash = (who, x, y, ph) => items.push({ y, d: () => {
         const sk = sin(t * 5 + ph);
