@@ -1,0 +1,83 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ "cast": [],
+ "lines": [
+  {
+   "id": "n01",
+   "text": "You're on the jury in the McDonald's coffee case."
+  },
+  {
+   "id": "n02",
+   "text": "A woman spilled her own coffee, and now she's suing them for millions."
+  },
+  {
+   "id": "n03",
+   "text": "Would you give her a cent?"
+  },
+  {
+   "id": "n04",
+   "text": "Her real jury thought the case sounded silly, until they heard what the headlines left out."
+  },
+  {
+   "id": "n05",
+   "text": "She was a grandmother, in a parked car."
+  },
+  {
+   "id": "n06",
+   "text": "The coffee was hot enough to burn through skin in seconds."
+  },
+  {
+   "id": "n07",
+   "text": "She needed skin grafts."
+  },
+  {
+   "id": "n08",
+   "text": "She asked them to pay her medical bills."
+  },
+  {
+   "id": "n09",
+   "text": "They offered eight hundred dollars."
+  },
+  {
+   "id": "n10",
+   "text": "Then their own files came out: seven hundred burn complaints before hers."
+  },
+  {
+   "id": "n11",
+   "text": "To the company, that was a tiny number."
+  },
+  {
+   "id": "n12",
+   "text": "To one juror, each statistic was somebody badly burned."
+  },
+  {
+   "id": "n13",
+   "text": "So the jury hit them with millions, to make them listen."
+  },
+  {
+   "id": "n14",
+   "text": "A judge cut that to a fraction, and they settled privately.",
+   "text_kokoro": "A judge cut that to a fraction, and they [settled](/sˈɛtᵊld/) privately."
+  },
+  {
+   "id": "n15",
+   "text": "But the story that spread was a few lines long, and made her a punchline for life."
+  },
+  {
+   "id": "n16",
+   "text": "She said she was never in it for the money."
+  },
+  {
+   "id": "n17",
+   "text": "Her first letter also asked them to turn the coffee down.",
+   "text_kokoro": "Her first [letter](/lˈɛtəɹ/) also asked them to turn the coffee down."
+  }
+ ]
+}
