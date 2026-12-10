@@ -421,13 +421,17 @@
   function shotFinal(g, t) {
     panelBack(g, 0, 538, false); panelBack(g, 546, 534, true);
     g.fillStyle = '#ffffff'; g.fillRect(538, 0, 8, 1920);
-    const turn = ease.io(prog(t, T.final + 0.08, S('a14') - 0.05));
-    const talking = t > S('a14') && t < E('a14') ? 0.5 + 0.5 * Math.abs(Math.sin((t - S('a14')) * 18)) : 0;
-    const blinkT = E('a14') + 0.55, bl = Math.max(0, 1 - Math.abs(t - blinkT) / 0.1);
+    // the exchange (HQ's pick): the left one turns and says it, the right one turns and answers; unison: both at once
+    const EX = K.words('a14b').length > 0, last = EX ? 'a14b' : 'a14';
+    const turnL = ease.io(prog(t, T.final + 0.08, S('a14') - 0.05));
+    const turnR = EX ? ease.io(prog(t, E('a14') - 0.15, S('a14b') - 0.03)) : turnL;
+    const mouth = (p) => (t > S(p) && t < E(p) ? 0.5 + 0.5 * Math.abs(Math.sin((t - S(p)) * 18)) : 0);
+    const blinkT = E(last) + 0.6, bl = Math.max(0, 1 - Math.abs(t - blinkT) / 0.1);
     for (const [P0, side] of [[PL, 1], [PR, -1]]) {
-      const P = { x: P0.x, y: 920 };
+      const P = { x: P0.x, y: 920 }, turn = side > 0 ? turnL : turnR;
+      const talk = side > 0 ? mouth('a14') : mouth(EX ? 'a14b' : 'a14');
       phone(g, P.x, P.y, { w: PW, h: 1040, case: side > 0 ? PAL.caseHim : PAL.caseYou, screen: () => {} });
-      cursor(g, P.x + side * 46 * turn, P.y + 30, { h: 330, look: [side * turn, 0], mouth: talking || 0.15 * turn, blink: bl, glow: 0.5, lean: side * 0.08 * turn,
+      cursor(g, P.x + side * 46 * turn, P.y + 30 - 14 * Math.sin(Math.PI * clamp(talk)), { h: 330, look: [side * turn, 0], mouth: talk || 0.15 * turn, blink: bl, glow: 0.5, lean: side * 0.08 * turn,
         arms: { l: [-70, 70], r: [70, 70] } });
     }
   }
