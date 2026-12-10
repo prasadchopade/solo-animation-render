@@ -31,7 +31,7 @@
     {
       "at": 0.0,
       "type": "wav",
-      "gain": 0.9,
+      "gain": 0.75,
       "what": "your camera: the first photo (frame 0; its body ends before the first word)",
       "file": "audio/fx/shutter.wav"
     },
@@ -142,7 +142,7 @@
     {
       "at": 28.23,
       "type": "wav",
-      "gain": 0.8,
+      "gain": 0.7,
       "what": "your shutter freezes the room: the four prints (before \"So\")",
       "file": "audio/fx/shutter.wav"
     },

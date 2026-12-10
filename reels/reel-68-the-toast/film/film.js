@@ -487,6 +487,10 @@
     // the warm glow of the wedding behind you, at the bottom of the frame
     const gr = g.createLinearGradient(0, H, 0, H - 520); gr.addColorStop(0, 'rgba(255, 180, 110, 0.4)'); gr.addColorStop(1, 'rgba(255, 180, 110, 0)');
     g.fillStyle = gr; g.fillRect(0, H - 520, W, 520);
+    // the number, for the eyes too (Saver 2006: 1.9 million a minute; the voice says "nearly two million"): on "two"
+    const w2 = wt('n10', 8);
+    S.tag(g, '1.9 MILLION BRAIN CELLS', 540, 430, 64, { k: sm(t, w2 - 0.15, w2 + 0.25), seed: 52, rot: -0.02, bg: '#ffe8ea', color: '#9c1730' });
+    S.tag(g, 'EVERY MINUTE', 520, 522, 64, { k: sm(t, w2 + 0.25, w2 + 0.65), seed: 53, rot: 0.015 });
   }
   function photoDance(g, t) {
     camAt(g, 540, 960, 1); hallBG(g, 3);
