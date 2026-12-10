@@ -2,31 +2,119 @@
  "voice": "af_heart",
  "speed": 1.0,
  "lines": [
-  { "id": "n01", "text": "Pick where your little brother swims, because one of these spots will carry him out to sea." },
-  { "id": "b01", "text": "The waves are scary! Can I go there?" },
-  { "id": "n02", "text": "A family's already in there. So, where does he swim? One, two, or three?" },
-  { "id": "n03", "text": "Hold on to him for one more second, and watch their ball." },
-  { "id": "n04", "text": "Every wave is coming in, but the calm water's going out." },
-  { "id": "n05", "text": "It's a rip current: a river, running out to sea." },
-  { "id": "n06", "text": "And their boy goes with it." },
-  { "id": "n07", "text": "His dad goes straight in, grabs him, and swims for the beach as hard as he can," },
-  { "id": "n08", "text": "but they don't get any closer." },
-  { "id": "n09", "text": "The lifeguard lets the river carry her out to them," },
-  { "id": "n10", "text": "then paddles sideways, out of it, and the waves bring all three in." },
-  { "id": "n11", "text": "From the sand, it looks like the safest water on the beach." }
+  {
+   "id": "n01",
+   "text": "Pick where your little brother swims, because one of these spots will carry him out to sea."
+  },
+  {
+   "id": "b01",
+   "text": "The waves are scary! Can I go there?"
+  },
+  {
+   "id": "n02",
+   "text": "A family's already in there. So, where does he swim? One, two, or three?"
+  },
+  {
+   "id": "n03",
+   "text": "Hold on to him for one more second, and watch their ball."
+  },
+  {
+   "id": "n04",
+   "text": "Every wave is coming in, but the calm water's going out."
+  },
+  {
+   "id": "n05",
+   "text": "It's a rip current: a river, running out to sea."
+  },
+  {
+   "id": "n06",
+   "text": "And their boy goes with it."
+  },
+  {
+   "id": "n07",
+   "text": "His dad goes straight in, grabs him, and swims for the beach as hard as he can,"
+  },
+  {
+   "id": "n08",
+   "text": "but they don't get any closer."
+  },
+  {
+   "id": "n09",
+   "text": "The lifeguard lets the river carry her out to them,"
+  },
+  {
+   "id": "n10",
+   "text": "then paddles across it, out of its grip, and the waves bring all three in."
+  },
+  {
+   "id": "n11",
+   "text": "From the sand, it looks like the safest water on the beach."
+  }
  ],
  "ref_text": "The tide comes in twice a day. Kids run along the wet sand, and the gulls wait for crumbs.",
- "cast_lines": ["b01"],
- "cast": [
-  { "id": "k-nova", "engine": "kokoro", "voice": "af_nova", "speed": 1.06 },
-  { "id": "k-jessica", "engine": "kokoro", "voice": "af_jessica", "speed": 1.06 },
-  { "id": "k-kore", "engine": "kokoro", "voice": "af_kore", "speed": 1.06 },
-  { "id": "k-aoede", "engine": "kokoro", "voice": "af_aoede", "speed": 1.06 },
-  { "id": "k-river", "engine": "kokoro", "voice": "af_river", "speed": 1.06 },
-  { "id": "k-alloy", "engine": "kokoro", "voice": "af_alloy", "speed": 1.06 },
-  { "id": "k-sarah", "engine": "kokoro", "voice": "af_sarah", "speed": 1.06 },
-  { "id": "k-lily", "engine": "kokoro", "voice": "bf_lily", "speed": 1.06 },
-  { "id": "k-isabella", "engine": "kokoro", "voice": "bf_isabella", "speed": 1.06 }
+ "cast_lines": [
+  "b01"
  ],
- "take": { "id": "k-heart", "engine": "kokoro", "voice": "af_heart", "speed": 1.0 }
+ "cast": [
+  {
+   "id": "k-nova",
+   "engine": "kokoro",
+   "voice": "af_nova",
+   "speed": 1.06
+  },
+  {
+   "id": "k-jessica",
+   "engine": "kokoro",
+   "voice": "af_jessica",
+   "speed": 1.06
+  },
+  {
+   "id": "k-kore",
+   "engine": "kokoro",
+   "voice": "af_kore",
+   "speed": 1.06
+  },
+  {
+   "id": "k-aoede",
+   "engine": "kokoro",
+   "voice": "af_aoede",
+   "speed": 1.06
+  },
+  {
+   "id": "k-river",
+   "engine": "kokoro",
+   "voice": "af_river",
+   "speed": 1.06
+  },
+  {
+   "id": "k-alloy",
+   "engine": "kokoro",
+   "voice": "af_alloy",
+   "speed": 1.06
+  },
+  {
+   "id": "k-sarah",
+   "engine": "kokoro",
+   "voice": "af_sarah",
+   "speed": 1.06
+  },
+  {
+   "id": "k-lily",
+   "engine": "kokoro",
+   "voice": "bf_lily",
+   "speed": 1.06
+  },
+  {
+   "id": "k-isabella",
+   "engine": "kokoro",
+   "voice": "bf_isabella",
+   "speed": 1.06
+  }
+ ],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ }
 }

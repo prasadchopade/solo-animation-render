@@ -27,6 +27,25 @@
     g.restore();
   }
 
+
+  // a head in profile: dir -1 faces the screen's left, +1 the right; o.mouth 0..1, o.brow -1 worried; hair short, a moustache for the dad
+  function profile(g, hx, hy, R, dir, skin, o = {}, lw = 6) {
+    const X = (a) => hx + dir * a * R, Y = (b) => hy + b * R;
+    g.beginPath(); g.ellipse(X(-0.08), Y(0.1), R * 0.18, R * 0.25, 0, 0, TAU); fillStroke(g, o.skinSh || skin, lw);
+    const pts = [[X(-0.9), Y(-0.2)], [X(-0.55), Y(-0.95)], [X(0.35), Y(-1.02)], [X(0.88), Y(-0.55)], [X(0.98), Y(-0.05)], [X(1.17), Y(0.2)], [X(0.96), Y(0.36)],
+      [X(0.98 + 0.05 * (o.mouth || 0)), Y(0.52 + 0.08 * (o.mouth || 0))], [X(0.9), Y(0.72 + 0.1 * (o.mouth || 0))], [X(0.55), Y(0.95)], [X(-0.15), Y(0.95)], [X(-0.75), Y(0.55)]];
+    smooth(g, pts); fillStroke(g, skin, lw);
+    g.save(); smooth(g, pts); g.clip();
+    smooth(g, [[X(-1.1), Y(0.55)], [X(-1.0), Y(-1.2)], [X(0.9), Y(-1.2)], [X(0.82), Y(-0.6)], [X(0.25), Y(-0.66)], [X(-0.12), Y(-0.36)], [X(-0.42), Y(0.15)], [X(-0.62), Y(0.55)]]);
+    g.fillStyle = HAIR; g.fill(); g.restore();
+    smooth(g, pts); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
+    eye(g, X(0.56), Y(-0.1), R * 0.12, R * 0.17, dir * 0.7, -0.1, lw * 0.7);
+    g.beginPath(); g.moveTo(X(0.4), Y(-0.38 - (o.brow < 0 ? 0 : 0.05))); g.lineTo(X(0.72), Y(-0.42 + (o.brow < 0 ? -0.08 : 0))); g.lineWidth = R * 0.1; g.lineCap = 'round'; g.strokeStyle = HAIR; g.stroke();
+    if (o.moustache) { smooth(g, [[X(0.72), Y(0.4)], [X(1.02), Y(0.4)], [X(0.98), Y(0.5)], [X(0.7), Y(0.48)]]); g.fillStyle = HAIR; g.fill(); }
+    const m = clamp(o.mouth || 0);
+    if (m > 0.08) { g.beginPath(); g.ellipse(X(0.86), Y(0.6 + 0.05 * m), R * 0.07, R * (0.05 + 0.1 * m), 0, 0, TAU); g.fillStyle = '#5a2626'; g.fill(); g.lineWidth = lw * 0.6; g.strokeStyle = INK; g.stroke(); }
+  }
+
   // ------------------------------------------------------------------ 1. your brother, looking up at you
   function brother(g, t, S) {
     const pid = 'b01', t0 = at0(pid), p = clamp((t - t0) / Math.max(0.5, K.pEnd(pid) - t0));
@@ -147,38 +166,52 @@
   function dad(g, t, S) {
     const t0 = S.c2, dur = S.whistle - S.c2;
     const flowX = (tt) => (tt - t0) * 150;
-    const horizonY = 700, surfY = 1010;
+    const horizonY = 600, surfY = 1020;
     waterSplit(g, t, flowX, horizonY, surfY);
-    // the beach ahead of them on the left, and the mum at the water's edge, the same size the whole time
-    g.fillStyle = '#f2d5a1'; g.beginPath(); g.moveTo(-10, horizonY + 90); g.lineTo(330, horizonY + 90); g.lineTo(260, horizonY + 150); g.lineTo(-10, horizonY + 150); g.closePath(); g.fill();
-    g.save(); g.lineWidth = 3; F.draw(g, 150, horizonY + 120, 60, 'mum', { facing: 'front', hands: { l: [-0.45, 1.75 + 0.1 * sin(t * 7)], r: [0.45, 1.75 + 0.1 * sin(t * 7 + 1)] }, lw: 2.5 }); g.restore();
-    // the dad: horizontal, head up, arms stroking (slower and slower), the boy holding on round his neck
-    const tired = ramp(t, t0 + 1, t0 + dur), rate = lerp(5.2, 2.6, tired), ph = (t - t0) * rate;
-    const bob = 10 * sin(ph * 2), bx = 560, by = surfY + 30 + bob;
-    const lw = 6, skin = '#87573a', skinSh = '#744a31';
-    g.save(); g.translate(bx, by); g.rotate(-0.12);
-    // legs kicking behind him, under the water
-    for (const [sgn, o2] of [[-1, 0], [1, 1.7]]) arm(g, [120, 60], [300, 80 + 30 * sin(ph * 3 + o2)], [470, 90 + 60 * sin(ph * 3 + o2 + 0.6)], 46, 34, sgn < 0 ? '#6c747f' : '#7d8590', lw);
-    // his white T-shirt body
-    smooth(g, [[-160, -40], [150, -10], [170, 90], [-120, 90]]); fillStroke(g, '#f3efe6', lw);
-    // the boy on his back: arms round his neck, face scared, the ball squeezed between them
-    F.ball(g, 70, -150, 70, 0.4, lw);
-    smooth(g, [[-30, -170], [120, -160], [150, -60], [0, -50]]); fillStroke(g, '#8fd0f0', lw);
-    arm(g, [10, -150], [-80, -110], [-150, -80], 30, 24, '#9a6643', lw);
-    F.head(g, 70, -260, 70, F.CAST.boy, { facing: 'front', look: -0.45, mouth: 0.4, brow: -1, features: 1 }, lw);
-    // his arms: the near one sweeps over the water, the far one under it
-    const sw = (ph2) => [-160 + 150 * cos(ph2), -40 - 130 * sin(ph2)];
-    const a1 = sw(ph * Math.PI), a2 = sw(ph * Math.PI + Math.PI);
-    arm(g, [-120, -20], [(-120 + a2[0]) / 2 - 20, (-20 + a2[1]) / 2 + 20], a2, 40, 32, skinSh, lw);
-    arm(g, [-110, -40], [(-110 + a1[0]) / 2 - 20, (-40 + a1[1]) / 2 - 20], a1, 42, 34, skin, lw);
-    // his head, up, facing the beach (left), gasping
-    F.head(g, -210, -110, 92, F.CAST.dad, { facing: 'front', look: -0.85, mouth: 0.35 + 0.45 * Math.abs(sin(ph * Math.PI)), brow: -1, features: 1 }, lw);
+    // the beach ahead of them on the left, and the mum at the water's edge with her arms up: the same size the whole time
+    g.fillStyle = '#f2d5a1'; g.beginPath(); g.moveTo(-10, horizonY + 70); g.lineTo(330, horizonY + 70); g.lineTo(270, horizonY + 120); g.lineTo(-10, horizonY + 120); g.closePath(); g.fill();
+    F.draw(g, 175, horizonY + 104, 62, 'mum', { facing: 'front', hands: { l: [-0.42, 1.75 + 0.12 * sin(t * 7)], r: [0.42, 1.75 + 0.12 * sin(t * 7 + 1.3)] }, lw: 2.4 });
+    // their stroke slows as he tires
+    const tired = ramp(t, t0 + 1.2, t0 + dur), rate = lerp(1.25, 0.62, tired), ph = TAU * ((t - t0) * rate);
+    const bob = 9 * sin(ph * 2), bx = 600, by = surfY + bob, lw = 6;
+    const skin = '#87573a', skinSh = '#744a31';
+    // under the water: his body and kicking legs, the boy's legs
+    g.save(); g.globalAlpha = 0.55;
+    arm(g, [bx + 40, by + 70], [bx + 260, by + 110 + 25 * sin(ph * 3)], [bx + 440, by + 120 + 45 * sin(ph * 3 + 0.6)], 50, 36, '#7d8590', lw);
+    arm(g, [bx + 40, by + 90], [bx + 250, by + 150 + 25 * sin(ph * 3 + 2)], [bx + 430, by + 170 + 45 * sin(ph * 3 + 2.6)], 50, 36, '#6c747f', lw);
+    smooth(g, [[bx - 140, by + 10], [bx + 80, by + 20], [bx + 90, by + 120], [bx - 120, by + 110]]); fillStroke(g, '#f3efe6', lw);
+    arm(g, [bx + 150, by + 10], [bx + 270, by + 60], [bx + 370, by + 40], 34, 26, '#9a6643', lw);
     g.restore();
-    // splashes where his hands come down
-    const sp = Math.max(0, sin(ph * Math.PI)), sx = bx - 300;
-    g.fillStyle = '#fbfffd'; for (let k = 0; k < 4; k++) { g.beginPath(); g.ellipse(sx + k * 30 - 45, surfY - 18 * sp - 8 * k * sp, 14 * sp + 3, 9 * sp + 2, 0, 0, TAU); g.fill(); }
-    g.save(); g.fillStyle = 'rgba(76,183,179,0.3)'; g.fillRect(0, surfY + 8, C.W, C.H - surfY); g.restore();
+    // the boy on his back, holding on round his neck, the ball squeezed under one arm, looking at us, scared
+    F.ball(g, bx + 175, by - 60, 74, 0.4 + 0.1 * sin(t * 2), lw);
+    smooth(g, [[bx + 30, by - 120], [bx + 160, by - 130], [bx + 170, by - 10], [bx + 30, by - 5]]); fillStroke(g, '#8fd0f0', lw);
+    F.head(g, bx + 95, by - 205, 72, F.CAST.boy, { facing: 'front', look: -0.25, mouth: 0.35, brow: -1, features: 1 }, lw);
+    arm(g, [bx + 50, by - 110], [bx - 30, by - 95], [bx - 95, by - 70], 28, 22, '#9a6643', lw);
+    // his shoulders and wet white T-shirt at the surface
+    smooth(g, [[bx - 150, by - 40], [bx + 70, by - 55], [bx + 90, by + 15], [bx - 140, by + 15]]); fillStroke(g, '#f3efe6', lw);
+    // his head, in profile to the beach (left), gasping on every stroke
+    const gasp = 0.3 + 0.7 * Math.max(0, sin(ph + 0.6));
+    profile(g, bx - 200, by - 95 + 6 * sin(ph), 84, -1, skin, { mouth: gasp, brow: -1, moustache: 1, skinSh }, lw);
+    // his arm: out of the water behind him, over his head, in toward the beach; then the pull under the water (seen through it)
+    const cyc = ((ph / TAU) % 1 + 1) % 1, sh = [bx - 110, by - 35];
+    const qb = (a, b, c, u) => [(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * b[0] + u * u * c[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * b[1] + u * u * c[1]];
+    let entry = 0;
+    if (cyc < 0.48) {
+      const u = mj(cyc / 0.48), hnd = qb([bx - 10, by + 5], [bx - 190, by - 360], [bx - 420, by - 8], u);
+      const elb = [lerp(sh[0], hnd[0], 0.5) + 30, Math.min(sh[1], hnd[1]) - 70 * Math.sin(Math.PI * u)];
+      arm(g, sh, elb, hnd, 40, 32, skin, lw); hand(g, hnd, Math.atan2(hnd[1] - elb[1], hnd[0] - elb[0]), 46, skin, lw, 0, 1);
+      entry = Math.exp(-((cyc - 0.46) ** 2) / 0.002);
+    } else {
+      const u = (cyc - 0.48) / 0.52, hnd = [lerp(bx - 420, bx - 10, u), by + 70 + 30 * sin(Math.PI * u)];
+      g.save(); g.globalAlpha = 0.5; arm(g, sh, [(sh[0] + hnd[0]) / 2, by + 60], hnd, 40, 32, skinSh, lw); g.restore();
+    }
+    // a splash where his hand goes in
+    g.fillStyle = '#fbfffd'; for (let k = 0; k < 5; k++) { const sp = entry; g.beginPath(); g.ellipse(bx - 470 + k * 24, surfY - 20 * sp - 10 * (k % 2) * sp, 12 * sp + 2, 8 * sp + 1.5, 0, 0, TAU); g.fill(); }
+    g.save(); g.fillStyle = 'rgba(76,183,179,0.25)'; g.fillRect(0, surfY + 8, C.W, C.H - surfY); g.restore();
     surface(g, t, surfY, flowX);
+    // foam bits on the surface streaming past them, out to sea (right): the water is moving, they aren't
+    g.fillStyle = 'rgba(251,255,253,0.9)';
+    for (let k = 0; k < 9; k++) { const r = C.mulberry32(k * 5 + 1), x = ((r() * 1200 + (t - t0) * (190 + 40 * r())) % 1250) - 80, y = surfY - 4 + 8 * r(); g.beginPath(); g.ellipse(x, y, 16 + 14 * r(), 5, 0, 0, TAU); g.fill(); }
   }
 
   window.CU = { brother, boy, dad };

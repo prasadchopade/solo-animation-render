@@ -50,39 +50,43 @@
     const rot = (px, py, a, cx, cy) => [cx + (px - cx) * cos(a) - (py - cy) * sin(a), cy + (px - cx) * sin(a) + (py - cy) * cos(a)];
     // the trunk pivots about his hips (well below the frame) by lean
     const hip = [X(0), Y(6.6)], L = (a, b) => rot(X(a), Y(b), lean, ...hip);
-    // ---- shoulders and the arms behind the trunk: his right arm (screen right) reaches back to your hand
-    const shR = L(1.35, 1.75), shL = L(-1.35, 1.75);
+    // ---- shoulders; his right arm (screen right) reaches back to your hand; his left (screen left) hangs or points
+    const shR = L(1.3, 1.75), shL = L(-1.3, 1.75);
     const pull = o.pull || [X(3.2), Y(4.6)];
     const elR = [lerp(shR[0], pull[0], 0.55) + u * 0.55, lerp(shR[1], pull[1], 0.45) + u * 0.1];
+    const pk = clamp(o.point || 0), at = o.at || [X(-6), Y(-8)];
+    const dirTo = Math.atan2(at[1] - shL[1], at[0] - shL[0]);
+    const rest = [X(-2.0), Y(4.85)], elbowRest = [X(-1.92), Y(3.3)];
+    const wristP = [shL[0] + cos(dirTo) * 2.45 * u - 0.35 * u, shL[1] + sin(dirTo) * 2.45 * u];        // foreshortened: pointing away, out to sea
+    const elbowP = [shL[0] + cos(dirTo) * 1.05 * u - 0.75 * u, shL[1] + sin(dirTo) * 1.05 * u + 0.1 * u];
+    const wrist = [lerp(rest[0], wristP[0], pk), lerp(rest[1], wristP[1], pk)];
+    const elbow = [lerp(elbowRest[0], elbowP[0], pk), lerp(elbowRest[1], elbowP[1], pk)];
     arm(g, shR, elR, pull, 0.42 * u, 0.33 * u, SKIN_SH, lw);
+    arm(g, shL, elbow, wrist, 0.44 * u, 0.34 * u, SKIN, lw);
+    // short sleeves: a rounded cuff round the top of each arm, its inner end under the shirt
+    const sleeve = (sh, el, col) => {
+      const a = Math.atan2(el[1] - sh[1], el[0] - sh[0]), nx = -sin(a), ny = cos(a), ex = sh[0] + cos(a) * 1.0 * u, ey = sh[1] + sin(a) * 1.0 * u;
+      const bx = sh[0] - cos(a) * 0.45 * u, by = sh[1] - sin(a) * 0.45 * u;
+      smooth(g, [[bx + nx * 0.62 * u, by + ny * 0.62 * u], [ex + nx * 0.56 * u, ey + ny * 0.56 * u], [ex - nx * 0.56 * u, ey - ny * 0.56 * u], [bx - nx * 0.62 * u, by - ny * 0.62 * u]]);
+      fillStroke(g, col, lw);
+    };
+    sleeve(shR, elR, TEE_SH); sleeve(shL, elbow, TEE);
     // ---- the trunk: a T-shirt, the shaded side on his right (screen right)
-    const tee = [L(-0.55, 1.05), L(0.55, 1.05), L(1.25, 1.45), L(1.55, 2.3), L(1.45, 5.0), L(1.3, 7.2), L(-1.3, 7.2), L(-1.45, 5.0), L(-1.55, 2.3), L(-1.25, 1.45)];
+    const tee = [L(-0.55, 1.05), L(0.55, 1.05), L(1.25, 1.42), L(1.5, 2.3), L(1.45, 5.0), L(1.3, 7.2), L(-1.3, 7.2), L(-1.45, 5.0), L(-1.5, 2.3), L(-1.25, 1.42)];
     smooth(g, tee); fillStroke(g, TEE, lw);
     g.save(); smooth(g, tee); g.clip();
     smooth(g, [L(0.75, 0.8), L(2, 1.2), L(2, 8), L(0.95, 8), L(1.1, 4.2)]); g.fillStyle = TEE_SH; g.fill();
     g.restore();
     smooth(g, tee); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
-    // his right sleeve (over the reaching arm)
-    const sR = [L(0.95, 1.35), L(1.75, 1.6), [lerp(shR[0], elR[0], 0.42) + u * 0.35, lerp(shR[1], elR[1], 0.42) + u * 0.15], [lerp(shR[0], elR[0], 0.42) - u * 0.25, lerp(shR[1], elR[1], 0.42) + u * 0.55], L(1.2, 2.5)];
-    smooth(g, sR); fillStroke(g, TEE_SH, lw);
     // ---- the neck
     smooth(g, [L(-0.38, 0.55), L(0.38, 0.55), L(0.46, 1.28), L(-0.46, 1.28)]); fillStroke(g, SKIN_SH, lw);
-    // ---- his left arm (screen left): down by his side, or up and pointing at o.at
-    const pk = clamp(o.point || 0), at = o.at || [X(-6), Y(-8)];
-    const rest = [X(-2.05), Y(4.9)], dirTo = Math.atan2(at[1] - shL[1], at[0] - shL[0]);
-    const reach = 4.0 * u, wristP = [shL[0] + cos(dirTo) * reach, shL[1] + sin(dirTo) * reach];
-    const wrist = [lerp(rest[0], wristP[0], pk), lerp(rest[1], wristP[1], pk)];
-    const elbowRest = [X(-1.95), Y(3.35)], elbowP = [lerp(shL[0], wristP[0], 0.5) - sin(dirTo) * 0.35 * u, lerp(shL[1], wristP[1], 0.5) + cos(dirTo) * 0.35 * u];
-    const elbow = [lerp(elbowRest[0], elbowP[0], pk), lerp(elbowRest[1], elbowP[1], pk)];
-    arm(g, shL, elbow, wrist, 0.42 * u, 0.33 * u, SKIN, lw);
-    const sL = [L(-0.95, 1.35), L(-1.75, 1.6), [lerp(shL[0], elbow[0], 0.42) - u * 0.35 * (1 - pk) - u * 0.1, lerp(shL[1], elbow[1], 0.42) + u * 0.12], [lerp(shL[0], elbow[0], 0.42) + u * 0.32, lerp(shL[1], elbow[1], 0.42) + u * 0.5 * (1 - pk) + u * 0.25 * pk], L(-1.2, 2.5)];
-    smooth(g, sL); fillStroke(g, TEE, lw);
+    // ---- his left hand (on top, so a pointing hand reads clearly)
     const wdir = Math.atan2(wrist[1] - elbow[1], wrist[0] - elbow[0]);
-    hand(g, wrist, wdir, 0.62 * u, SKIN, lw, pk, pk > 0.5 ? -1 : 1);
+    hand(g, wrist, wdir, 0.6 * u, SKIN, lw, pk, pk > 0.5 ? -1 : 1);
     // ---- the head: hair from behind; turning over his left shoulder, his cheek, eye and nose come round on the left
     const hcx = X(-0.12 * look), hcy = Y(0);
     // ears: the left one goes behind the cheek as he turns
-    const earL = [X(-1.0 + 0.55 * look), Y(0.12)], earR = [X(1.0 - 0.12 * look), Y(0.12)];
+    const earL = [X(-1.02 + 0.55 * look), Y(0.18)], earR = [X(1.02 - 0.12 * look), Y(0.18)];
     g.beginPath(); g.ellipse(earR[0], earR[1], 0.24 * u, 0.32 * u, 0.15, 0, TAU); fillStroke(g, SKIN_SH, lw);
     if (look < 0.55) { g.beginPath(); g.ellipse(earL[0], earL[1], 0.24 * u, 0.32 * u, -0.15, 0, TAU); fillStroke(g, SKIN, lw); }
     // the head's outline: as he turns, his cheek and jaw push out on the left
@@ -107,10 +111,12 @@
       else { g.beginPath(); g.moveTo(mx - 0.12 * u, my); g.quadraticCurveTo(mx, my + 0.05 * u, mx + 0.1 * u, my - 0.01 * u); g.lineWidth = 0.06 * u; g.strokeStyle = INK; g.stroke(); }
       g.globalAlpha = 1;
     }
-    // hair: a cap of hair that slides right as he turns, the nape showing below it
+    // hair: all of the back of his head, down to a short nape just above the neck, with a few points at the hairline
     const hl = (a, b) => [X(a + 0.62 * look * (b < 0.5 ? 1 : 0.75)), Y(b)];
-    smooth(g, [hl(1.15, -0.2), hl(0.95, 0.42), hl(0.55, 0.56), hl(0.15, 0.48), hl(-0.25, 0.58), hl(-0.7 + 0.1 * look, 0.38), hl(-1.12 + 0.35 * look, -0.05 + 0.25 * look), hl(-0.95 + 0.3 * look, -0.85), hl(-0.35, -1.2), hl(0.45, -1.18), hl(0.98, -0.8)]);
+    smooth(g, [hl(1.15, -0.25), hl(1.02, 0.55), hl(0.7, 0.86), hl(0.42, 0.78), hl(0.22, 0.95), hl(0.0, 0.82), hl(-0.22, 0.96), hl(-0.44, 0.8), hl(-0.72, 0.88), hl(-1.04 + 0.3 * look, 0.52), hl(-1.15 + 0.35 * look, -0.1 + 0.25 * look), hl(-0.95 + 0.3 * look, -0.9), hl(-0.35, -1.22), hl(0.45, -1.2), hl(0.98, -0.85)]);
     g.fillStyle = HAIR; g.fill();
+    // a soft sheen where the low sun from the left catches it
+    smooth(g, [hl(-0.75, -0.55), hl(-0.35, -0.95), hl(-0.05, -0.98), hl(-0.4, -0.6)]); g.fillStyle = 'rgba(255,235,200,0.12)'; g.fill();
     g.restore();
     smooth(g, head); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
     if (look > 0.25) {                                                              // the nose tip past the outline
@@ -123,19 +129,16 @@
     g.lineWidth = 0.17 * u; g.lineCap = 'round'; g.strokeStyle = HAIR; g.stroke();
   }
 
-  // your forearm from the bottom-right corner, your hand round his
+  // your forearm from the bottom-right corner, your hand closed round his
   function yourHand(g, o) {
     const u = o.u, lw = o.lw ?? 5, Wr = o.at;
-    const S = [Wr[0] + 5.2 * u, Wr[1] + 4.6 * u], E = [Wr[0] + 2.6 * u, Wr[1] + 2.0 * u];
-    arm(g, S, E, Wr, 0.75 * u, 0.55 * u, YOU, lw);
-    // your sleeve, rolled to the elbow
-    const sv = [[S[0] + 0.95 * u, S[1] - 0.7 * u], [E[0] + 0.85 * u, E[1] - 0.55 * u], [E[0] - 0.55 * u, E[1] + 0.75 * u], [S[0] - 0.75 * u, S[1] + 0.95 * u]];
-    smooth(g, sv); fillStroke(g, YOU_SLEEVE, lw);
-    // your hand closed round his (his fingers show between yours)
+    const S = [Wr[0] + 5.4 * u, Wr[1] + 4.4 * u], E = [Wr[0] + 2.7 * u, Wr[1] + 1.9 * u];
+    arm(g, S, E, [Wr[0] + 0.5 * u, Wr[1] + 0.3 * u], 0.72 * u, 0.52 * u, YOU, lw);
+    smooth(g, [[S[0] + 1.0 * u, S[1] - 0.75 * u], [E[0] + 0.9 * u, E[1] - 0.5 * u], [E[0] - 0.5 * u, E[1] + 0.8 * u], [S[0] - 0.7 * u, S[1] + 1.0 * u]]);
+    fillStroke(g, YOU_SLEEVE, lw);
     const d = Math.atan2(Wr[1] - E[1], Wr[0] - E[0]), ca = cos(d), sa = sin(d), T = (a, b) => [Wr[0] + ca * a * u - sa * b * u, Wr[1] + sa * a * u + ca * b * u];
-    smooth(g, [T(-0.2, -0.62), T(0.75, -0.7), T(1.25, -0.25), T(1.2, 0.45), T(0.55, 0.78), T(-0.25, 0.6)]); fillStroke(g, YOU, lw);
-    g.beginPath(); for (const k of [0.25, 0.6]) { g.moveTo(...T(0.85, -0.55 + k)); g.lineTo(...T(1.18, -0.5 + k)); }
-    g.lineWidth = lw * 0.7; g.strokeStyle = INK; g.stroke();
+    smooth(g, [T(0.7, -0.5), T(-0.2, -0.66), T(-0.72, -0.35), T(-0.78, 0.3), T(-0.3, 0.66), T(0.7, 0.52)]); fillStroke(g, YOU, lw);
+    smooth(g, [T(0.2, -0.55), T(-0.45, -0.85), T(-0.7, -0.62), T(-0.2, -0.38)]); fillStroke(g, YOU, lw);
   }
 
   window.BRO = { draw, yourHand, smooth, fillStroke, arm, hand };

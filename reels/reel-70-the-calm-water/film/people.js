@@ -215,6 +215,7 @@
 
   // the family's beach ball: red and white, outlined; spin turns its stripes
   function ball(g, x, y, R, spin = 0, lw = 2) {
+    R *= 1.22;
     blob(g, x, y, R, R, '#ffffff', 0);
     g.save(); g.beginPath(); g.arc(x, y, R, 0, TAU); g.clip();
     for (let k = 0; k < 3; k++) {
