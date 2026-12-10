@@ -31,7 +31,7 @@
   const CROSS = [10.6, 17.4], FAR = 19.4;                          // the cross street's kerbs; the far buildings' line
   const LAMPS = [
     { X: 1.8, Y: 6.4, Z: 6.2, pole: 8.0, I: 1.7 },      // over the road in front of you (its pole on the far side)
-    { X: 6.0, Y: 6.4, Z: 21.0, pole: 8.0, I: 1.6 },     // just past the junction, right
+    { X: 6.0, Y: 6.4, Z: 25.0, pole: 8.0, I: 1.6 },     // past the junction, right (clear of the ATM's light)
     { X: 1.9, Y: 6.4, Z: 33, pole: 0.2, I: 1.6 },
     { X: 5.6, Y: 6.4, Z: 48, pole: 8.0, I: 1.6 },
   ];
@@ -146,7 +146,8 @@
       const s = cam.s(CY.Z), [x, y] = cam.p(cy.X, 0, CY.Z), bw = 4.2 * s, bh = 3.0 * s, x0 = x - bw / 2, y0 = y - bh + 0.4 * s;
       pen.sprite(x0, y0, bw, bh, (gg) => { gg.translate(x - x0, y - y0); gg.scale(-1, 1); window.DRAW.cyclist(gg, 0, 0, s, cy.P); }, { W: atmAt(cy.X, CY.Z), A: lampAt(cy.X, CY.Z) });
     };
-    if (car.Zr + 3.8 < CY.Z) drawCyclist();
+    // you see the car from behind: its back (nearer than him) hides him until it has driven past his line
+    if (car.Zr <= CY.Z) drawCyclist();
     const li = { W: atmAt(car.X, car.Zr + 1.9), A: lampAt(car.X, car.Zr + 1.9) };
     let C0 = null;
     pen.under(li, () => { C0 = WD.carRear(pen, cam, car.X, car.Zr, PAINT.red, {}); });
@@ -156,7 +157,7 @@
       rg.addColorStop(0, 'rgba(255,70,45,1)'); rg.addColorStop(0.35, `rgba(255,30,15,${0.45 + 0.4 * car.brake})`); rg.addColorStop(1, 'rgba(255,0,0,0)');
       pen.beginPath(); pen.arc(tx, ty, r, 0, TAU); pen.glow(rg);
     }
-    if (car.Zr + 3.8 >= CY.Z) drawCyclist();
+    if (car.Zr > CY.Z) drawCyclist();
     lampPost(pen, LAMPS[0]);
     shelter(pen);
   }
@@ -397,19 +398,27 @@
     build(root, S) { S.g = canvas(root); },
     run(t, b, S) {
       const g = S.g, pen = LT.begin(), u = t - TM.replay;
-      // replay time: from just after the hit, at a quarter speed, until the car is in the ATM's light; then it holds
-      const tFlash = TM.hit + 1.35, slow = (tFlash - TM.hit - 0.9) / 3.9, tr = Math.min(tFlash, TM.hit + 0.9 + u * slow);   // reaches the ATM's light on "passed the ATM"
+      // replay time: 0.5 s of rewind (from the cyclist on the road back to just before the hit), then the getaway slowed to
+      // reach the ATM's light on "passed the ATM", where it holds
+      const tFlash = TM.hit + 1.4, t0 = TM.hit - 0.3, rw = 0.5, slowEnd = 4.0;
+      const tr = u < rw ? lerp(TM.hit + 1.8, t0, D.mj(u / rw)) : Math.min(tFlash, t0 + (u - rw) * (tFlash - t0) / (slowEnd - rw));
       setCam(tr);
       const car = carAt(tr), cy = cyclistAt(tr);
       nightWorld(pen, tr, car, cy);
       LT.end(g); sky(g);
       // a slow, quiet ring round the car once it's held in the light
       if (tr >= tFlash) {
-        const s = cam.s(car.Zr + 1), [x, y] = cam.p(car.X, 0.75, car.Zr), a = fadeIn(t, TM.replay + 3.9);
+        const s = cam.s(car.Zr + 1), [x, y] = cam.p(car.X, 0.75, car.Zr), a = fadeIn(t, TM.replay + 4.0);
         g.save(); g.globalAlpha = a; g.lineWidth = 10; g.strokeStyle = '#f6efe2'; g.beginPath(); g.ellipse(x, y, 1.45 * s, 1.15 * s, 0, 0, TAU); g.stroke(); g.restore();
       }
-      // replay frame: thin bars to say "again"
-      g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 0, 1080, 300); g.fillRect(0, 1620, 1080, 300);
+      // replay frame: bars and, while it rewinds, the rewind mark and scan lines
+      g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, 0, 1080, 300); g.fillRect(0, 1620, 1080, 300);
+      if (u < 0.55) {
+        g.fillStyle = 'rgba(255,255,255,0.07)'; for (let y = (u * 2400) % 24; y < 1920; y += 24) g.fillRect(0, y, 1080, 3);
+        g.fillStyle = '#f6efe2'; g.globalAlpha = 0.9;
+        for (const dx of [0, 58]) { g.beginPath(); g.moveTo(480 + dx, 420); g.lineTo(540 + dx, 385); g.lineTo(540 + dx, 455); g.closePath(); g.fill(); }
+        g.globalAlpha = 1;
+      }
     },
   });
 
@@ -452,8 +461,8 @@
         quad(pen, cam3, [[-30, 0, 14], [30, 0, 14], [30, 0, 4], [-30, 0, 4]]); pen.fill(WD.MAT2.street);
         quad(pen, cam3, [[-30, 0, 14], [30, 0, 14], [30, 14, 14], [-30, 14, 14]]); pen.fill(WD.MAT2.houseA);
         for (let x = -12; x < 12; x += 3) for (const y of [1.4, 4.6, 7.8, 11]) { quad(pen, cam3, [[x - 0.1, y - 0.1, 14], [x + 1.7, y - 0.1, 14], [x + 1.7, y + 1.7, 14], [x - 0.1, y + 1.7, 14]]); pen.fill(WD.MAT2.winFrame); quad(pen, cam3, [[x, y, 14], [x + 1.6, y, 14], [x + 1.6, y + 1.6, 14], [x, y + 1.6, 14]]); pen.fill(WD.MAT2.win); }
-        const cu = clamp((u - 2.4) / 2.6), cx = lerp(7.5, -6.5, D.mj(cu));
-        if (u > 2.3) { const s3 = cam3.s(10), [px, py] = cam3.p(cx, 0, 10); WD.carSide(pen, px, py, s3, PAINT.red, { dir: -1, wheel: -cu * 30 }); }
+        const cu = clamp((u - 2.2) / 3.0), cx = lerp(8.5, -4.5, cu);
+        if (u > 2.1) { const s3 = cam3.s(8), [px, py] = cam3.p(cx, 0, 8); WD.carSide(pen, px, py, s3, PAINT.red, { dir: -1, wheel: -cu * 40 }); }
         const s4 = cam3.s(6.5), [jx, jy] = cam3.p(-2.2, 0, 6.5); WD.jeepSide(pen, jx, jy, s4);
       });
       LT.end(g);
@@ -484,7 +493,7 @@
     build(root, S) { S.g = canvas(root); },
     run(t, b, S) {
       const g = S.g, pen = LT.begin(), u = t - TM.final;
-      const camX = 1500 * D.mj(u / 4.2) + 120 * u;                             // the street slides left as you ride beside it
+      const camX = 1060 * D.mj(u / 3.4);                                        // the street slides by, then the car comes to rest under your lamp
       const ATMX = 380 - camX, LAMPX = 1650 - camX, yG = 1210;
       const wAt = (x) => 1.9 * Math.exp(-Math.pow((x - ATMX) / 300, 2));
       const aAt = (x) => 1.7 * Math.exp(-Math.pow((x - LAMPX) / 460, 2)) + 0.1;
