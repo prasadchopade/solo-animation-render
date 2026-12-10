@@ -142,6 +142,7 @@
     const cam = handheld(u, 1);
     const kick = K.kick(u, E.lurch, 30), flinch = bump(u, E.y01[0], E.y01[0] + 0.14, E.y01[0] + 0.6);
     cam.x += kick.x; cam.y += kick.y - flinch * 12; cam.s = 1 - flinch * 0.014;
+    { const sh = bump(u, E.whip - 0.04, E.whip + 0.1, E.whip + 0.34); cam.x += Math.sin(u * 83) * 16 * sh; cam.y += Math.cos(u * 67) * 12 * sh; cam.r += Math.sin(u * 59) * 0.012 * sh; }   // the whip's shake: sharp frames, no blur
     const wp = sm(ramp(u, E.whip, E.whip + 0.28));
     let face = null, elbowAt = null;
     if (pre) {
@@ -264,11 +265,7 @@
       face = [660 - 0.78 * 26 + c2.x, 640 - 14 + c2.y, 270];
       blit(out, far, 3.5); blit(out, mid, 0);
     }
-    // the whip-pan's smear
-    if (u > E.whip - 0.04 && u < E.whip + 0.34) {
-      const sp = bump(u, E.whip - 0.04, E.whip + 0.12, E.whip + 0.34);
-      out.save(); out.globalAlpha = 0.6 * sp; out.filter = 'blur(20px)'; out.drawImage(out.canvas, 0, -60 * sp); out.restore();
-    }
+    // (no smear on the whip-pan: the user's direction, 10 Dec, is no motion blur; it's a fast pan of sharp frames with a shake)
     D.finish(out);
     D.boilRestore(bst);
     return { g: out, face, elbowAt, faceA: pre ? (u < 0.3 ? 0 : sm(ramp(u, 0.3, 0.6))) * (1 - wp) : sm(ramp(u, E.whip + 0.4, E.whip + 0.7)) };
