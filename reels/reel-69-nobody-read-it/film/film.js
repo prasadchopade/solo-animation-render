@@ -117,8 +117,9 @@
     const creep = 0.035 * ease.out(prog(t, 0, T.push[0] + 0.4)) * (1 - push);     // frame 0 is never still
     const dr = K.drift(t, 5);
     const rev = ease.io(prog(t, T.reveal[0], T.reveal[1]));
+    const hold = ease.io(prog(t, T.reveal[1], T.burst + 0.14));          // a slow drift up through the silent hold (never a dead frame)
     const sc = lerp(lerp(1, 1.2, push) + creep, 1.35, rev), oy = lerp(1010, 1110, push), ox = lerp(540, 470, push);
-    const W = [lerp(ox, 470, rev), lerp(oy, 808, rev)], Q = [lerp(ox, 528, rev), lerp(oy, 860, rev)];   // the 14th and the whole line, inside the lines
+    const W = [lerp(ox, 470, rev), lerp(oy, 808, rev)], Q = [lerp(ox, 528, rev), lerp(oy, 860, rev) - 22 * hold];   // the 14th and the whole line, inside the lines
     g.save();
     g.translate(Q[0] + dr.x * (1 - push), Q[1] + dr.y * (1 - push)); g.scale(sc, sc); g.translate(-W[0], -W[1]);
     g.save(); g.filter = 'blur(5px)'; officeBack(g, t); g.restore();
@@ -253,20 +254,20 @@
     setFont(g, 17, 400); g.fillStyle = PAL.ink2; g.fillText('Team free after the 20th', x + 70, y + 54);
     g.restore();
   }
-  const CLOCK = { him: (t) => (t < T.inflate[0] ? '9:42' : '4:51'), you: (t) => (t < T.letdown[0] ? '9:41' : '4:52') };
+  const CLOCK = { him: (t) => (t < T.typeHim - 0.4 ? '9:42' : '4:51'), you: (t) => (t < T.float[0] ? '9:41' : '4:52') };
 
   // the split's camera: world point F held at screen point Q, scale s; each push takes 0.45 s
   const CAMS = {
     wide: { F: [540, 960], Q: [540, 960], s: 1 },
     hisTop: { F: [300, 1010], Q: [500, 940], s: 1.7 },     // his Claude reads your message, hands him the dates
     hisFace: { F: [300, 470], Q: [500, 640], s: 1.8 },     // his face as he types the six words
-    hisLow: { F: [300, 1250], Q: [500, 1000], s: 1.6 },    // his Claude: "Of course!", and blows them up
+    hisLow: { F: [300, 1150], Q: [500, 980], s: 1.45 },    // his Claude: "Of course!", and blows them up (the calendar card in shot)
     yourTop: { F: [742, 1060], Q: [500, 960], s: 1.7 },    // your Claude lets it down: the tag
     hisSent: { F: [300, 1060], Q: [500, 900], s: 1.9 },    // "congratulations to your whole family!"
     hisPeek: { F: [300, 1330], Q: [500, 1050], s: 1.7 },   // the message it kept
   };
   function splitCam(t) {
-    const keys = [[T.split, 'wide'], [T.across[1] + 0.1, 'hisTop'], [S('m08') - 0.4, 'hisFace'], [S('a09') - 0.35, 'hisLow'],
+    const keys = [[T.split, 'wide'], [T.across[1] + 0.1, 'hisTop'], [T.typeHim - 0.35, 'hisFace'], [S('a09') - 0.35, 'hisLow'],
       [T.float[0] - 0.05, 'wide'], [T.letdown[0] - 0.15, 'yourTop'], [S('n11') - 0.3, 'hisSent'], [WT('n11', 4) - 0.25, 'hisPeek'],
       [S('n12') - 0.6, 'wide']];
     let i = 0; while (i + 1 < keys.length && t >= keys[i + 1][0]) i++;
@@ -322,7 +323,7 @@
   function rewindMark(g, t) {
     const k = prog(t, T.split, T.split + 0.9); if (k <= 0 || k >= 1) return;
     const a = Math.min(1, k * 6) * (1 - prog(t, T.split + 0.6, T.split + 0.9)), s = 0.8 + 0.25 * ease.back(Math.min(1, k * 4));
-    g.save(); g.globalAlpha = a; g.translate(475, 380); g.scale(s, s);
+    g.save(); g.globalAlpha = a; g.translate(542, 1010); g.scale(s * 0.85, s * 0.85);
     g.fillStyle = 'rgba(31, 36, 51, 0.82)'; rr(g, -110, -62, 220, 124, 34); g.fill();
     g.fillStyle = '#ffffff';
     for (const dx of [-46, 18]) { g.beginPath(); g.moveTo(dx + 36, -34); g.lineTo(dx - 20, 0); g.lineTo(dx + 36, 34); g.closePath(); g.fill(); }
@@ -388,7 +389,9 @@
     g.save(); g.translate(P.x, P.y); g.rotate(P.r || 0); g.scale(P.k, P.k); g.translate(-PL.x, -PL.y);
     const sc = scrOf(PL);
     phone(g, PL.x, PL.y, { w: PW, h: PHH, case: PAL.caseHim, screen: (g, sx, sy, sw, sh) => {
-      headerMini(g, sx, sy, sw, 'Inbox', 'Leave request', '#a2b3cc', { clock: CLOCK.him(t) });
+      g.save(); g.globalAlpha *= 1 - bigComposeA(t);
+      headerMini(g, sx, sy, sw, 'Inbox', t < T.across[1] ? 'No new mail' : 'Leave request', '#a2b3cc', { clock: CLOCK.him(t) });
+      g.restore();
       calendarCard(g, sx, sy, sw);
       // your message, arrived: his Claude reads it all, then tucks it away behind itself; on "So Claude congratulated
       // you…" it slides it out into the empty foot of his screen and shows it to you (drawn over the sent reply)
@@ -470,8 +473,8 @@
     g.save(); g.translate(P.x, P.y); g.rotate(P.r || 0); g.scale(P.k, P.k); g.translate(-PR.x, -PR.y);
     const sc = scrOf(PR);
     phone(g, PR.x, PR.y, { w: PW, h: PHH, case: PAL.caseYou, screen: (g, sx, sy, sw, sh) => {
-      const composing = t < T.letdown[0] - 0.4;
-      headerMini(g, sx, sy, sw, composing ? 'To: Sam' : 'Sam', composing ? 'Leave request' : 'Re: Leave request', '#7d8fd6', { clock: CLOCK.you(t), letter: 'S' });
+      const composing = t < T.across[0], replied = t >= T.float[0];
+      headerMini(g, sx, sy, sw, composing ? 'To: Sam' : 'Sam', replied ? 'Re: Leave request' : 'Leave request', '#7d8fd6', { clock: CLOCK.you(t), letter: 'S' });
       // your message, typed by you, then sent
       const ty = prog(t, T.typeYou[0], T.typeYou[1]), gone = prog(t, T.across[0], T.across[1]);
       if (ty > 0 && gone <= 0) {
@@ -533,7 +536,8 @@
       g.save();
       const bs = 1 - 0.94 * ease.in(dn);                      // let down toward the knot your Claude holds
       g.translate(K[0], K[1]); g.scale(bs, bs); g.translate(-K[0], -K[1]);
-      balloon(g, x, y, s, { rx: 300, ry: 340, kx: -0.3, t, text: inf > 0.6 ? REP : [SIX], fs: 30, wob: 0.9, seed: 4, alpha: 1 - clamp((dn - 0.9) / 0.1) });
+      const warm = t > T.inflate[0] + 0.98;                   // the warm words only once "launch", "20th" and "congratulations" are in
+      balloon(g, x, y, s, { rx: 300, ry: 340, kx: -0.3, t, text: warm ? REP : [SIX], fs: 30, wob: 0.9, seed: 4, alpha: 1 - clamp((dn - 0.9) / 0.1) });
       g.restore();
     }
     // while it swells: "launch" and "20th" from his calendar card, "congratulations" from the message it tucked away
@@ -556,7 +560,7 @@
     // the no squirts out with the air, tumbles, and lands at the foot of your screen, where it stays, unread
     if (dn > 0.12 && t < T.congrats - 0.2) {
       const k = ease.out(prog(t, T.letdown[0] + 0.15, T.letdown[1] + 0.25)), bounce = Math.abs(Math.sin(Math.PI * 2.2 * k)) * (1 - k) * 60;
-      const fx = lerp(K[0] - 20, sy2.x + 40, k), fy = lerp(K[1] - 10, sy2.y + 605, k) - bounce, rot = lerp(0.9, -0.05, k) + 0.4 * Math.sin(k * 9) * (1 - k);
+      const fx = lerp(K[0] - 20, sy2.x + 30, k), fy = lerp(K[1] - 10, sy2.y + 702, k) - bounce, rot = lerp(0.9, -0.05, k) + 0.4 * Math.sin(k * 9) * (1 - k);
       g.save(); g.translate(fx, fy); g.rotate(rot);
       g.globalAlpha *= safeFade(g, -6, -26, 280, 62) * (1 - prog(t, T.congrats - 0.6, T.congrats - 0.2));
       g.fillStyle = 'rgba(255,255,255,0.92)'; g.strokeStyle = '#d9dceb'; g.lineWidth = 2; rr(g, -8, -28, 282, 66, 10); g.fill(); g.stroke();
@@ -609,17 +613,18 @@
     const turnR = EX ? ease.io(prog(t, E('a14') - 0.15, S('a14b') - 0.03)) : turnL;
     const mouth = (p) => (t > S(p) && t < E(p) ? 0.5 + 0.5 * Math.abs(Math.sin((t - S(p)) * 18)) : 0);
     const blinkT = E(last) + 0.6, bl = Math.max(0, 1 - Math.abs(t - blinkT) / 0.1);
-    const push = ease.io(prog(t, T.final, C.bt('end')));                    // a slow push to the very end: never a frozen frame
+    const push = ease.io(prog(t, T.final, C.bt('end')));                    // a push to the very end: never a frozen frame
+    const atYou = ease.io(prog(t, E(last) + 1.15, E(last) + 1.55));       // and at the end, both glance at you
     for (const [cx, side] of [[262, 1], [705, -1]]) {
       const turn = side > 0 ? turnL : turnR, talk = side > 0 ? mouth('a14') : mouth(EX ? 'a14b' : 'a14');
       // the screen: a big white glass with a thin bezel
-      const w = 380 + 16 * push, h = 1150 + 40 * push, x = cx - w / 2, y = 340 - 20 * push;
+      const w = 380 + 30 * push, h = 1150 + 70 * push, x = cx - w / 2, y = 340 - 34 * push;
       g.fillStyle = side > 0 ? PAL.caseHim : PAL.caseYou; rr(g, x - 14, y - 14, w + 28, h + 28, 66); g.fill();
       g.fillStyle = PAL.phone; rr(g, x - 6, y - 6, w + 12, h + 12, 60); g.fill();
       g.fillStyle = PAL.screen; rr(g, x, y, w, h, 54); g.fill();
       mark(g, x, y, w, h, 'screen');
-      const idle = 7 * Math.sin(t * 2.1 + (side > 0 ? 0 : 1.7));
-      cursor(g, cx + side * 52 * turn, y + h / 2 + 40 - 18 * Math.sin(Math.PI * clamp(talk)) + idle, { h: 560 + 20 * push, look: [side * turn, 0], mouth: talk || 0.15 * turn, blink: bl,
+      const idle = 14 * Math.sin(t * 2.1 + (side > 0 ? 0 : 1.7));
+      cursor(g, cx + side * 52 * turn, y + h / 2 + 40 - 18 * Math.sin(Math.PI * clamp(talk)) + idle, { h: 560 + 50 * push, look: [lerp(side * turn, 0, atYou), lerp(0, 0.15, atYou)], mouth: talk || 0.15 * turn, blink: bl,
         glow: 0.5, lean: side * 0.08 * turn, arms: { l: [-110, 120], r: [110, 120] } });
     }
   }

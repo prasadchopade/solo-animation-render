@@ -177,11 +177,13 @@
     if (o.text && s > 0.25) {
       g.save(); g.beginPath(); g.ellipse(x, y, RX * 0.9, RY * 0.9, 0, 0, TAU); g.clip();
       const fs = (o.fs || 26) * s;
-      setFont(g, fs, 600); g.fillStyle = 'rgba(48, 30, 90, 0.82)'; g.textAlign = 'left';
+      setFont(g, fs, 600); g.fillStyle = 'rgba(48, 30, 90, 0.82)'; g.textAlign = 'center';
       const maxW = RX * 1.24, lh = fs * 1.28;
       const lines = []; for (const p of o.text) { if (!p) { lines.push(''); continue; } lines.push(...wrap(g, p, maxW)); }
       let yy = y - (lines.length * lh) / 2 + fs * 0.8;
-      for (const ln of lines) { if (ln) g.fillText(ln, x - maxW / 2, yy); yy += ln ? lh : lh * 0.5; }
+      // each line centred, so the short top and bottom lines sit inside the oval (no clipped first letters)
+      for (const ln of lines) { if (ln) g.fillText(ln, x, yy); yy += ln ? lh : lh * 0.5; }
+      g.textAlign = 'left';
       g.restore();
     }
     // gloss highlights
