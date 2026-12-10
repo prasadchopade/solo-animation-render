@@ -1,0 +1,270 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "Who Was Driving?",
+  "duration": 49.5,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab",
+    "voice": "af_heart (narrator), bf_emma (her), am_liam (the officer)",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": -7,
+    "sfx": -5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
+  },
+  "marks": {
+    "hook": 0,
+    "end": 93.0,
+    "done": 99.0
+  },
+  "sfx": [
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/ambience.wav",
+      "gain": 0.5,
+      "what": "the forecourt at night: the canopy hum, the far road"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/approach.wav",
+      "gain": 0.9,
+      "what": "the car coming in off the road, too fast (low and high only under the first line)"
+    },
+    {
+      "at": 5.46,
+      "type": "wav",
+      "file": "audio/fx/squeal.wav",
+      "gain": 0.55,
+      "what": "the swerve: tyres squealing, after the first line"
+    },
+    {
+      "at": 5.86,
+      "type": "wav",
+      "file": "audio/fx/scooter.wav",
+      "gain": 0.7,
+      "what": "the scooter clipped: a crack, a clatter, a slide"
+    },
+    {
+      "at": 6.66,
+      "type": "wav",
+      "file": "audio/fx/crunch.wav",
+      "gain": 1.0,
+      "what": "the car into the pole"
+    },
+    {
+      "at": 7.0,
+      "type": "wav",
+      "file": "audio/fx/ring_glare.wav",
+      "gain": 0.32,
+      "what": "the ringing in your ears, under the glare (6.2 kHz)"
+    },
+    {
+      "at": 7.3,
+      "type": "wav",
+      "file": "audio/fx/steam.wav",
+      "gain": 0.5,
+      "what": "steam from under the bonnet"
+    },
+    {
+      "at": 6.7,
+      "type": "wav",
+      "file": "audio/fx/creaks.wav",
+      "gain": 0.7,
+      "what": "the car rocking on its springs, and again as the weight moves inside"
+    },
+    {
+      "at": 7.9,
+      "type": "wav",
+      "file": "audio/fx/ticks.wav",
+      "gain": 0.4,
+      "what": "the engine ticking as it cools"
+    },
+    {
+      "at": 15.6,
+      "type": "wav",
+      "file": "audio/fx/steps_you.wav",
+      "gain": 0.6,
+      "what": "you step out of the beam"
+    },
+    {
+      "at": 20.0,
+      "type": "wav",
+      "file": "audio/fx/door.wav",
+      "gain": 0.6,
+      "what": "her door: the latch, the swing"
+    },
+    {
+      "at": 20.6,
+      "type": "wav",
+      "file": "audio/fx/steps_her.wav",
+      "gain": 0.5,
+      "what": "her quick steps to the rider"
+    },
+    {
+      "at": 21.5,
+      "type": "wav",
+      "file": "audio/fx/far_door.wav",
+      "gain": 0.6,
+      "what": "his door, on the far side"
+    },
+    {
+      "at": 24.22,
+      "type": "wav",
+      "file": "audio/fx/whoop.wav",
+      "gain": 0.55,
+      "what": "the police car's whoop and its radio, between her line and the officer's"
+    },
+    {
+      "at": 28.79,
+      "type": "wav",
+      "file": "audio/fx/sub_pick.wav",
+      "gain": 0.7,
+      "what": "the question lands (a low boom); then near silence for the pick"
+    },
+    {
+      "at": 37.55,
+      "type": "wav",
+      "file": "audio/fx/rustle.wav",
+      "gain": 0.5,
+      "what": "she stands"
+    },
+    {
+      "at": 42.48,
+      "type": "wav",
+      "file": "audio/fx/meter.wav",
+      "gain": 0.8,
+      "what": "the meter on, her breath, the beep at 0.00"
+    },
+    {
+      "at": 49.32,
+      "type": "wav",
+      "file": "audio/fx/ring_back.wav",
+      "gain": 0.28,
+      "what": "the glare back over her face: the ring again"
+    },
+    {
+      "at": 49.32,
+      "type": "wav",
+      "file": "audio/fx/sub_back.wav",
+      "gain": 0.45,
+      "what": "the glare back: a low swell"
+    },
+    {
+      "at": 53.19,
+      "type": "wav",
+      "file": "audio/fx/projector.wav",
+      "gain": 0.5,
+      "what": "the strip of frames: a projector's gate"
+    },
+    {
+      "at": 56.69,
+      "type": "wav",
+      "file": "audio/fx/copy.wav",
+      "gain": 0.5,
+      "what": "her frame copies over a white one"
+    },
+    {
+      "at": 57.37,
+      "type": "wav",
+      "file": "audio/fx/copy.wav",
+      "gain": 0.5,
+      "what": "her frame copies over a white one"
+    },
+    {
+      "at": 58.05,
+      "type": "wav",
+      "file": "audio/fx/copy.wav",
+      "gain": 0.5,
+      "what": "her frame copies over a white one"
+    },
+    {
+      "at": 58.73,
+      "type": "wav",
+      "file": "audio/fx/copy.wav",
+      "gain": 0.5,
+      "what": "her frame copies over a white one"
+    },
+    {
+      "at": 63.34,
+      "type": "wav",
+      "file": "audio/fx/pen.wav",
+      "gain": 0.5,
+      "what": "the officer's pen"
+    },
+    {
+      "at": 63.14,
+      "type": "wav",
+      "file": "audio/fx/steps_him.wav",
+      "gain": 0.5,
+      "what": "his steps, walking off"
+    },
+    {
+      "at": 70.37,
+      "type": "wav",
+      "file": "audio/fx/belt_driver.wav",
+      "gain": 0.6,
+      "what": "the driver's belt slides across his shoulder"
+    },
+    {
+      "at": 72.37,
+      "type": "wav",
+      "file": "audio/fx/belt_pass.wav",
+      "gain": 0.45,
+      "what": "the passenger's belt"
+    },
+    {
+      "at": 75.8,
+      "type": "wav",
+      "file": "audio/fx/sub_mark.wav",
+      "gain": 0.65,
+      "what": "the mark on his skin"
+    },
+    {
+      "at": 78.83,
+      "type": "wav",
+      "file": "audio/fx/rewind.wav",
+      "gain": 0.55,
+      "what": "into the replay, after the belt line"
+    },
+    {
+      "at": 79.67,
+      "type": "wav",
+      "file": "audio/fx/replay.wav",
+      "gain": 0.8,
+      "what": "the replay: a slowed heartbeat, the can rolling on the dash"
+    },
+    {
+      "at": 88.93,
+      "type": "wav",
+      "file": "audio/fx/snap.wav",
+      "gain": 0.8,
+      "what": "the snap back to full speed, after the last line"
+    },
+    {
+      "at": 89.43,
+      "type": "wav",
+      "file": "audio/fx/ring_snap.wav",
+      "gain": 0.4,
+      "what": "the ring, hard, to 0.3 s before the end card"
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 1.0,
+      "what": "end card sound"
+    }
+  ]
+}
