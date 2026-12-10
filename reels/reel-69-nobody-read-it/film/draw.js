@@ -178,7 +178,7 @@
       g.save(); g.beginPath(); g.ellipse(x, y, RX * 0.9, RY * 0.9, 0, 0, TAU); g.clip();
       const fs = (o.fs || 26) * s;
       setFont(g, fs, 600); g.fillStyle = 'rgba(48, 30, 90, 0.82)'; g.textAlign = 'left';
-      const maxW = RX * 1.5, lh = fs * 1.28;
+      const maxW = RX * 1.24, lh = fs * 1.28;
       const lines = []; for (const p of o.text) { if (!p) { lines.push(''); continue; } lines.push(...wrap(g, p, maxW)); }
       let yy = y - (lines.length * lh) / 2 + fs * 0.8;
       for (const ln of lines) { if (ln) g.fillText(ln, x - maxW / 2, yy); yy += ln ? lh : lh * 0.5; }
@@ -312,8 +312,8 @@
     g.fillStyle = PAL.train; rr(g, -w / 2 + 24, -26, 44, 44, 10); g.fill();
     g.fillStyle = '#fff'; rr(g, -w / 2 + 32, -18, 28, 14, 3); g.fill();
     g.beginPath(); g.arc(-w / 2 + 37, 9, 4, 0, TAU); g.arc(-w / 2 + 55, 9, 4, 0, TAU); g.fill();
-    setFont(g, 27, 600); g.fillStyle = PAL.uiInk; g.textAlign = 'left'; g.fillText('1 seat left · 13 Dec', -w / 2 + 84, -6);
-    setFont(g, 21, 400); g.fillStyle = PAL.ink2; g.fillText('The last train home tonight', -w / 2 + 84, 24);
+    setFont(g, 27, 600); g.fillStyle = PAL.uiInk; g.textAlign = 'left'; g.fillText('1 seat left · 11 Dec', -w / 2 + 84, -6);
+    setFont(g, 21, 400); g.fillStyle = PAL.ink2; g.fillText('Last train home tonight', -w / 2 + 84, 24);
     const bw = 112, bh = 52, bx = w / 2 - bw / 2 - 18, k = 1 + 0.06 * pulse;
     g.save(); g.translate(bx, 0); g.scale(k, k);
     g.fillStyle = PAL.book; rr(g, -bw / 2, -bh / 2, bw, bh, bh / 2); g.fill();
@@ -391,6 +391,14 @@
     const k = ease.mj(tap[2]);
     thumb(R - 20, B + 70, lerp(R - 82, tap[0], k), lerp(B - 150, tap[1], k), 1);
   }
-  window.D = { PAL, rr, ease, spring, prog, mark, setFont, wrap, layout, cursor, balloon, paperBubble, tag, phone, mailHeader,
+  // how visible a key element may be at its on-screen place: 1 inside the safe lines (top 269, bottom 1536, right 950),
+  // fading over the last 24 px before one, so it is gone by the line
+  function safeFade(g, x, y, w, h) {
+    const m = g.getTransform(), pts = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([px, py]) => [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]);
+    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+    const out = Math.max(0, 293 - Math.min(...ys)) + Math.max(0, Math.max(...ys) - 1512) + Math.max(0, Math.max(...xs) - 926);
+    return clamp(1 - out / 24);                       // gone by the time it reaches the line
+  }
+  window.D = { PAL, rr, ease, spring, prog, mark, safeFade, setFont, wrap, layout, cursor, balloon, paperBubble, tag, phone, mailHeader,
     summariseButton, trainBanner, sticky, handsBehind, thumbs, TAU };
 })();

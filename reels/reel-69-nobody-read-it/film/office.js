@@ -124,9 +124,10 @@
     if (style === 1) { g.beginPath(); g.arc(0, hy - 30, 12, 0, TAU); g.fill(); }                               // a bun on top
     if (style === 2) { rr(g, -22, hy - 6, 44, 46, 18); g.fill(); }                                              // hair to the collar
     if (style === 3) { for (let i = -2; i <= 2; i++) { g.beginPath(); g.arc(i * 11, hy - 26 + Math.abs(i) * 4, 10, 0, TAU); g.fill(); } } // curls
-    if (d.him) { g.fillStyle = PAL.hairGrey; g.beginPath(); g.ellipse(-27, hy - 2, 5, 12, 0.2, 0, TAU); g.ellipse(27, hy - 2, 5, 12, -0.2, 0, TAU); g.fill();
+    if (d.him) { g.fillStyle = PAL.hairGrey; g.beginPath(); g.ellipse(-26, hy - 8, 3.5, 7, 0.2, 0, TAU); g.ellipse(26, hy - 8, 3.5, 7, -0.2, 0, TAU); g.fill();
       g.strokeStyle = '#3a3f4d'; g.lineWidth = 3; g.beginPath(); g.moveTo(-30, hy - 4); g.lineTo(-22, hy - 6); g.moveTo(30, hy - 4); g.lineTo(22, hy - 6); g.stroke(); }  // grey temples, glasses arms
-    if (d.him || d.you) { heldPhone(g, d); mark(g, -62, -80, 170, 150, d.him ? 'him' : 'you'); }
+    if ((d.him || d.you) && o.held !== false) heldPhone(g, d);
+    if (d.him || d.you) mark(g, -62, -80, 170, 150, d.him ? 'him' : 'you');
     g.restore();
   }
   // where a story figure's held phone sits, in world units (the pull-back lands the split's phones there)
@@ -179,14 +180,17 @@
     for (let y = 300; y < 1700; y += 120) { g.beginPath(); g.moveTo(-1200, y); g.lineTo(2280, y); g.stroke(); }
     cityWindows(g, t, { y0: 20, h: 170, blink: o.blink });
     const rows = [...DESKS].sort((a, b) => a.y - b.y);
-    for (const d of rows) { desk(g, d, t, { blink: o.blink }); person(g, d, t); }
+    for (const d of rows) { desk(g, d, t, { blink: o.blink }); person(g, d, t, { held: o.held }); }
     // the twelve steps between his desk and yours: a dotted path of footprints
     if (o.steps && HIS && YOURS) {
       const a = clamp(o.steps);
       for (let i = 0; i < 12; i++) {
         const u = (i + 0.5) / 12, x = lerp(HIS.x + 90, YOURS.x - 90, u), y = HIS.y + 150 + Math.sin(u * Math.PI) * 40 + (i % 2 ? 10 : -10);
-        g.globalAlpha = clamp(a * 12 - i); g.fillStyle = 'rgba(70, 80, 110, 0.35)';
-        g.beginPath(); g.ellipse(x, y, 9, 15, 1.4, 0, TAU); g.fill(); g.globalAlpha = 1;
+        g.globalAlpha = clamp(a * 12 - i); g.fillStyle = 'rgba(70, 80, 110, 0.4)';
+        g.save(); g.translate(x, y); g.rotate(1.45 + (i % 2 ? 0.12 : -0.12));                 // a shoe print: sole and heel
+        g.beginPath(); g.ellipse(0, -5, 7.5, 10, 0, 0, TAU); g.fill();
+        g.beginPath(); g.ellipse(0, 11, 6, 5.5, 0, 0, TAU); g.fill();
+        g.restore(); g.globalAlpha = 1;
       }
     }
     // balloons of words drifting from desk to desk over people's heads

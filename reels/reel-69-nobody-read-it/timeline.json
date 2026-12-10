@@ -1,7 +1,7 @@
 {
   "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
   "title": "Is It a Yes?",
-  "duration": 45.5,
+  "duration": 46.0,
   "fps": 30,
   "bpm": 120,
   "formats": [
@@ -24,8 +24,8 @@
   },
   "marks": {
     "hook": 0,
-    "end": 85.0,
-    "done": 91.0
+    "end": 86.0,
+    "done": 92.0
   },
   "sfx": [
     {
@@ -81,27 +81,34 @@
       "what": "and again"
     },
     {
-      "at": 24.21,
+      "at": 24.85,
       "type": "boom",
       "gain": 0.9,
-      "what": "the tag bursts and the frame splits"
+      "what": "the tag shatters"
     },
     {
-      "at": 25.09,
+      "at": 25.41,
+      "type": "glitch",
+      "gain": 0.35,
+      "what": "the rewind sign: the replay starts (4.5–11 kHz, out of the voice)",
+      "len": 0.3
+    },
+    {
+      "at": 26.19,
       "type": "wav",
       "gain": 0.35,
       "what": "you type your message: taps above 4.8 kHz",
       "file": "audio/fx/taps_you.wav"
     },
     {
-      "at": 32.7,
+      "at": 33.8,
       "type": "pop",
       "gain": 0.55,
       "what": "his Claude pops up",
       "pan": -0.6
     },
     {
-      "at": 32.7,
+      "at": 33.8,
       "type": "pop",
       "gain": 0.55,
       "what": "and yours, at the same moment",
@@ -109,90 +116,90 @@
       "pitch": 1.0
     },
     {
-      "at": 32.74,
+      "at": 33.84,
       "type": "shimmer",
       "gain": 0.3,
       "what": "the AI on both phones",
       "len": 0.7
     },
     {
-      "at": 35.24,
+      "at": 36.34,
       "type": "wav",
       "gain": 0.4,
       "what": "your message flies across to his phone",
       "file": "audio/fx/swish_rl.wav"
     },
     {
-      "at": 37.556,
+      "at": 38.656,
       "type": "coin",
       "gain": 0.28,
       "what": "the dates tag: all he is handed (above the voice)"
     },
     {
-      "at": 39.504,
+      "at": 40.604,
       "type": "wav",
       "gain": 0.4,
       "what": "his thumbs type the six words: taps above 4.8 kHz",
       "file": "audio/fx/taps_him.wav"
     },
     {
-      "at": 47.76,
+      "at": 48.86,
       "type": "pop",
       "gain": 0.55,
       "what": "his Claude: Of course!",
       "pitch": 1.1
     },
     {
-      "at": 50.24,
+      "at": 51.34,
       "type": "wav",
       "gain": 0.5,
       "what": "his Claude blows them up: low air, a squeak up high",
       "file": "audio/fx/inflate.wav"
     },
     {
-      "at": 52.92,
+      "at": 54.02,
       "type": "wav",
       "gain": 0.42,
       "what": "the balloon crosses to your phone",
       "file": "audio/fx/swish.wav"
     },
     {
-      "at": 54.344,
+      "at": 55.444,
       "type": "wav",
       "gain": 0.5,
       "what": "your Claude lets it down",
       "file": "audio/fx/deflate.wav"
     },
     {
-      "at": 67.28,
+      "at": 68.38,
       "type": "wav",
       "gain": 0.32,
       "what": "the two phones fly back into two hands",
       "file": "audio/fx/swish.wav"
     },
     {
-      "at": 73.29,
+      "at": 74.39,
       "type": "wav",
       "gain": 0.9,
       "what": "every cursor in the office blinks at once",
       "file": "audio/fx/alltick.wav"
     },
     {
-      "at": 76.6,
+      "at": 77.7,
       "type": "tick",
       "gain": 0.4,
       "what": "the other one turns to answer",
       "pan": 0.4
     },
     {
-      "at": 80.3,
+      "at": 81.4,
       "type": "tick",
       "gain": 0.5,
       "what": "the two blink together",
       "pan": -0.5
     },
     {
-      "at": 80.3,
+      "at": 81.4,
       "type": "tick",
       "gain": 0.5,
       "what": "the two blink together",
