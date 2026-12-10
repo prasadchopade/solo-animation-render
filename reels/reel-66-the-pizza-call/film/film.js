@@ -50,7 +50,7 @@
     T.down0 = wd('c05', 'bye') - 0.1;
     T.cut4 = wd('n09', 'to', 1) - 0.1;                                // your screen: LINE OPEN, on "To you, it's not."
     T.pacing = en('n09') + 0.25;
-    T.cut5 = at('n10') - 0.15;                                        // Mill Road
+    T.cut5 = wd('n10', 'send') - 0.2;                                 // Mill Road, on "send a car"
     T.siren = wd('n10', 'siren') - 0.3;
     T.cut6 = en('n10') + 0.3;                                         // her porch; the knock
     T.knock = T.cut6 + 0.15;
@@ -145,7 +145,9 @@
     g.fillStyle = on > 0.5 ? PAL.red : '#3a2522'; rrect(g, SCR.x + 16, SCR.y + 10, 176, 64, 10); g.fill();
     g.font = '700 58px Mono'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillStyle = on > 0.5 ? '#fff3ee' : '#8b6c66'; g.fillText('911', SCR.x + 104, SCR.y + 44);
     g.textAlign = 'left'; g.font = '700 30px Mono'; g.fillStyle = v.open > 0 ? PAL.green : PAL.scrDim;
-    g.fillText(v.open > 0 ? 'LINE OPEN' : 'LINE 1', SCR.x + 212, SCR.y + 44);
+    if (v.open > 0) { g.globalAlpha = clamp(v.open * 3); g.fillStyle = PAL.green; rrect(g, SCR.x + 206, SCR.y + 14, 250, 58, 29); g.fill();
+      g.fillStyle = '#04150b'; g.beginPath(); g.arc(SCR.x + 236, SCR.y + 43, 11, 0, TAU); g.fill(); g.font = '700 34px Mono'; g.fillText('LINE OPEN', SCR.x + 256, SCR.y + 45); g.globalAlpha = 1; }
+    else g.fillText('LINE 1', SCR.x + 212, SCR.y + 44);
     const m = v.mic || 0;
     if (m > 0.01) { g.globalAlpha = clamp(m * 2); g.fillStyle = PAL.red; rrect(g, SCR.x + 420, SCR.y + 20, 128, 46, 23); g.fill();
       g.fillStyle = '#fff1ec'; g.beginPath(); g.arc(SCR.x + 446, SCR.y + 43, 9, 0, TAU); g.fill(); g.font = '700 30px Mono'; g.fillText('MIC', SCR.x + 464, SCR.y + 44); g.globalAlpha = 1; }
@@ -263,18 +265,19 @@
     const sx = D.x + D.w - 40 - 70 * turn, sy = 600;
     const sil = (dx, col) => {
       g.fillStyle = col;
-      g.beginPath(); g.ellipse(sx + dx + 30, sy + 330, 170, 300, -0.06 - 0.1 * turn, 0, TAU); g.fill();       // shoulders and back
+      g.beginPath(); g.ellipse(sx + dx + 30, sy + 360, 160, 290, -0.06 - 0.1 * turn, 0, TAU); g.fill();       // his back
+      g.beginPath(); g.ellipse(sx + dx + 24, sy + 140, 190, 92, -0.08 - 0.08 * turn, 0, TAU); g.fill();       // his shoulders
       g.beginPath(); g.roundRect(sx + dx - 6, sy - 30, 76, 120, 30); g.fill();                              // the neck
       g.beginPath(); g.ellipse(sx + dx + 18 - 10 * turn, sy - 60, 66, 78, -0.15 * turn, 0, TAU); g.fill();   // the back and side of his head
       g.beginPath(); g.ellipse(sx + dx - 40 - 14 * turn, sy - 50, 16, 24, 0, 0, TAU); g.fill();            // an ear
-      if (hold < 0.5) { g.beginPath(); g.ellipse(sx + dx - 118 + 10 * turn, sy + 330, 40, 170, 0.06, 0, TAU); g.fill(); }   // the arm at his side, once it's off the frame
+      if (hold < 0.5) { g.beginPath(); g.ellipse(sx + dx - 172 + 10 * turn, sy + 330, 42, 190, 0.08, 0, TAU); g.fill(); }   // the arm at his side, clear of his body, once it's off the frame
     };
     sil(8, `rgba(121,162,255,${0.55 * fl})`);                          // the TV's light along his edge
     sil(0, PAL.man);
     g.restore();
     if (hold > 0.02) {                                                   // his arm out to the frame, the hand round its near edge; it pulls back
       const hx = lerp(sx - 10, D.x + 34, ease(hold)), hy = lerp(sy + 260, 640, ease(hold));
-      P.arm(g, [[sx + 10, sy + 120], [lerp(sx - 10, lerp(sx - 10, hx, 0.5), ease(hold)), lerp(sy + 240, sy + 150, ease(hold))], [hx + 8, hy]], { w0: 110, w1: 70, col: PAL.man, skin: PAL.manSkin, hand: { size: 54, kind: 'hold', ang: Math.PI * 0.96 } });
+      P.arm(g, [[sx - 120, sy + 110], [lerp(sx - 150, lerp(sx - 150, hx, 0.45), ease(hold)), lerp(sy + 260, sy + 130, ease(hold))], [hx + 8, hy]], { w0: 110, w1: 70, col: PAL.man, skin: PAL.manSkin, hand: { size: 54, kind: 'hold', ang: Math.PI * 0.96 } });
     }
     // the door frame's near edge, over him
     g.fillStyle = '#5a3624'; g.fillRect(D.x - 26, D.y - 26, 26, D.h + 26);
@@ -298,7 +301,7 @@
       g.fillStyle = '#c9b48d'; rrect(g, x + (i % 2 ? 20 : 170), 1440, 14, 90, 6); g.fill();
     }
     // a mug
-    g.fillStyle = '#e6dccb'; rrect(g, 610, 1170, 70, 78, 8); g.fill(); g.strokeStyle = '#e6dccb'; g.lineWidth = 10; g.beginPath(); g.arc(690, 1206, 20, -1.2, 1.2); g.stroke();
+    g.fillStyle = '#e6dccb'; rrect(g, 610, 1170, 70, 78, 8); g.fill(); g.strokeStyle = '#e6dccb'; g.lineWidth = 10; g.beginPath(); g.arc(682, 1206, 20, -1.2, 1.2); g.stroke();
   }
   // her: the bun at the back of her head (screen left: she faces right), then her head and shoulders, behind the counter
   function herBack(g, t, v) {
@@ -404,7 +407,8 @@
     // the phone line on its poles, amber, running to her house (the dive's line)
     g.strokeStyle = '#05080f'; g.lineWidth = 10;
     for (const px of [20, 470, 960]) { g.beginPath(); g.moveTo(px, 600); g.lineTo(px, 1190); g.stroke(); g.beginPath(); g.moveTo(px - 34, 618); g.lineTo(px + 34, 618); g.stroke(); }
-    g.strokeStyle = PAL.line; g.lineWidth = 5; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(-200, 640); g.quadraticCurveTo(245, 690, 470, 622); g.quadraticCurveTo(640, 676, 700, 820); g.stroke(); g.globalAlpha = 1;
+    g.strokeStyle = PAL.line; g.lineWidth = 5; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(-200, 640); g.quadraticCurveTo(245, 690, 470, 622); g.quadraticCurveTo(620, 664, 662, 860); g.stroke(); g.globalAlpha = 1;
+    g.fillStyle = '#d8d0c0'; g.beginPath(); g.arc(662, 862, 7, 0, TAU); g.fill();                    // where the line meets her wall
     // her door and porch light (house i = 2)
     g.fillStyle = '#3b2a1e'; g.fillRect(820, 980, 90, 200);
     glow(g, 865, 960, 160, 'rgba(255,214,150,0.9)', 0.7);
@@ -481,7 +485,8 @@
     g.save(); g.translate(x, y); g.scale(s, s);
     g.fillStyle = PAL.cop;
     g.beginPath(); g.moveTo(-170, 260); g.quadraticCurveTo(-190, -120, -120, -270); g.quadraticCurveTo(0, -330, 120, -270); g.quadraticCurveTo(190, -120, 170, 260); g.closePath(); g.fill();
-    g.fillStyle = 'rgba(255,230,190,0.06)'; g.beginPath(); g.ellipse(70 * lit, -200, 40, 90, 0.3 * lit, 0, TAU); g.fill();     // the porch light on the shoulder nearer the door
+    g.fillStyle = '#141b29'; for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(sd * 168, -60, 40, 200, sd * 0.06, 0, TAU); g.fill(); }   // his arms, down his sides
+    g.fillStyle = 'rgba(255,230,190,0.05)'; g.beginPath(); g.ellipse(150 * lit, -120, 22, 150, 0.06 * lit, 0, TAU); g.fill();         // the porch light along the nearer arm
     g.fillStyle = '#26324a'; g.beginPath(); g.ellipse(side * 20, -318, 84, 30, 0, 0, TAU); g.fill();                // the collar
     g.fillStyle = PAL.copSkin; g.beginPath(); g.ellipse(side * 20, -350, 44, 30, 0, 0, TAU); g.fill();               // the neck
     for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(side * 20 + sd * 58, -392, 12, 20, 0, 0, TAU); g.fill(); }   // ears
@@ -509,21 +514,34 @@
     g.restore();
     overlays(g, t);
   }
-  // the words a muted viewer needs, in screen space: the narrator's clue in amber, her words in amber in quotes, his in the TV's blue
+  // the words a muted viewer needs, in screen space, each line typed in on its own first word (never ahead of it):
+  // the narrator's key words and your lines in white (the narrator speaks for you), hers in amber, his in the TV's blue; quotes for what's said on the call
+  const CW = { you: '#f3efe6', her: PAL.line, him: '#8fb0ff' };
   function overlays(g, t) {
-    const show = (a, b) => lin(t, a, a + 0.35) * (1 - lin(t, b, b + 0.25));
+    const L = (text, a, b, x, y, size, col, seed) => ({ text, a, b, x, y, size, col, seed });
     const Q = [
-      { k: show(at('n02') + 0.05, en('n02') + 0.15), lines: ['"THIS LINE IS', 'FOR EMERGENCIES."'], x: 540, y: 1000, size: 56, col: PAL.scrHi, seed: 7 },
-      { k: show(at('c02') - 0.05, en('c02') + 0.45), lines: ['"YES."'], x: 540, y: 1040, size: 80, col: PAL.line, seed: 9 },
-      { k: show(wd('n04', 'she') - 0.08, en('n04') + 0.3), lines: ['SHE SAID YES'], x: 540, y: 1040, size: 80, col: PAL.line, seed: 12 },
-      { k: show(at('m01') - 0.05, en('m01') + 0.3), lines: ['"WHO ARE YOU', 'TALKING TO?"'], x: 742, y: 352, size: 54, col: PAL.wait, seed: 21 },
-      { k: show(at('c04') - 0.05, en('c04') + 0.35), lines: ['"THE PIZZA PLACE."'], x: 300, y: 540, size: 58, col: PAL.line, seed: 33 },
-      { k: show(at('n08') + 0.05, en('n08') + 0.2), lines: ['"CAN YOU PUT THE PHONE DOWN,', 'WITHOUT HANGING UP?"'], x: 540, y: 1000, size: 50, col: PAL.scrHi, seed: 38 },
-      { k: show(at('m02') - 0.05, en('m02') + 0.12), lines: ['"WHO\'S THAT?"'], x: 540, y: 340, size: 62, col: PAL.wait, seed: 41 },
-      { k: show(at('c06') - 0.05, en('c06') + 0.55), lines: ['"THAT\'S THE PIZZA."'], x: 540, y: 340, size: 66, col: PAL.line, seed: 44 },
+      L('"A LARGE, TO', at('c01') - 0.04, en('c01') + 0.3, 540, 1010, 54, CW.her, 3),
+      L('FOURTEEN MILL ROAD."', wd('c01', 'fourteen') - 0.04, en('c01') + 0.3, 540, 1068, 54, CW.her, 4),
+      L('"THIS LINE IS', wd('n02', 'this') - 0.04, en('n02') + 0.2, 540, 1010, 54, CW.you, 7),
+      L('FOR EMERGENCIES."', wd('n02', 'for') - 0.04, en('n02') + 0.2, 540, 1068, 54, CW.you, 8),
+      L('"YES."', at('c02') - 0.04, en('c02') + 0.3, 540, 1040, 80, CW.her, 9),
+      L('"AND EXTRA OLIVES."', at('c03') - 0.04, en('c03') + 0.3, 540, 1040, 62, CW.her, 10),
+      L('HANG UP AND FREE THE LINE?', at('n03') - 0.04, en('n03') + 0.5, 540, 1004, 50, CW.you, 11),
+      L('OR KEEP HER TALKING?', wd('n03', 'or') - 0.04, en('n03') + 0.5, 540, 1060, 50, CW.you, 13),
+      L('SHE SAID YES', wd('n04', 'she') - 0.04, en('n04') + 0.3, 540, 1040, 80, CW.you, 12),
+      L('PIZZA IS NOT', wd('n05', 'pizza') - 0.04, T.kitchen + 0.3, 540, 330, 96, CW.you, 66),
+      L('A SECRET CODE', wd('n05', 'secret') - 0.04, T.kitchen + 0.3, 540, 430, 96, CW.you, 67),
+      L('"WHO ARE YOU', at('m01') - 0.04, en('m01') + 0.3, 742, 352, 54, CW.him, 21),
+      L('TALKING TO?"', wd('m01', 'talking') - 0.04, en('m01') + 0.3, 742, 409, 54, CW.him, 22),
+      L('"THE PIZZA PLACE."', at('c04') - 0.04, en('c04') + 0.35, 300, 540, 58, CW.her, 33),
+      L('"CAN YOU PUT THE PHONE DOWN,', wd('n08', 'can') - 0.04, en('n08') + 0.25, 540, 1000, 50, CW.you, 38),
+      L('WITHOUT HANGING UP?"', wd('n08', 'without') - 0.04, en('n08') + 0.25, 540, 1054, 50, CW.you, 39),
+      L('"YES. THANKS. BYE."', at('c05') - 0.04, en('c05') + 0.4, 300, 540, 58, CW.her, 40),
+      L('"WHO\'S THAT?"', at('m02') - 0.04, en('m02') + 0.15, 520, 780, 60, CW.him, 41),
+      L('"THAT\'S THE PIZZA."', at('c06') - 0.04, en('c06') + 0.55, 540, 340, 66, CW.her, 44),
     ];
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-    for (const q of Q) if (q.k > 0) q.lines.forEach((ln, i) => lettered(g, ln, q.x, q.y + i * q.size * 1.05, q.size, q.seed + i, q.col, q.k * 1.4, 'center'));
+    for (const q of Q) { const k = lin(t, q.a, q.a + 0.3) * (1 - lin(t, q.b, q.b + 0.25)); if (k > 0) lettered(g, q.text, q.x, q.y, q.size, q.seed, q.col, k * 1.4, 'center'); }
     g.restore();
   }
 
@@ -559,7 +577,7 @@
     }
     const u = ease(lin(t, a + 0.5, b - 0.05));                              // along the line
     const p = linePt(u);
-    const zin = ramp(t, b - 0.55, b + 0.5);                                 // and in through the window
+    const zin = ramp(t, b - 0.95, b + 0.5);                                 // and in through the window
     const W = HERWIN, wc = [W[0] + W[2] / 2, W[1] + W[3] / 2];
     const cx = lerp(p[0], wc[0], zin), cy = lerp(p[1] + 60, wc[1], zin), s = lerp(1.15, 9, inE(zin));
     K.cam(g, { s, ox: cx, oy: cy, x: 540 - cx, y: 960 - cy });
@@ -569,12 +587,9 @@
     // the kitchen comes up through the window's light
     const kf = lin(t, b + 0.05, b + 0.5);
     if (kf > 0) { g.save(); g.globalAlpha = kf; kitchenFrame(g, t, 1.25 - 0.25 * kf); g.restore(); }
-    codeTitle(g, t);
   }
-  function codeTitle(g, t) {
-    const k = lin(t, T.code, T.code + 0.5) * (1 - lin(t, T.kitchen + 0.15, T.kitchen + 0.45));
-    if (k > 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); { lettered(g, 'PIZZA IS NOT', 540, 330, 96, 66, PAL.line, k * 1.4, 'center'); lettered(g, 'A SECRET CODE', 540, 430, 96, 67, PAL.line, k * 1.4, 'center'); } g.restore(); }
-  }
+  function codeTitle() {}                                              // the code's words are in the overlays now
+
   function kitchenFrame(g, t, s, v = {}) {
     const dr = K.drift(t, 4, 0.3);
     K.cam(g, { s, ox: 520, oy: 860, x: dr.x, y: dr.y });
@@ -624,7 +639,7 @@
     const carX = lerp(-420, 480, outE(u));                             // its nose stops inside 950
     street(g, t, { carX, lights: 1 - ramp(t, T.dark, T.dark + 0.25) });
     const k = lin(t, T.siren, T.siren + 0.5);
-    if (k > 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); lettered(g, 'NO SIREN', 540, 420, 110, 31, PAL.line, k * 1.4, 'center'); g.restore(); }
+    if (k > 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); lettered(g, 'NO SIREN', 540, 420, 110, 31, CW.you, k * 1.4, 'center'); g.restore(); }
   }
 
   // C2: her porch: the knock (heard through her phone), "Who's that?", "That's the pizza.", she steps out to the officers
