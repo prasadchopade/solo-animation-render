@@ -1,7 +1,7 @@
 {
   "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
-  "title": "The Deal",
-  "duration": 49.5,
+  "title": "The Toast",
+  "duration": 55.5,
   "fps": 30,
   "bpm": 120,
   "formats": [
@@ -12,7 +12,7 @@
   },
   "voiceover": {
     "provider": "voice lab",
-    "voice": "k-heart + k-adam",
+    "voice": "af_heart (+ two character reads)",
     "file": "vo.json"
   },
   "mix": {
@@ -24,8 +24,8 @@
   },
   "marks": {
     "hook": 0,
-    "end": 93.0,
-    "done": 99.0
+    "end": 105.0,
+    "done": 111.0
   },
   "sfx": [
     {
