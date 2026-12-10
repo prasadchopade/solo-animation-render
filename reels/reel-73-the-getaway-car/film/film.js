@@ -217,7 +217,7 @@
       LT.end(g); sky(g);
       const tout = 2.4, a = clamp(1 - (t - tout) / 0.3);
       if (a > 0) {
-        g.globalAlpha = a; g.font = '700 124px Bahn'; g.fontStretch = 'condensed'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+        g.globalAlpha = a; g.font = '700 110px Bahn'; g.fontStretch = 'condensed'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
         g.shadowColor = 'rgba(0,0,0,0.75)'; g.shadowBlur = 28; g.fillStyle = '#f6efe2'; g.fillText('REMEMBER THIS CAR', 540, 430); g.shadowBlur = 0; g.globalAlpha = 1;
       }
     },
@@ -368,7 +368,7 @@
       const g = S.g, u = D.mj((t - TM.demo) / 0.9), on = D.mj((t - TM.demo - 0.7) / 0.25);
       const bu = clamp((t - TM.beam) / 2.6), beam = t >= TM.beam && t < TM.beam + 2.6 ? lerp(-6.5, 6.5, D.mj(bu)) : null;
       const R = rowFrame(g, t, { day: 1 - u, night: on, beam });
-      title(g, 'ONE COLOUR OF LIGHT', 1440, 118, fadeIn(t, TM.demo + 2.2) * fadeOut(t, TM.stop - 0.1));
+      title(g, 'ONE COLOUR OF LIGHT', 1440, 104, fadeIn(t, TM.demo + 2.2) * fadeOut(t, TM.stop - 0.1));
     },
   });
 
@@ -481,7 +481,7 @@
       const A2 = D.armBones(g, S0, [H2.x, H2.y], 330 * s, 1, { skin: D.MEN.ow.skin, sleeve: D.MEN.ow.shirt, cut: 0.55, w0: 46 * s, w1: 36 * s, w2: 27 * s });
       D.handK(g, A2.Wr[0], A2.Wr[1], A2.ang, 200 * s, H2, { skin: D.MEN.ow.skin });
       const q = fadeIn(t, TM.jeep + 0.3) * fadeOut(t, TM.jeep + 2.4);
-      title(g, "“IT'S BEEN PARKED HERE ALL NIGHT!”", 1440, 74, q);
+      title(g, '“IT\'S BEEN PARKED', 1395, 92, q); title(g, 'HERE ALL NIGHT!”', 1492, 92, q);   // two lines: one would cross the right safe edge
     },
   });
 
@@ -514,7 +514,7 @@
       pen.beginPath(); pen.rect(-50, yG - 30, 1180, 30); pen.fill(MAT.kerb, env);
       pen.beginPath(); pen.rect(-50, yG, 1180, 800); pen.fill(MAT.asphalt, env);
       // the car, its light sampled along its length
-      const s = 210, xc = 560, x0 = xc - 1.95 * s, x1 = xc + 1.95 * s, N = 9, smp = (f) => Array.from({ length: N }, (_, i) => f(x0 + (x1 - x0) * i / (N - 1)));
+      const s = 210, xc = 545, x0 = xc - 1.95 * s, x1 = xc + 1.95 * s, N = 9, smp = (f) => Array.from({ length: N }, (_, i) => f(x0 + (x1 - x0) * i / (N - 1)));
       pen.under({ W: [x0, 0, x1, 0, ...smp(wAt)], A: [x0, 0, x1, 0, ...smp(aAt)] }, () => { WD.carSide(pen, xc, yG + 150, s, PAINT.red, { wheel: u * 12 }); });
       { const tx = xc - 1.89 * s, ty = yG + 150 - 0.82 * s, eg = pen.eg, gr = eg.createRadialGradient(tx, ty, 0, tx, ty, 55); gr.addColorStop(0, 'rgba(255,60,40,0.95)'); gr.addColorStop(1, 'rgba(255,0,0,0)'); pen.beginPath(); pen.arc(tx, ty, 55, 0, TAU); pen.glow(gr); }
       LT.end(g);
