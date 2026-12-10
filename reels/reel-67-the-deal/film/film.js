@@ -312,9 +312,10 @@
   shot('s4', T.s4, T.s5, (g, t) => {
     const u = (t - T.s4) / (T.s5 - T.s4);
     const dr = K.drift(t, 3);
-    K.cam(g, { s: 1.05 + 0.05 * mj(u), x: dr.x - 20, y: dr.y - 30, ox: 520, oy: 1000 });
+    const cs = 1.05 + 0.05 * mj(u), cx0 = dr.x - 20, cy0 = dr.y - 30;
+    K.cam(g, { s: cs, x: cx0, y: cy0, ox: 520, oy: 620 });              // the push centres on his face: his hair stays below 269
     const br = breathe(t);
-    const P = { cx: 540, cy: 586 + br * 3, s: 0.9, yaw: 0.03, look: [0, 0.06], blink: Math.max(0.15, blinkAt(t, [T.s4 + 1.2])), mouth: 0, smile: 0.35, raise: 0.55 * tw(t, T.s4, T.s4 + 0.6) };   // cy 586: his hair clears 269 through the push
+    const P = { cx: 540, cy: 570 + br * 3, s: 0.9, yaw: 0.03, look: [0, 0.06], blink: Math.max(0.15, blinkAt(t, [T.s4 + 1.2])), mouth: 0, smile: 0.35, raise: 0.55 * tw(t, T.s4, T.s4 + 0.6) };
     roomPOV(g, t, P);
     // your friend's slip at the right edge, out of the light and out of focus
     g.save(); g.filter = 'blur(7px) brightness(0.62)';
@@ -329,7 +330,7 @@
     // a ring round the pen runs out over the hold
     const hold0 = t1('n02'), hold1 = t0('d05') - 0.1, left = 1 - clamp((t - hold0) / (hold1 - hold0));
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-    const pc = [PEN_AT[0] + 120, PEN_AT[1] - 40];
+    const pc = [520 + cs * (PEN_AT[0] + 120 - 520) + cx0, 620 + cs * (PEN_AT[1] - 40 - 620) + cy0];   // the ring stays round the pen as the camera pushes in
     g.globalAlpha = clamp((t - T.s4) / 0.2);
     g.beginPath(); g.arc(pc[0], pc[1], 170, 0, Math.PI * 2); g.strokeStyle = 'rgba(8,10,13,0.5)'; g.lineWidth = 16; g.stroke();
     g.beginPath(); g.arc(pc[0], pc[1], 170, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); g.strokeStyle = '#f6f2ea'; g.lineWidth = 9; g.lineCap = 'round'; g.stroke();
@@ -348,7 +349,7 @@
     const dr = K.drift(t, 3);
     K.cam(g, { s: 1.0 + 0.04 * stand, x: dr.x, y: dr.y + 60 * stand, oy: 900 });
     const br = breathe(t);
-    const P = { cx: 540, cy: lerp(586, 456, stand) + br * 3, s: lerp(0.9, 0.86, stand), yaw: 0.03, look: [0.25 * stand, 0.3 * stand], blink: 0, mouth: talk(t), smile: 0.35, raise: 0.2, belt: 1080 };
+    const P = { cx: 540, cy: lerp(570, 456, stand) + br * 3, s: lerp(0.9, 0.86, stand), yaw: 0.03, look: [0.25 * stand, 0.3 * stand], blink: 0, mouth: talk(t), smile: 0.35, raise: 0.2, belt: 1080 };
     roomPOV(g, t, P);
     // until he lifts it, your friend's slip stays as the pick left it: under the form's edge, out of focus (as in s4)
     const lift0 = lift < 0.02;
