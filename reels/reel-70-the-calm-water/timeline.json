@@ -64,37 +64,51 @@
       "what": "under the water: a dull rush and bubbles, in the gap before the line"
     },
     {
-      "at": 53.5033,
+      "at": 53.26,
       "type": "wav",
       "file": "audio/fx/stroke0.wav",
-      "gain": 0.32,
-      "what": "his hand goes into the water"
+      "gain": 0.3,
+      "what": "his hand goes in as he swims out to his son"
     },
     {
-      "at": 55.6033,
+      "at": 54.5933,
       "type": "wav",
       "file": "audio/fx/stroke1.wav",
-      "gain": 0.32,
-      "what": "his hand goes into the water"
+      "gain": 0.3,
+      "what": "his hand goes in as he swims out to his son"
     },
     {
-      "at": 57.7533,
+      "at": 55.9267,
       "type": "wav",
       "file": "audio/fx/stroke2.wav",
-      "gain": 0.32,
-      "what": "his hand goes into the water"
+      "gain": 0.3,
+      "what": "his hand goes in as he swims out to his son"
     },
     {
-      "at": 60.1867,
+      "at": 57.4933,
       "type": "wav",
       "file": "audio/fx/stroke3.wav",
       "gain": 0.32,
       "what": "his hand goes into the water"
     },
     {
-      "at": 63.4533,
+      "at": 59.61,
       "type": "wav",
       "file": "audio/fx/stroke4.wav",
+      "gain": 0.32,
+      "what": "his hand goes into the water"
+    },
+    {
+      "at": 61.8933,
+      "type": "wav",
+      "file": "audio/fx/stroke5.wav",
+      "gain": 0.32,
+      "what": "his hand goes into the water"
+    },
+    {
+      "at": 65.26,
+      "type": "wav",
+      "file": "audio/fx/stroke0.wav",
       "gain": 0.32,
       "what": "his hand goes into the water"
     },

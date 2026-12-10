@@ -36,12 +36,13 @@
     T.fam1 = wt('n02', 5) - 0.1;                      // and back out on "So, where"
     T.ring0 = wt('n02', 5);                           // "So, where…" the ring starts
     T.ring1 = en('n02') + 1.15;                       // …and runs out
-    T.push0 = at('n03') - 0.2;                        // push in toward 2
+    T.push0 = wt('n03', 8) - 0.15;                    // push in toward 2 once he's been held through "one more second"
     T.slide = wt('n03', 9) - 0.25;                    // the ball starts to slide on "watch"
     T.move = at('n04');                               // the numbers move with the water
     T.label = wt('n05', 2) - 0.05;                    // RIP CURRENT on "rip current"
     T.c1 = at('n06') - 0.45;                          // close: the boy lifted (the cut and its sound in the gap before the line)
-    T.c2 = en('n06') + 0.15;                          // side: the dad swims and gets nowhere
+    T.c2 = en('n06') + 0.15;                          // side: the dad reaches his son…
+    T.c2b = wt('n07', 7) - 0.1;                       // …and swims for the beach and gets nowhere
     T.whistle = en('n08') + 0.25;                     // the whistle, back to the beach
     T.ride = at('n09');
     T.side = at('n10') + 0.4;                         // sideways…
@@ -61,7 +62,7 @@
     run: Wd.camera({ x: -1.6, y: -9.5, z: 8, f: 900, hz: 250 }),
     ride: Wd.camera({ x: 0.6, y: -2, z: 8, f: 950, hz: 250 }),
     ashore: Wd.camera({ x: 3.4, y: -5.5, z: 10, f: 950, hz: 250 }),
-    sand: Wd.camera({ x: 1.9, y: -4.1, z: 1.3, f: 950, hz: 700 }),
+    sand: Wd.camera({ x: -1.8, y: -4.4, z: 1.3, f: 950, hz: 640 }),
   };
   function camAt(t) {
     const S = times();
@@ -75,7 +76,7 @@
       // follow the board: the camera sits behind it and above, looking out (the average of where it was over the last half second)
       const at3 = (tt) => { const o = cast(tt).guard; return [o.x ?? 0, o.y ?? 0]; };
       let fx = 0, fy = 0; for (const d of [0, 0.15, 0.3, 0.45]) { const [x, y] = at3(t - d); fx += x / 4; fy += y / 4; }
-      const follow = Wd.camera({ x: fx, y: fy - 8.5, z: 7.2, f: 980, hz: 250 });
+      const follow = Wd.camera({ x: fx, y: fy - 7.0, z: 7.0, f: 980, hz: 250 });
       return Wd.camLerp(CAM.run, follow, ramp(t, S.ride - 0.3, S.ride + 0.9));
     }
     if (t < S.rise) return CAM.sand;
@@ -84,56 +85,63 @@
 
   // ------------------------------------------------------------------ where everyone is (world metres), a pure function of t
   const NUM0 = [[-5, 8.5], [0, 8.5], [5, 8.5]];
-  const CHAIR = [-4.6, -2.6], MOUTH = [-0.9, -0.2];
+  const CHAIR = [-4.25, -2.6], MOUTH = [-0.9, -0.2];
   function cast(t) {
     const S = times(), o = {};
-    // the ball: in the dad's hand, thrown into 2, floating; from "watch" it slides out; the boy grabs it as he's carried;
-    // it slips away at the board and goes on out alone
-    const ballFloat = [0.15, 4.4];
-    const outAt = (tt) => tt < S.slide ? 0 : 0.5 * (tt - S.slide);
+    // the ball: in the dad's hand, thrown into 2; it creeps out from the moment it lands, faster from "watch"; the boy grabs it
+    // as he's carried; it slips away at the board and goes on out alone
+    const ballFloat = [0.15, 4.4], land = S.throw + 0.7;
+    const ballY = (tt) => ballFloat[1] + 0.12 * Math.max(0, Math.min(tt, S.slide) - land) + 0.45 * Math.max(0, tt - S.slide);
     const grabbed = S.c1 + 0.9, freed = S.side + 0.35;
+    // the boy: on the wet sand at the start; he wades in after the ball and keeps after it as it goes out, deeper and deeper
+    const boyAt = (tt) => {
+      if (tt < S.throw + 0.25) return -0.35;
+      const chase = Math.min(ballY(tt) - 1.15, -0.35 + 0.75 * (tt - (S.throw + 0.25)));     // wading pace, never past the ball
+      return Math.max(-0.35, chase);
+    };
+    const carried = (tt) => boyAt(S.c1) + 1.25 * Math.max(0, tt - S.c1) + 0.05 * Math.max(0, tt - S.c1) ** 2;
+    const grab = S.c2b - 0.2;                                                   // his dad has him by "and swims"
+    const pairY = (tt) => carried(grab) + 0.32 * Math.max(0, tt - grab);
+    const reach = at('n10') - 0.35;
     if (t < S.throw) o.ball = { held: 'dad' };
-    else if (t < S.throw + 0.7) { const k = (t - S.throw) / 0.7; o.ball = { x: lerp(1.42, ballFloat[0], k), y: lerp(0.35, ballFloat[1], k), z: 1.5 * (1 - k) + 2.4 * k * (1 - k) * 2, air: 1 }; }
-    else if (t < grabbed) { const out = outAt(t); o.ball = { x: ballFloat[0] + 0.2 * sin(t * 0.7) * clamp(out / 3), y: ballFloat[1] + out }; }
+    else if (t < land) { const k = (t - S.throw) / 0.7; o.ball = { x: lerp(1.42, ballFloat[0], k), y: lerp(0.35, ballFloat[1], k), z: 1.5 * (1 - k) + 2.4 * k * (1 - k) * 2, air: 1 }; }
+    else if (t < grabbed) o.ball = { x: ballFloat[0] + 0.2 * sin(t * 0.7) * clamp((ballY(t) - 4.4) / 3), y: ballY(t) };
     else if (t < freed) o.ball = { held: 'boy' };
-    else {
-      const dt = t - freed, y0 = 9.6 + 0.32 * Math.max(0, at('n10') - 0.35 - S.c2 - 1.2) - 1.2, y = y0 + 0.95 * dt + 0.02 * dt * dt;
-      o.ball = { x: lerp(0.35, Wd.chX(y), clamp(dt / 2.5)), y };
-    }
-    // the boy: wades in after the ball, waist-deep; lifted and carried out (with the ball) from "goes with it"
-    const boyY = key(t, [[0, 0.5], [S.throw + 0.4, 0.8], [S.throw + 3.0, 3.1], [S.c1, 3.5]]);
-    o.boy = { x: 0.45, y: boyY, wade: clamp(boyY / 4.2) * 0.72 };
-    // the dad: by the water with the ball; on "goes straight in" he runs in after his son
+    else { const dt = t - freed, y = pairY(reach) + 0.4 + 0.8 * dt + 0.015 * dt * dt; o.ball = { x: lerp(0.05, Wd.chX(y), clamp(dt / 2.5)), y }; }
+    const by0 = boyAt(t);
+    o.boy = { x: 0.4, y: by0, wade: clamp(by0 / 4.2) * 0.72 };
+    // the dad: by the water with the ball; (off screen, in the close shots) he swims out and grabs his son
     o.dad = { x: 1.3, y: 0.35, wade: 0.12 };
-    // where the two of them are once he has his son: drifting out however hard he swims
-    const pairY = (tt) => 9.6 + 0.32 * Math.max(0, tt - S.c2 - 1.2);
     if (t >= S.c1) {
-      const carried = 3.5 + 1.75 * (t - S.c1) + 0.06 * (t - S.c1) ** 2;
-      o.boy = { x: 0.3, y: Math.min(carried, 9.6), swim: 1 };
-      const grab = S.c2 + 1.2;
-      if (t < grab) o.dad = { x: lerp(1.3, 0.4, ramp(t, S.c2 - 0.6, grab)), y: lerp(0.35, 9.4, ramp(t, S.c2 - 0.6, grab)), swim: ramp(t, S.c2, S.c2 + 0.4) };
+      o.boy = { x: 0.3, y: carried(t), swim: 1 };
+      if (t < grab) o.dad = { x: lerp(1.3, 0.4, ramp(t, S.c2 - 0.6, grab)), y: lerp(0.35, carried(grab), ramp(t, S.c2 - 0.6, grab)), swim: ramp(t, S.c2, S.c2 + 0.4) };
       else { o.dad = { x: 0.4, y: pairY(t), swim: 1, carry: 1 }; o.boy = null; }
     }
     // the lifeguard: on her chair; the whistle; down, running with her board, onto it in the channel, out to them
     o.guard = { chair: true };
     if (t >= S.whistle - 0.1) {
-      const down = S.whistle + 0.35, wet = S.ride - 0.05, reach = at('n10') - 0.35;
-      if (t < down) o.guard = { x: CHAIR[0] + 0.3, y: CHAIR[1] + 0.2, z: 2.0 * (1 - ramp(t, S.whistle - 0.1, down)), jump: 1 };
-      else if (t < wet) { const k = ramp(t, down, wet); o.guard = { x: lerp(CHAIR[0] + 0.3, MOUTH[0], k), y: lerp(CHAIR[1] + 0.2, MOUTH[1], k), run: t * 9 }; }
-      else if (t < reach) { const k = clamp((t - wet) / (reach - wet)), kk = k * k * (3 - 2 * k) * 0.35 + k * 0.65; o.guard = { x: lerp(MOUTH[0], 0.1, kk), y: lerp(0.4, pairY(reach) - 1.6, kk), board: Math.PI / 2, paddle: t * 6 }; }
+      const down = S.whistle + 0.5, wet = S.ride - 0.05;
+      if (t < down) {                                                            // a hop off the chair: up a little, out, down; land on bent knees
+        const u = clamp((t - (S.whistle - 0.1)) / (down - (S.whistle - 0.1)));
+        o.guard = { x: CHAIR[0] + 0.1 + 0.55 * u, y: CHAIR[1] - 0.45 * u, z: Math.max(0, 2.0 * (1 - u * u) + 0.35 * Math.sin(Math.PI * u)), jump: u };
+      }
+      else if (t < wet) { const k = ramp(t, down, wet); o.guard = { x: lerp(CHAIR[0] + 0.65, MOUTH[0], k), y: lerp(CHAIR[1] - 0.45, MOUTH[1], k), run: t * 9 }; }
+      else if (t < reach) { const k = clamp((t - wet) / (reach - wet)), kk = k * k * (3 - 2 * k) * 0.35 + k * 0.65; o.guard = { x: lerp(MOUTH[0], 0.4 - 0.7, kk), y: lerp(0.4, pairY(reach), kk), board: Math.PI / 2, paddle: t * 3.2, glide: 1 }; }
       else {
         // n10: the boy onto the board, the dad on its side; sideways out of the channel (to the left), then a wave brings them in
         const sideK = ramp(t, S.side, S.wave), inK = ramp(t, S.wave, S.sand + 0.2);
-        const bx = lerp(0.1, 5.4, sideK), by = lerp(pairY(reach) - 1.6, pairY(reach) - 2.0, sideK) - (pairY(reach) - 3.6) * inK;
-        o.guard = { x: bx, y: by, board: lerp(Math.PI / 2, 0.08, sideK) + lerp(0, -Math.PI / 2 + 0.08, inK), paddle: t * 5.5, rider: 1, surf: inK };
-        o.dad = { x: bx - 0.15, y: by - 0.55, swim: 1, hold: 1 };
+        const bx = lerp(-0.3, 5.4, sideK), by = lerp(pairY(reach), pairY(reach) - 0.4, sideK) - (pairY(reach) - 2.2) * inK;
+        const onBoard = ramp(t, reach, reach + 0.5);
+        o.guard = { x: bx, y: by, board: lerp(Math.PI / 2, 0.08, sideK) + lerp(0, -Math.PI / 2 + 0.08, inK), paddle: t * 5.5, rider: onBoard, surf: inK };
+        o.dad = { x: bx + 0.7, y: by, swim: 1, hold: 1 };
+        o.riderFrom = [0.4 + 0.16, pairY(reach)];                                   // where the boy was, on his dad's back
         o.boardAt = [bx, by];
       }
     }
     o.guardChairDone = t >= S.whistle - 0.1;
     // the mum: on the wet sand; at the whistle she runs to the water's edge, then along it to meet them
-    o.mum = { x: -2.4, y: -0.55 };
-    if (t >= S.c1) o.mum = { x: lerp(-2.4, -2.9, ramp(t, S.c1, S.c1 + 1)), y: lerp(-0.55, 0.05, ramp(t, S.c1, S.c1 + 1)), call: 1 };
+    o.mum = { x: -2.3, y: -1.15 };
+    if (t >= S.c1) o.mum = { x: lerp(-2.3, -2.9, ramp(t, S.c1, S.c1 + 1)), y: lerp(-1.15, 0.05, ramp(t, S.c1, S.c1 + 1)), call: 1 };
     return o;
   }
   // runs: feet and hands on a cycle (phase ph); dir +1 running to the screen's right
@@ -193,7 +201,7 @@
   function label(g, cam, t) {
     const S = times(), k = ramp(t, S.label, S.label + 0.35) * (1 - ramp(t, S.c1 - 0.3, S.c1));
     if (k <= 0) return;
-    const [px, py] = Wd.P(cam, Wd.chX(9), 9);
+    const [px, py] = Wd.P(cam, Wd.chX(16), 16);
     g.save(); g.globalAlpha = k; g.textAlign = 'center'; g.lineJoin = 'round';
     K.font(g, 84, 700, 'condensed');
     g.lineWidth = 12; g.strokeStyle = F.INK; g.strokeText('RIP CURRENT', px, py - 30 + 20 * (1 - k)); g.fillStyle = '#ffffff'; g.fillText('RIP CURRENT', px, py - 30 + 20 * (1 - k));
@@ -227,7 +235,7 @@
     F.shape(g, pts, '#e5402f', lw);
     const stripe = []; for (let k = 0; k <= 10; k++) { const u = lerp(-1.1, 1.1, k / 10); stripe.push(Wd.P(cam, ...W(u, 0), 0.06)); }
     g.beginPath(); stripe.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.lineWidth = Math.max(1.5, 0.05 * s); g.strokeStyle = '#ffffff'; g.stroke();
-    if (o.rider) {                                                                   // the boy, lying on the back half, holding on
+    if (o.rider >= 1) {                                                              // the boy, lying on the back half, holding on
       const [bx, by] = Wd.P(cam, ...W(-0.55, 0), 0.25), r = 0.1 * s;
       F.blob(g, bx, by + r * 0.6, 0.2 * s, 0.1 * s, F.CAST.boy.top, lw);
       F.head(g, bx, by - r * 0.2, r, F.CAST.boy, { facing: 'back' }, lw);
@@ -274,15 +282,17 @@
     // the chair (and her on it until the whistle)
     items.push({ y: CHAIR[1], d: () => {
       const [cx, cy, s] = chair(g, cam, ...CHAIR);
+      if (t < S.whistle + 0.5) {                                                   // her board, standing against the chair until she grabs it
+        const [bx, by] = Wd.P(cam, CHAIR[0] + 0.62, CHAIR[1] - 0.15), bs = Wd.scaleAt(cam, CHAIR[1] - 0.15);
+        F.rounded(g, [[bx - 0.05 * bs, by - 2.3 * bs], [bx + 0.27 * bs, by - 2.25 * bs], [bx + 0.3 * bs, by], [bx - 0.04 * bs, by]], '#e5402f', F.lwFor(bs));
+      }
       if (!o.guardChairDone) F.draw(g, cx, cy + 0.62 * s, s, 'guard', { facing: 'back', feet: { l: [-0.16, 0.25], r: [0.16, 0.25] }, hands: { l: [-0.2, 0.5], r: [0.2, 0.5] }, bend: { l: -1, r: 1 }, look: springTo(t, S.slide + 0.6, 0, 0.5) });
     } });
-    // the season's thief, small, on the dry sand to the left under an umbrella, with his chai: the end only, far from the channel
+    // the season's thief, hidden once: the last shot only, alone at the water's edge far to the left, with his chai, far from the channel
     if (end) {
-      items.push({ y: -2.3, d: () => {
-        const ux = -3.5, uy = -2.3;
-        umbrella(g, cam, ux, uy, '#f2a65a');
-        const [X, Y] = Wd.P(cam, ux + 0.55, uy + 0.05), s = Wd.scaleAt(cam, uy + 0.05), sip = ramp(t, S.rise + 1.0, S.rise + 1.5) * (1 - ramp(t, S.rise + 2.1, S.rise + 2.6));
-        F.draw(g, X, Y, s, 'thief', { facing: 'front', look: 0.25, bend: { l: -1, r: -1 }, hands: { l: [-0.3, 0.8], r: [lerp(0.22, 0.12, sip), lerp(1.12, 1.42, sip)] } });
+      items.push({ y: 0.05, d: () => {
+        const [X, Y] = Wd.P(cam, -5.0, 0.05), s = Wd.scaleAt(cam, 0.05), sip = ramp(t, S.rise + 1.0, S.rise + 1.5) * (1 - ramp(t, S.rise + 2.1, S.rise + 2.6));
+        F.draw(g, X, Y, s, 'thief', { facing: 'front', look: 0.3, bend: { l: -1, r: -1 }, hands: { l: [-0.3, 0.8], r: [lerp(0.22, 0.12, sip), lerp(1.12, 1.42, sip)] } });
         const [cx2, cy2] = [X + lerp(0.22, 0.12, sip) * s, Y - lerp(1.12, 1.42, sip) * s];
         F.shape(g, [[cx2 - 0.06 * s, cy2 - 0.14 * s], [cx2 + 0.06 * s, cy2 - 0.14 * s], [cx2 + 0.045 * s, cy2 + 0.02 * s], [cx2 - 0.045 * s, cy2 + 0.02 * s]], '#f6f1e6', F.lwFor(s) * 0.7);
       } });
@@ -329,7 +339,11 @@
     // the lifeguard, once she's off the chair
     if (o.guardChairDone && !end) items.push({ y: o.guard.y ?? 0, d: () => {
       const gd = o.guard;
-      if (gd.jump) { const [X, Y] = Wd.P(cam, gd.x, gd.y, gd.z), s = Wd.scaleAt(cam, gd.y); F.draw(g, X, Y, s, 'guard', { facing: 'right', hands: { l: [-0.3, 1.3], r: [0.3, 1.3] } }); return; }
+      if (gd.jump != null) {
+        const [X, Y] = Wd.P(cam, gd.x, gd.y, gd.z), s = Wd.scaleAt(cam, gd.y), land = clamp((gd.jump - 0.8) / 0.2);
+        F.draw(g, X, Y, s, 'guard', { facing: 'right', lean: 0.15, feet: { l: [-0.1, 0.15 * (1 - land) + 0.02], r: [0.18, 0.25 * (1 - land) + 0.02] }, hands: { l: [-0.35, 1.35 - 0.4 * land], r: [0.35, 1.4 - 0.4 * land] } });
+        return;
+      }
       if (gd.run != null) {
         const [X, Y] = Wd.P(cam, gd.x, gd.y), s = Wd.scaleAt(cam, gd.y);
         const pose = runPose(gd.run, 1, 1.68); pose.hands.r = [0.12, 0.85];
@@ -339,36 +353,50 @@
         return;
       }
       board(g, cam, gd.x, gd.y, gd.board, t, { paddle: gd.paddle, rider: gd.rider, surf: gd.surf });
+      if (gd.rider != null && gd.rider < 1 && o.riderFrom) {                       // the boy goes from his dad's back onto the board
+        const ca = Math.cos(gd.board), sa = Math.sin(gd.board), to = [gd.x - ca * 0.55, gd.y - sa * 0.55], k = mj(gd.rider);
+        const x = lerp(o.riderFrom[0], to[0], k), y = lerp(o.riderFrom[1], to[1], k), s = Wd.scaleAt(cam, y), [X, Y] = Wd.P(cam, x, y, 0.25 + 0.15 * Math.sin(Math.PI * k));
+        F.blob(g, X, Y + 0.08 * s, 0.2 * s, 0.1 * s, F.CAST.boy.top, F.lwFor(s) * 0.9);
+        F.head(g, X, Y - 0.02 * s, 0.1 * s, F.CAST.boy, { facing: 'back' }, F.lwFor(s) * 0.9);
+        if (o.ball.held === 'boy') F.ball(g, X + 0.25 * s, Y + 0.05 * s, 0.27 * s, t * 0.4, F.lwFor(s) * 0.8);
+      }
+      const dive = (t - (S.ride - 0.05)) / 0.45;                                   // the moment she lands on it: spray, then gone
+      if (dive > 0 && dive < 1) {
+        const [X, Y] = Wd.P(cam, gd.x, gd.y), s = Wd.scaleAt(cam, gd.y);
+        g.save(); g.fillStyle = '#fbfffd'; g.globalAlpha = 1 - dive;
+        for (let q = 0; q < 9; q++) { const a = q / 9 * TAU + 0.4, r = (0.5 + 1.1 * dive) * s; g.beginPath(); g.ellipse(X + Math.cos(a) * r, Y + Math.sin(a) * r * 0.45 - 0.3 * s * Math.sin(Math.PI * dive), (0.22 - 0.12 * dive) * s, (0.14 - 0.08 * dive) * s, 0, 0, TAU); g.fill(); }
+        g.beginPath(); g.ellipse(X, Y, (0.9 - 0.4 * dive) * s, (0.32 - 0.12 * dive) * s, 0, 0, TAU); g.globalAlpha = 0.85 * (1 - dive); g.fill();
+        g.restore();
+      }
       if (gd.rider && o.ball.held === 'boy') { const s = Wd.scaleAt(cam, gd.y), [X, Y] = Wd.P(cam, gd.x - 0.3, gd.y - 0.35, 0.3); F.ball(g, X, Y, 0.27 * s, t * 0.4, F.lwFor(s) * 0.8); }
     } });
     if (!o.ball.held) items.push({ y: o.ball.y, d: () => ballAt(g, cam, o.ball, t) });
     // the ending: the family on the sand, you and your brother in the white water at 1, other kids at 3
     if (end) {
-      items.push({ y: -1.3, d: () => {                                             // the dad, sitting at the water's edge, spent
-        const [X, Y] = Wd.P(cam, 3.5, -1.3), s = Wd.scaleAt(cam, -1.3);
-        F.draw(g, X, Y + 0.62 * s, s, 'dad', { facing: 'back', hands: { l: [-0.4, 0.82], r: [0.4, 0.82] }, wade: 0.62, ring: false });
+      const MUM = [-1.9, -2.2], DAD = [-2.7, -1.8], GUARD = [-0.9, -0.6];
+      items.push({ y: DAD[1], d: () => {                                           // the dad, sitting on the sand, spent, arms round his knees
+        const [X, Y] = Wd.P(cam, ...DAD), s = Wd.scaleAt(cam, DAD[1]);
+        F.draw(g, X, Y + 0.62 * s, s, 'dad', { facing: 'back', hands: { l: [-0.2, 1.0], r: [0.2, 1.0] }, armsBehind: 1, wade: 0.62, ring: false });
       } });
-      items.push({ y: -0.8, d: () => {                                             // the lifeguard by them, her board upright beside her
-        const [X, Y] = Wd.P(cam, 4.5, -0.8), s = Wd.scaleAt(cam, -0.8);
+      items.push({ y: GUARD[1], d: () => {                                         // the lifeguard just behind them, her board upright beside her
+        const [X, Y] = Wd.P(cam, ...GUARD), s = Wd.scaleAt(cam, GUARD[1]);
         F.rounded(g, [[X + 0.3 * s, Y - 2.4 * s], [X + 0.62 * s, Y - 2.4 * s], [X + 0.62 * s, Y - 0.04 * s], [X + 0.3 * s, Y - 0.04 * s]], '#e5402f', F.lwFor(s));
         F.draw(g, X, Y, s, 'guard', { facing: 'back', hands: { l: [-0.28, 0.75], r: [0.3, 1.15] } });
       } });
-      items.push({ y: -2.5, d: () => {                                             // the mum, kneeling, her son held tight, his face over her shoulder
-        const [X, Y] = Wd.P(cam, 2.3, -2.5), s = Wd.scaleAt(cam, -2.5), lw = F.lwFor(s);
-        const breathe = 0.012 * sin(t * 2.4);
+      items.push({ y: MUM[1], d: () => {                                           // the mum, kneeling, her son held tight, his face over her shoulder
+        const [X, Y] = Wd.P(cam, ...MUM), s = Wd.scaleAt(cam, MUM[1]), lw = F.lwFor(s);
+        const breathe = 0.01 * sin(TAU * t / 3.0);
         F.rounded(g, [[X - 0.36 * s, Y - 0.3 * s], [X + 0.38 * s, Y - 0.3 * s], [X + 0.46 * s, Y + 0.02 * s], [X - 0.44 * s, Y + 0.02 * s]], F.CAST.mum.top, lw);
         for (const q of [-1, 1]) F.blob(g, X + q * 0.17 * s, Y - 0.02 * s, 0.07 * s, 0.045 * s, '#c79068', lw);
-        F.draw(g, X + 0.02 * s, Y + 0.58 * s, s, 'mum', { facing: 'back', hands: { l: [-0.12, 1.08], r: [0.2, 1.12] }, wade: 0.58, ring: false, lean: 0.04 });
-        F.head(g, X - 0.2 * s, Y - (0.78 + breathe) * s, 0.112 * s, F.CAST.boy, { facing: 'front', look: 0.1, brow: -1, features: 1, mouth: 0 }, lw);
-        for (const q of [-1, 1]) F.blob(g, X + (0.0 + q * 0.06) * s, Y - 0.86 * s, 0.045 * s, 0.05 * s, F.CAST.boy.skin, lw);
+        F.head(g, X - 0.2 * s, Y - (0.8 + breathe) * s, 0.112 * s, F.CAST.boy, { facing: 'front', look: 0.1, brow: -1, features: 1, mouth: 0 }, lw);
+        F.draw(g, X + 0.02 * s, Y + 0.58 * s, s, 'mum', { facing: 'back', hands: { l: [-0.05, 1.12], r: [0.12, 1.12] }, armsBehind: 1, wade: 0.58, ring: false, lean: 0.04 });
+        F.blob(g, X - 0.005 * s, Y - 0.9 * s, 0.075 * s, 0.05 * s, F.CAST.boy.skin, lw);   // his two hands, clasped at the back of her neck
       } });
       const splash = (who, x, y, ph) => items.push({ y, d: () => {
         const sk = sin(t * 5 + ph);
         person(g, cam, who, x, y, { facing: 'front', wade: 0.22, hands: { l: [-0.35, 0.78 + 0.22 * Math.max(0, sk)], r: [0.35, 0.78 + 0.22 * Math.max(0, -sk)] }, mouth: 0.35 + 0.3 * Math.abs(sk), look: 0.15 * sin(t + ph) });
       } });
-      splash('kid2', -4.4, 1.4, 0);
-      splash('extra2', -5.2, 1.0, 2.2);
-      splash('extra1', 5.6, 1.5, 1.1);
+      splash('kid2', -4.3, 2.6, 0);
     }
     items.sort((a, b) => b.y - a.y).forEach((it) => { g.save(); it.d(); g.restore(); });
     if (o.ball.held === 'dad') {

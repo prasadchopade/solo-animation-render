@@ -16,7 +16,7 @@
     mum:   { h: 1.6, skin: '#b47b52', top: '#8d5bb5', bottom: '#ece4d6', hair: 'braid', sleeve: 0.7, kurta: 1, scarf: '#f28fb1', long: 1 },
     guard: { h: 1.68, skin: '#c48a5b', top: '#e23a2b', bottom: '#20262e', hair: 'pony', sleeve: 0.45 },
     you:   { h: 1.62, skin: '#a46c45', top: '#2f9c8f', bottom: '#3a3f4a', hair: 'short', sleeve: 0.5 },
-    thief: { h: 1.7, skin: '#a06a45', top: '#e9e0cf', bottom: '#5a4a3a', hair: 'cap', sleeve: 0.5, long: 1 },
+    thief: { h: 1.7, skin: '#a06a45', top: '#c98a3e', bottom: '#4a3d33', hair: 'cap', sleeve: 0.5, long: 1 },
     extra1:{ h: 1.66, skin: '#9d6a47', top: '#f2a65a', bottom: '#3a4a5a', hair: 'short', sleeve: 0.45, long: 1 },
     extra2:{ h: 1.58, skin: '#c08a60', top: '#5fa8d3', bottom: '#f3efe6', hair: 'bun', sleeve: 0.6, long: 1 },
     kid2:  { h: 1.1, kid: 1, skin: '#8f5f3f', top: '#f06b5c', bottom: '#2c3e6b', hair: 'short', sleeve: 0.4 },
@@ -94,16 +94,16 @@
     } else {
       const fringe = c.kid ? 0.2 : 0.3;
       g.fillStyle = HAIR; g.beginPath();
-      g.ellipse(x - side * r * 0.32, y - r * (0.55 - fringe * 0.2), r * 1.15, r * (0.62 + fringe * 0.3), -side * 0.25, 0, TAU); g.fill();
+      g.ellipse(x - side * r * 0.32, y - r * (0.62 - fringe * 0.2), r * 1.15, r * (0.56 + fringe * 0.25), -side * 0.25, 0, TAU); g.fill();
       if (back) { g.beginPath(); g.ellipse(x - side * r * 0.6, y, r * 0.95, r * 1.1, 0, 0, TAU); g.fill(); }
     }
     g.restore();
     // outline over the hair
     g.beginPath(); g.ellipse(x, y, r, r * 1.04, 0, 0, TAU); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
     if (c.hair === 'cowlick') { g.beginPath(); g.moveTo(x - r * 0.05, y - r * 0.98); g.quadraticCurveTo(x + r * 0.15, y - r * 1.45, x + r * 0.42, y - r * 1.18); g.lineWidth = lw * 1.8; g.strokeStyle = HAIR; g.stroke(); }
-    if (c.hair === 'cap') {                                                     // the brim, so it reads as a cap from any side
-      const bx = x + side * r * 0.55;
-      shape(g, [[bx - r * 0.75, y - r * 0.32], [bx + r * 0.75 + side * r * 0.3, y - r * 0.3], [bx + r * 0.6 + side * r * 0.3, y - r * 0.12], [bx - r * 0.6, y - r * 0.16]], '#6a1924', lw);
+    if (c.hair === 'cap') {                                                     // the brim, wider than his head, so it reads as a cap and never a skullcap
+      const bx = x + side * r * 0.35;
+      g.beginPath(); g.ellipse(bx + side * r * 0.25, y - r * 0.28, r * 1.18, r * 0.24, 0, 0, TAU); g.fillStyle = '#5e1520'; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke();
     }
     if (c.hair === 'bun') blob(g, x, y - r * 1.05, r * 0.36, r * 0.3, HAIR, lw);
     if (!showFace || !detail && !(o.features)) {
@@ -120,8 +120,14 @@
     for (const sgn of [-1, 1]) {
       const ex = fx + sgn * r * 0.33 * (1 - 0.45 * Math.abs(side)) - side * r * 0.05;
       if (Math.abs(side) > 0.75 && sgn === -Math.sign(side)) continue;     // near profile: the far eye is hidden
-      blob(g, ex, fy - r * 0.02, eye * 0.95, eye * 1.15, INK, 0);
-      if (r > 18) blob(g, ex + eye * 0.3, fy - r * 0.02 - eye * 0.35, eye * 0.32, eye * 0.32, '#ffffff', 0);
+      if (r > 30) {                                                         // a big face: white eyes with a dark pupil, so they read as eyes
+        blob(g, ex, fy - r * 0.02, eye * 1.35, eye * 1.55, '#fffdf8', Math.max(1, lw * 0.7));
+        blob(g, ex + side * eye * 0.35, fy - r * 0.02, eye * 0.75, eye * 0.9, INK, 0);
+        blob(g, ex + side * eye * 0.35 + eye * 0.25, fy - r * 0.02 - eye * 0.3, eye * 0.25, eye * 0.25, '#ffffff', 0);
+      } else {
+        blob(g, ex, fy - r * 0.02, eye * 0.95, eye * 1.15, INK, 0);
+        if (r > 18) blob(g, ex + eye * 0.3, fy - r * 0.02 - eye * 0.35, eye * 0.32, eye * 0.32, '#ffffff', 0);
+      }
       // brows: up for surprise, inner ends up for worry
       g.beginPath(); const by = fy - r * (0.3 + 0.08 * Math.max(0, brow)), inner = brow < 0 ? -brow * r * 0.1 : 0;
       g.moveTo(ex - r * 0.14, by + (sgn > 0 ? inner : 0) * 0 + (sgn < 0 ? 0 : 0)); g.lineTo(ex + r * 0.14, by - (sgn < 0 ? inner : 0) + (sgn > 0 ? 0 : 0));
@@ -173,13 +179,7 @@
         shape(g, [P(hu - hipW * 0.55, hipV + 0.02), P(hu + hipW * 0.55, hipV + 0.02), P(ku + hipW * 0.5, legEnd), P(ku - hipW * 0.5, legEnd)], c.bottom, lw);
       }
     }
-    // the trunk: a rounded shirt from the shoulders to the hips (a kurta falls to the knees)
-    const hemV = c.kurta ? hipV * 0.45 : hipV - 0.02 * H;
-    rounded(g, [P(sh.l[0] - 0.02 * H, sh.l[1] + 0.01 * H), P(sh.r[0] + 0.02 * H, sh.r[1] + 0.01 * H),
-      P(hipW + 0.02 * H + tilt(hemV) * 0.3 + (c.kurta ? 0.06 * H : 0), hemV), P(-hipW - 0.02 * H + tilt(hemV) * 0.3 - (c.kurta ? 0.06 * H : 0), hemV)], c.top, lw);
-    if (c.scarf) {                                                           // the dupatta over one shoulder
-      shape(g, [P(sh.l[0] + 0.02 * H, sh.l[1] + 0.02 * H), P(sh.l[0] + 0.12 * H, sh.l[1] + 0.03 * H), P(0.03 * H + tilt(hipV), hipV + 0.05 * H), P(-0.06 * H + tilt(hipV), hipV - 0.02 * H)], c.scarf, lw);
-    }
+    const drawArms = () => {
     // arms, solved to the hands
     const hands = pose.hands || { l: [-shW - 0.06 * H, hipV - 0.04 * H], r: [shW + 0.06 * H, hipV - 0.04 * H] };
     const armL = (kid ? 0.2 : 0.18) * H;
@@ -200,6 +200,16 @@
         g.strokeStyle = c.skin; g.lineWidth = 0.03 * H * s; g.stroke();
       }
     }
+    };
+    if (pose.armsBehind) drawArms();
+    // the trunk: a rounded shirt from the shoulders to the hips (a kurta falls to the knees)
+    const hemV = c.kurta ? hipV * 0.45 : hipV - 0.02 * H;
+    rounded(g, [P(sh.l[0] - 0.02 * H, sh.l[1] + 0.01 * H), P(sh.r[0] + 0.02 * H, sh.r[1] + 0.01 * H),
+      P(hipW + 0.02 * H + tilt(hemV) * 0.3 + (c.kurta ? 0.06 * H : 0), hemV), P(-hipW - 0.02 * H + tilt(hemV) * 0.3 - (c.kurta ? 0.06 * H : 0), hemV)], c.top, lw);
+    if (c.scarf) {                                                           // the dupatta over one shoulder
+      shape(g, [P(sh.l[0] + 0.02 * H, sh.l[1] + 0.02 * H), P(sh.l[0] + 0.12 * H, sh.l[1] + 0.03 * H), P(0.03 * H + tilt(hipV), hipV + 0.05 * H), P(-0.06 * H + tilt(hipV), hipV - 0.02 * H)], c.scarf, lw);
+    }
+    if (!pose.armsBehind) drawArms();
     // the head on top
     const [hx, hy] = P(tilt(H - r) + (pose.headDx || 0), H - r);
     if (c.hair === 'braid' && !back) shape(g, [P(tilt(H - r) - r * 0.9, H - r * 1.2), P(tilt(H - r) - r * 0.4, H - r * 1.2), P(tilt(shV) - shW * 0.6, shV - 0.18 * H), P(tilt(shV) - shW * 0.95, shV - 0.16 * H)], HAIR, lw);
