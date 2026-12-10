@@ -112,9 +112,11 @@
   function shotA(g, t) {
     // camera: wide at frame 0, then in on the screen for the summary and the pick
     const push = ease.io(prog(t, T.push[0], T.push[1]));
-    const sc = lerp(1, 1.2, push), oy = lerp(1010, 1030, push), ox = lerp(540, 470, push);
+    const creep = 0.035 * ease.out(prog(t, 0, T.push[0] + 0.4)) * (1 - push);     // frame 0 is never still
+    const dr = K.drift(t, 5);
+    const sc = lerp(1, 1.2, push) + creep, oy = lerp(1010, 1030, push), ox = lerp(540, 470, push);
     g.save();
-    g.translate(ox, oy); g.scale(sc, sc); g.translate(-ox, -oy);
+    g.translate(ox + dr.x * (1 - push), oy + dr.y * (1 - push)); g.scale(sc, sc); g.translate(-ox, -oy);
     g.save(); g.filter = 'blur(5px)'; officeBack(g, t); g.restore();
     // the desk edge under your hands
     g.fillStyle = '#eef0f5'; g.fillRect(-200, 1560, 1480, 600);
@@ -226,6 +228,8 @@
 
   function shotSplit(g, t) {
     const pull = ease.io(prog(t, T.pull[0], T.pull[1]));
+    const dr = K.drift(t + 3, 4);
+    g.save(); g.translate(dr.x * (1 - pull), dr.y * (1 - pull));
     // panels (they fade as the two phones pull back into the office)
     if (pull > 0) officeView(g, t);
     g.save(); g.globalAlpha = 1 - clamp(pull / 0.35);
@@ -254,6 +258,7 @@
       sticky(g, 742, 418, { r: 0.06 });
       g.restore();
     }
+    g.restore();
   }
   function officePhonePos(d) { const c = officeCam(T.pull[1]); return { x: c.ox + (d.x - c.ox) * c.s + c.x, y: c.oy + (d.y + 50 * d.k - c.oy) * c.s + c.y, k: 0.1 * d.k * c.s }; }
 
@@ -262,14 +267,18 @@
     const sc = scrOf(PL);
     phone(g, PL.x, PL.y, { w: PW, h: PHH, case: PAL.caseHim, screen: (g, sx, sy, sw, sh) => {
       headerMini(g, sx, sy, sw, 'Inbox', 'Leave request', '#a2b3cc');
-      // your message, arrived: his Claude reads it all, then tucks it away behind itself
-      const arr = prog(t, T.across[0], T.across[1]);
-      const tuck = ease.io(prog(t, T.tuck[0], T.tuck[1]));
-      if (arr >= 1) {
-        const bx = lerp(sx + sw / 2, sx + sw - 64, tuck), by = lerp(sy + 360, sy + sh - 250, tuck), bs = lerp(0.86, 0.3, tuck);
-        paperBubble(g, bx, by, 300, 330, { text: YOUR_MSG, fs: 23, s: bs, tail: 'l', seed: 5, alpha: 1 - 0.45 * tuck,
+      // your message, arrived: his Claude reads it all, then tucks it away behind itself; on "So Claude congratulated
+      // you…" it slides it out into the empty foot of his screen and shows it to you (drawn over the sent reply)
+      const tuckedMsg = () => {
+        const arr = prog(t, T.across[0], T.across[1]);
+        const tuck = ease.io(prog(t, T.tuck[0], T.tuck[1]));
+        if (arr < 1) return;
+        const peek = Math.sin(Math.PI * prog(t, S('n11') + 0.1, E('n11') + 0.35));
+        const bx = lerp(sx + sw / 2, sx + sw - 64, tuck) - 150 * peek, by = lerp(sy + 360, sy + sh - 250, tuck) + 110 * peek, bs = lerp(0.86, 0.3, tuck) + 0.3 * peek;
+        paperBubble(g, bx, by, 300, 330, { text: YOUR_MSG, fs: 23, s: bs, tail: 'l', seed: 5, alpha: 1 - 0.45 * tuck + 0.45 * peek,
           hi: t > T.read[0] + 0.5 ? /sister/ : null, hiCol: 'rgba(255, 170, 200, 0.75)' });
-      }
+      };
+      if (t < T.letdown[0]) tuckedMsg();
       // the dates: all he's handed
       if (t >= T.tuck[1] - 0.15) tag(g, sx + sw / 2 - 10, sy + 230, 'Leave request: 12–16 Dec.', { s: clamp(spring(t, T.tuck[1] - 0.15, 1, 0.5), 0, 1.15), fs: 23 });
       // the sent reply, small, with the congratulations lit
@@ -288,6 +297,7 @@
         }
         g.restore();
       }
+      if (t >= T.letdown[0]) tuckedMsg();
       // what he typed
       const n = typedChars(t);
       composeBox(g, sx + 16, sy + sh - 108, sw - 32, SIX.slice(0, n), { caret: t > T.typeHim - 0.3 && t < T.oc + 0.1 && Math.floor(t * 2.2) % 2 === 0, alpha: t < T.inflate[0] + 0.3 ? 1 : 1 - prog(t, T.inflate[0] + 0.3, T.inflate[0] + 0.6) });
@@ -309,13 +319,14 @@
     let x = lerp(readAt[0], restAt[0], settle), y = lerp(readAt[1], restAt[1], settle);
     // reading: it leans over your message and its eyes run along the lines
     const reading = t > T.read[0] && t < T.tuck[0];
-    const look = reading ? [Math.sin((t - T.read[0]) * 9) * 0.9, 0.2] : t < T.read[0] ? [-0.4, -0.2] : [-0.6, 0.3];
+    const peeking = t > S('n11') + 0.1 && t < E('n11') + 0.2;
+    const look = reading ? [Math.sin((t - T.read[0]) * 9) * 0.9, 0.2] : peeking ? [-0.2, 0.1] : t < T.read[0] ? [-0.4, -0.2] : [-0.6, 0.3];
     if (t > T.inflate[0]) { const k = ease.mj(prog(t, T.inflate[0], T.inflate[0] + 0.4)) * (1 - ease.mj(prog(t, T.float[1], T.float[1] + 0.5)));
       x = lerp(x, sc.x + 96, k); y = lerp(y, sc.y + sc.h - 150, k); }
     const ocJump = t > T.oc - 0.1 ? Math.sin(Math.PI * prog(t, T.oc - 0.1, T.oc + 0.35)) : 0;
     y -= 36 * ocJump;
     const talking = (t > S('a09') && t < E('a09')) ? 0.5 + 0.5 * Math.abs(Math.sin((t - S('a09')) * 18)) : 0;
-    const smile = t > T.read[0] + 0.5 && t < T.tuck[1] ? 0.2 : 0;
+    const smile = (t > T.read[0] + 0.5 && t < T.tuck[1]) || peeking ? 0.2 : 0;
     const bl = (t0) => Math.max(0, 1 - Math.abs(t - t0) / 0.09);
     const blow = t > T.inflate[0] + 0.3 && t < T.inflate[1];
     cursor(g, x, y, { h: 130, squash: 0.3 * ocJump - (blow ? 0.25 + 0.1 * Math.sin(t * 20) : 0) + 0.2 * (1 - clamp(up)),
