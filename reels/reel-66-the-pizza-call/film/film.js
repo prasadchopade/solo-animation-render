@@ -81,7 +81,7 @@
     g.restore();
     return x + (() => { g.save(); g.font = `${o.weight || 700} ${size}px Mono`; const w = g.measureText(shown).width; g.restore(); return w; })();
   }
-  function lettered(g, text, x, y, size, seed, col = PAL.line, prog = 1, align = 'left') {
+  function lettered(g, text, x, y, size, seed, col = PAL.line, prog = 1, align = 'left', fade = 1) {
     const r = C.mulberry32(seed);
     g.save(); g.font = `700 ${size}px Bahn`; g.fontStretch = 'condensed'; g.textBaseline = 'middle';
     const ws = [...text].map((ch) => g.measureText(ch).width * 0.9 + (ch === ' ' ? 4 : 2));
@@ -91,7 +91,7 @@
     [...text].forEach((ch, i) => {
       const jy = (r() - 0.5) * size * 0.06, jr = (r() - 0.5) * 0.08, k = clamp(prog * n - i);
       if (k > 0) {
-        g.save(); g.translate(cx + ws[i] / 2, y + jy + (1 - outE(k)) * size * 0.25); g.rotate(jr); g.globalAlpha = outE(k);
+        g.save(); g.translate(cx + ws[i] / 2, y + jy + (1 - outE(k)) * size * 0.25); g.rotate(jr); g.globalAlpha = outE(k) * fade;
         g.textAlign = 'center';
         g.lineWidth = size * 0.16; g.strokeStyle = 'rgba(8,6,4,0.85)'; g.lineJoin = 'round'; g.strokeText(ch, 0, 0);
         g.fillStyle = col; g.fillText(ch, 0, 0); g.restore();
@@ -524,8 +524,8 @@
       L('FOURTEEN MILL ROAD."', wd('c01', 'fourteen') - 0.04, en('c01') + 0.3, 540, 1068, 54, CW.her, 4),
       L('"THIS LINE IS', wd('n02', 'this') - 0.04, en('n02') + 0.2, 540, 1010, 54, CW.you, 7),
       L('FOR EMERGENCIES."', wd('n02', 'for') - 0.04, en('n02') + 0.2, 540, 1068, 54, CW.you, 8),
-      L('"YES."', at('c02') - 0.04, en('c02') + 0.3, 540, 1040, 80, CW.her, 9),
-      L('"AND EXTRA OLIVES."', at('c03') - 0.04, en('c03') + 0.3, 540, 1040, 62, CW.her, 10),
+      L('"YES."', at('c02') - 0.04, en('c03') + 0.3, 540, 996, 72, CW.her, 9),
+      L('"AND EXTRA OLIVES."', at('c03') - 0.04, en('c03') + 0.3, 540, 1068, 56, CW.her, 10),
       L('HANG UP AND FREE THE LINE?', at('n03') - 0.04, en('n03') + 0.5, 540, 1004, 50, CW.you, 11),
       L('OR KEEP HER TALKING?', wd('n03', 'or') - 0.04, en('n03') + 0.5, 540, 1060, 50, CW.you, 13),
       L('SHE SAID YES', wd('n04', 'she') - 0.04, en('n04') + 0.3, 540, 1040, 80, CW.you, 12),
@@ -537,11 +537,11 @@
       L('"CAN YOU PUT THE PHONE DOWN,', wd('n08', 'can') - 0.04, en('n08') + 0.25, 540, 1000, 50, CW.you, 38),
       L('WITHOUT HANGING UP?"', wd('n08', 'without') - 0.04, en('n08') + 0.25, 540, 1054, 50, CW.you, 39),
       L('"YES. THANKS. BYE."', at('c05') - 0.04, en('c05') + 0.4, 300, 540, 58, CW.her, 40),
-      L('"WHO\'S THAT?"', at('m02') - 0.04, en('m02') + 0.15, 520, 780, 60, CW.him, 41),
+      L('"WHO\'S THAT?"', at('m02') - 0.04, en('m02') + 0.05, 520, 780, 60, CW.him, 41),
       L('"THAT\'S THE PIZZA."', at('c06') - 0.04, en('c06') + 0.55, 540, 340, 66, CW.her, 44),
     ];
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-    for (const q of Q) { const k = lin(t, q.a, q.a + 0.3) * (1 - lin(t, q.b, q.b + 0.25)); if (k > 0) lettered(g, q.text, q.x, q.y, q.size, q.seed, q.col, k * 1.4, 'center'); }
+    for (const q of Q) { const kin = lin(t, q.a, q.a + 0.3), kout = 1 - lin(t, q.b, q.b + 0.25); if (kin > 0 && kout > 0) lettered(g, q.text, q.x, q.y, q.size, q.seed, q.col, kin * 1.4, 'center', kout); }
     g.restore();
   }
 
@@ -579,7 +579,7 @@
     const p = linePt(u);
     const zin = ramp(t, b - 0.95, b + 0.5);                                 // and in through the window
     const W = HERWIN, wc = [W[0] + W[2] / 2, W[1] + W[3] / 2];
-    const cx = lerp(p[0], wc[0], zin), cy = lerp(p[1] + 60, wc[1], zin), s = lerp(1.15, 9, inE(zin));
+    const zp = outE(zin), cx = lerp(p[0], wc[0], zp), cy = lerp(p[1] + 60, wc[1], zp), s = lerp(1.15, 9, inE(zin));
     K.cam(g, { s, ox: cx, oy: cy, x: 540 - cx, y: 960 - cy });
     town(g, t, u);
     g.setTransform(1, 0, 0, 1, 0, 0);
