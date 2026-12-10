@@ -127,26 +127,26 @@
       "file": "audio/fx/openline.wav"
     },
     {
-      "at": 86.88,
+      "at": 89.17,
       "type": "tyres",
       "gain": 0.55,
       "what": "the patrol car rolling in",
-      "len": 3.3
+      "len": 2.15
     },
     {
-      "at": 86.88,
+      "at": 89.17,
       "type": "idle",
       "gain": 0.32,
       "what": "its engine, low",
-      "len": 3.6,
+      "len": 2.45,
       "pitch": 0.9
     },
     {
-      "at": 86.52,
+      "at": 88.81,
       "type": "crickets",
       "gain": 0.22,
       "what": "night on Mill Road",
-      "len": 3.8
+      "len": 2.65
     },
     {
       "at": 93.47,
@@ -156,49 +156,49 @@
       "file": "audio/fx/knock.wav"
     },
     {
-      "at": 99.71,
+      "at": 99.72,
       "type": "wav",
       "gain": 0.55,
       "what": "her door opening, after \"That's the pizza.\"",
       "file": "audio/fx/latch.wav"
     },
     {
-      "at": 101.71,
+      "at": 101.72,
       "type": "type",
       "gain": 0.14,
       "what": "the record typed in",
       "pitch": 0.92
     },
     {
-      "at": 101.97,
+      "at": 101.98,
       "type": "type",
       "gain": 0.14,
       "what": "the record typed in",
       "pitch": 0.9700000000000001
     },
     {
-      "at": 102.23,
+      "at": 102.24,
       "type": "type",
       "gain": 0.14,
       "what": "the record typed in",
       "pitch": 1.02
     },
     {
-      "at": 102.49,
+      "at": 102.5,
       "type": "type",
       "gain": 0.14,
       "what": "the record typed in",
       "pitch": 0.92
     },
     {
-      "at": 102.75,
+      "at": 102.76,
       "type": "type",
       "gain": 0.14,
       "what": "the record typed in",
       "pitch": 0.9700000000000001
     },
     {
-      "at": 103.01,
+      "at": 103.02,
       "type": "type",
       "gain": 0.14,
       "what": "the record typed in",
