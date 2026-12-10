@@ -96,10 +96,11 @@
       g.restore();
       g.strokeStyle = 'rgba(28,12,6,0.9)'; g.lineWidth = Math.max(1.4, R * 0.04); g.lineCap = 'round';
       g.beginPath(); g.moveTo(ex - w * 1.05, ly + h * 0.15); g.quadraticCurveTo(ex, ly - h * 0.25, ex + w * 1.08, ly + h * 0.1); g.stroke();
+      if (o.lashes) { g.lineWidth = Math.max(1.6, R * 0.055); g.beginPath(); g.moveTo(ex - w * 1.05, ly + h * 0.12); g.quadraticCurveTo(ex, ly - h * 0.32, ex + w * 1.1, ly + h * 0.05); g.lineTo(ex + w * 1.32, ly - h * 0.3); g.stroke(); }
       if (o.bags) { g.strokeStyle = 'rgba(70,26,12,0.3)'; g.lineWidth = Math.max(1, R * 0.025); g.beginPath(); g.moveTo(ex - w * 0.8, ey + h * 1.35); g.quadraticCurveTo(ex, ey + h * 1.85, ex + w * 0.85, ey + h * 1.3); g.stroke(); }
       const nb = nz([sd * 0.38, -0.2, 0.9]);
       const [bx, by] = pr([sd * 0.38, -0.2 - 0.08 * (o.brow || 0), 0.9]), bw = R * 0.24 * (0.3 + 0.7 * nb);
-      g.strokeStyle = hair.brow || mix(hair.col, '#000000', 0.25); g.lineWidth = R * 0.08;
+      g.strokeStyle = hair.brow || mix(hair.col, '#000000', 0.25); g.lineWidth = R * (o.browW ?? 0.08);
       g.beginPath(); g.moveTo(bx - bw, by + R * 0.03 + R * 0.04 * sd * (o.knit || 0)); g.quadraticCurveTo(bx - bw * 0.1, by - R * 0.05, bx + bw, by + R * 0.02 - R * 0.04 * sd * (o.knit || 0)); g.stroke();
     }
     // the nose: its far edge, a shade under it, the nostril
@@ -124,7 +125,8 @@
       g.strokeStyle = 'rgba(78,26,18,0.9)'; g.lineWidth = Math.max(1.4, R * 0.038); g.lineCap = 'round';
       g.beginPath(); g.moveTo(cl[0], cl[1]); g.quadraticCurveTo(mt[0], mt[1] + R * 0.03 * sm + R * 0.02, cr[0], cr[1]); g.stroke();
       const lb = pr([0, 0.9 + 0.2 * op, 0.94]);
-      g.fillStyle = 'rgba(130,48,38,0.2)'; g.beginPath(); g.ellipse(lb[0], lb[1], R * 0.16 * (0.5 + 0.5 * ca), R * 0.05, 0, 0, TAU); g.fill();
+      g.fillStyle = o.lips || 'rgba(130,48,38,0.2)'; g.beginPath(); g.ellipse(lb[0], lb[1], R * (o.lips ? 0.19 : 0.16) * (0.5 + 0.5 * ca), R * (o.lips ? 0.065 : 0.05), 0, 0, TAU); g.fill();
+      if (o.lips) { const ul = pr([0, 0.76, 0.97]); g.beginPath(); g.ellipse(ul[0], ul[1], R * 0.17 * (0.5 + 0.5 * ca), R * 0.035, 0, 0, TAU); g.fill(); }
       if (o.age) { g.strokeStyle = `rgba(70,26,12,${0.25 * o.age})`; g.lineWidth = R * 0.028;
         for (const sd of [-1, 1]) { if (nz([sd * 0.4, 0, 0.9]) < 0.25) continue; const p0 = pr([sd * 0.18, 0.5, 1.0]), p1 = pr([sd * 0.36, 0.66, 0.88]), p2 = pr([sd * 0.33, 0.86, 0.86]); g.beginPath(); g.moveTo(p0[0], p0[1]); g.quadraticCurveTo(p1[0], p1[1], p2[0], p2[1]); g.stroke(); } }
     }

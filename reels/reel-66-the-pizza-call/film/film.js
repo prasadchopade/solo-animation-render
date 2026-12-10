@@ -38,7 +38,7 @@
     T.back = at('n04') - 0.12;                                        // back up to the notes
     T.strike = wd('n04', 'prank') + 0.05;
     T.dive0 = at('n05') - 0.15;                                       // down the line…
-    T.code = wd('n05', 'code') - 0.05;
+    T.code = wd('n05', 'pizza') - 0.05;
     T.kitchen = wd('n05', "he's") - 0.35;                             // …and in through her window
     T.m01 = at('m01'); T.c04 = at('c04');
     T.keep = wd('n06', 'keep');                                       // his hand leaves the frame, the shoulder turns to her
@@ -48,7 +48,7 @@
     T.mic2 = [at('n08') - 0.05, en('n08') + 0.05];
     T.cut3 = at('c05') - 0.3;                                         // her kitchen: the phone laid down
     T.down0 = wd('c05', 'bye') - 0.1;
-    T.cut4 = at('n09') - 0.12;                                        // your screen: LINE OPEN
+    T.cut4 = wd('n09', 'to', 1) - 0.1;                                // your screen: LINE OPEN, on "To you, it's not."
     T.pacing = en('n09') + 0.25;
     T.cut5 = at('n10') - 0.15;                                        // Mill Road
     T.siren = wd('n10', 'siren') - 0.3;
@@ -110,13 +110,13 @@
 
   // ================================================================== SET A: your console
   const SCR = { x: 140, y: 312, w: 760, h: 568, bar: 84 };
-  const KEY = { l1: [196, 1110, 244, 160], hang: [476, 1110, 244, 160], l2: [752, 1110, 150, 72], l3: [752, 1198, 150, 72] };
+  const KEY = { l1: [196, 1110, 236, 160], hang: [462, 1110, 236, 160], l2: [728, 1110, 146, 72], l3: [728, 1198, 146, 72] };   // LINE 2/3 end at 874: inside 950 up to a 1.2 push
   const MIC = [176, 912];
   // your hand: [wrist x, wrist y, finger x, finger y, size]
   const HAND = {
-    rest: [742, 1520, 600, 1470, 150],
-    hover: [470, 1440, 458, 1236, 160],
-    onLine1: [372, 1400, 318, 1210, 158],
+    rest: [742, 1440, 600, 1395, 150],
+    hover: [460, 1440, 447, 1236, 160],
+    onLine1: [372, 1400, 314, 1210, 158],
   };
   function yourHand(g, pose, kind, t = 0) {                           // reel 63's yourHand: an arm from below (right at rest, straight up to point)
     const br = 3 * Math.sin(t * 1.3), [wx, wy, fx, fy, sz] = [pose[0], pose[1] + br, pose[2], pose[3] + br, pose[4]], ang = Math.atan2(fy - wy, fx - wx);
@@ -129,7 +129,7 @@
     const N = [];
     N.push({ s: 'PIZZA??', p: 1, col: PAL.scrHi, size: 104 });
     if (t >= T.prank) N.push({ s: 'PRANK?', p: lin(t, T.prank, T.prank + 0.45), col: PAL.amber, size: 104, strike: lin(t, T.strike, T.strike + 0.3) });
-    if (t >= T.pacing) N.push({ s: 'MALE PACING', p: lin(t, T.pacing, T.pacing + 0.7), col: PAL.scrHi, size: 64 });
+    if (t >= T.pacing) N.push({ s: 'MALE PACING', p: lin(t, T.pacing, T.pacing + 0.7), col: PAL.scrHi, size: 56, dy: -30 });   // tucked under PRANK? so the screen's edge doesn't cut it
     return N;
   }
   function screen(g, t, v) {
@@ -157,6 +157,7 @@
     g.font = '700 26px Mono'; g.fillStyle = PAL.scrDim; g.fillText('NOTES', SCR.x + 30, SCR.y + 246);
     let y = SCR.y + 326;
     for (const n of v.notes) {
+      y += n.dy || 0;
       const x1 = typed(g, n.s, SCR.x + 30, y, n.size, n.col, n.p);
       if (n.strike > 0) {                                              // struck out by hand
         g.strokeStyle = PAL.scrHi; g.lineWidth = 9; g.lineCap = 'round';
@@ -195,8 +196,8 @@
     g.fillStyle = dg; g.fillRect(-300, top, 1680, 1920 - top + 400);
     g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(-300, top, 1680, 3);
     // the phone panel
-    g.fillStyle = '#161c24'; rrect(g, 150, 1052, 790, 268, 22); g.fill();
-    g.fillStyle = '#1f2731'; rrect(g, 156, 1056, 778, 258, 20); g.fill();
+    g.fillStyle = '#161c24'; rrect(g, 150, 1052, 744, 268, 22); g.fill();
+    g.fillStyle = '#1f2731'; rrect(g, 156, 1056, 732, 258, 20); g.fill();
     key(g, KEY.l1, 'LINE 1', PAL.line, v.l1 ?? 1, { size: 44 });
     key(g, KEY.hang, 'HANG UP', PAL.red, v.hang || 0.15, { size: 44 });
     const f2 = v.wait2 ?? 0, f3 = v.wait3 ?? 0;
@@ -211,15 +212,6 @@
       g.beginPath(); g.ellipse(cx, cy, R, R * 0.55, 0, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(v.ring)); g.stroke();
       g.restore();
     }
-    // the headset's mic at the bottom left of your view, and its cord: the line, amber, leaving the frame
-    g.save();
-    g.strokeStyle = '#0f1318'; g.lineWidth = 26; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(-60, 1760); g.quadraticCurveTo(60, 1640, 196, 1606); g.stroke();
-    g.strokeStyle = PAL.line; g.lineWidth = 6; g.globalAlpha = 0.9;                        // the call: a thin amber line along the cord
-    g.beginPath(); g.moveTo(-60, 1754); g.quadraticCurveTo(60, 1634, 190, 1600); g.stroke(); g.globalAlpha = 1;
-    g.fillStyle = '#1a1f26'; g.beginPath(); g.ellipse(214, 1600, 44, 38, -0.3, 0, TAU); g.fill();
-    g.fillStyle = 'rgba(255,255,255,0.06)'; g.beginPath(); g.ellipse(204, 1588, 22, 14, -0.3, 0, TAU); g.fill();
-    g.restore();
   }
   function room(g) {
     const bg = g.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, PAL.room0); bg.addColorStop(1, PAL.room1);
@@ -236,7 +228,8 @@
 
   // ================================================================== SET B: her kitchen
   // her, at the counter, three-quarter toward the doorway on the right; the phone at her ear until she lays it down
-  const HER = { x: 400, y: 820, R: 104 };
+  const HER = { x: 380, y: 820, R: 104 };
+  const DOOR = { x: 610, y: 300, w: 270, h: 980 };                     // its right edge stays inside 950 at the kitchen's closest push
   function kitchenRoom(g, t, v) {
     // the wall, warm under the lamp, dark at the edges
     g.fillStyle = PAL.wallDark; g.fillRect(-300, -300, 1700, 2600);
@@ -254,25 +247,32 @@
     g.fillStyle = 'rgba(40,30,20,0.5)'; for (let i = 0; i < 6; i++) g.fillRect(-46, -26 + i * 16, 70 + (i % 3) * 10, 5);
     g.fillStyle = '#2a7a4a'; g.beginPath(); g.arc(0, -82, 10, 0, TAU); g.fill();
     g.restore();
-    // the doorway on the right: a dark hall, lit blue by a TV we can't see
-    const D = { x: 640, y: 300, w: 300, h: 980 };
+    // the doorway on the right: the next room, dark but for a TV we can't see (inside, not the night)
+    const D = DOOR;
     g.fillStyle = '#4a2c1d'; g.fillRect(D.x - 26, D.y - 26, D.w + 52, D.h + 26);
-    g.fillStyle = '#0b0f1a'; g.fillRect(D.x, D.y, D.w, D.h);
+    g.fillStyle = '#17110d'; g.fillRect(D.x, D.y, D.w, D.h);
     const fl = 0.55 + 0.25 * N1(t * 3.1) + 0.2 * N2(t * 7.3);           // the TV's flicker
-    const tg = g.createLinearGradient(D.x + D.w, 0, D.x, 0); tg.addColorStop(0, `rgba(121,162,255,${0.5 * fl})`); tg.addColorStop(1, 'rgba(121,162,255,0.03)');
+    const tg = g.createLinearGradient(D.x + D.w, 0, D.x, 0); tg.addColorStop(0, `rgba(121,162,255,${0.42 * fl})`); tg.addColorStop(1, 'rgba(121,162,255,0.02)');
     g.fillStyle = tg; g.fillRect(D.x, D.y, D.w, D.h);
-    // the man: a shoulder and an arm in the doorway, a hand on the frame; never his face
-    const hold = v.manHold ?? 1, turn = v.manTurn || 0, ins = v.manIn || 0;
+    g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(D.x, D.y + D.h - 160, D.w, 160);          // the next room's floor, in shadow
+    g.fillStyle = `rgba(150,180,255,${0.12 * fl})`; g.fillRect(D.x + D.w - 90, D.y + 120, 60, 90);   // a picture frame catching the TV
+    // the man: the side of his head, his neck and shoulder, dark against the TV light; never his face
+    const hold = v.manHold ?? 1, turn = v.manTurn || 0;
     g.save(); g.beginPath(); g.rect(D.x, D.y, D.w, D.h); g.clip();
-    const sx = D.x + D.w + 40 - 160 * turn - 70 * ins, sy = 560;
-    g.fillStyle = PAL.man; g.beginPath(); g.ellipse(sx, sy + 340, 190, 420, -0.08 - 0.12 * turn, 0, TAU); g.fill();     // his back and shoulder
-    g.fillStyle = `rgba(121,162,255,${0.18 * fl})`; g.beginPath(); g.ellipse(sx - 120, sy + 220, 40, 300, -0.1, 0, TAU); g.fill();   // the TV's edge light on him
+    const sx = D.x + D.w - 40 - 70 * turn, sy = 600;
+    const sil = (dx, col) => {
+      g.fillStyle = col;
+      g.beginPath(); g.ellipse(sx + dx + 30, sy + 330, 170, 300, -0.06 - 0.1 * turn, 0, TAU); g.fill();       // shoulders and back
+      g.beginPath(); g.roundRect(sx + dx - 6, sy - 30, 76, 120, 30); g.fill();                              // the neck
+      g.beginPath(); g.ellipse(sx + dx + 18 - 10 * turn, sy - 60, 66, 78, -0.15 * turn, 0, TAU); g.fill();   // the back and side of his head
+      g.beginPath(); g.ellipse(sx + dx - 40 - 14 * turn, sy - 50, 16, 24, 0, 0, TAU); g.fill();            // an ear
+    };
+    sil(8, `rgba(121,162,255,${0.55 * fl})`);                          // the TV's light along his edge
+    sil(0, PAL.man);
     g.restore();
-    if (hold > 0.01) {                                                   // the arm out to the frame, the hand round its edge
-      const hx = D.x - 4, hy = 640 + 30 * (1 - hold);
-      g.save(); g.globalAlpha = clamp(hold * 1.4);
-      P.arm(g, [[sx - 60, sy + 40], [lerp(sx - 40, hx + 110, 0.5), sy + 90], [hx + 40, hy]], { w0: 120, w1: 74, col: PAL.man, skin: PAL.manSkin, hand: { size: 56, kind: 'hold', ang: Math.PI * 0.96 } });
-      g.restore();
+    if (hold > 0.02) {                                                   // his arm out to the frame, the hand round its near edge; it pulls back
+      const hx = lerp(sx - 10, D.x + 34, ease(hold)), hy = lerp(sy + 260, 640, ease(hold));
+      P.arm(g, [[sx + 10, sy + 120], [lerp(sx - 10, lerp(sx - 10, hx, 0.5), ease(hold)), lerp(sy + 240, sy + 150, ease(hold))], [hx + 8, hy]], { w0: 110, w1: 70, col: PAL.man, skin: PAL.manSkin, hand: { size: 54, kind: 'hold', ang: Math.PI * 0.96 } });
     }
     // the door frame's near edge, over him
     g.fillStyle = '#5a3624'; g.fillRect(D.x - 26, D.y - 26, 26, D.h + 26);
@@ -288,32 +288,49 @@
     g.fillStyle = 'rgba(255,240,210,0.35)'; g.fillRect(-200, 1240, 1480, 6);
     g.fillStyle = '#5b3a25'; g.fillRect(-200, 1300, 1480, 700);
     g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(-200, 1300, 1480, 24);
+    // the cabinet doors under the counter, their handles catching the lamp
+    for (let i = 0; i < 6; i++) {
+      const x = -150 + i * 230;
+      g.strokeStyle = 'rgba(0,0,0,0.28)'; g.lineWidth = 6; g.strokeRect(x, 1350, 206, 520);
+      g.fillStyle = 'rgba(255,220,170,0.05)'; g.fillRect(x + 6, 1356, 194, 60);
+      g.fillStyle = '#c9b48d'; rrect(g, x + (i % 2 ? 20 : 170), 1440, 14, 90, 6); g.fill();
+    }
     // a mug
     g.fillStyle = '#e6dccb'; rrect(g, 610, 1170, 70, 78, 8); g.fill(); g.strokeStyle = '#e6dccb'; g.lineWidth = 10; g.beginPath(); g.arc(690, 1206, 20, -1.2, 1.2); g.stroke();
   }
-  // the phone: in her hand at her ear, or face down on the counter
-  function herFigure(g, t, v) {
-    const { x, y, R } = HER, br = Math.sin(t * 1.6) * 3;
-    const up = v.phoneUp ?? 1, mouth = v.mouth || 0;
+  // her: the bun at the back of her head (screen left: she faces right), then her head and shoulders, behind the counter
+  function herBack(g, t, v) {
+    const { x, y, R } = HER, br = Math.sin(t * 1.6) * 3, up = v.phoneUp ?? 1;
     const hx = x + 14, hy = y + br * 0.4 + (1 - up) * 6;
     P.torso(g, { x: x + 10, y: y + R * 1.5, W: R * 3.9, H: 620, yaw: 0.35, coat: PAL.her.top, shirt: PAL.her.shirt, kind: 'coat', breath: br });
-    // the near arm (screen right), its hand flat on the counter
+    g.fillStyle = PAL.her.hair.col; g.beginPath(); g.arc(hx - R * 0.74, hy - R * 0.52, R * 0.36, 0, TAU); g.fill();       // her bun
+    g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.arc(hx - R * 0.8, hy - R * 0.62, R * 0.14, 0, TAU); g.fill();
+    P.head(g, { x: hx, y: hy, R, yaw: 0.42 + (v.look || 0) * 0.1, pitch: 0.06 + (1 - up) * 0.06, skin: PAL.her.skin, hair: PAL.her.hair, lids: Math.max(0.3 - 0.1 * (v.alert || 0), blink(t)), look: [0.85, 0.05], mouth: v.mouth || 0, neck: 1.5, browW: 0.05, lashes: true, lips: '#8e3b3a' });
+    if (up < 0.6) {                                                      // her far ear and its hoop, once the phone's down
+      g.fillStyle = PAL.her.skin; g.beginPath(); g.ellipse(hx - R * 0.9, hy + R * 0.24, R * 0.11, R * 0.2, 0.1, 0, TAU); g.fill();
+      g.fillStyle = 'rgba(90,40,20,0.35)'; g.beginPath(); g.ellipse(hx - R * 0.88, hy + R * 0.25, R * 0.05, R * 0.11, 0.1, 0, TAU); g.fill();
+    }
+  }
+  // her arms over the counter: the near one resting on it, the far one with the phone at her ear or laying it face down
+  function herFront(g, t, v) {
+    const { x, y, R } = HER, br = Math.sin(t * 1.6) * 3, up = v.phoneUp ?? 1;
+    const hx = x + 14, hy = y + br * 0.4 + (1 - up) * 6;
     P.arm(g, [[x + R * 1.65, y + R * 2.15], [x + R * 2.15, y + R * 3.9], [x + R * 1.45, 1236]], { w0: 104, w1: 70, col: PAL.her.top, skin: PAL.her.skin, hand: { size: 52, kind: 'flat', ang: Math.PI - 0.12 } });
-    P.head(g, { x: hx, y: hy, R, yaw: 0.42 + (v.look || 0) * 0.1, pitch: 0.06 + (1 - up) * 0.06, skin: PAL.her.skin, hair: PAL.her.hair, lids: Math.max(0.3 - 0.1 * (v.alert || 0), blink(t)), look: [0.85, 0.05], mouth, neck: 1.5 });
-    // the phone at her far ear (the side of her head we can see), or face down on the counter
-    const ear = [hx - R * 0.92, hy + R * 0.28], desk = [x - R * 1.25, 1230];
+    const ear = [hx - R * 0.92, hy + R * 0.28], desk = [x - R * 1.25, 1236];
     const ph = [lerp(desk[0], ear[0], up), lerp(desk[1], ear[1], up) - 90 * Math.sin(Math.PI * (1 - up))];
-    if (up < 0.6) { g.fillStyle = '#e8c46a'; g.beginPath(); g.arc(hx - R * 0.9, hy + R * 0.56, 7, 0, TAU); g.fill(); }   // her earring, once the phone's down
+    const rot = lerp(Math.PI / 2 - 0.05, 0.28, up), wrist = [ph[0] - 6 * up - 30 * (1 - up), ph[1] + 70 * up + 8 * (1 - up)];
     const elbow = [lerp(x - R * 2.0, x - R * 2.15, up), lerp(y + R * 4.3, y + R * 3.5, up)];
-    P.arm(g, [[x - R * 1.5, y + R * 2.1], elbow, [ph[0] - 6, ph[1] + 58 * up + 30 * (1 - up)]], { w0: 104, w1: 70, col: PAL.her.top, skin: PAL.her.skin, handFirst: true, hand: { size: 54, kind: 'hold', ang: lerp(-0.1, -Math.PI * 0.42, up) } });
-    g.save(); g.translate(ph[0], ph[1]); g.rotate(lerp(Math.PI / 2 - 0.05, 0.28, up)); g.scale(1, lerp(0.5, 1, up));
+    P.arm(g, [[x - R * 1.5, y + R * 2.1], elbow, wrist], { w0: 104, w1: 70, col: PAL.her.top, skin: PAL.her.skin });
+    g.save(); g.translate(ph[0], ph[1]); g.rotate(rot); g.scale(1, lerp(0.5, 1, up));        // the phone
     g.fillStyle = '#15181d'; rrect(g, -28, -64, 56, 128, 12); g.fill();
     g.fillStyle = up > 0.5 ? '#232a33' : '#0e1013'; rrect(g, -23, -58, 46, 116, 9); g.fill();
     g.restore();
-    // her fingers over the phone's edge
-    if (up > 0.02) { g.fillStyle = PAL.her.skin; g.beginPath(); g.ellipse(ph[0] + 18 * up, ph[1] + 18, 16, 34, 0.25, 0, TAU); g.fill(); }
+    // her hand round the phone: the palm on its lower half, fingers over the far edge, the thumb on the near one
+    P.hand(g, wrist, { size: 50, kind: 'hold', ang: Math.atan2(ph[1] - wrist[1], ph[0] - wrist[0]) + 0.2 }, PAL.her.skin);
+    if (up < 0.6) { g.strokeStyle = '#e8c46a'; g.lineWidth = 4; g.beginPath(); g.arc(hx - R * 0.9, hy + R * 0.5, 9, 0, TAU); g.stroke(); }   // the hoop
   }
-  function kitchenSet(g, t, v) { kitchenRoom(g, t, v); counter(g, t, v); herFigure(g, t, v); }
+  function herFigure(g, t, v) { herBack(g, t, v); herFront(g, t, v); }
+  function kitchenSet(g, t, v) { kitchenRoom(g, t, v); herBack(g, t, v); counter(g, t, v); herFront(g, t, v); }
 
   // her mouth: opened only by her own words (never under the narrator's)
   function herMouth(t) {
@@ -379,8 +396,13 @@
       const y = 760, h = 420;
       g.fillStyle = i === 2 ? '#1b2536' : PAL.house; g.fillRect(x, y, w - 30, h);
       g.beginPath(); g.moveTo(x - 20, y); g.lineTo(x + (w - 30) / 2, y - 150); g.lineTo(x + w - 10, y); g.closePath(); g.fill();
-      if (i !== 0) { g.fillStyle = i === 2 ? PAL.lamp : 'rgba(255,207,122,0.55)'; g.fillRect(x + 60, y + 120, 90, 80); }
+      if (i !== 0) { g.fillStyle = i === 2 ? PAL.lamp : 'rgba(255,207,122,0.55)'; g.fillRect(x + 60, y + 120, 90, 80);
+        if (i === 2) { g.strokeStyle = '#1b2536'; g.lineWidth = 6; g.beginPath(); g.moveTo(x + 105, y + 120); g.lineTo(x + 105, y + 200); g.moveTo(x + 60, y + 160); g.lineTo(x + 150, y + 160); g.stroke(); glow(g, x + 105, y + 160, 140, 'rgba(255,200,130,0.7)', 0.45); } }
     });
+    // the phone line on its poles, amber, running to her house (the dive's line)
+    g.strokeStyle = '#05080f'; g.lineWidth = 10;
+    for (const px of [20, 470, 960]) { g.beginPath(); g.moveTo(px, 600); g.lineTo(px, 1190); g.stroke(); g.beginPath(); g.moveTo(px - 34, 618); g.lineTo(px + 34, 618); g.stroke(); }
+    g.strokeStyle = PAL.line; g.lineWidth = 5; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(-200, 640); g.quadraticCurveTo(245, 690, 470, 622); g.quadraticCurveTo(640, 676, 700, 820); g.stroke(); g.globalAlpha = 1;
     // her door and porch light (house i = 2)
     g.fillStyle = '#3b2a1e'; g.fillRect(820, 980, 90, 200);
     glow(g, 865, 960, 160, 'rgba(255,214,150,0.9)', 0.7);
@@ -449,23 +471,22 @@
     if (op > 0) { g.save(); g.globalAlpha = 0.5 * op; g.fillStyle = '#f0b877'; g.beginPath(); g.moveTo(D.x, D.y + D.h); g.lineTo(D.x + D.w, D.y + D.h); g.lineTo(D.x + D.w + 220, 1700); g.lineTo(D.x - 220, 1700); g.closePath(); g.fill(); g.restore(); }
     g.fillStyle = '#2a3242'; g.fillRect(-200, D.y + D.h, 1480, 80); g.fillStyle = '#222938'; g.fillRect(-200, D.y + D.h + 80, 1480, 700);
     // two officers in the foreground, backs to us
-    officer(g, 160, 1720, 1.6, 0); officer(g, 860, 1760, 1.65, 0);
+    officer(g, 170, 1720, 1.6, 0); officer(g, 790, 1760, 1.65, 0);
   }
-  function officer(g, x, y, s, side) {
+  function officer(g, x, y, s, side) {                                 // seen from behind: a rounded back in a dark uniform, a collar, short hair, a cap
     g.save(); g.translate(x, y); g.scale(s, s);
-    g.fillStyle = PAL.cop; g.beginPath(); g.ellipse(0, -150, 150, 210, 0, 0, TAU); g.fill();                 // shoulders and back
-    g.fillStyle = '#121824'; g.fillRect(-150, -60, 300, 300);
-    g.fillStyle = '#26324a'; g.beginPath(); g.ellipse(side * 20, -318, 84, 30, 0, 0, TAU); g.fill();          // the collar
-    g.fillStyle = PAL.copSkin; g.beginPath(); g.ellipse(side * 20, -350, 44, 30, 0, 0, TAU); g.fill();         // the neck
+    g.fillStyle = PAL.cop;
+    g.beginPath(); g.moveTo(-170, 260); g.quadraticCurveTo(-190, -120, -120, -270); g.quadraticCurveTo(0, -330, 120, -270); g.quadraticCurveTo(190, -120, 170, 260); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.05)'; g.beginPath(); g.ellipse(-70, -200, 40, 90, -0.3, 0, TAU); g.fill();     // light on one shoulder blade
+    g.fillStyle = '#26324a'; g.beginPath(); g.ellipse(side * 20, -318, 84, 30, 0, 0, TAU); g.fill();                // the collar
+    g.fillStyle = PAL.copSkin; g.beginPath(); g.ellipse(side * 20, -350, 44, 30, 0, 0, TAU); g.fill();               // the neck
     for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(side * 20 + sd * 58, -392, 12, 20, 0, 0, TAU); g.fill(); }   // ears
-    g.fillStyle = '#17100c'; g.beginPath(); g.ellipse(side * 20, -396, 58, 66, 0, 0, TAU); g.fill();         // the back of the head: short hair
-    g.fillStyle = 'rgba(255,255,255,0.05)'; g.beginPath(); g.ellipse(side * 20 - 16, -410, 20, 34, -0.3, 0, TAU); g.fill();
-    g.fillStyle = '#0f1522'; g.beginPath(); g.ellipse(side * 20, -446, 78, 44, 0, Math.PI, TAU); g.fill();    // the cap
+    g.fillStyle = '#17100c'; g.beginPath(); g.ellipse(side * 20, -396, 58, 66, 0, 0, TAU); g.fill();               // the back of the head: short hair
+    g.fillStyle = '#0f1522'; g.beginPath(); g.ellipse(side * 20, -446, 78, 44, 0, Math.PI, TAU); g.fill();          // the cap, from behind
     g.fillRect(side * 20 - 80, -450, 160, 18);
-    g.fillStyle = '#c9a54c'; g.beginPath(); g.arc(side * 20, -470, 9, 0, TAU); g.fill();
-    g.fillStyle = '#c9a54c'; g.beginPath(); g.arc(-90, -230, 10, 0, TAU); g.fill();                         // a badge's glint on the shoulder
     g.restore();
   }
+
 
   // ================================================================== the shots
   function camAt(g, t) { const d = K.drift(t, 4, 0.3); return d; }
@@ -482,14 +503,28 @@
     else if (t < T.cut7) shotPorch(g, t, dr);
     else shotRecord(g, t, dr);
     g.restore();
+    overlays(g, t);
+  }
+  // the words a muted viewer needs, in screen space: the narrator's clue in amber, her words in amber in quotes, his in the TV's blue
+  function overlays(g, t) {
+    const show = (a, b) => lin(t, a, a + 0.35) * (1 - lin(t, b, b + 0.25));
+    const Q = [
+      { k: show(wd('n04', 'when') - 0.05, en('n04') + 0.2), lines: ['SHE SAID YES'], x: 540, y: 1040, size: 80, col: PAL.line, seed: 12 },
+      { k: show(at('m01') - 0.05, en('m01') + 0.3), lines: ['"WHO ARE YOU', 'TALKING TO?"'], x: 742, y: 352, size: 54, col: PAL.wait, seed: 21 },
+      { k: show(at('c04') - 0.05, en('c04') + 0.35), lines: ['"THE PIZZA PLACE."'], x: 300, y: 540, size: 58, col: PAL.line, seed: 33 },
+      { k: show(at('c06') - 0.05, en('c06') + 0.55), lines: ['"THAT\'S THE PIZZA."'], x: 540, y: 340, size: 66, col: PAL.line, seed: 44 },
+    ];
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+    for (const q of Q) if (q.k > 0) q.lines.forEach((ln, i) => lettered(g, ln, q.x, q.y + i * q.size * 1.05, q.size, q.seed + i, q.col, q.k * 1.4, 'center'));
+    g.restore();
   }
 
   // A1: frame 0 to the pick and back to the notes
   function shotConsoleA(g, t, dr) {
     const push = ramp(t, 0, 2.6) * 0.06;
     const toKeys = ramp(t, T.pick, T.pick + 0.9) * (1 - ramp(t, T.back, T.back + 0.7));
-    const s = 1.04 + push + 0.18 * toKeys, oy = lerp(640, 1150, toKeys);
-    K.cam(g, { s, ox: 540, oy, x: dr.x + lerp(0, -40, toKeys), y: dr.y + lerp(0, -150, toKeys) });   // the 911 badge stays below 269
+    const s = 1.04 + push + 0.06 * toKeys, oy = lerp(640, 820, toKeys);
+    K.cam(g, { s, ox: 540, oy, x: dr.x + lerp(0, -20, toKeys), y: dr.y + lerp(0, 40, toKeys) });      // the whole screen and the keys inside the safe lines
     const flash = (k) => (t > T.pick - 0.2 ? 0.25 + 0.75 * (0.5 + 0.5 * Math.sin((t - T.pick) * TAU * 1.2 + k)) : 0);
     const v = {
       lineOn: 1, secs: 3 + t, addr: lin(t, T.addr, T.addrE),
@@ -522,14 +557,14 @@
     K.cam(g, { s, ox: cx, oy: cy, x: 540 - cx, y: 960 - cy });
     town(g, t, u);
     g.setTransform(1, 0, 0, 1, 0, 0);
-    if (t < a + 0.8) { g.fillStyle = `rgba(255,181,71,${0.85 * (1 - lin(t, a + 0.5, a + 0.8))})`; g.fillRect(0, 0, 1080, 1920); }
+    if (t < a + 0.65) { g.fillStyle = `rgba(255,181,71,${0.85 * (1 - lin(t, a + 0.5, a + 0.65))})`; g.fillRect(0, 0, 1080, 1920); }
     // the kitchen comes up through the window's light
     const kf = lin(t, b + 0.05, b + 0.5);
     if (kf > 0) { g.save(); g.globalAlpha = kf; kitchenFrame(g, t, 1.25 - 0.25 * kf); g.restore(); }
     codeTitle(g, t);
   }
   function codeTitle(g, t) {
-    const k = lin(t, T.code, T.code + 0.5) * (1 - lin(t, T.m01 - 0.3, T.m01));
+    const k = lin(t, T.code, T.code + 0.5) * (1 - lin(t, T.kitchen + 0.15, T.kitchen + 0.45));
     if (k > 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); lettered(g, 'NO PIZZA CODE', 540, 360, 104, 66, PAL.line, k * 1.4, 'center'); g.restore(); }
   }
   function kitchenFrame(g, t, s, v = {}) {
@@ -569,14 +604,14 @@
 
   // A3: your screen, the line open: you listen, and type what you hear
   function shotConsoleC(g, t, dr) {
-    const s = 1.22 + ramp(t, T.cut4, T.cut5) * 0.06;
+    const s = 1.16 + ramp(t, T.cut4, T.cut5) * 0.04;
     K.cam(g, { s, ox: 540, oy: 600, x: dr.x, y: dr.y + 40 });
     consoleSet(g, t, { lineOn: 1, open: lin(t, T.cut4 + 0.1, T.cut4 + 0.4), secs: 3 + t + 70 * ramp(t, T.cut4, T.cut5), addr: 1, notes: notesAt(t), l1: 1, hang: 0.15, wait2: 0.35, wait3: 0.35, hand: HAND.onLine1, handKind: 'point' });
   }
 
   // C1: Mill Road: the car comes round the corner, its lights go dark, it rolls in silent
   function shotStreet(g, t, dr) {
-    K.cam(g, { s: 1.32, ox: 470, oy: 1060, x: 70 + dr.x * 0.5, y: -100 + dr.y * 0.5 });
+    K.cam(g, { s: 1.05, ox: 483, oy: 960, x: 5 + dr.x * 0.5, y: dr.y * 0.5 });                       // the MILL RD sign to her door, inside 80..950
     const u = lin(t, T.cut5, T.cut6 - 0.1);
     const carX = lerp(-420, 480, outE(u));                             // its nose stops inside 950
     street(g, t, { carX, lights: 1 - ramp(t, T.dark, T.dark + 0.25) });
@@ -595,14 +630,14 @@
   // A4: the record: it reads like a pizza order; the timer stops; her line goes dark
   function shotRecord(g, t, dr) {
     K.cam(g, { s: 1.18, ox: 540, oy: 600, x: dr.x, y: dr.y + 40 });
-    const stopAt = 3 + T.cut7 + 70;
+    const dark = T.end - 0.8, secs = 3 + T.cut5 + 70 + 260 + (Math.min(t, dark) - T.cut7);   // minutes after the open line; it stops as her line goes dark
     const rec = [
       { s: '1 LARGE', p: 1, col: PAL.scrHi, size: 72 },
       { s: 'EXTRA OLIVES', p: 1, col: PAL.scrHi, size: 72 },
-      { s: 'UNIT 12 ON SCENE', p: lin(t, T.cut7 + 0.15, T.cut7 + 0.55), col: PAL.green, size: 56 },
-      { s: '1 IN CUSTODY', p: lin(t, T.cut7 + 0.55, T.cut7 + 0.9), col: PAL.green, size: 56 },
+      { s: 'UNIT 12 ON SCENE', p: lin(t, T.cut7 + 0.15, T.cut7 + 0.55), col: PAL.green, size: 56, dy: -12 },
+      { s: '1 IN CUSTODY', p: lin(t, T.cut7 + 0.55, T.cut7 + 0.9), col: PAL.green, size: 56, dy: -16 },
     ];
-    consoleSet(g, t, { lineOn: 1 - ramp(t, T.end - 0.8, T.end - 0.5), secs: stopAt, addr: 1, notes: rec, l1: 1 - ramp(t, T.end - 0.8, T.end - 0.5), hang: 0.15, wait2: 0.35, wait3: 0.35, hand: HAND.rest });
+    consoleSet(g, t, { lineOn: 1 - ramp(t, dark, dark + 0.3), secs, addr: 1, notes: rec, l1: 1 - ramp(t, dark, dark + 0.3), hang: 0.15, wait2: 0.35, wait3: 0.35, hand: HAND.onLine1, handKind: 'point' });
   }
 
   scene({
