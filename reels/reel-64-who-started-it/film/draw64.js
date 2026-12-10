@@ -295,7 +295,7 @@
     const pts = [[-40, -222], [60, -206], [118, -152], [140, -74], [134, -42], [152, -6], [176, 34], [148, 52], [152, 80], [140, 98], [148, 120 + open * 26], [136, 152 + open * 26], [118, 186 + open * 18], [60, 206], [0, 196], [-84, 164], [-152, 86], [-186, -20], [-166, -132], [-110, -200]];
     const hp = jit(pts, seed);
     blob(g, hp, true, 0.45); fillInk(g, L.skin, lw);
-    shade(g, () => blob(g, hp, true, 0.45), () => { g.beginPath(); g.ellipse(-150, 120, 120, 160, 0, 0, TAU); }, L.skinD);
+    shade(g, () => blob(g, hp, true, 0.45), () => { g.beginPath(); g.ellipse(-150, 120, 120, 160, 0, 0, TAU); }, L.skinD, L.sideShade ?? 1);   // L.sideShade: lighter on a clean jaw
     if (o.flush) { g.save(); blob(g, hp, true, 0.45); g.clip(); glow(g, 70, 60, 90, 'rgba(214,56,44,A)', 0.4 * o.flush); g.restore(); }
     if (open > 0.05) { blob(g, [[152, 96], [114, 100 + open * 8], [150, 124 + open * 26]], true); g.fillStyle = '#4a1517'; g.fill(); ink(g, lw * 0.7); }
     else { g.beginPath(); g.moveTo(148, 102); g.quadraticCurveTo(128, 104 + wince * 6 - anger * 4, 112, 100 + wince * 10 + anger * 6); ink(g, lw * 0.9); }
@@ -352,8 +352,7 @@
         g.save(); blob(g, top); g.clip(); glow(g, 70, -160, 130, 'rgba(255,236,210,A)', 0.26);
         g.strokeStyle = 'rgba(255,236,210,0.22)'; g.lineWidth = lw * 0.6; for (const [x0, y0, x1, y1] of [[30, -200, 70, -150], [90, -170, 116, -110], [-20, -210, 0, -150]]) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
         g.restore();
-        // the beard's edge at the jaw, from behind
-        if (L.beard) { for (const k of [-1, 1]) { blob(g, [[k * 126, 60], [k * 150, 70], [k * 136, 120], [k * 112, 116]]); g.fillStyle = L.beardCol || col; g.fill(); } }
+        // (no beard edges behind the ears: two dark ovals there read as earbuds at phone size)
       },
       hairFront(g, L, yaw, lw, seed) {
         const s = Math.sin(yaw), sh = s * 24;
@@ -415,6 +414,7 @@
     { coat: '#2f5fd0', coatD: '#223f93', coatL: '#5e86ea', rib: '#1f3a85' });
   const OFFICER = Object.assign({ seed: 37, hair: '#15100d', iris: '#2a180e', brow: 9, ew: 32, eh: 19, ir: 12, mw: 36, jaw: 0.9, cheek: 0.95, crown: 0.98, lash: true, stud: true, lip: true, noseW: 26 }, SKIN.officer,
     peakedCap('#30353b', '#1b1e22', '#0f1113'), { coat: '#3d4248', coatD: '#2b2f34', coatL: '#59616a' });
+  OFFICER.sideShade = 0.3;                                          // her jaw in profile: a full shadow read as a bruise
   OFFICER.hairFront = (g, L, yaw, lw, seed) => {                     // hair drawn back under the cap, a little at the temples
     const s = Math.sin(yaw);
     blob(g, jit([[-150, -40], [-148, -130], [-96, -168], [96, -168], [148, -130], [150, -40], [132, -100], [70, -128], [0, -134], [-70, -128], [-132, -100]], seed + 34).map(([x, y]) => [x + s * 20, y])); fillInk(g, L.hair, lw);
@@ -590,6 +590,7 @@
     const frontW = () => { g.beginPath(); g.moveTo(900, -380); g.lineTo(1000, -380); g.lineTo(1140, -250); g.lineTo(900, -250); g.closePath(); };
     rearW(); fillInk(g, '#5f7783', 6); frontW(); fillInk(g, '#7a92a0', 6);
     if (o.rear) { g.save(); rearW(); g.clip(); o.rear(g); g.restore(); }
+    if (o.front) { g.save(); frontW(); g.clip(); o.front(g); g.restore(); frontW(); ink(g, 6); }   // the driver
     g.save(); rearW(); g.clip(); g.fillStyle = 'rgba(255,255,255,0.16)'; g.beginPath(); g.moveTo(610, -380); g.lineTo(670, -380); g.lineTo(570, -214); g.lineTo(510, -214); g.closePath(); g.fill(); g.restore();
     rearW(); ink(g, 6);
     line(g, [[880, -420], [880, -60]], 5); line(g, [[520, -270], [520, -60]], 5);

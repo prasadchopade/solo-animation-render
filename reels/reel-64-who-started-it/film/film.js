@@ -43,6 +43,8 @@
   E.n03 = Ln('n03'); E.b02 = Ln('b02'); E.n04 = Ln('n04'); E.n05 = Ln('n05');
   E.busEnd = Mk('hervid_end') + 2.5;
   E.lie = E.b02[0] - 0.3; E.car = E.n04[0] - 0.25; E.box = E.n04[0] + 2.9; E.last = E.n05[0] - 0.25;
+  { const w = K.words('n04').find((x) => x.w.replace(/[^a-z]/gi, '').toLowerCase() === 'so'); E.cop = w ? w.t0 - 0.1 : E.last - 1.6; }   // "so do police officers"
+  const ARMBEND = 1;                                       // yellow's left arm in your video: the elbow bends outward
   const HER_OFF = 5;                                       // her timer = yours + 5: she was filming first
   // the replay at the end: your video's time u for film time t (from 3.6 s; slows round the elbow; then holds)
   const RP0 = E.last + 0.12, RPslow = RP0 + 1.55, RPu0 = E.elbow - 1.85, RPuS = RPu0 + 1.55, RPuF = E.elbow - 0.02, RPk = 0.2;
@@ -54,6 +56,8 @@
 
   // ------------------------------------------------------------------ the cast's other faces
   const HER = Object.assign({ seed: 61, hair: '#1b1411', iris: '#2b190f', brow: 10, ew: 33, eh: 20, mw: 38, jaw: 0.92, cheek: 0.95, lash: true }, D.SKIN.her, { coat: '#2f8a86', coatD: '#226663', coatL: '#4fb0aa' });
+  HER.hairSideBehind = (g, L, lw, seed) => { blob(g, D.jit([[-150, -40], [-200, 40], [-236, 170], [-214, 250], [-170, 210], [-150, 120], [-120, 40]], seed + 4)); fillInk(g, L.hair, lw); };
+  HER.hairSide = (g, L, lw, seed) => { blob(g, D.jit([[104, -168], [40, -228], [-60, -238], [-150, -186], [-190, -80], [-176, 30], [-120, 52], [-104, -40], [-60, -120], [10, -150], [70, -140]], seed + 5)); fillInk(g, L.hair, lw); };
   const YOU = Object.assign({ seed: 71, hair: '#231a15', iris: '#2b190f', brow: 11 }, D.SKIN.you, { coat: '#8b9096', coatD: '#6c7178', coatL: '#a9aeb4', pants: '#3a3f47', shoe: '#2b2522' }, D.hairFade('#231a15', '#3b302a'));
   const YELLOW = Object.assign({}, D.YELLOW, { pants: '#a08a68', shoe: '#5a3b2a', toggles: true });
   const BLUE = Object.assign({}, D.BLUE, { pants: '#26282c', shoe: '#e9e6df' });
@@ -166,27 +170,31 @@
       // his left arm (screen right): down; out into the shove
       {
         const sh = [252, 360 + hit * 20];
-        const tgt = keyP(u, [[0, [292, 930]], [E.elbow + 0.02, [292, 930]], [E.elbow + 0.14, [120, 760]], [E.y02[1], [200, 860]], [E.shove - 0.2, [270, 880]], [E.shove, [-150, 560]], [E.whip + 0.2, [-190, 600]]]);
-        const { e, w } = D.ik(sh, tgt, 300, 290, -1); const ang = Math.atan2(w[1] - e[1], w[0] - e[0]);
+        // (it stays at his side when the elbow lands: crossing to his ribs it knotted with the other arm, the elbow bent in)
+        const tgt = keyP(u, [[0, [292, 930]], [E.elbow + 0.02, [292, 930]], [E.elbow + 0.14, [262, 830]], [E.y02[1], [270, 860]], [E.shove - 0.2, [270, 880]], [E.shove, [-150, 560]], [E.whip + 0.2, [-190, 600]]]);
+        const { e, w } = D.ik(sh, tgt, 300, 290, ARMBEND); const ang = Math.atan2(w[1] - e[1], w[0] - e[0]);
         const cuff = [w[0] - Math.cos(ang) * 32, w[1] - Math.sin(ang) * 32];
         hand(mid, w[0], w[1], ang, YELLOW.skin, YELLOW.skinD, shoveP > 0.4 ? 'palm' : 'relax', { side: -1, lw: 5.5 });
         D.limb(mid, sh, e, cuff, 82, 72, 62, YELLOW.coat, 6.4, YELLOW.coatD);
       }
       D.headFront(mid, YELLOW, {
         yaw, lw: 6.2, look: [-0.6 + hit * 0.5, 0.1 + hit * 0.6], blink: bump(u, 1.6, 1.66, 1.75) + bump(u, 6.75, 6.8, 6.88),
-        anger: clamp(0.82 + shout * 0.18 + mad * 0.3 - hit * 1.0 - listen * 0.2), pain: hit, squint: hit + mad * 0.15, flush: clamp(0.6 + shout * 0.3 + mad * 0.4 - hit * 0.1),
-        raise: listen * 0.3, mouth: { open: shout * (0.45 + 0.55 * sayIt) + hit * (0.3 + 0.3 * hey) + jabP * 0.55 + shoveP * 0.4 * (1 - sm(ramp(u, E.shove + 0.2, E.whip))), wide: shout * 0.85 + jabP * 0.5, round: hit * 0.9, teeth: clamp(shout * 0.85 + jabP + shoveP * 0.8) },
+        anger: clamp(0.82 + shout * 0.18 + mad * 0.3 - hit * 0.8 - listen * 0.2), pain: hit * 0.6, squint: hit + mad * 0.15, flush: clamp(0.6 + shout * 0.3 + mad * 0.4 - hit * 0.1),
+        // winded: a grimace through the teeth (a round open mouth read as 'ooh')
+        raise: listen * 0.3, mouth: { open: shout * (0.45 + 0.55 * sayIt) + hit * (0.22 + 0.3 * hey) + jabP * 0.55 + shoveP * 0.4 * (1 - sm(ramp(u, E.shove + 0.2, E.whip))), wide: shout * 0.85 + jabP * 0.5 + hit * 0.7, round: hit * 0.15, teeth: clamp(shout * 0.85 + jabP + shoveP * 0.8 + hit * 0.8) },
       });
       // his right arm (screen left): the finger up at blue on the shout; to his ribs at the elbow; the jab; the shove
       {
         const sh = [-252, 360 + hit * 20];
-        const tgt = keyP(u, [[0, [-300, 880]], [E.y01[0] - 0.12, [-300, 880]], [E.y01[0] + 0.14, [-196, -6]], [E.y01[1] + 0.25, [-200, 6]], [E.elbow - 0.02, [-202, 16]],
-          [E.elbow + 0.12, [-60, 620]], [E.y02[1], [-120, 620]], [E.jab - 0.1, [-196, 120]], [E.jab + 0.08, [-250, 150]], [E.jab + 0.3, [-206, 170]], [E.shove - 0.14, [-250, 420]], [E.shove, [-420, 560]], [E.whip + 0.2, [-420, 600]]]);
-        const { e, w } = D.ik(sh, tgt, 300, 290, 1); const ang = Math.atan2(w[1] - e[1], w[0] - e[0]);
+        // the elbow lands on his right ribs: his right hand comes down the outside (not across his face) to clutch them; the jab
+        // goes to blue's chest at shoulder height (by blue's ear it read as a punch to the head)
+        const tgt = keyP(u, [[0, [-300, 880]], [E.y01[0] - 0.12, [-300, 880]], [E.y01[0] + 0.14, [-90, 330]], [E.y01[1] + 0.25, [-94, 324]], [E.elbow - 0.02, [-96, 332]],
+          [E.elbow + 0.13, [-70, 530]], [E.y02[1], [-90, 560]], [E.jab - 0.1, [-190, 232]], [E.jab + 0.08, [-215, 200]], [E.jab + 0.3, [-200, 215]], [E.shove - 0.14, [-250, 420]], [E.shove, [-420, 560]], [E.whip + 0.2, [-420, 600]]]);
+        const { e, w } = D.ik(sh, tgt, 300, 290, -1); const ang = Math.atan2(w[1] - e[1], w[0] - e[0]);   // the elbow down at his side (bent the other way it swung up across his face)
         const cuff = [w[0] - Math.cos(ang) * 32, w[1] - Math.sin(ang) * 32];
         const pointing = (u > E.y01[0] && u < E.elbow + 0.04) || (u > E.jab - 0.12 && u < E.jab + 0.36);
         const pose = pointing ? 'point' : (shoveP > 0.4 ? 'palm' : (hit > 0.3 ? 'grip' : 'relax'));
-        const aim = u < E.elbow + 0.04 ? -Math.PI / 2 - 0.38 : Math.PI + 0.35;          // a finger up at him; then jabbed at his neck
+        const aim = u < E.elbow + 0.04 ? -Math.PI / 2 - 0.2 : Math.PI - 0.15;          // a finger up at him, in front of his chest (by his face it read as a hand to his ear); then jabbed at his chest
         D.limb(mid, sh, e, cuff, 82, 72, 62, YELLOW.coat, 6.4, YELLOW.coatD);
         hand(mid, w[0], w[1], pointing ? aim : ang, YELLOW.skin, YELLOW.skinD, pose, { side: 1, lw: 5.5 });
       }
@@ -224,27 +232,39 @@
       const k = sm(ramp(u, E.whip + 0.2, E.sat + 0.3));
       const c2 = { ...cam, x: cam.x + (1 - wp) * -160, y: cam.y + (1 - wp) * 520 };
       far.save(); applyCam(far, c2);
-      far.fillStyle = '#cfc6b6'; far.fillRect(-300, -300, 1700, 1600);
-      far.strokeStyle = '#bcb2a1'; far.lineWidth = 5; for (let i = 0; i < 7; i++) { far.beginPath(); far.moveTo(-300, 40 + i * 180); far.lineTo(1400, 80 + i * 180); far.stroke(); } for (let i = 0; i < 6; i++) { far.beginPath(); far.moveTo(-100 + i * 260, -300); far.lineTo(-180 + i * 260, 1300); far.stroke(); }
+      // the phone tipped down: the street's shop fronts high behind him, then the pavement in perspective, its slabs running
+      // to the shops (all pavement read as a tiled wall), the kerb's top and face, the gutter with a drain, the road
+      { const sk = far.createLinearGradient(0, -300, 0, 520); sk.addColorStop(0, '#dde7ea'); sk.addColorStop(1, '#f1ede2'); far.fillStyle = sk; far.fillRect(-300, -300, 1700, 830); }
+      far.fillStyle = '#c98f62'; far.fillRect(-300, -120, 520, 640); far.fillStyle = '#d9c9a6'; far.fillRect(220, -160, 430, 680); far.fillStyle = '#9fb59a'; far.fillRect(650, -100, 760, 620);
+      far.fillStyle = '#e8dcc0'; for (const x of [-220, 300, 460, 760, 1000]) far.fillRect(x, 40, 110, 150);
+      far.fillStyle = '#3d4b52'; far.fillRect(700, 330, 300, 190);
+      far.fillStyle = 'rgba(178,212,210,0.55)'; far.fillRect(-120, 300, 360, 220); far.fillStyle = '#5f7e79'; far.fillRect(-140, 286, 400, 16);
+      far.fillStyle = '#cfc6b6'; far.fillRect(-300, 500, 1700, 900);
+      far.strokeStyle = '#bcb2a1'; far.lineWidth = 5;
+      for (let i = -8; i <= 8; i++) { const x0 = 540 + i * 330; far.beginPath(); far.moveTo(x0, 1300); far.lineTo(lerp(x0, 540, 0.8), 500); far.stroke(); }
+      for (const yy of [1160, 960, 810, 700, 620, 560, 520]) { far.beginPath(); far.moveTo(-300, yy - 10); far.lineTo(1400, yy + 20); far.stroke(); }
       far.fillStyle = '#ada392'; poly(far, [[-300, 1250], [1400, 1330], [1400, 1410], [-300, 1330]]); far.fill();
-      far.fillStyle = '#5f5b58'; poly(far, [[-300, 1330], [1400, 1410], [1400, 2400], [-300, 2400]]); far.fill();
+      far.fillStyle = '#8c8273'; poly(far, [[-300, 1330], [1400, 1410], [1400, 1452], [-300, 1372]]); far.fill();
+      far.fillStyle = '#5f5b58'; poly(far, [[-300, 1372], [1400, 1452], [1400, 2400], [-300, 2400]]); far.fill();
+      far.save(); far.translate(250, 1470); far.rotate(0.047); far.fillStyle = '#3a3735'; far.fillRect(-100, -14, 200, 50);
+      far.strokeStyle = '#232120'; far.lineWidth = 5; for (let i = -84; i <= 84; i += 21) { far.beginPath(); far.moveTo(i, -10); far.lineTo(i, 32); far.stroke(); } far.restore();
       far.restore();
       mid.save(); applyCam(mid, c2);
       // yellow, standing over him: breathing hard, fists, looking down at him
       const pant = 0.5 + 0.5 * Math.sin(u * 7);
-      mid.save(); mid.translate(430, 640); mid.scale(0.78, 0.78);
+      mid.save(); mid.translate(410, 640); mid.scale(0.78, 0.78);
       D.jacketFront(mid, YELLOW, { yaw: 0.22, lw: 7 });
-      for (const k2 of [-1, 1]) { const sh = [k2 * 252, 360 + pant * 8], tg = [k2 * 300, 830 - 40 * (1 - k)]; const { e, w } = D.ik(sh, tg, 300, 290, k2); const a = Math.atan2(w[1] - e[1], w[0] - e[0]); const cf = [w[0] - Math.cos(a) * 32, w[1] - Math.sin(a) * 32]; hand(mid, w[0], w[1], a, YELLOW.skin, YELLOW.skinD, 'fist', { side: k2, lw: 6.5 }); D.limb(mid, sh, e, cf, 82, 72, 62, YELLOW.coat, 7, YELLOW.coatD); }
+      for (const k2 of [-1, 1]) { const sh = [k2 * 252, 360 + pant * 8], tg = [k2 * 250, 800 - 40 * (1 - k)]; const { e, w } = D.ik(sh, tg, 300, 290, k2); const a = Math.atan2(w[1] - e[1], w[0] - e[0]); const cf = [w[0] - Math.cos(a) * 32, w[1] - Math.sin(a) * 32]; hand(mid, w[0], w[1], a, YELLOW.skin, YELLOW.skinD, 'fist', { side: k2, lw: 6.5 }); D.limb(mid, sh, e, cf, 82, 72, 62, YELLOW.coat, 7, YELLOW.coatD); }
       D.headFront(mid, YELLOW, { yaw: 0.24, lw: 7, look: [0.55, 0.85], anger: 0.8, flush: 1, squint: 0.1, mouth: { open: 0.3 + pant * 0.2, teeth: 0.5, wide: 0.2 } });
       mid.restore();
       // blue, sitting hard against the kerb: his back to you, his face turned in pain, his right wrist held in his left hand
-      mid.save(); mid.translate(770, 1190 + (1 - k) * 140); mid.scale(0.66, 0.66); mid.rotate(0.06);
+      mid.save(); mid.translate(848, 1236 + (1 - k) * 140); mid.scale(0.66, 0.66); mid.rotate(0.06);
       { const sh = [252, 330]; const { e, w } = D.ik(sh, [120, 420], 300, 290, -1); D.limb(mid, sh, e, w, 86, 76, 66, BLUE.coat, 8, BLUE.coatD); hand(mid, w[0], w[1], Math.atan2(w[1] - e[1], w[0] - e[0]) , BLUE.skin, BLUE.skinD, 'relax', { lw: 7 }); hand(mid, w[0] - 30, w[1] + 40, -2.4, BLUE.skin, BLUE.skinD, 'grip', { lw: 7, s: 1 }); }
       D.jacketBack(mid, BLUE, { lw: 8, hunch: 1, leftShoulder: 0.3, rightShoulder: -0.25 });
-      mid.save(); mid.translate(-20, 10); mid.rotate(-0.1); D.headSide(mid, BLUE, { lw: 8, dir: -1, wince: 0.9, open: 0.2 + 0.1 * Math.sin(u * 9), tilt: 0.1 }); mid.restore();
+      mid.save(); mid.translate(-20, 10); mid.rotate(-0.1); D.headSide(mid, BLUE, { lw: 8, dir: -1, wince: 0.5, anger: 0.3, open: 0.32 + 0.1 * Math.sin(u * 9), tilt: 0.1 }); mid.restore();
       mid.restore();
       mid.restore();
-      face = [430 + 0.78 * 26 + c2.x, 640 - 14 + c2.y, 270];
+      face = [410 + 0.78 * 26 + c2.x, 640 - 14 + c2.y, 270];
       blit(out, far, 3.5); blit(out, mid, 0);
     }
     // the whip-pan's smear
@@ -278,32 +298,37 @@
     const back = sm(ramp(u, E.shove - 0.02, E.whip + 0.1)), down = sm(ramp(u, E.whip - 0.05, E.sat));
     const squareUp = hold(u, E.b01[0] - 0.15, E.b01[0] + 0.1, E.elbow + 0.1, E.elbow + 0.4), fingerUp = hold(u, E.y01[0] - 0.05, E.y01[0] + 0.12, E.elbow + 0.08, E.elbow + 0.28);
     // you, a step behind blue, the phone up; a step back when he comes at you
-    g.save(); g.translate(205 - back * 70, 1000); g.scale(S, S);
+    g.save(); g.translate(205 - back * 130, 1000); g.scale(S, S);
     D.figureSide(g, YOU, { lw: 11, lean: -0.03 - back * 0.08, head: { tilt: -0.04 - back * 0.06 },
       armN: { hand: [250, -640], bend: 1, pose: 'hold' }, armF: { hand: [230, -660], bend: 1, pose: 'hold' },
       prop: (gg, w) => { gg.save(); gg.translate(w[0] + 30, w[1] - 70); gg.rotate(-0.08); rr(gg, -34, -120, 68, 132, 12); fillInk(gg, '#1d2024', 9); gg.restore(); },
-      legN: { foot: [50 - back * 160, 760] }, legF: { foot: [-70 - back * 60, 760] } });
+      legN: { foot: [50 - back * 200, 760], bend: 1 }, legF: { foot: [-70 - back * 120, 760], bend: 1 } });
     g.restore();
     // blue: the elbow (his near arm, his right), then knocked back, down to the kerb
-    const bT = [445 + strike * 30 - back * 150 - down * 30, 1000 + down * 330, -back * 0.25 + down * 0.15];
+    const recoil = hold(u, E.elbow + 0.04, E.elbow + 0.3, E.shove - 0.3, E.shove);
+    const bT = [445 + strike * 30 - recoil * 45 - back * 100 - down * 10, 1000 + down * 330, -back * 0.18 + down * 0.12];
     g.save(); g.translate(bT[0], bT[1]); g.scale(S, S); g.rotate(bT[2]);
     const elbowPt = [lerp(lerp(30, -150, wind), 252, strike), lerp(lerp(-260, -420, wind), -436, strike)];
     const handPt = [lerp(lerp(40, -20, wind), 36, strike), lerp(lerp(-60, -440, wind), -476, strike)];
-    const armN = (wind > 0 || strike > 0) ? { hand: handPt, elbow: elbowPt, pose: 'fist' } : { hand: [70 - shoveP * 140 - back * 60, -100 - back * 120], bend: 1, pose: down > 0.5 ? 'grip' : 'relax' };
+    // shoved, his arms go back to break the fall (lifted toward yellow's hands they tangled with them)
+    const armN = (wind > 0 || strike > 0) ? { hand: handPt, elbow: elbowPt, pose: 'fist' } : { hand: [lerp(60, -190, back), lerp(-80, -250, back) + down * 150], bend: 1, pose: down > 0.5 ? 'open' : 'relax' };
     const bJ = D.figureSide(g, BLUE, { lw: 11, lean: 0.04 + squareUp * 0.03 - wind * 0.04 - shoveP * 0.3 - back * 0.1, head: { anger: 0.5 + strike * 0.4, tilt: strike * 0.06 - back * 0.1, wince: down * 0.8 },
-      armN, armF: { hand: [10 - shoveP * 80 - back * 60, -90 - back * 140], bend: 1 },
-      legN: { foot: [70 - back * 220 + down * 200, 760 - down * 300], bend: down > 0.5 ? 1 : -1 }, legF: { foot: [-50 - back * 130 + down * 150, 760 - down * 280], bend: down > 0.5 ? 1 : -1 } });
+      armN, armF: { hand: [lerp(20, -230, back), lerp(-70, -220, back) + down * 150], bend: 1 },
+      // knees forward all the way (the bend used to flip mid-fall: a knee thrust like a dance squat); sitting, both feet forward and apart
+      legN: { foot: [70 - back * 200 * (1 - down) + down * 330, lerp(760, 400, down)], bend: 1 }, legF: { foot: [-50 - back * 120 * (1 - down) + down * 200, lerp(760, 440, down)], bend: 1 } });
     g.restore();
     // yellow: folded over by the elbow; then the jab, and the shove
-    g.save(); g.translate(785 - fingerUp * (1 - fold) * 8 + fold * 120 - shoveP * 70, 1000 + fold * 30); g.scale(S, S);
+    g.save(); g.translate(785 - fingerUp * (1 - fold) * 8 + fold * 185 - shoveP * 70, 1000 + fold * 60); g.scale(S, S);
+    // the finger up in front of him, between them (at his own head it read as a temple tap); the jab at blue's chest (it reached his chin)
+    const FU = [250, -620];
     const armHands = shoveP > 0.02 ? [[lerp(140, 400, shoveP), -540], [lerp(120, 380, shoveP), -500]]
-      : jabP > 0.02 ? [[lerp(140, 420, jabP), -660], [60, -200]]
-        : fold > 0.02 ? [[lerp(lerp(70, 64, fingerUp), 110, fold * (1 - fingerUp * 0.7)), lerp(lerp(-80, -760, fingerUp), -290, fold * (1 - fingerUp * 0.7))], [lerp(60, 120, fold), lerp(-60, -270, fold)]]
-          : [[lerp(60, 64, fingerUp), lerp(-80, -760, fingerUp)], [40, -70]];
-    D.figureSide(g, YELLOW, { dir: -1, lw: 11, lean: fold * 0.6 + shoveP * 0.16 + jabP * 0.06, head: { wince: fold, open: fold * 0.45 + jabP * 0.7 + shoveP * 0.5, anger: clamp(0.7 + shoveP * 0.3 - fold), flush: 0.8, tilt: fold * 0.6 },
+      : jabP > 0.02 ? [[lerp(140, 390, jabP), -520], [60, -200]]
+        : fold > 0.02 ? [[lerp(lerp(70, FU[0], fingerUp), 110, fold * (1 - fingerUp * 0.7)), lerp(lerp(-80, FU[1], fingerUp), -290, fold * (1 - fingerUp * 0.7))], [lerp(60, 120, fold), lerp(-60, -270, fold)]]
+          : [[lerp(60, FU[0], fingerUp), lerp(-80, FU[1], fingerUp)], [40, -70]];
+    D.figureSide(g, YELLOW, { dir: -1, lw: 11, lean: fold * 0.55 + shoveP * 0.16 + jabP * 0.06, head: { wince: fold, open: fold * 0.75 + jabP * 0.7 + shoveP * 0.5, anger: clamp(0.7 + shoveP * 0.3 - fold), flush: 0.8 - fold * 0.55, tilt: fold * 0.85 },
       armN: { hand: armHands[0], bend: shoveP > 0 || jabP > 0 || fingerUp > 0.3 ? 1 : -1, pose: shoveP > 0.3 ? 'palm' : (jabP > 0.02 || (fingerUp > 0.5 && fold < 0.3) ? 'point' : (fold > 0.3 ? 'grip' : 'relax')) },
       armF: { hand: armHands[1], bend: 1, pose: shoveP > 0.3 ? 'palm' : 'relax' },
-      legN: { foot: [-20 + shoveP * 60, 760] }, legF: { foot: [60, 760] } });
+      legN: { foot: [-20 + shoveP * 60, 760], bend: 1 }, legF: { foot: [60, 760], bend: 1 } });
     g.restore();
     // blue's striking arm again, over yellow: it's on the near side, the elbow's point first into his ribs
     if (wind > 0.02 || strike > 0.02) {
@@ -381,6 +406,12 @@
     g.restore();
   }
 
+  // a forearm in a coat sleeve up to a hand's wrist (hands with no arm read as floating)
+  function sleeve(g, from, hx, hy, ang, col, colD, w = 70, lw = 6.5) {
+    const wr = [hx - Math.cos(ang) * 30, hy - Math.sin(ang) * 30], mid = [(from[0] + wr[0]) / 2, (from[1] + wr[1]) / 2];
+    D.limb(g, from, mid, wr, w * 1.12, w, w * 0.9, col, lw, colD);
+  }
+
   // ------------------------------------------------------------------ the shots
   scene({
     name: 'film', from: 'hook', to: 'end',
@@ -399,7 +430,8 @@
       else if (t < E.lie) shotEvidence(g, t);
       else if (t < E.car) shotLie(g, t);
       else if (t < E.box) shotWindow(g, t);
-      else if (t < E.last) shotBox(g, t);
+      else if (t < E.cop) shotBox(g, t);
+      else if (t < E.last) shotCop(g, t);
       else shotLast(g, t);
       g.restore();
     },
@@ -413,7 +445,7 @@
     if (V.face) D.faceBox(g, V.face[0], V.face[1], V.face[2], V.faceA);
     phoneFrame(g);
     D.recUI(g, t, { sec: u, rec: t < E.recStop });
-    title(g, 'WHO STARTED IT?', 540, 520, 118, 1 - sm(ramp(t, E.n01[1] - 0.2, E.n01[1] + 0.3)));
+    title(g, 'WHO STARTED IT?', 505, 520, 104, 1 - sm(ramp(t, E.n01[1] - 0.2, E.n01[1] + 0.3)));   // inside x 950 with its outline (118 px put the ? at 958-1017)
   }
   // 2 · you lower the phone: the officer is right there
   function shotLower(g, t) {
@@ -424,8 +456,8 @@
     const ask = hold(t, q - 0.15, q + 0.1, E.o01[1] + 0.2, E.o01[1] + 0.6), push = sm(ramp(t, E.recStop + 0.3, E.pick));
     const lean = Math.sin((t - E.recStop) * 1.3) * 0.03;
     officerBust(g, { x: 540 + cam.x, y: 830 + cam.y - push * 20, s: 1.0 + push * 0.09, yaw: 0.06 + lean + ask * 0.06, talk: talkOf(t, 'o01'), look: [-lean * 3, 0.12 - ask * 0.08], raise: 0.1 + ask * 0.55, blink: bump(t, E.o01[1] + 0.3, E.o01[1] + 0.36, E.o01[1] + 0.44) });
-    const hp = hold(t, E.o01[0] - 0.12, E.o01[0] + 0.14, q - 0.05, q + 0.35);
-    if (hp > 0.01) { const hy = lerp(2000, 1500, hp) + cam.y, hx = 300 + cam.x; hand(g, hx, hy, Math.atan2(1900 - hy, 560 - hx), OFFICER.skin, OFFICER.skinD, 'point', { s: 1.8, side: 1, lw: 7 }); }
+    // (no hand: pointing down at a phone that had left the frame read as 'at the ground', an open hand as a wave or a hand on
+    // her heart; the push-in, her raised brows and the line carry the question)
     D.finish(g);
     const V = renderYours(E.recStop, { layer: 'vidY' });
     const s = lerp(1, 0.4, p), y = lerp(0, 1560, p);
@@ -444,7 +476,7 @@
     const a = sm(ramp(t, E.pick, E.pick + 0.25));
     title(g, 'WHO STARTED IT?', 500, 436, 100, a);
     tag(g, 'YELLOW', 250, 1080, '#f2b632', '#1b1410', a);
-    tag(g, 'BLUE', 800, 1500, '#2f5fd0', '#ffffff', a);
+    tag(g, 'BLUE', 800, 1462, '#2f5fd0', '#ffffff', a);                   // its box ends at 1496 (it touched 1536)
     ringTimer(g, 540, 1440, 84, clamp((t - (E.pick + 0.2)) / (E.pickEnd - E.pick - 0.25)));
   }
   // 4 · "Show me." She takes your phone, watches it (it plays tinny), and looks up at him
@@ -455,16 +487,17 @@
       const take = sm(ramp(t, E.o02[0] + 0.1, E.o02[1] + 0.3));
       officerBust(g, { x: 540 + cam.x, y: 820 + cam.y, s: 1.02, yaw: 0.06, talk: talkOf(t, 'o02'), look: [0, 0.35] });
       // her hand comes down for your phone
-      hand(g, lerp(720, 600, take) + cam.x, lerp(1560, 1600, take) + cam.y, Math.PI / 2 + 0.5, OFFICER.skin, OFFICER.skinD, 'open', { s: 1.5, side: -1, lw: 7 });
-      g.save(); g.translate(540, 1760 + take * 40); rr(g, -210, -190, 420, 460, 44); fillInk(g, '#0b0b0c', 6); rr(g, -186, -166, 372, 420, 30); g.fillStyle = '#26303a'; g.fill(); g.restore();
+      { const hx = lerp(720, 600, take) + cam.x, hy = lerp(1320, 1380, take) + cam.y, a = Math.PI / 2 + 0.5; sleeve(g, [800 + cam.x, 1170 + cam.y], hx, hy, a, OFFICER.coat, OFFICER.coatD, 80, 7); hand(g, hx, hy, a, OFFICER.skin, OFFICER.skinD, 'open', { s: 1.5, side: -1, lw: 7 }); }
+      g.save(); g.translate(540, 1560 + take * 40); rr(g, -210, -190, 420, 460, 44); fillInk(g, '#0b0b0c', 6); rr(g, -186, -166, 372, 420, 30); g.fillStyle = '#26303a'; g.fill(); g.restore();
     } else {
       const lookUp = sm(ramp(t, E.y01p[1] - 0.05, E.y01p[1] + 0.3));
       officerBust(g, { x: 520 + cam.x, y: 780 + cam.y, s: 1.32, yaw: -0.06 + lookUp * 0.22, look: [lookUp * 0.75, lerp(0.9, -0.05, lookUp)], raise: 0.2 + lookUp * 0.2 });
       // the screen's cool light on her face, fading as she looks up
       g.save(); g.globalCompositeOperation = 'soft-light'; const gl = g.createRadialGradient(540, 1400, 60, 540, 1100, 760); gl.addColorStop(0, `rgba(160,205,255,${0.75 * (1 - lookUp * 0.6)})`); gl.addColorStop(1, 'rgba(160,205,255,0)'); g.fillStyle = gl; g.fillRect(0, 0, W, H); g.restore();
       // your phone's back, in her hands
-      g.save(); g.translate(540 + cam.x, 1600 + cam.y); g.rotate(-0.05); rr(g, -200, -270, 400, 720, 48); fillInk(g, '#17191c', 7); ell(g, -116, -190, 44, 44); g.fillStyle = '#2a2d31'; g.fill(); ink(g, 5); ell(g, -116, -190, 22, 22); g.fillStyle = '#0d0f11'; g.fill(); g.restore();
-      for (const k of [-1, 1]) hand(g, 540 + k * 214 + cam.x, 1470 + cam.y, k < 0 ? 0.2 : Math.PI - 0.2, OFFICER.skin, OFFICER.skinD, 'hold', { s: 1.45, side: k < 0 ? 1 : -1, lw: 7 });
+      for (const k of [-1, 1]) { const hx = 540 + k * 214 + cam.x, hy = 1350 + cam.y, a = k < 0 ? 0.2 : Math.PI - 0.2; sleeve(g, [540 + k * 420 + cam.x, 1950 + cam.y], hx, hy, a, OFFICER.coat, OFFICER.coatD, 84, 7); }
+      g.save(); g.translate(540 + cam.x, 1480 + cam.y); g.rotate(-0.05); rr(g, -200, -270, 400, 720, 48); fillInk(g, '#17191c', 7); ell(g, -116, -190, 44, 44); g.fillStyle = '#2a2d31'; g.fill(); ink(g, 5); ell(g, -116, -190, 22, 22); g.fillStyle = '#0d0f11'; g.fill(); g.restore();
+      for (const k of [-1, 1]) hand(g, 540 + k * 214 + cam.x, 1350 + cam.y, k < 0 ? 0.2 : Math.PI - 0.2, OFFICER.skin, OFFICER.skinD, 'hold', { s: 1.45, side: k < 0 ? 1 : -1, lw: 7 });
     }
     D.finish(g);
   }
@@ -473,7 +506,7 @@
     const cam = handheld(t, 0.35);
     const bgL = layer('bgO'); streetSoft(bgL, { ...cam, s: 1.05, px: -120 }); blit(g, bgL, 8);
     const plead = talkOf(t, 'y03'), off = talkOf(t, 'o03');
-    g.save(); g.translate(610 + cam.x, 690 + cam.y); g.scale(0.98, 0.98);
+    g.save(); g.translate(588 + cam.x, 628 + cam.y); g.scale(0.98, 0.98);
     D.jacketFront(g, YELLOW, { yaw: -0.25, lw: 6.4 });
     for (const k of [-1, 1]) { const sh = [k * 252, 360], tg = [k * 82 - 10, 840]; const { e, w } = D.ik(sh, tg, 300, 290, k); const a = Math.atan2(w[1] - e[1], w[0] - e[0]); const cf = [w[0] - Math.cos(a) * 34, w[1] - Math.sin(a) * 34]; hand(g, w[0], w[1], a, YELLOW.skin, YELLOW.skinD, 'fist', { side: -k, lw: 5.5 }); D.limb(g, sh, e, cf, 82, 72, 62, YELLOW.coat, 6.4, YELLOW.coatD); }
     D.cuffs(g, -10, 790, 0.95);
@@ -485,6 +518,7 @@
     D.headSide(g, OFFICER, { lw: 6.5, open: off * 0.5, dir: 1 });
     g.restore();
     g.save(); g.translate(300 + cam.x, 1080 + cam.y); g.rotate(0.12); rr(g, -74, -150, 148, 300, 24); fillInk(g, '#17191c', 6); g.restore();
+    sleeve(g, [190 + cam.x, 1520 + cam.y], 286 + cam.x, 1220 + cam.y, -Math.PI / 2 + 0.15, OFFICER.coat, OFFICER.coatD, 70, 6);
     hand(g, 286 + cam.x, 1220 + cam.y, -Math.PI / 2 + 0.15, OFFICER.skin, OFFICER.skinD, 'hold', { s: 1.15, lw: 6 });
     D.finish(g);
   }
@@ -492,7 +526,7 @@
   function shotHerPhone(g, t) {
     const u = Math.min(E.elbow - 0.32, E.elbow - 1.9 + (t - E.her));
     const cam = handheld(t + 20, 0.4);
-    const big = renderSide(u, { layer: 'vidS2', zoom: 1.28, px: 40, py: 80 }); blit(g, big, 10);
+    const big = renderSide(u, { layer: 'vidS2', zoom: 0.92, px: 40, py: 60 }); blit(g, big, 10);
     // her bus stop: the shelter's glass and post at the left, the bench under her, her bag on it
     g.fillStyle = 'rgba(178,212,210,0.38)'; g.fillRect(0, 0, 250, 1620); g.fillStyle = '#5f7e79'; g.fillRect(236, 0, 30, 1700);
     rr(g, -30, 1610, W + 60, 70, 14); fillInk(g, '#8d9497', 6); g.fillStyle = '#6f7679'; g.fillRect(-30, 1650, W + 60, 30);
@@ -505,6 +539,7 @@
     g.save(); rr(g, -W * ps / 2, -H * ps / 2, W * ps, H * ps, 52); g.clip(); g.drawImage(V.canvas, -W * ps / 2, -H * ps / 2, W * ps, H * ps);
     g.translate(-W * ps / 2, -H * ps / 2); g.scale(ps, ps); D.herUI(g, t, { sec: u + HER_OFF }); g.restore();
     g.restore();
+    sleeve(g, [px + 560, py + 900], px + 270, py + 470, Math.PI + 0.55, HER.coat, HER.coatD, 96, 7);
     hand(g, px + 270, py + 470, Math.PI + 0.55, HER.skin, HER.skinD, 'hold', { s: 1.7, side: 1, lw: 7 });
     D.finish(g, { paper: 0.35 });
   }
@@ -521,26 +556,32 @@
   function shotBus(g, t) {
     const t0 = E.hervidEnd, arrive = sm(ramp(t, t0 - 0.15, t0 + 0.6)), leave = sm(ramp(t, t0 + 1.55, t0 + 2.5));
     const bgL = layer('bgB');
-    bgL.save(); applyCam(bgL, { s: 0.74, y: -260 });
+    // the whole shot sits 260 px higher than it did, so she boards inside the safe area (she was all below 1536)
+    bgL.save(); applyCam(bgL, { s: 0.74, y: -520 });
     streetSide(bgL);
     D.policeCar(bgL, 300, 1530, 0.5, { light: t * 1.6, glow: true });
-    for (const [x, c, yaw] of [[220, { L: OFFICER, shirt: OFFICER.coat }, 0.4], [880, CROWD[1], -0.4]]) { bgL.save(); bgL.translate(x, 1120); bystander(bgL, c, { s: 0.3, yaw }); bgL.restore(); }
+    // the season's thief, once, in the crowd across the road (the brief); in a bus window, mid-frame, he pulled the eye from her
+    // boarding and could read as part of the plot
+    for (const [x, c, yaw] of [[220, { L: OFFICER, shirt: OFFICER.coat }, 0.4], [880, { L: THIEF, shirt: '#5b5f66' }, -0.4]]) { bgL.save(); bgL.translate(x, 1120); bystander(bgL, c, { s: 0.3, yaw }); bgL.restore(); }
     bgL.restore();
     blit(g, bgL, 3);
-    g.fillStyle = '#d6cebf'; g.fillRect(0, 1640, W, 400); g.fillStyle = '#bdb4a4'; g.fillRect(0, 1640, W, 14);
+    g.fillStyle = '#d6cebf'; g.fillRect(0, 1380, W, 700); g.fillStyle = '#bdb4a4'; g.fillRect(0, 1380, W, 14);
     const bx = lerp(1250, -60, arrive) - leave * 2300;
     const faces = [
       { x: 470, draw: D.passengerBust(CROWD[2].L, CROWD[2].shirt, { yaw: 0.3 }) },
-      { x: 860, draw: D.passengerBust(THIEF, '#5b5f66', { yaw: -0.12, extra: (gg) => { rr(gg, 130, 140, 64, 96, 10); gg.fillStyle = 'rgba(244,236,218,0.95)'; gg.fill(); ink(gg, 8); gg.fillStyle = '#b8743a'; gg.fillRect(137, 168, 50, 62); } }) },
+      { x: 860, draw: D.passengerBust(CROWD[3].L, CROWD[3].shirt, { yaw: -0.12, extra: (gg) => { rr(gg, 130, 140, 64, 96, 10); gg.fillStyle = 'rgba(244,236,218,0.95)'; gg.fill(); ink(gg, 8); gg.fillStyle = '#b8743a'; gg.fillRect(137, 168, 50, 62); } }) },
       { x: 1250, draw: D.passengerBust(CROWD[0].L, CROWD[0].shirt, { yaw: -0.3 }) },
     ];
-    D.bus(g, bx, 1660, 1.0, { doors: hold(t, t0 + 0.5, t0 + 0.66, t0 + 1.3, t0 + 1.46), faces });
+    D.bus(g, bx, 1400, 1.0, { doors: hold(t, t0 + 0.5, t0 + 0.66, t0 + 1.3, t0 + 1.46), faces });
     const walk = sm(ramp(t, t0 + 0.35, t0 + 1.25));
     if (t < t0 + 1.3) {
-      g.save(); g.translate(lerp(760, 300, walk), 1760 - walk * 60); g.scale(0.7, 0.7);
+      // she glances back over her shoulder at the scene as she reaches the door: the woman across the road gets a face
+      const look = hold(t, t0 + 0.55, t0 + 0.68, t0 + 1.1, t0 + 1.22);
+      g.save(); g.translate(lerp(760, 300, walk), 1500 - walk * 60); g.scale(0.7, 0.7);
       blob(g, [[-150, -60], [150, -60], [176, 430], [-176, 430]]); fillInk(g, HER.coat, 9);
       shade(g, () => blob(g, [[-150, -60], [150, -60], [176, 430], [-176, 430]]), () => { g.beginPath(); g.rect(-200, -60, 120, 500); }, HER.coatD);
-      ell(g, 0, -190, 118, 126); fillInk(g, HER.hair, 9);
+      if (look > 0.5) { g.save(); g.translate(14, -196); g.scale(0.66, 0.66); D.headSide(g, HER, { lw: 13, dir: 1, look: 0.5 }); g.restore(); }
+      else { ell(g, 0, -190, 118, 126); fillInk(g, HER.hair, 9); }
       rr(g, 112, -40, 72, 210, 22); fillInk(g, '#6b4a33', 7);
       g.restore();
     }
@@ -560,6 +601,7 @@
     rr(g, -pw / 2 - 16, -ph / 2 - 16, pw + 32, ph + 32, 46); fillInk(g, '#0b0b0c', 6);
     g.save(); rr(g, -pw / 2, -ph / 2, pw, ph, 30); g.clip(); g.drawImage(V.g.canvas, -pw / 2, -ph / 2, pw, ph); g.restore();
     g.restore();
+    sleeve(g, [px - 420, py + 470], px - 168, py + 210, -0.15, OFFICER.coat, OFFICER.coatD, 74, 6);
     hand(g, px - 168, py + 210, -0.15, OFFICER.skin, OFFICER.skinD, 'hold', { s: 1.25, side: 1, lw: 6 });
     D.finish(g);
   }
@@ -578,7 +620,15 @@
       const e = [-196, 690], w = [lerp(-120, -24, lift), lerp(640, 450, lift)], a = Math.atan2(w[1] - e[1], w[0] - e[0]);
       D.limb(g, sh, e, [w[0] - Math.cos(a) * 30, w[1] - Math.sin(a) * 30], 82, 72, 62, BLUE.coat, 6.4, BLUE.coatD);
       hand(g, w[0], w[1], a, BLUE.skin, BLUE.skinD, 'relax', { lw: 5.5, side: 1 });
-      g.save(); g.translate(w[0] - Math.cos(a) * 92, w[1] - Math.sin(a) * 92); g.rotate(a); rr(g, -84, -70, 168, 140, 40); fillInk(g, '#dcebf3', 6.4); g.fillStyle = 'rgba(255,255,255,0.75)'; rr(g, -56, -50, 80, 26, 13); g.fill(); g.fillStyle = 'rgba(120,160,190,0.35)'; rr(g, -64, 30, 130, 24, 12); g.fill(); g.restore(); }
+      // a blue gel ice pack lying on the wrist: crimped ends, a snowflake (a pale wrap round the arm read as a plaster cast)
+      g.save(); g.translate(w[0] - Math.cos(a) * 88, w[1] - Math.sin(a) * 88 - 26); g.rotate(a + 0.18);
+      rr(g, -104, -62, 208, 124, 22); fillInk(g, '#7cc0ea', 6.4);
+      g.fillStyle = 'rgba(70,150,215,0.55)'; ell(g, -30, 18, 46, 26); g.fill(); ell(g, 44, -16, 36, 20); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.55)'; rr(g, -76, -46, 70, 16, 8); g.fill();
+      for (const x0 of [-104, 104]) { g.strokeStyle = D.INK; g.lineWidth = 3.5; g.beginPath(); for (let i = 0; i <= 8; i++) { const yy = -56 + i * 14; g.lineTo(x0 - Math.sign(x0) * (i % 2 ? 10 : 2), yy); } g.stroke(); }
+      g.strokeStyle = '#ffffff'; g.lineWidth = 7; g.lineCap = 'round';
+      for (let k = 0; k < 3; k++) { const an = k * Math.PI / 3, c = Math.cos(an) * 34, sn = Math.sin(an) * 34; g.beginPath(); g.moveTo(-c, -sn); g.lineTo(c, sn); g.stroke(); }
+      g.restore(); }
     D.headFront(g, BLUE, { yaw: -0.36, lw: 6.2, look: [-0.85, 0.05], pain: 0.3, raise: 0.55, mouth: { open: talk * 0.55, teeth: 0.4 }, blink: bump(t, E.b02[1] + 0.1, E.b02[1] + 0.16, E.b02[1] + 0.24) });
     g.restore();
     g.save(); g.filter = 'blur(7px)'; blob(g, [[-120, 860], [240, 940], [290, 1400], [300, 2000], [-120, 2000]]); g.fillStyle = OFFICER.coat; g.fill(); g.restore();
@@ -589,8 +639,13 @@
     const go = sm(ramp(t, E.car + 2.0, E.box + 0.1));
     const bgL = layer('bgW'); streetSoft(bgL, { s: 1.15, y: 120 }); blit(g, bgL, 9);
     g.save(); g.translate(go * 1100, 0);
-    D.policeCar(g, -760, 1640, 1.9, { light: t * 1.6, rear: (gg) => {
-      gg.save(); gg.translate(705, -284); gg.scale(0.37, 0.37);
+    // more of the car, and the officer driving in front: with only the rear slope in frame it read as a windscreen, yellow as the driver
+    D.policeCar(g, -665, 1600, 1.5, { light: t * 1.6, front: (gg) => {
+      gg.save(); gg.translate(1012, -276); gg.scale(0.4, 0.4);
+      blob(gg, [[-250, 900], [-240, 390], [-130, 300], [120, 300], [230, 390], [240, 900]]); fillInk(gg, OFFICER.coat, 15);
+      D.headSide(gg, OFFICER, { lw: 15, dir: 1 }); gg.restore();
+    }, rear: (gg) => {
+      gg.save(); gg.translate(705, -284); gg.scale(0.45, 0.45);
       blob(gg, [[-300, 900], [-280, 420], [-200, 300], [-90, 260], [90, 260], [200, 300], [280, 420], [300, 900]]); fillInk(gg, YELLOW.coat, 14);
       D.headFront(gg, YELLOW, { yaw: 0.08, lw: 14, look: [0.05, 0.05], anger: 0.2, pain: 0.6, flush: 0.35, raise: 0.25, blink: bump(t, E.car + 1.4, E.car + 1.47, E.car + 1.56) });
       gg.restore();
@@ -599,11 +654,11 @@
     D.finish(g);
     const w1 = (K.words('n04')[1] || { t0: E.car + 0.6 }).t0;
     const a = sm(ramp(t, w1 - 0.1, w1 + 0.2));
-    title(g, 'CAMERA', 540, 410, 116, a); title(g, 'PERSPECTIVE BIAS', 540, 520, 98, a);
+    title(g, 'CAMERA', 540, 410, 112, a); title(g, 'PERSPECTIVE BIAS', 540, 520, 90, a);   // 98 px touched x 950
   }
   // 11 · your phone, lowered in your hand: the face your camera found, boxed
   function shotBox(g, t) {
-    const p = sm(ramp(t, E.box, E.last));
+    const p = sm(ramp(t, E.box, E.cop));
     const bgL = layer('bgX'); streetSoft(bgL, { s: 1.2, y: 200 }); blit(g, bgL, 10, 1);
     D.finish(g);
     const V = renderYours(E.y01[0] + 0.45, { layer: 'vidY' });
@@ -615,6 +670,26 @@
     D.faceBox(g, V.face[0], V.face[1], V.face[2] * pulse, 1); D.recUI(g, t, { sec: E.y01[0] + 0.45, rec: false, button: false });
     g.restore(); g.restore();
   }
+  // 11b · "...so do police officers": the officer looks at your phone, at the face it boxed (the long line played 4.4 s over
+  // one slow push-in; this shows the claim and rhymes with "the only video the police will ever see")
+  function shotCop(g, t) {
+    const cam = handheld(t, 0.3), p = sm(ramp(t, E.cop, E.last));
+    const bgL = layer('bgE'); bgL.save(); streetSoft(bgL, { s: 1.04 }); D.policeCar(bgL, 420, 1330, 0.7, { light: t * 1.6, glow: true }); bgL.restore(); blit(g, bgL, 8);
+    g.save(); g.translate(230 + cam.x, 690 + cam.y); g.scale(1.02, 1.02);
+    D.jacketFront(g, Object.assign({}, OFFICER, { radio: true, collar: '#2b2f34' }), { yaw: 0.7, lw: 6.5 });
+    D.headSide(g, OFFICER, { lw: 6.5, dir: 1, look: 0.6, tilt: 0.06, blink: bump(t, E.cop + 0.9, E.cop + 0.96, E.cop + 1.04) });
+    g.restore();
+    const uu = E.y01[0] + 0.45, V = renderYours(uu, { layer: 'vidY' });
+    const pw = 340, ph = 604, px = 650 + cam.x, py = 1000 + cam.y - p * 12;
+    g.save(); g.translate(px, py); g.rotate(-0.05);
+    rr(g, -pw / 2 - 16, -ph / 2 - 16, pw + 32, ph + 32, 46); fillInk(g, '#0b0b0c', 6);
+    g.save(); rr(g, -pw / 2, -ph / 2, pw, ph, 30); g.clip(); g.drawImage(V.g.canvas, -pw / 2, -ph / 2, pw, ph);
+    g.translate(-pw / 2, -ph / 2); g.scale(pw / W, ph / H); D.faceBox(g, V.face[0], V.face[1], V.face[2] * (1 + 0.05 * Math.sin((t - E.cop) * 6)), 1); g.restore();
+    g.restore();
+    sleeve(g, [px - 420, py + 470], px - 168, py + 210, -0.15, OFFICER.coat, OFFICER.coatD, 74, 6);
+    hand(g, px - 168, py + 210, -0.15, OFFICER.skin, OFFICER.skinD, 'hold', { s: 1.25, side: 1, lw: 6 });
+    D.finish(g);
+  }
   // 12 · the last picture: your video again, hers in the corner, synced; the elbow's point in yours, ringed
   function shotLast(g, t) {
     const u = replayU(t);
@@ -624,8 +699,8 @@
     phoneFrame(g);
     D.recUI(g, t, { sec: u, rec: t < RPfreeze });
     if (t < RP0 + 0.06) { g.save(); g.globalAlpha = 0.4; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.restore(); }
-    // hers, small, top right inside the safe lines
-    const bx = 104, by = 384, bw = 300, bh = 534;
+    // hers, small, inside the safe lines
+    const bx = 72, by = 990, bw = 300, bh = 534;                 // over blue's back, low left (on his head his ears stuck out either side)
     const S2 = renderSide(u, { zoom: 1.35, px: -60, py: 100 });
     g.save(); rr(g, bx - 9, by - 9, bw + 18, bh + 18, 32); fillInk(g, '#f1f1ef', 6);
     rr(g, bx, by, bw, bh, 22); g.clip(); g.drawImage(S2.canvas, bx, by, bw, bh); g.restore();

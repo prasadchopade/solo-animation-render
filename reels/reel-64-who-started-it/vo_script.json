@@ -29,9 +29,13 @@
   { "id": "n05", "text": "If you caught his elbow, you saw more than the police did: it's in your video, for a split second." }
  ],
  "ref_text": "The bus was late again, so the queue ran all the way back to the corner. Nobody said much. A few people checked their phones, and a man near the front kept looking at his watch.",
- "cast_lines": ["b01r", "b01y", "b01p"],
+ "cast_lines": ["y01", "b01", "y02", "o01", "o02", "y03", "o03", "b02"],
  "cast": [
-  { "id": "k-onyx", "engine": "kokoro", "voice": "am_onyx" }
+  { "id": "k-michael", "engine": "kokoro", "voice": "am_michael" },
+  { "id": "k-adam", "engine": "kokoro", "voice": "am_adam" },
+  { "id": "k-onyx", "engine": "kokoro", "voice": "am_onyx" },
+  { "id": "k-sarah", "engine": "kokoro", "voice": "af_sarah" },
+  { "id": "k-bella", "engine": "kokoro", "voice": "af_bella" }
  ],
  "take": { "id": "k-heart", "engine": "kokoro", "voice": "af_heart" }
 }
