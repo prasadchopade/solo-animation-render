@@ -1,0 +1,431 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "The Pillar",
+  "duration": 46.5,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab",
+    "voice": "k-heart",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": -7,
+    "sfx": -5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
+  },
+  "marks": {
+    "hook": 0,
+    "end": 87.0,
+    "done": 93.0
+  },
+  "sfx": [
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/street.wav",
+      "gain": 0.22,
+      "what": "the street around you, low (a murmur under 180 Hz, air above 5.5 kHz)"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/approach.wav",
+      "gain": 0.3,
+      "what": "his engine far off, coming down the road the whole time: a thump under 250 Hz"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/carpass.wav",
+      "gain": 0.55,
+      "what": "the car crossing your bonnet at the first frame, right to left (tyres above 4 kHz, engine low)"
+    },
+    {
+      "at": 6.26,
+      "type": "wav",
+      "file": "audio/fx/bus.wav",
+      "gain": 0.5,
+      "what": "the bus from the left, rolling through and away (low)"
+    },
+    {
+      "at": 14.34,
+      "type": "wav",
+      "file": "audio/fx/honk_long.wav",
+      "gain": 0.55,
+      "what": "the man behind leans on his horn, in the gap before \"He's leaning on his horn\""
+    },
+    {
+      "at": 25.29,
+      "type": "wav",
+      "file": "audio/fx/honk2.wav",
+      "gain": 0.5,
+      "what": "two short horns behind you during the pick"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.2,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 1.24,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 2.48,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 3.72,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 4.96,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 6.2,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 7.44,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.2,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 8.68,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.2,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 9.92,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.2,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 11.16,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.2,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 12.4,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 13.64,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 14.88,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.2,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 16.12,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.2,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 17.36,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 18.6,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 19.84,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 21.08,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 22.32,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 23.56,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 24.8,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.32,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 26.04,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.32,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 27.28,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.32,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 28.52,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 29.76,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 31.0,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 32.24,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 33.48,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 34.72,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 35.96,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 38.44,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.09,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 39.68,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.2,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 40.92,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.2,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 42.16,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.26,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 43.4,
+      "type": "wav",
+      "file": "audio/fx/tock.wav",
+      "gain": 0.26,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 44.64,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.26,
+      "what": "your indicator, the clock of the test"
+    },
+    {
+      "at": 31.85,
+      "type": "wav",
+      "file": "audio/fx/bikepass.wav",
+      "gain": 0.8,
+      "what": "him riding past your bumper (if you waited): engine low, tyre hiss high, right to left"
+    },
+    {
+      "at": 36.94,
+      "type": "wav",
+      "file": "audio/fx/rewind.wav",
+      "gain": 0.45,
+      "what": "a quick rewind to the moment before he reached the bend (in the gap)"
+    },
+    {
+      "at": 38.18,
+      "type": "wav",
+      "file": "audio/fx/rev.wav",
+      "gain": 0.6,
+      "what": "your engine as you pull out (low)"
+    },
+    {
+      "at": 39.22,
+      "type": "wav",
+      "file": "audio/fx/beep.wav",
+      "gain": 0.55,
+      "what": "his horn, as he comes out of your pillar (after \"go\")"
+    },
+    {
+      "at": 39.34,
+      "type": "wav",
+      "file": "audio/fx/brakes.wav",
+      "gain": 0.75,
+      "what": "his brakes and his tyre, locked (in the gap)"
+    },
+    {
+      "at": 40.88,
+      "type": "wav",
+      "file": "audio/fx/wheeldown.wav",
+      "gain": 0.8,
+      "what": "his back wheel coming down, inches from you (with a midrange crack)"
+    },
+    {
+      "at": 46.16,
+      "type": "wav",
+      "file": "audio/fx/rewind_long.wav",
+      "gain": 0.5,
+      "what": "everything rewinds to the first frame (only a high whirr and a low swell under the line)"
+    },
+    {
+      "at": 54.68,
+      "type": "wav",
+      "file": "audio/fx/lean.wav",
+      "gain": 0.45,
+      "what": "your seat as you lean forward (high and low only)"
+    },
+    {
+      "at": 58.22,
+      "type": "wav",
+      "file": "audio/fx/pulse.wav",
+      "gain": 0.55,
+      "what": "a low pulse under the see-through pillar (below 150 Hz)"
+    },
+    {
+      "at": 67.65,
+      "type": "wav",
+      "file": "audio/fx/ridewind.wav",
+      "gain": 0.55,
+      "what": "wind past his helmet and his engine (high and low only)"
+    },
+    {
+      "at": 74.97,
+      "type": "wav",
+      "file": "audio/fx/brakes.wav",
+      "gain": 0.6,
+      "what": "his brakes, as your car lurches out (in the gap after the line)"
+    },
+    {
+      "at": 77.13,
+      "type": "wav",
+      "file": "audio/fx/breath.wav",
+      "gain": 0.45,
+      "what": "his breath at your window (high and low only)"
+    },
+    {
+      "at": 82.7,
+      "type": "wav",
+      "file": "audio/fx/knock.wav",
+      "gain": 0.85,
+      "what": "his knuckle on the glass by your pillar, once"
+    },
+    {
+      "at": 83.24,
+      "type": "wav",
+      "file": "audio/fx/knock.wav",
+      "gain": 0.8,
+      "what": "and twice"
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 1.0,
+      "what": "end card sound"
+    }
+  ]
+}
