@@ -29,6 +29,69 @@
   },
   "sfx": [
     {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/filmmusic.wav",
+      "gain": 0.5,
+      "what": "the cartoon on the screen, from the cinema's speakers, until it cuts out"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/alarm.wav",
+      "gain": 0.62,
+      "what": "the fire alarm, a whoop, in the gaps between the words; far off in the lane"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/crowd.wav",
+      "gain": 0.8,
+      "what": "the room on its feet: footfalls and scuffs, the jam pressing; later the queue coming down and going out"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/night.wav",
+      "gain": 0.7,
+      "what": "the night through the open door: crickets and a far road"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/yoursteps.wav",
+      "gain": 0.6,
+      "what": "your steps, low, down the aisle"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/pihusteps.wav",
+      "gain": 0.7,
+      "what": "Pihu's quick steps to her mum"
+    },
+    {
+      "at": 6.17,
+      "type": "wav",
+      "file": "audio/fx/filmcut.wav",
+      "gain": 0.7,
+      "what": "the film cuts out"
+    },
+    {
+      "at": 8.83,
+      "type": "wav",
+      "file": "audio/fx/seats.wav",
+      "gain": 0.75,
+      "what": "the seats folding up as the whole room stands"
+    },
+    {
+      "at": 55.06,
+      "type": "wav",
+      "file": "audio/fx/door.wav",
+      "gain": 1.0,
+      "what": "the push bar, then the side door banging open, the night air rushing in"
+    },
+    {
       "at": "end",
       "type": "wav",
       "file": "../../engine/endcard/endcard.wav",

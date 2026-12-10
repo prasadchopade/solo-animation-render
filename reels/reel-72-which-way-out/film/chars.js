@@ -232,41 +232,43 @@
     const R = o.R;
     g.save(); g.translate(o.x, o.y + (o.bob || 0)); g.rotate(o.sway || 0); g.scale(R, R);
     const green = o.lit || 0;
-    const hood = '#263463', hoodD = '#18224a', hoodL = '#33468a';
-    // your legs (dark jeans), hips to the floor, walking toward us: a stride with knees bending forward; drawn first
+    const hood = '#263463', hoodD = '#18224a', hoodL = '#33468a', jeans = '#1d2238', jeansD = '#161a2c';
+    // your legs: hips to the floor, a stride, knees bending forward (drawn first, under the hoodie's hem)
     if (o.ground != null) {
       const gy = (o.ground - o.y - (o.bob || 0)) / R, ph = o.phase || 0;
       for (const k of [-1, 1]) {
-        const a = ph + (k > 0 ? PI : 0), lift = Math.max(0, Math.sin(a)) * 0.9, fwd = Math.cos(a) * 0.35;
-        const hip = [k * 0.75, 6.4], foot = [k * (0.95 + fwd * 0.3), gy - lift];
-        const [kn] = ik(hip, foot, (gy - 6.4) * 0.52, (gy - 6.4) * 0.52, k > 0 ? -1 : 1);
-        limb(g, hip, kn, foot, 1.05, 0.88, 0.72, k > 0 ? '#1b2036' : '#232a45');
-        g.fillStyle = '#0c0e18'; g.beginPath(); g.ellipse(foot[0], foot[1] + 0.12, 0.62, 0.3 - lift * 0.08, 0, 0, TAU); g.fill();
+        const a = ph + (k > 0 ? PI : 0), lift = Math.max(0, Math.sin(a)) * 0.8, fwd = Math.cos(a) * 0.25;
+        const hip = [k * 0.7, 6.0], foot = [k * (0.82 + fwd * 0.25), gy - lift];
+        const L = Math.max(0.5, (gy - 6.0) * 0.53);
+        const [kn] = ikHint(hip, foot, L, L, [k * 1.6, (6.0 + gy) / 2]);
+        limb(g, hip, kn, foot, 1.0, 0.84, 0.7, k > 0 ? jeansD : jeans);
+        g.fillStyle = '#0c0e18'; g.beginPath(); g.ellipse(foot[0], foot[1] + 0.1, 0.58, 0.28 - lift * 0.08, 0, 0, TAU); g.fill();
       }
     }
-    // your shoulders and chest (the hoodie), bent forward under the smoke
-    g.fillStyle = hoodD; g.beginPath(); g.moveTo(-2.6, 7); g.lineTo(-2.5, 1.9); g.quadraticCurveTo(-2.3, 0.35, -0.9, 0.05); g.lineTo(0.9, 0.05); g.quadraticCurveTo(2.3, 0.35, 2.5, 1.9); g.lineTo(2.6, 7); g.closePath(); g.fill();
-    g.fillStyle = hood; g.beginPath(); g.moveTo(-2.2, 7); g.lineTo(-2.15, 2.1); g.quadraticCurveTo(-2.0, 0.6, -0.8, 0.35); g.lineTo(0.8, 0.35); g.quadraticCurveTo(2.0, 0.6, 2.15, 2.1); g.lineTo(2.2, 7); g.closePath(); g.fill();
-    // your head under the hood, low and to the left of hers; the face in the hood's shadow
-    g.fillStyle = hoodD; g.beginPath(); g.ellipse(-1.05, -0.55, 1.18, 1.22, -0.12, 0, TAU); g.fill();
-    g.fillStyle = hood; g.beginPath(); g.ellipse(-1.05, -0.6, 1.08, 1.12, -0.12, 0, TAU); g.fill();
-    g.fillStyle = '#0d0b14'; g.beginPath(); g.ellipse(-1.15, -0.32, 0.66, 0.8, -0.12, 0, TAU); g.fill();
-    if (green > 0) { g.fillStyle = `rgba(40,235,120,${0.16 * green})`; g.beginPath(); g.ellipse(-1.15, -0.32, 0.66, 0.8, -0.12, 0, TAU); g.fill(); }
-    // Pihu, held against your chest: her back to us, her head over your right shoulder (screen right), legs round your waist
+    // your body in the hoodie: broad shoulders tapering to the waist, a soft hem over the hips
+    const body = () => { g.beginPath(); g.moveTo(-0.9, 0.0); g.quadraticCurveTo(-2.35, 0.15, -2.45, 1.4); g.quadraticCurveTo(-2.3, 3.6, -1.65, 5.2); g.quadraticCurveTo(-1.75, 6.1, -1.5, 6.55); g.quadraticCurveTo(0, 6.85, 1.5, 6.55); g.quadraticCurveTo(1.75, 6.1, 1.65, 5.2); g.quadraticCurveTo(2.3, 3.6, 2.45, 1.4); g.quadraticCurveTo(2.35, 0.15, 0.9, 0.0); g.closePath(); };
+    g.fillStyle = hood; body(); g.fill();
+    g.save(); body(); g.clip(); g.fillStyle = hoodD; g.beginPath(); g.ellipse(2.1, 3.4, 1.0, 4.2, 0, 0, TAU); g.fill(); g.fillStyle = hoodD; g.fillRect(-2.6, 6.0, 5.2, 1.2); g.restore();
+    // your head, bowed, under the hood: the face in shadow, looking down (the exit's green on it as you near)
+    g.fillStyle = hoodD; g.beginPath(); g.ellipse(-1.05, -0.62, 1.17, 1.2, -0.12, 0, TAU); g.fill();
+    g.fillStyle = hood; g.beginPath(); g.ellipse(-1.05, -0.66, 1.08, 1.12, -0.12, 0, TAU); g.fill();
+    g.fillStyle = '#4a3226'; g.beginPath(); g.ellipse(-1.12, -0.18, 0.62, 0.72, -0.12, 0, TAU); g.fill();
+    g.fillStyle = '#100c14'; g.beginPath(); g.ellipse(-1.12, -0.62, 0.68, 0.38, -0.12, 0, TAU); g.fill();       // the hood's shadow over the brow
+    if (green > 0) { g.fillStyle = `rgba(60,230,130,${0.2 * green})`; g.beginPath(); g.ellipse(-1.12, -0.12, 0.6, 0.62, -0.12, 0, TAU); g.fill(); }
+    // Pihu, held against your chest, her back to us: legs hanging either side of you, knees bent
     const py = 1.35;
-    g.fillStyle = P_COL.frockShade; g.beginPath(); g.ellipse(0.55, py + 1.9, 1.15, 0.5, 0, 0, TAU); g.fill();   // the frock's hem
-    g.fillStyle = P_COL.frock; g.beginPath(); g.moveTo(-0.35, py - 0.2); g.quadraticCurveTo(-0.75, py + 1.0, -0.6, py + 1.95); g.quadraticCurveTo(0.55, py + 2.25, 1.7, py + 1.95); g.quadraticCurveTo(1.85, py + 1.0, 1.45, py - 0.2); g.closePath(); g.fill();
-    // her legs, round your sides
-    for (const [x0, x1, y1] of [[-0.45, -1.55, py + 2.65], [1.55, 2.45, py + 2.55]]) {
-      limb(g, [x0, py + 1.85], [lerp(x0, x1, 0.55), py + 2.25], [x1, y1], 0.42, 0.36, 0.32, SKIN.base);
-      g.fillStyle = P_COL.shoe; g.beginPath(); g.ellipse(x1, y1 + 0.12, 0.26, 0.17, 0.3, 0, TAU); g.fill();
+    for (const [hx, kx, fx, fy] of [[-0.2, -0.75, -0.55, py + 3.7], [1.3, 1.85, 1.75, py + 3.6]]) {
+      limb(g, [hx, py + 1.9], [kx, py + 2.55], [fx, fy], 0.4, 0.34, 0.3, SKIN.base);
+      g.fillStyle = P_COL.shoe; g.beginPath(); g.ellipse(fx, fy + 0.14, 0.24, 0.17, 0, 0, TAU); g.fill();
     }
-    // your arms round her: forearms under her and across her back
-    limb(g, [-2.2, 2.9], [-1.2, 3.25], [0.9, 3.1], 0.62, 0.55, 0.5, hoodL);
-    hand(g, 1.0, 3.05, -0.15, 0.34, 'open', -1, '#b67b56', '#8a5639');
-    limb(g, [2.2, 2.4], [1.7, 1.7], [0.6, 1.25], 0.6, 0.52, 0.48, hoodL);
-    hand(g, 0.45, 1.2, PI + 0.5, 0.32, 'open', 1, '#b67b56', '#8a5639');
-    // her head: the back of it, over your shoulder, turned toward where she's reaching
+    g.fillStyle = P_COL.frock; g.beginPath(); g.moveTo(-0.3, py - 0.2); g.quadraticCurveTo(-0.72, py + 1.0, -0.62, py + 2.05); g.quadraticCurveTo(0.55, py + 2.35, 1.72, py + 2.05); g.quadraticCurveTo(1.82, py + 1.0, 1.4, py - 0.2); g.closePath(); g.fill();
+    g.fillStyle = P_COL.frockShade; g.beginPath(); g.moveTo(1.4, py - 0.2); g.quadraticCurveTo(1.82, py + 1.0, 1.72, py + 2.05); g.lineTo(1.25, py + 2.1); g.quadraticCurveTo(1.45, py + 1.0, 1.1, py - 0.15); g.closePath(); g.fill();
+    // your arms: your right arm up under her (its hand at her side), your left across her back (its hand between her shoulders)
+    limb(g, [-2.25, 1.6], [-1.85, py + 2.6], [0.15, py + 2.3], 0.62, 0.55, 0.5, hoodL);
+    hand(g, 0.3, py + 2.25, -0.2, 0.34, 'open', -1, '#b67b56', '#8a5639');
+    limb(g, [2.25, 1.4], [2.05, py + 1.6], [0.95, py + 0.75], 0.6, 0.52, 0.48, hoodL);
+    hand(g, 0.8, py + 0.7, PI + 0.6, 0.32, 'open', 1, '#b67b56', '#8a5639');
+    // her head: the back of it, over your shoulder, turned a little toward where she's reaching
     const hx = 0.6, hy = py - 1.0, turn = o.look || 0;
     g.save(); g.translate(hx, hy); g.scale(0.92, 0.92);
     for (const sd of [-1, 1]) { g.fillStyle = P_COL.hair; g.beginPath(); g.ellipse(sd * 1.05, 0.55, 0.22, 0.42, sd * 0.3, 0, TAU); g.fill(); g.fillStyle = P_COL.bobble; g.beginPath(); g.arc(sd * 0.98, 0.15, 0.14, 0, TAU); g.fill(); }
@@ -277,7 +279,7 @@
     // her arm reaching back over your shoulder, up toward the doors she wants
     const S = [1.35, py - 0.05], reach = o.reach ?? 1;
     const T = [lerp(1.6, 2.15, reach), lerp(py + 0.9, py - 2.05, reach)];
-    const [E, Wr] = ik(S, T, 0.95, 0.85, -1);
+    const [E, Wr] = ikHint(S, T, 0.95, 0.85, [2.6, py + 0.4]);
     limb(g, S, E, Wr, 0.34, 0.28, 0.25, SKIN.base);
     hand(g, Wr[0], Wr[1], Math.atan2(Wr[1] - E[1], Wr[0] - E[0]), 0.2, 'open', -1);
     g.fillStyle = P_COL.frock; g.beginPath(); g.ellipse(S[0], S[1] + 0.05, 0.3, 0.25, Math.atan2(E[1] - S[1], E[0] - S[0]) - PI / 2, 0, TAU); g.fill();
