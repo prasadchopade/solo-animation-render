@@ -670,7 +670,13 @@
       S0.t2 = U.line(root, 'DRIVING?', { x: 88, y: 438, size: 220 });
       S0.q1 = U.line(root, 'WHO WAS', { x: 92, y: 1196, size: 120 });
       S0.q2 = U.line(root, 'DRIVING?', { x: 88, y: 1306, size: 180 });
-      for (const L of [S0.t1, S0.t2, S0.q1, S0.q2]) L.el.style.textShadow = '0 3px 14px rgba(4,6,10,0.85), 0 0 4px rgba(4,6,10,0.8)';
+      // the key words, for those watching with the sound off
+      S0.k1 = U.line(root, '4 SECONDS', { x: 92, y: 300, size: 150 });
+      S0.k2 = U.line(root, 'TOO LATE', { x: 88, y: 438, size: 190, color: 'var(--accent)' });
+      S0.k3 = U.line(root, "DRIVER'S BELT", { x: 92, y: 300, size: 132 });
+      S0.k4 = U.line(root, 'HIS SHOULDER', { x: 92, y: 300, size: 132, color: 'var(--accent)' });
+      S0.k5 = U.line(root, 'THEY SWAPPED', { x: 92, y: 1310, size: 150 });
+      for (const L of [S0.t1, S0.t2, S0.q1, S0.q2, S0.k1, S0.k2, S0.k3, S0.k4, S0.k5]) L.el.style.textShadow = '0 3px 14px rgba(4,6,10,0.85), 0 0 4px rgba(4,6,10,0.8)';
     },
     run(t, b, S0) {
       const g = S0.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
@@ -682,6 +688,13 @@
       U.rise(t, S0.t2, [-0.4, -0.35], T.hit - 0.22);
       U.rise(t, S0.q1, [T.pick - 0.06, T.pick], T.stand - 0.1);
       U.rise(t, S0.q2, [T.pick, T.pick + 0.06], T.stand - 0.08);
+      if (T.w_four != null) {
+        U.rise(t, S0.k1, [T.w_four - 0.06, T.w_four + 0.08], T.strip0 - 0.12);
+        U.rise(t, S0.k2, [T.w_late - 0.3, T.w_late - 0.06], T.strip0 - 0.1);
+        U.rise(t, S0.k3, [T.w_belt - 0.3, T.w_belt - 0.06], T.mark0 - 0.05);
+        U.rise(t, S0.k4, [T.mark0, T.w_his - 0.06], T.rp0 - 0.12);
+        U.rise(t, S0.k5, [T.w_swapped - 0.3, T.w_swapped - 0.06], T.snap - 0.06);
+      }
     },
   });
 
