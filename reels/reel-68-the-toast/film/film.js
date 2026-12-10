@@ -178,7 +178,7 @@
   // S1 (and S13): the first photo, in your camera's screen; a slow push in at the end
   function shotPhoto(g, t, push = 0) {
     const ux = PHOTO.uncle[0], uy = PHOTO.uncle[1] + (-70 + 36) * PHOTO.uncle[2];
-    const s = lerp(1, 2.7, push), cx = lerp(540, ux - 8, push), cy = lerp(960, uy - 40, push);
+    const s = lerp(1, 2.7, push), cx = lerp(540, ux - 8 - 50, push), cy = lerp(960, uy - 40 - 22, push);   // aimed left of and above his face: the thumbs-up leaves the frame whole, never one lone digit
     camAt(g, cx, cy, s);
     photoBG(g);
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -361,7 +361,7 @@
       g.restore();
       return;
     }
-    camAt(g, 540, 960, 1);
+    camAt(g, 600, 960, 1);                                                    // 60 px right: the waiter's face inside x 950
     hallBG(g, 5); soft(g, 4, (g) => crowd(g, t, { laugh: 1 }));
     // the waiter comes in from the screen's right with a tray of whisky; the uncle waves it off and points at his jug
     const t0 = T.twist + 0.9, wv = sm(t, t0, t0 + 0.55);
@@ -376,7 +376,7 @@
       Rfront: point > 0.01,
       R: point > 0.01 ? { x: lerp(170, -120, point), y: lerp(-60, 170, point), pose: 'point', out: 1, a: lerp(-1.4, 2.5, point) }
         : { x: 175 + 22 * wave, y: -70, pose: 'open', out: 1, a: -1.45 + 0.45 * wave } });
-    S.table(g, 470, 1560, 980, 33, false);
+    S.table(g, 470, 1560, 1400, 33, false);                                   // wide enough to run off both edges
     S.jug(g, 250, 1560, 1.35);
     g.setTransform(1, 0, 0, 1, 0, 0);
     const wd = wt('n05', Math.min(nw('n05') - 3, 8));
@@ -385,17 +385,17 @@
   // S7: the room laughing: Grandpa awake, the bride's mum through happy tears, the cousin twirled away
   function shotRoom(g, t) {
     const lt = t - T.room;
-    camAt(g, 500, 1150, 1.2);
+    camAt(g, 540, 1150, 1.2);
+    g.fillStyle = '#4b3548'; g.fillRect(-400, 1700, 2200, 900);              // the floor runs on past the hall picture's foot
     hallBG(g, 4);
-    laughing(g, t, 'grandpa', 225, 1120, 1.75, 1, { belly: true });
+    laughing(g, t, 'grandpa', 265, 1120, 1.75, 1, { belly: true });           // where the 40 px reframe leaves his face whole
     PE.draw(g, CA.mum, 560, 1150, 1.8, { head: { tilt: 0.1 }, face: { mouthL: 1, mouthR: 1, cheekL: 1, cheekR: 1, open: 0.45 + 0.15 * Math.sin(t * 13), teeth: true, tears: 0.9, eyes: 0.35, browL: 0.4, browR: 0.4 },
       Rfront: true, R: { x: 22, y: -22, pose: 'fist', out: 1, a: -Math.PI / 2 - 0.55, holdFront: HANKY }, L: { x: -60, y: 240 } });
-    // the cousin, twirled back onto the floor by her partner: dizzy because she's been spinning
-    const sp = lt * 6.5;
-    PE.draw(g, CA.partner, 905 + 26 * Math.cos(sp), 1210, 1.3, { face: { mouthL: 0.9, mouthR: 0.9, open: 0.3, teeth: true, cheekL: 0.8, cheekR: 0.8 },
-      L: { x: -150, y: -30, pose: 'open', out: -1 }, R: { x: 80, y: 220 } });
-    PE.draw(g, CA.cousin, 830 - 36 * Math.cos(sp), 1230, 1.3, { lean: 0.16 * Math.sin(sp), head: { tilt: 0.2 * Math.sin(sp + 0.5) },
-      face: { mouthL: 1, mouthR: 1, open: 0.5, teeth: true, cheekL: 1, cheekR: 1, eyes: 0.45 }, L: { x: -100, y: -130, pose: 'open', out: -1 }, R: { x: 140, y: 40, pose: 'open', out: 1 } });
+    // the cousin twirling on her own, one hand up over her head, laughing: dizzy because she's been spinning
+    const sp = lt * 6.5, c = Math.cos(sp), cx2 = 750 - 12 * c;
+    PE.draw(g, CA.cousin, cx2, 1230, 1.3, { lean: 0.16 * Math.sin(sp), head: { tilt: 0.2 * Math.sin(sp + 0.5) },
+      face: { mouthL: 1, mouthR: 1, open: 0.5, teeth: true, cheekL: 1, cheekR: 1, eyes: 0.45 },
+      L: { x: -40, y: 170, pose: 'open', out: -1, a: 0.3 }, R: { x: 30 + 10 * Math.sin(sp), y: -175, pose: 'open', out: 1, a: -1.7 } });
     g.setTransform(1, 0, 0, 1, 0, 0);
   }
   // S8: he goes to sit, the chair isn't where he thinks, he lurches toward his weak side and catches himself on the
@@ -434,7 +434,7 @@
     g.setTransform(1, 0, 0, 1, 0, 0);
     const mx = X + (-0.0) * s, my = Y + (-82 + 12 + 36) * s;
     ringAt(g, mx - 30, my, 112, ramp(t, wt('n08', 6) - 0.12, wt('n08', 6) + 0.35), 'SMILE', 300, 560);
-    ringAt(g, X - 190, Y + 330, 130, ramp(t, wt('n08', 9) - 0.12, wt('n08', 9) + 0.35), 'ARMS', 360, 1300);
+    ringAt(g, X - 165, Y + 250, 92, ramp(t, wt('n08', 9) - 0.12, wt('n08', 9) + 0.35), 'ARMS', 360, 1300);   // the elbow of the arm that hangs, inside y 1536
     ringAt(g, mx - 30, my + 6, 150, ramp(t, wt('n08', 13) - 0.12, wt('n08', 13) + 0.35), 'SPEECH', 760, 560);
     S.lcd(g, { stamp: '10:44 PM' });
   }
@@ -455,8 +455,8 @@
         face: uncleFace(0.8, 1, { open: 0.3 }), L: { x: -70, y: 252, pose: 'slack', k: 1, out: -1 }, R: { x: 160 + 22 * Math.sin(lt * 9), y: -130, pose: 'wave', out: 1, a: -1.5 } });
       PE.draw(g, CA.boy2, ux + 165, 1100, 1.0, { legs: { aL: step, aR: -step }, face: { mouthL: 0.35, mouthR: 0.35 }, L: { x: -150, y: 70, pose: 'open', out: -1 } });
     } else {
-      PE.draw(g, CA.boy1, 470, 1090, 1.0, { legs: { aL: 0, aR: 0 }, face: { mouthL: 0.4, mouthR: 0.4 }, R: { x: 150, y: -70, pose: 'wave', out: 1, a: -1.4 } });
-      PE.draw(g, CA.boy2, 260, 1100, 1.0, { legs: { aL: 0, aR: 0 }, face: { mouthL: 0.4, mouthR: 0.4 } });
+      PE.draw(g, CA.boy1, 560 - 165, 1090, 1.0, { legs: { aL: 0, aR: 0 }, face: { mouthL: 0.4, mouthR: 0.4 }, R: { x: 150, y: -70, pose: 'wave', out: 1, a: -1.4 } });   // where the walk left them
+      PE.draw(g, CA.boy2, 560 + 165, 1100, 1.0, { legs: { aL: 0, aR: 0 }, face: { mouthL: 0.4, mouthR: 0.4 }, L: { x: -150, y: 70, pose: 'open', out: -1 } });
     }
   }
   // S11: the taxi's tail lights shrink down the dark road; the wedding glows behind you
