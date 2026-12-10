@@ -1,0 +1,134 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "note": "n = narrator (af_heart, 1.0); p = Pihu (bf_isabella, cast by the checks), x = a man in the jam (hm_omega, cast by the checks), m = her mum (cast run 2: m01–m01d are plans for her one-word call). n01b/n01c were other plans for 'Pihu' (पीहू) in the narration; n01b's is placed as n01.",
+ "lines": [
+  {
+   "id": "n01",
+   "text": "You're in a burning cinema with your little cousin, Pihu.",
+   "text_kokoro": "You're in a burning cinema with your little cousin, [Pihu](/pˈiːhuː/)."
+  },
+  {
+   "id": "n01b",
+   "text": "You're in a burning cinema with your little cousin, Pihu.",
+   "text_kokoro": "You're in a burning cinema with your little cousin, [Pihu](/pˈiːhˌuː/)."
+  },
+  {
+   "id": "n01c",
+   "text": "You're in a burning cinema with your little cousin, Pihu.",
+   "text_kokoro": "You're in a burning cinema with your little cousin, [Pihu](/pˈihu/)."
+  },
+  {
+   "id": "n02",
+   "text": "Get her out."
+  },
+  {
+   "id": "n03",
+   "text": "The whole room's heading out to the lobby,"
+  },
+  {
+   "id": "p01",
+   "text": "Mummy's out there!"
+  },
+  {
+   "id": "n04",
+   "text": "Which way out?"
+  },
+  {
+   "id": "n05",
+   "text": "Everyone went for the same two doors, so now nobody's moving."
+  },
+  {
+   "id": "p02",
+   "text": "No! Mummy's that way!"
+  },
+  {
+   "id": "n06",
+   "text": "But ten steps from your seat, there's a door nobody's using,"
+  },
+  {
+   "id": "n07",
+   "text": "because in a fire, most people go back the way they came in, unless they can see another way out."
+  },
+  {
+   "id": "n08",
+   "text": "So show them one."
+  },
+  {
+   "id": "x01",
+   "text": "There's a door!"
+  },
+  {
+   "id": "m01",
+   "text": "Pihu!",
+   "text_kokoro": "[Pihu](/pˈiːhuː/)!"
+  },
+  {
+   "id": "m01b",
+   "text": "Pihu! Pihu!",
+   "text_kokoro": "[Pihu](/pˈiːhuː/)! [Pihu](/pˈiːhuː/)!"
+  },
+  {
+   "id": "m01c",
+   "text": "Pihu!",
+   "text_kokoro": "[Pihu](/pˈiːhˌuː/)!"
+  },
+  {
+   "id": "m01d",
+   "text": "Pihu!",
+   "text_kokoro": "[Pihu](/piːhˈuː/)!"
+  },
+  {
+   "id": "n09",
+   "text": "That sign had been glowing since the very first second."
+  },
+  {
+   "id": "n10",
+   "text": "Nobody followed it till the door was open."
+  }
+ ],
+ "ref_text": "Hello, this is a short reading.",
+ "cast_lines": [
+  "m01",
+  "m01b",
+  "m01c",
+  "m01d"
+ ],
+ "cast": [
+  {
+   "id": "k-aoede",
+   "engine": "kokoro",
+   "voice": "af_aoede"
+  },
+  {
+   "id": "k-kore",
+   "engine": "kokoro",
+   "voice": "af_kore"
+  },
+  {
+   "id": "k-river",
+   "engine": "kokoro",
+   "voice": "af_river"
+  },
+  {
+   "id": "k-alloy",
+   "engine": "kokoro",
+   "voice": "af_alloy"
+  },
+  {
+   "id": "k-nova",
+   "engine": "kokoro",
+   "voice": "af_nova"
+  },
+  {
+   "id": "k-jessica",
+   "engine": "kokoro",
+   "voice": "af_jessica"
+  }
+ ],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart"
+ }
+}
