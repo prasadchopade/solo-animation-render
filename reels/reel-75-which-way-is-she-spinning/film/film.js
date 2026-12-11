@@ -206,14 +206,33 @@
     if (a <= 0) return;
     g.save(); g.globalAlpha = a; K.font(g, size, weight, 'condensed'); g.textAlign = 'center'; g.fillStyle = col; g.fillText(text, x, y); g.restore();
   }
+  function labelR(g, text, x, y, size, a, col = PAL.ink) {            // right-aligned (its right edge at x)
+    if (a <= 0) return;
+    g.save(); g.globalAlpha = a; K.font(g, size, 700, 'condensed'); g.textAlign = 'right'; g.fillStyle = col; g.fillText(text, x, y); g.restore();
+  }
+  // the lit dancer drawn whole on a canvas of its own, then laid down faded (or tinted), so no part shows through another
+  const OFF = (() => { const c = document.createElement('canvas'); c.width = C.W; c.height = C.H; return c.getContext('2d'); })();
+  function litFaded(g, o, a, tint) {
+    if (a <= 0) return;
+    OFF.setTransform(1, 0, 0, 1, 0, 0); OFF.globalAlpha = 1; OFF.globalCompositeOperation = 'source-over'; OFF.clearRect(0, 0, C.W, C.H);
+    D.draw(OFF, { ...o, mode: 'lit' });
+    if (tint) { OFF.globalCompositeOperation = 'source-atop'; OFF.fillStyle = tint; OFF.fillRect(0, 0, C.W, C.H); OFF.globalCompositeOperation = 'source-over'; }
+    g.save(); g.globalAlpha = a; g.drawImage(OFF.canvas, 0, 0); g.restore();
+  }
+  const GUESS_TINT = 'rgba(60,105,200,0.42)';                         // your brain's guess: a cool, imagined version of her
   function knockout(g, text, x, y, size, a, dark = '#120f24', light = PAL.ink) {
     label(g, text, x, y, size, a, light);
     g.save(); g.beginPath(); g.arc(MOON.x, MOON.y, MOON.r, 0, 2 * Math.PI); g.clip(); label(g, text, x, y, size, a, dark); g.restore();
   }
   // a word that rises into place and leaves (one label at a time)
-  function title(g, text, x, y, size, t, tin, tout, col = INK) {
+  function title(g, text, x, y, size, t, tin, tout, col = INK, edge = null) {
     const a = ss(tin, tin + 0.18, t) * (1 - ss(tout, tout + 0.2, t)); if (a <= 0) return;
     const dy = 26 * (1 - eo(tin, tin + 0.3, t));
+    if (edge) {                               // a plate of the ground's colour behind the words, so no line runs through them
+      g.save(); g.globalAlpha = a; K.font(g, size, 700, 'condensed');
+      const w = g.measureText(text).width, cap = size * 0.72, pad = size * 0.14;
+      g.fillStyle = edge; g.fillRect(x - w / 2 - pad, y + dy - cap - pad, w + 2 * pad, cap + 2 * pad); g.restore();
+    }
     label(g, text, x, y + dy, size, a, col);
   }
 
@@ -256,8 +275,8 @@
       if (la > 0) { label(g, 'LOSER BUYS', 640, 1420, 66, la); label(g, 'BIRYANI', 640, 1484, 66, la, PAL.gold); }
       const ia = ss(T.icons, T.icons + 0.25, t);
       if (ia > 0) {
-        drawIcon(g, 214, 1000, 1, ia); drawIcon(g, 850, 1000, -1, ia);
-        label(g, 'CLOCKWISE', 214, 1112, 44, ia, INK); label(g, 'ANTICLOCKWISE', 818, 1112, 44, ia, INK);
+        drawIcon(g, 214, 1025, 1, ia); drawIcon(g, 850, 1025, -1, ia);
+        label(g, 'CLOCKWISE', 214, 1128, 40, ia, INK); labelR(g, 'ANTICLOCKWISE', 944, 1128, 40, ia, INK);
         const left = 1 - clamp((t - (T.icons + 0.4)) / (T.pickEnd - T.icons - 0.4));
         g.globalAlpha = ia; g.fillStyle = PAL.ink; const w = 640 * left; if (w > 1) { K.rrect(g, 540 - w / 2, 300, w, 10, 5); g.fill(); } g.globalAlpha = 1;
       }
@@ -273,21 +292,18 @@
       const on = ss(T.lights, T.lights + 0.14, t) * (1 - ss(T.why - 0.4, T.why - 0.05, t));   // on with a clunk; down before the why
       drawHall(g, { lit: on });
       D.draw(g, { ...FRONT, theta: D.turn(t), mode: 'shadow', color: PAL.shadow });
-      if (on > 0) {
-        g.save(); g.globalAlpha = on;
-        D.draw(g, { ...FRONT, theta: D.turn(t), mode: 'lit', ring: { r: 37, y: 113, dir: 1, alpha: ss(T.ring, T.ring + 0.3, t), w: 1.7, head: 6.5 } });
-        g.restore();
-      }
+      litFaded(g, { ...FRONT, theta: D.turn(t), ring: { r: 37, y: 113, dir: 1, alpha: ss(T.ring, T.ring + 0.3, t), w: 1.7, head: 6.5 } }, on);
       drawFriend(g, t, { lit: on });
       drawThief(g, 905, 1296, 1.0, on * (1 - ss(T.why - 0.3, T.why, t)));
       // the pick's icons: anticlockwise lights up; clockwise dims; the cost under it
       const hi = ss(T.ring, T.ring + 0.25, t), fade = 1 - ss(T.why - 0.25, T.why, t);
-      drawIcon(g, 214, 1000, 1, fade * (1 - 0.65 * hi));
-      drawIcon(g, 850, 1000, -1, fade, { hi: hi > 0.5, s: 1 + 0.12 * hi });
-      label(g, 'CLOCKWISE', 214, 1112, 44, fade * (1 - 0.65 * hi), INK);
-      label(g, 'ANTICLOCKWISE', 818, 1112, 44, fade, hi > 0.5 ? PAL.red : INK);
+      drawIcon(g, 214, 1025, 1, fade * (1 - 0.65 * hi));
+      drawIcon(g, 850, 1025, -1, fade, { hi: hi > 0.5, s: 1 + 0.12 * hi });
+      label(g, 'CLOCKWISE', 214, 1128, 40, fade * (1 - 0.65 * hi), INK);
+      labelR(g, 'ANTICLOCKWISE', 944, 1128, 40, fade, hi > 0.5 ? PAL.red : INK);
+      // the bet's punchline, where its setup was: on the dark stage front
       const ca = ss(T.cost, T.cost + 0.2, t) * fade;
-      if (ca > 0) { label(g, "BIRYANI'S", 214, 1176, 50, ca, PAL.gold); label(g, 'ON YOU', 214, 1228, 50, ca, PAL.gold); }
+      if (ca > 0) { label(g, 'SAW CLOCKWISE?', 640, 1404, 54, ca); label(g, "BIRYANI'S ON YOU", 640, 1476, 66, ca, PAL.gold); }
     },
   });
 
@@ -295,8 +311,8 @@
   // Her silhouette alone on the moon's cream; an eye above (your brain's guess) colours it in as a dancer seen from above,
   // turning clockwise; the real her, seen from below, steps out beside it with an eye below (your seat); both drain to
   // black and lock into one shape: the same silhouette.
-  const BIG = { cx: 540, cy: 1296, k: 5.3, yc: 0 };          // the push-in on her silhouette
-  const MID = { cx: 540, cy: 1385, k: 4.6, yc: 0 };           // room for the eye above
+  const BIG = { cx: 540, cy: 1296, k: 5.15, yc: 0 };          // her dupatta's tip (77 cm out) stays inside x 950 at the push's end          // the push-in on her silhouette
+  const MID = { cx: 540, cy: 1350, k: 4.6, yc: 0 };           // room for the eye above, and the words below her hem
   const L2 = { cx: 290, cy: 1262, k: 3.1, yc: 0 }, R2 = { cx: 708, cy: 1262, k: 3.1, yc: 0 };
   const LOCK = { cx: 540, cy: 1275, k: 3.85, yc: 0 };
   const lerpCam = (A, B, u) => ({ cx: lerp(A.cx, B.cx, u), cy: lerp(A.cy, B.cy, u), k: lerp(A.k, B.k, u), yc: 0 });
@@ -320,7 +336,7 @@
       const th = D.turn(t);
       const into = drawWhyGround(g, t);
       const toMid = eo(T.eyeUp - 0.3, T.eyeUp + 0.4, t), split = eo(T.split - 0.05, T.split + 0.75, t), lock = eo(T.drain + 0.15, T.lock + 0.05, t);
-      const push = { ...BIG, k: BIG.k + 0.22 * ss(T.why + 0.7, T.eyeUp - 0.3, t), cy: BIG.cy + 8 * ss(T.why + 0.7, T.eyeUp - 0.3, t) };   // a slow push-in while the line runs
+      const push = { ...BIG, k: BIG.k + 0.15 * ss(T.why + 0.7, T.eyeUp - 0.3, t), cy: BIG.cy + 8 * ss(T.why + 0.7, T.eyeUp - 0.3, t) };   // a slow push-in while the line runs
       const camA = lerpCam(lerpCam(FRONT, push, into), MID, toMid);
       const guessCam = lock > 0 ? lerpCam(L2, LOCK, lock) : lerpCam(camA, L2, split);
       const seatCam = lock > 0 ? lerpCam(R2, LOCK, lock) : lerpCam(camA, R2, split);
@@ -328,39 +344,37 @@
       const drain = ss(T.drain, T.drain + 0.35, t);                                // both drain back to black
       // the eyes and their sight lines
       const eyeA = ss(T.eyeUp - 0.1, T.eyeUp + 0.25, t) * (1 - ss(T.lock + 0.6, T.lock + 0.9, t));
-      const ex = lerp(540, 290, split), ey = lerp(432, 330, split), ew = lerp(250, 180, split);
+      const ex = lerp(540, 290, split), ey = lerp(432, 348, split), ew = lerp(250, 180, split);
       drawEye(g, ex, ey, ew, 1, eyeA);
       sightLine(g, ex, ey + ew * 0.3, guessCam.cx, guessCam.cy - 178 * guessCam.k, eyeA * (1 - drain), t);
       const seatA = ss(T.seat - 0.1, T.seat + 0.25, t) * (1 - ss(T.drain, T.drain + 0.3, t));
       drawEye(g, 708, 1478, 180, -1, seatA, { iris: '#7a4a24' });
-      sightLine(g, 708, 1478 - 180 * 0.3, seatCam.cx, seatCam.cy - 30, seatA * (1 - drain), t);
+      // the seat's line runs up to her in two pieces, around YOUR SEAT (never through it)
+      if (split < 0.98) sightLine(g, 708, 1478 - 180 * 0.3, seatCam.cx, seatCam.cy - 30, seatA * (1 - drain), t);
+      else { sightLine(g, 708, 1478 - 180 * 0.3, 708, 1408, seatA * (1 - drain), t); sightLine(g, 708, 1298, seatCam.cx, seatCam.cy - 30, seatA * (1 - drain), t); }
       // the real her, seen from below (your seat), stepping out to the right
       const seatIn = ss(T.split + 0.15, T.split + 0.6, t);
       if (seatIn > 0) {
         g.save(); g.globalAlpha = seatIn;
         D.draw(g, { ...seatCam, theta: th, phi: -15 * DEG, mode: 'shadow', color: PAL.shadow });
-        if (drain < 1) { g.globalAlpha = seatIn * (1 - drain); D.draw(g, { ...seatCam, theta: th, phi: -15 * DEG, mode: 'lit', ring: { r: 37, y: 113, dir: 1, w: 1.9, head: 7 } }); }
         g.restore();
+        if (drain < 1) litFaded(g, { ...seatCam, theta: th, phi: -15 * DEG, ring: { r: 37, y: 113, dir: 1, w: 1.9, head: 7 } }, seatIn * (1 - drain));
       }
       // her silhouette, coloured in as your brain's guess: her mirror twin, turning clockwise, seen from above
       D.draw(g, { ...guessCam, theta: th, phi: -15 * DEG, mode: 'shadow', color: PAL.shadow });
-      if (fill > 0 && drain < 1) {
-        g.save(); g.globalAlpha = fill * (1 - drain);
-        D.draw(g, { ...guessCam, theta: -th, phi: 15 * DEG, twin: true, mode: 'lit', ring: { r: 37, y: 113, dir: -1, w: 1.9, head: 7, alpha: ss(T.fillGuess + 0.3, T.fillGuess + 0.6, t) } });
-        g.restore();
-      }
+      if (fill > 0 && drain < 1) litFaded(g, { ...guessCam, theta: -th, phi: 15 * DEG, twin: true, ring: { r: 37, y: 113, dir: -1, w: 1.9, head: 7, alpha: ss(T.fillGuess + 0.3, T.fillGuess + 0.6, t) } }, fill * (1 - drain), GUESS_TINT);
       // the lock: a pulse round the one silhouette
       const pulse = clamp((t - T.lock) / 0.6);
-      if (pulse > 0 && pulse < 1) { g.save(); g.globalAlpha = (1 - pulse) * 0.7; g.strokeStyle = PAL.red; g.lineWidth = 10 * (1 - pulse) + 2; g.beginPath(); g.ellipse(540, 940, 300 + 260 * pulse, 420 + 300 * pulse, 0, 0, 2 * Math.PI); g.stroke(); g.restore(); }
+      if (pulse > 0 && pulse < 1) { g.save(); g.globalAlpha = (1 - pulse) * 0.7; g.strokeStyle = PAL.red; g.lineWidth = 10 * (1 - pulse) + 2; g.beginPath(); g.ellipse(540, 915, 300 + 80 * pulse, 420 + 40 * pulse, 0, 0, 2 * Math.PI); g.stroke(); g.restore(); }   // inside the safe box, clear of the words
       // one label at a time
       title(g, 'NO FRONT.', 540, 1452, 92, t, T.noFront - 0.05, T.eyeUp - 0.2);
       title(g, 'NO BACK.', 540, 1530, 92, t, T.noBack - 0.05, T.eyeUp - 0.2);
       // "never shows which way it turns": the pick's two arrows come back beside her, neither one lit
       const both = ss(T.never - 0.05, T.never + 0.25, t) * (1 - ss(T.eyeUp - 0.35, T.eyeUp - 0.1, t));
-      drawIcon(g, 196, 1190, 1, both, { s: 0.85 }); drawIcon(g, 884, 1190, -1, both, { s: 0.85 });
+      drawIcon(g, 196, 1120, 1, both, { s: 0.85 }); drawIcon(g, 884, 1120, -1, both, { s: 0.85 });
       title(g, "YOUR BRAIN'S GUESS", 540, 338, 86, t, T.eyeUp + 0.1, T.below - 0.15);
-      title(g, 'MOST THINGS SIT', 540, 1452, 80, t, T.below - 0.05, T.split - 0.1);
-      title(g, 'BELOW OUR EYES', 540, 1528, 80, t, T.below + 0.05, T.split - 0.1);
+      title(g, 'MOST THINGS SIT', 540, 1462, 78, t, T.below - 0.05, T.split - 0.1);
+      title(g, 'BELOW OUR EYES', 540, 1532, 78, t, T.below + 0.05, T.split - 0.1);
       title(g, 'YOUR SEAT', 708, 1385, 92, t, T.seat + 0.05, T.drain);
       title(g, 'SAME SILHOUETTE', 540, 1486, 100, t, T.lock - 0.05, T.rise + 0.2, PAL.red);
     },
@@ -428,8 +442,9 @@
       const cam = lerpCam(LOCK, BAL, rise), phi = lerp(-15, 20, rise) * DEG;
       D.draw(g, { ...cam, theta: th, phi, mode: 'shadow', color: PAL.shadow });
       const lit = litIn * (1 - dark);
-      if (lit > 0) { g.save(); g.globalAlpha = lit; D.draw(g, { ...cam, theta: th, phi, mode: 'lit' }); g.restore(); }
+      litFaded(g, { ...cam, theta: th, phi }, lit);
       drawBalconyFront(g, 620 * (1 - pull), dark > 0.5);
+      title(g, 'FROM THE BALCONY', 540, 338, 84, t, T.rise + 0.45, 999, INK, null);
       // SAME SILHOUETTE stays on as the camera starts to rise, then leaves
       label(g, 'SAME SILHOUETTE', 540, 1486, 100, 1 - ss(T.rise - 0.05, T.rise + 0.25, t), PAL.red);
       // the pick's icons come back; anticlockwise lights after one full turn as a silhouette from up here

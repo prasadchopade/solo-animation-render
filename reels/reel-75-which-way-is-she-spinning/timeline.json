@@ -24,9 +24,9 @@
   },
   "marks": {
     "hook": 0,
-    "lights": 25.45,
-    "why": 40.54,
-    "balcony": 78.07,
+    "lights": 25.51,
+    "why": 40.6,
+    "balcony": 78.13,
     "end": 91.0,
     "done": 97.0
   },
@@ -354,59 +354,59 @@
       "file": "audio/fx/ghungroo1.wav"
     },
     {
-      "at": 19.14,
+      "at": 19.2,
       "type": "pop",
       "gain": 0.22,
       "what": "the two icons come up"
     },
     {
-      "at": 25.41,
+      "at": 25.47,
       "type": "wav",
       "gain": 1.0,
       "what": "the stage lights come on",
       "file": "audio/fx/lights_on.wav"
     },
     {
-      "at": 31.5,
+      "at": 31.56,
       "type": "wav",
       "gain": 0.35,
       "what": "anticlockwise lights up",
       "file": "audio/fx/chime_hi.wav"
     },
     {
-      "at": 41.04,
+      "at": 41.1,
       "type": "whoosh",
       "gain": 0.3,
       "what": "the moon fills the frame"
     },
     {
-      "at": 57.01,
+      "at": 57.07,
       "type": "shimmer",
       "gain": 0.22,
       "what": "the silhouette fills with colour",
       "len": 0.9
     },
     {
-      "at": 75.65,
+      "at": 75.71,
       "type": "wav",
       "gain": 0.95,
       "what": "the two silhouettes lock into one",
       "file": "audio/fx/snap.wav"
     },
     {
-      "at": 78.57,
+      "at": 78.63,
       "type": "whoosh",
       "gain": 0.28,
       "what": "the camera rises to the balcony"
     },
     {
-      "at": 81.44,
+      "at": 81.5,
       "type": "thud",
       "gain": 0.18,
       "what": "the stage lights go down (low only)"
     },
     {
-      "at": 85.34,
+      "at": 85.4,
       "type": "wav",
       "gain": 0.4,
       "what": "anticlockwise lights up, from the balcony",
