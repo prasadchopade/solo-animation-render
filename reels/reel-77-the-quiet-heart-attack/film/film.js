@@ -664,6 +664,6 @@
   });
 
   U.endcard();
-  U.grain();
+  // no film grain: per-frame grain made a flat-colour final run ~290 MB at crf 18 (reel 76 hit the same: 121 MB with grain, 14 MB without)
   C.start();
 })();
