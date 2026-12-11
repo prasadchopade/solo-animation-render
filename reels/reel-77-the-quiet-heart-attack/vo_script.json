@@ -1,19 +1,27 @@
 {
  "voice": "af_heart",
  "speed": 1.0,
- "note": "RE-VOICE RUN ONLY (round 4): the fan's last line, three endings on a bright vowel, bm_daniel. The full script is restored in the next commit.",
+ "note": "RE-VOICE RUN ONLY (round 5, HQ's note): hm_omega auditioned on the fan's lines; it's taken only if every line passes the checks. The full script is restored in the next commit.",
  "lines": [
+  {
+   "id": "f01b",
+   "text": "My heart can't take this!"
+  },
+  {
+   "id": "f03",
+   "text": "Aunty, you okay?"
+  },
+  {
+   "id": "f04a",
+   "text": "That's not acidity."
+  },
+  {
+   "id": "f04b",
+   "text": "My brother said the same thing."
+  },
   {
    "id": "f04f",
    "text": "My brother said the same thing, Aunty."
-  },
-  {
-   "id": "f04g",
-   "text": "My brother said it was acidity."
-  },
-  {
-   "id": "f04h",
-   "text": "My brother said the same thing, Aunty!"
   }
  ],
  "ref_text": "The train was late again, so I waited on the platform with everyone else, and watched the lights come in.",
@@ -101,9 +109,9 @@
  ],
  "take": [
   {
-   "id": "bm_daniel",
+   "id": "hm_omega",
    "engine": "kokoro",
-   "voice": "bm_daniel"
+   "voice": "hm_omega"
   }
  ]
 }
