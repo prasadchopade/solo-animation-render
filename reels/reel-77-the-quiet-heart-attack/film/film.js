@@ -54,12 +54,12 @@
     T.doorsOpen = wt('n02', 5) + 0.25;                 // "Find them..." : the doors part
     T.ring0 = T.doorsOpen + 0.35; T.ring1 = pe('n03') + 0.95;   // the ring runs from the doors opening to the pick
     T.door0 = wt('n02', 5) - 0.12; T.door1 = pe('n02') + 0.28;
-    T.stu0 = T.door1; T.fan0 = ph('f01a') - 0.22; T.aun0 = ph('a01') - 0.22; T.girl0 = pe('a01') + 0.12; T.pick0 = ph('n03') - 0.3;
+    T.stu0 = T.door1; T.fan0 = ph('f01b') - 0.62; T.aun0 = ph('a01') - 0.22; T.girl0 = pe('a01') + 0.12; T.pick0 = ph('n03') - 0.3;
     T.in0 = T.ring1 + 0.05;                            // inside, the doors closing
     T.dec0 = ph('n05') - 0.08; T.decFan = wt('n05', 9) - 0.06; T.six = pe('n05') + 0.08; T.decGirl = ph('n06') - 0.1;
     T.rev0 = pe('n06') + 0.12; T.strip0 = pe('n07') + 0.2; T.signs0 = pe('n08') + 0.18; T.win0 = pe('n09') + 0.22;
-    T.dbl0 = pe('n10') + 0.15; T.ex0 = pe('n11') + 0.12; T.ex1 = pe('a02') + 0.08; T.call0 = pe('f04b') + 0.08; T.stn0 = T.call0 + 1.15;
-    T.last0 = T.stn0 + 0.9; T.end = C.bt('end');
+    T.dbl0 = pe('n10') + 0.15; T.ex0 = pe('n11') + 0.12; T.ex1 = pe('a02') + 0.08; T.call0 = pe('f04b') + 0.08; T.stn0 = T.call0 + 1.0;
+    T.last0 = T.stn0 + 0.6; T.end = C.bt('end');
   }
 
   // ---------------------------------------------------------------- type on the canvas
@@ -225,13 +225,13 @@
   function shotFan(g, t) {
     softPlatform(g, t, { dx: 300 });
     const k = push(t, T.fan0, T.aun0);
-    const o = Math.max(mouth(t, 'f01a'), mouth(t, 'f01b')), speaking = t > ph('f01a') - 0.05 && t < pe('f01b') + 0.1;
+    const o = mouth(t, 'f01b'), speaking = t > ph('f01b') - 0.05 && t < pe('f01b') + 0.1;
     const press = key(t, [[T.fan0, 0], [ph('f01b'), 0.03, 0.25], [pe('f01b'), 0.03]]);
-    const p = fanPose(t, { shake: ph('f01a'), squint: speaking ? (ph('f01b') < t ? 1 : 0.6) : 1, shape: speaking && o > 0.15 ? mouthShape(o) : 'grit', mouth: o });
+    const p = fanPose(t, { shake: T.fan0 + 0.05, squint: speaking ? 0.6 : 1, shape: speaking && o > 0.15 ? mouthShape(o) : 'grit', mouth: o });
     p.hands.r = ['heartR', -0.01, 0.01 - press];
     PP.draw(g, 0, 0, 1450 * k, 'fan', { ...p, at: [545, 880] });
     tag(g, 2, 300, 620, 40);
-    quote(g, '“No, no, no! My heart can’t take this!”', 515, 1478, 52, ease(ph('f01a') - 0.1, ph('f01a') + 0.1, t));
+    quote(g, '“My heart can’t take this!”', 515, 1478, 52, ease(ph('f01b') - 0.1, ph('f01b') + 0.1, t));
   }
   function shotAunty(g, t) {
     softPlatform(g, t, { dx: -260 });
