@@ -1,0 +1,113 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "note": "RE-VOICE RUN ONLY (round 3): the fan's last line, four endings, bm_daniel. The full script is restored in the next commit.",
+ "lines": [
+  {
+   "id": "f04b",
+   "text": "My brother said the same thing."
+  },
+  {
+   "id": "f04c",
+   "text": "My brother said the same thing!"
+  },
+  {
+   "id": "f04d",
+   "text": "My brother said that too."
+  },
+  {
+   "id": "f04e",
+   "text": "That's what my brother said."
+  }
+ ],
+ "ref_text": "The train was late again, so I waited on the platform with everyone else, and watched the lights come in.",
+ "cast_lines": [
+  "s01",
+  "f01b",
+  "f03",
+  "f03p",
+  "f04a",
+  "f04b",
+  "a01",
+  "a02"
+ ],
+ "cast": [
+  {
+   "id": "hm_psi",
+   "engine": "kokoro",
+   "voice": "hm_psi"
+  },
+  {
+   "id": "bm_daniel",
+   "engine": "kokoro",
+   "voice": "bm_daniel"
+  },
+  {
+   "id": "bm_fable",
+   "engine": "kokoro",
+   "voice": "bm_fable"
+  },
+  {
+   "id": "bm_george",
+   "engine": "kokoro",
+   "voice": "bm_george"
+  },
+  {
+   "id": "am_eric",
+   "engine": "kokoro",
+   "voice": "am_eric"
+  },
+  {
+   "id": "am_puck",
+   "engine": "kokoro",
+   "voice": "am_puck"
+  },
+  {
+   "id": "am_santa",
+   "engine": "kokoro",
+   "voice": "am_santa"
+  },
+  {
+   "id": "hf_beta",
+   "engine": "kokoro",
+   "voice": "hf_beta"
+  },
+  {
+   "id": "af_aoede",
+   "engine": "kokoro",
+   "voice": "af_aoede"
+  },
+  {
+   "id": "af_jessica",
+   "engine": "kokoro",
+   "voice": "af_jessica"
+  },
+  {
+   "id": "af_nicole",
+   "engine": "kokoro",
+   "voice": "af_nicole"
+  },
+  {
+   "id": "af_nova",
+   "engine": "kokoro",
+   "voice": "af_nova"
+  },
+  {
+   "id": "bf_alice",
+   "engine": "kokoro",
+   "voice": "bf_alice"
+  },
+  {
+   "id": "bf_lily",
+   "engine": "kokoro",
+   "voice": "bf_lily"
+  }
+ ],
+ "take": [
+  {
+   "id": "bm_daniel",
+   "engine": "kokoro",
+   "voice": "bm_daniel"
+  }
+ ]
+}
