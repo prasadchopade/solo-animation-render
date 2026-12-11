@@ -226,13 +226,13 @@
       font(g, 84, 700); g.fillStyle = P.graphite; g.fillText('LAWSUIT', -150, -300);
       g.strokeStyle = 'rgba(61,58,55,0.55)'; g.lineWidth = 4; g.lineCap = 'round';
       for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(-260, -200 + i * 52); g.lineTo(260 - (i % 3) * 60, -200 + i * 52); g.stroke(); }
-      font(g, 150, 700); g.fillStyle = P.graphite; g.fillText('$ MILLIONS', -255, 250);
+      const mk = clamp((t - (TW('n02', 'millions') - 0.08)) / 0.2);
+      if (mk > 0) { g.save(); g.globalAlpha = mk; g.translate(0, 205); g.scale(lerp(1.25, 1, EZ.out(mk)), lerp(1.25, 1, EZ.out(mk))); font(g, 128, 700); g.fillStyle = P.graphite; g.fillText('$ MILLIONS', -238, 45); g.restore(); }
       MODE.pencil = true;
       g.restore();
     }
     MODE.pencil = false;
-    pop(t, T + 0.05, TW('n02', 'suing') - 0.12, 'SPILLED HER OWN COFFEE', 540, 300, { size: 84, align: 'c' });
-    pop(t, TW('n02', 'suing') - 0.02, null, 'SUING FOR MILLIONS', 540, 300, { size: 84, align: 'c' });
+    pop(t, T + 0.05, tSuing + 0.1, 'SPILLED HER OWN COFFEE', 540, 300, { size: 84, align: 'c' });
   });
 
   // C · the pick: two cards and a ring that runs out
@@ -267,7 +267,7 @@
     const PC = [650, 1110 + 4 * sigh], PR = -0.1;
     const edge = (dx) => [PC[0] + dx * Math.cos(PR), PC[1] + dx * Math.sin(PR)];
     upper(g, { ...J1, x: 760, y: 760 - 8 * sigh, r: 100, s: -1, yaw: -0.4, breath: breath(t, 0.6) + 5 * sigh,
-      head: { look: [-0.3, 0.9], eyes: Math.min(blink(t, [T + 1.3, tUntil + 0.3]), 1 - 0.3 * sigh), mouth: sigh > 0.35 ? 'o' : 'tight', mo: 0.3, brow: 0.6 * raise },
+      head: { look: key(t, [[tUntil - 0.05, [-0.3, 0.9]], [tUntil + 0.3, [-0.95, -0.1]]]), eyes: Math.min(blink(t, [T + 1.3, tUntil + 0.6]), 1 - 0.3 * sigh), mouth: sigh > 0.35 ? 'o' : 'tight', mo: 0.3, brow: 0.6 * raise + 0.35 * key(t, [[tUntil, 0], [tUntil + 0.3, 1]]) },
       arms: { far: { T: edge(-150), pose: 'grip', front: true, ang: -0.1 }, near: { T: edge(150), pose: 'grip', ang: Math.PI - 0.1 } },
       prop: (g2) => {
         g2.save(); g2.translate(PC[0], PC[1]); g2.rotate(PR); rr(g2, -160, -110, 320, 220, 6); paint(g2, P.letter, { edge: P.letterD });
@@ -307,7 +307,7 @@
     if (!MODE.pencil) { g.fillStyle = P.skyL; ell(g, 860, 420, 260, 90); g.fill(); }
     g.save(); g.translate(-40, 0); driveThru(g); g.restore();
     rr(g, 620, 520, 520, 620, 10); paint(g, P.tealD);                         // the building runs on behind the car
-    g.fillStyle = MODE.pencil ? P.paper : P.asphalt; g.fillRect(-300, 1120, 1700, 1000);
+    g.fillStyle = MODE.pencil ? P.paper : P.asphalt; g.fillRect(-300, 1120, 1700, 1700);
     if (!MODE.pencil) { g.fillStyle = P.asphaltD; g.fillRect(-300, 1120, 1700, 14); }
     for (const [x0, x1] of [[130, -40], [950, 1120]]) { poly(g, [[x0 - 8, 1160], [x0 + 8, 1160], [x1 + 30, 1700], [x1 - 30, 1700]]); paint(g, P.line); }   // the bay
     carFront(g, 540, 1540, 0.92, (g2) => {
@@ -381,7 +381,7 @@
       arms: { near: { T: hT, pose, ang: pose === 'grip' ? 0.35 : undefined } } });
     g.restore();
     rr(g, -40, 1460, 1160, 500, 10); paint(g, '#3f4b55');                // the door's edge below
-    pop(t, tHot, null, '82–88 °C', 940, 300, { size: 130, align: 'r', bg: P.orange, col: P.paper });
+    pop(t, tHot, null, '82–88 °C', 940, 300, { size: 116, align: 'r', bg: P.orange, col: P.paper });
     pop(t, tBurn, null, 'BURNS SKIN IN SECONDS', 540, 1300, { size: 78, align: 'c' });
   });
 
@@ -438,14 +438,15 @@
     underline(g, clamp((t - (tBills - 0.1)) / 0.35), LINE_A, P.ink);
     const cu = clamp((t - (T1('n08') - 0.08)) / 0.38);
     if (cu > 0) {   // the cheque slides in from the right and lands over the letter's foot (never over the second line)
-      g.save(); g.translate(lerp(1500, 590, EZ.back(cu)), 1235); g.rotate(lerp(0.3, 0.05, EZ.out(cu)));
+      g.save(); g.translate(lerp(1500, 552, EZ.back(cu)), 1235); g.rotate(lerp(0.3, 0.04, EZ.out(cu)));
       if (!MODE.pencil) { rr(g, -380 + 12, -150 + 16, 760, 300, 10); g.fillStyle = 'rgba(0,0,0,0.2)'; g.fill(); }
       rr(g, -380, -150, 760, 300, 10); paint(g, P.cheque, { edge: P.chequeD, ew: 4 });
       font(g, 26, 700, 'Mono'); g.fillStyle = '#4c6b5a'; g.fillText('PAY TO THE ORDER OF', -350, -95); g.fillText('DOLLARS', 230, 70);
       g.fillStyle = 'rgba(76,107,90,0.5)'; g.fillRect(-350, -40, 460, 3); g.fillRect(-350, 60, 560, 3);
       scribble(g, -330, 60, -52, 31, { w: 3.2 }); scribble(g, -330, 180, 48, 32, { w: 3.2 });
       rr(g, 130, -125, 225, 115, 10); paint(g, '#eef6f0', { edge: P.chequeD, ew: 3 });
-      font(g, 96, 700); g.fillStyle = P.ink; g.fillText('$800', 146, -30);
+      const ak = clamp((t - (tEight - 0.06)) / 0.16);
+      if (ak > 0) { g.save(); g.globalAlpha = ak; g.translate(242, -68); g.scale(lerp(1.3, 1, EZ.out(ak)), lerp(1.3, 1, EZ.out(ak))); font(g, 96, 700); g.fillStyle = P.ink; g.fillText('$800', -96, 38); g.restore(); }
       g.restore();
     }
     g.restore();
@@ -455,7 +456,7 @@
       if (a > 0) { const p = toPage(340, LINE_A - 10); chip(g2, 'PAY MY MEDICAL BILLS', p[0], p[1] - 150, { size: 80, align: 'c', alpha: a, scale: lerp(0.9, 1, EZ.back(a)) }); }
       g2.restore();
     });
-    pop(t, tEight, null, 'THEIR OFFER', 540, 1430, { size: 84, align: 'c', bg: P.orange });
+    pop(t, tEight + 0.1, null, 'THEIR OFFER', 540, 1400, { size: 84, align: 'c', bg: P.orange });
   });
 
   // I · the company's own files: a box, and 700 complaints fanned out into a wall
@@ -477,14 +478,14 @@
   shot('I', () => T1('n09') + 0.2, () => CUT('n11'), (g, t, u, d, T) => {
     const tFiles = TW('n10', 'files'), tSeven = TW('n10', 'seven');
     g.fillStyle = '#2c2622'; g.fillRect(0, 0, 1080, 1920);
-    const bu = clamp((t - (T + 0.05)) / 0.35), bo = clamp((t - (tSeven - 0.4)) / 0.4);
+    const bu = clamp((t - T) / 0.32), bo = clamp((t - (tSeven - 0.4)) / 0.4), tLand = T + 0.37;
     if (bo < 1) {
-      g.save(); g.translate(540, lerp(1900, 1330, EZ.back(bu)) + 600 * EZ.in(bo));
+      g.save(); g.translate(540, lerp(700, 1250, EZ.in(bu)) + 700 * EZ.in(bo)); g.scale(1.35, 1.35);
       rr(g, -170, -30, 340, 220, 8); paint(g, '#b8946a', { edge: '#8f6f4a', ew: 4 }); rr(g, -180, -50, 360, 40, 6); paint(g, '#a7825a');
-      font(g, 40, 700, 'Mono'); g.fillStyle = '#5a4128'; g.fillText('FILES 1982–1992', -150, 110);
+      font(g, 44, 700, 'Mono'); g.fillStyle = '#3a2614'; g.fillText('FILES 1982–1992', -158, 112);
       g.restore();
     }
-    formsWall(g, t, tFiles - 0.1);
+    formsWall(g, t, tLand + 0.05);
     pop(t, tSeven, null, '700 BURN COMPLAINTS', 540, 1320, { size: 100, align: 'c', bg: P.orange });
   });
 
@@ -510,7 +511,7 @@
       g.fillStyle = P.orange; g.fillRect(DOT.x - 5, DOT.y - 5, 10, 10);
       g.beginPath(); g.arc(DOT.x, DOT.y, 22, 0, TAU); g.strokeStyle = 'rgba(244,237,225,0.9)'; g.lineWidth = 3; g.stroke();
     }
-    pop(t, T + 1.0, null, '700', DOT.x + 26, DOT.y - 92, { size: 52, align: 'l', bg: P.orange });
+    pop(t, T + 0.85, null, '700', DOT.x + 26, DOT.y - 104, { size: 66, align: 'l', bg: P.orange });
     pop(t, T + 0.9, null, 'CUPS SERVED', 540, 760, { size: 140, align: 'c' });
   });
 
@@ -547,7 +548,7 @@
     cards(g, t, T - 0.4, { fade: clamp((t - (T0('n13') - 0.1)) / 0.3), alpha: ca });
     const su = clamp((t - (T0('n13') - 0.17)) / 0.2);
     if (su > 0) {
-      g.save(); g.globalAlpha = clamp(su * 3) * ca; rr(g, 548, 808, 404, 274, 32); g.strokeStyle = P.orange; g.lineWidth = 12; g.stroke(); g.restore();
+      g.save(); g.globalAlpha = clamp(su * 3) * ca; rr(g, 554, 812, 388, 262, 30); g.strokeStyle = P.orange; g.lineWidth = 10; g.stroke(); g.restore();
       g.save(); g.translate(830, 790); g.rotate(0.12); const sc = lerp(1.7, 1, EZ.out(su)); g.scale(sc, sc); g.globalAlpha = clamp(su * 3) * ca;
       rr(g, -118, -36, 236, 72, 12); g.fillStyle = P.orange; g.fill();
       font(g, 48, 700); g.fillStyle = P.paper; g.fillText("JURY'S PICK", -100, 17);
@@ -559,7 +560,7 @@
       g.save(); g.globalAlpha = clamp(go * 3); g.translate(540, 900); g.scale(sc, sc);
       font(g, 180, 700); g.fillStyle = P.orange; const w = g.measureText('$2.7 MILLION').width; g.fillText('$2.7 MILLION', -w / 2, 60);
       g.restore();
-      pop(t, tListen, null, '= 2 DAYS OF COFFEE SALES', 540, 1060, { size: 80, align: 'c', bg: P.paper, col: P.ink });
+      pop(t, TW('n13', 'to') - 0.35, null, '= 2 DAYS OF COFFEE SALES', 540, 1040, { size: 80, align: 'c', bg: P.paper, col: P.ink });
     }
   });
 
@@ -571,30 +572,32 @@
     const gv = key(t, [[tStrike - 0.3, 0], [tStrike, 1, 'in'], [tStrike + 0.5, 0.75, 'out']]);
     const hitK = clamp((t - tStrike) / 0.6);
     // the gavel swings from the end of its handle (off to the right) and brings its head down on the block
+    const tSeal = TW('n14', 'and') - 0.3, gone = clamp((t - (tSeal - 0.6)) / 0.25);
+    g.save(); g.globalAlpha = 1 - gone;
     rr(g, 600, 1232, 230, 48, 16); paint(g, P.woodD);                     // the sound block
     g.save(); g.translate(940, 1170); g.rotate(0.85 * (1 - gv));
     rr(g, -230, -11, 230, 22, 10); paint(g, P.woodL);                     // the handle
     rr(g, -300, -62, 84, 124, 22); paint(g, P.woodD);                     // the head, across the handle
     rr(g, -300, -62, 84, 18, 8); paint(g, P.wood); rr(g, -300, 44, 84, 18, 8); paint(g, P.wood);
-    g.restore();
+    g.restore(); g.restore();
     const k = EZ.io(clamp((t - (tCut - 0.05)) / 0.5));
-    g.save(); g.translate(490 - 30 * k, 760 + (hitK > 0 && hitK < 0.2 ? Math.sin(hitK * 60) * 8 : 0));
+    g.save(); g.translate(540, 900 + (hitK > 0 && hitK < 0.2 ? Math.sin(hitK * 60) * 8 : 0));
     font(g, lerp(180, 160, k), 700);
     const a1 = 1 - clamp(k * 2), a2 = clamp(k * 2 - 1);
     if (a1 > 0) { g.globalAlpha = a1; g.fillStyle = P.orange; const s = '$2.7 MILLION', w = g.measureText(s).width; g.fillText(s, -w / 2, 60); }
     if (a2 > 0) { g.globalAlpha = a2; g.fillStyle = P.paper; const s = '$480,000', w = g.measureText(s).width; g.fillText(s, -w / 2, 60); }
     g.restore();
-    pop(t, tCut + 0.35, null, "THE JUDGE'S CUT", 490, 880, { size: 66, align: 'c', bg: P.paper, col: P.ink });
-    const tSeal = TW('n14', 'and') - 0.3;
+    pop(t, T - 1, tCut - 0.15, '= 2 DAYS OF COFFEE SALES', 540, 1040, { size: 80, align: 'c', bg: P.paper, col: P.ink });
+    pop(t, tCut + 0.3, tSeal + 0.2, "THE JUDGE'S CUT", 540, 1040, { size: 72, align: 'c', bg: P.paper, col: P.ink });
     const eu = clamp((t - (tSeal - 0.55)) / 0.35), flap = clamp((t - (tSeal - 0.3)) / 0.3);
     if (eu > 0) {
-      g.save(); g.translate(540, lerp(2100, 1180, EZ.back(eu)));
+      g.save(); g.translate(540, lerp(2100, 1330, EZ.back(eu)));
       rr(g, -300, -170, 600, 340, 12); paint(g, P.letter);
       poly(g, [[-300, 170], [0, 0], [300, 170]]); paint(g, P.letterD);
       g.save(); g.scale(1, lerp(-1, 1, EZ.io(flap))); poly(g, [[-300, -170], [0, 30], [300, -170]]); paint(g, mix(P.letterD, '#ffffff', 0.25)); g.restore();
       if (flap > 0.95) { ell(g, 0, 30, 34, 34); paint(g, '#9e3b2b'); }
       g.restore();
-      pop(t, tSettled + 0.2, null, 'SETTLED PRIVATELY', 540, 1400, { size: 80, align: 'c', bg: P.paper, col: P.ink });
+      pop(t, tSettled, null, 'SETTLED PRIVATELY', 540, 1040, { size: 80, align: 'c', bg: P.paper, col: P.ink });
     }
   });
 
@@ -613,8 +616,8 @@
     const n = Math.round(lerp(30, 1, sq));
     g.fillStyle = 'rgba(35,31,28,0.4)'; for (let i = 0; i < n; i++) g.fillRect(0, lerp(130, 170, sq) + i * 32, colW - (i % 4 === 3 ? 140 : 0), 12);
     g.restore();
-    pop(t, T + 0.15, tFew - 0.35, '697 WORDS', 940, 760, { size: 84, align: 'r' });
-    pop(t, tFew + 0.3, tLongE - 0.05, '48 WORDS', 940, 860, { size: 100, align: 'r', bg: P.orange });
+    pop(t, T + 0.1, tFew - 0.35, 'THE LOCAL PAPER: 697 WORDS', 940, 760, { size: 70, align: 'r' });
+    pop(t, tFew + 0.3, tLongE - 0.05, 'SOME CITY PAPERS: 48 WORDS', 940, 860, { size: 72, align: 'r', bg: P.orange });
     if (tv > 0) {
       g.save(); g.translate(540, lerp(1600, 980, EZ.back(tv))); g.globalAlpha = clamp(tv * 3);
       rr(g, -430, -330, 860, 640, 40); paint(g, '#3b3530');
@@ -638,7 +641,7 @@
 
   // O · at home: a mug in both hands; the TV's light on her face goes off
   shot('O', () => CUT('n16'), () => CUT('n17'), (g, t, u, d, T) => {
-    const tOff = TW('n16', 'never');
+    const tOff = TW('n16', 'said');
     g.fillStyle = '#c9b49a'; g.fillRect(0, 0, 1080, 1920);
     rr(g, 80, 620, 230, 300, 12); paint(g, '#b39b80'); rr(g, 98, 638, 194, 264, 8); paint(g, '#8fa8a0');   // a picture on the wall
     g.save(); cam(g, 540, 1000, 1.03 + 0.02 * u);
@@ -654,11 +657,11 @@
     if (on > 0) { const gr = g.createLinearGradient(1080, 900, 300, 900); gr.addColorStop(0, `rgba(127,178,217,${(0.5 * on * fl).toFixed(3)})`); gr.addColorStop(1, 'rgba(127,178,217,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); }
     lab((g2) => {
       const map = ['I', 'was', 'not', 'in', 'it', 'for', 'the', 'money.'];
-      const ws = WB.n16.slice(2).map((w, i) => ({ w: map[i] || '', t0: w.t0, br: i === 4 })).filter((w) => w.w);
-      const a = clamp((t - (TW('n16', 'said') - 0.1)) / 0.2);
-      rr(g2, 80, 290, 870, 280, 24); g2.fillStyle = `rgba(244,237,225,${(0.95 * a).toFixed(3)})`; g2.fill();
+      const ws = WB.n16.slice(3).map((w, i) => ({ w: map[i] || '', t0: w.t0, br: i === 4 })).filter((w) => w.w);
+      const a = clamp((t - (WB.n16[3].t0 - 0.12)) / 0.12);
+      rr(g2, 80, 290, 870, 300, 24); g2.fillStyle = `rgba(244,237,225,${(0.95 * a).toFixed(3)})`; g2.fill();
       spoken(g2, t, ws, 515, 400, { size: 84, width: 820, col: P.ink });
-      if (a > 0) { font(g2, 38, 400, 'Mono'); g2.globalAlpha = a; g2.fillStyle = P.ink2; g2.fillText('— HER, 1995', 640, 535); g2.globalAlpha = 1; }
+      if (a > 0) { font(g2, 38, 400, 'Mono'); g2.globalAlpha = a; g2.fillStyle = P.ink2; g2.fillText('— HER, 1995', 640, 560); g2.globalAlpha = 1; }
     });
   });
 
@@ -678,7 +681,7 @@
       g.restore();
     }
     g.restore();
-    pop(t, tTurn - 0.05, null, 'TURN THE COFFEE DOWN', 540, 1240, { size: 100, align: 'c', bg: P.orange });
+    pop(t, tTurn - 0.05, null, 'TURN THE HEAT DOWN', 540, 1240, { size: 100, align: 'c', bg: P.orange });
   });
 
   // ------------------------------------------------------------------ the film

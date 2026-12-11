@@ -168,44 +168,44 @@
       "pitch": 0.8
     },
     {
-      "at": 77.08,
+      "at": 76.99,
       "type": "stamp",
       "gain": 0.72,
       "what": "JURY'S PICK stamped on PAY HER"
     },
     {
-      "at": 79.02,
+      "at": 78.93,
       "type": "hit",
       "gain": 0.55,
       "what": "$2.7 MILLION lands (low, under the word)"
     },
     {
-      "at": 82.83,
+      "at": 82.74,
       "type": "gavel",
       "gain": 0.6,
       "what": "the gavel strikes, in the gap before \"A judge\""
     },
     {
-      "at": 86.57,
+      "at": 86.48,
       "type": "flat",
       "gain": 0.15,
       "what": "the envelope sealed (in the comma pause after \"fraction,\")",
       "pitch": 0.8
     },
     {
-      "at": 90.93,
+      "at": 90.84,
       "type": "paper",
       "gain": 0.38,
       "what": "the local paper laid down (in the gap)"
     },
     {
-      "at": 96.42,
+      "at": 96.33,
       "type": "switch",
       "gain": 0.38,
       "what": "the TV comes on (in the pause)"
     },
     {
-      "at": 102.9,
+      "at": 102.26,
       "type": "switch",
       "gain": 0.42,
       "what": "she turns the TV off"

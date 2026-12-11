@@ -261,7 +261,9 @@
   function font(g, size, w = 700, fam = 'Bahn', stretch = 'condensed') { g.font = `${w} ${size}px ${fam}`; g.fontStretch = stretch; g.textBaseline = 'alphabetic'; }
   // a chip: text on a rounded block. o: size, col, bg, x align ('l'|'c'|'r'), pad, alpha, scale (from the anchor), w (weight)
   function chip(g, text, x, y, o = {}) {
-    const size = o.size || 64; font(g, size, o.w || 700, o.fam || 'Bahn', o.stretch || 'condensed');
+    let size = o.size || 64; font(g, size, o.w || 700, o.fam || 'Bahn', o.stretch || 'condensed');
+    const maxW = SAFE.x1 - SAFE.x0 - 4;
+    for (let k = 0; k < 40 && g.measureText(text).width + 2 * (o.pad ?? size * 0.32) > maxW; k++) { size *= 0.97; font(g, size, o.w || 700, o.fam || 'Bahn', o.stretch || 'condensed'); }
     const tw = g.measureText(text).width, pad = o.pad ?? size * 0.32, h = size * 1.12 + pad * 0.7, w = tw + pad * 2;
     let x0 = o.align === 'c' ? x - w / 2 : o.align === 'r' ? x - w : x;
     x0 = Math.max(SAFE.x0, Math.min(SAFE.x1 - w, x0));
