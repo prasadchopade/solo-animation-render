@@ -1,0 +1,282 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "Stay or Switch?",
+  "duration": 67.5,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab",
+    "voice": "k-heart",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": -7,
+    "sfx": -5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
+  },
+  "marks": {
+    "hook": 0,
+    "end": 129.0,
+    "done": 135.0
+  },
+  "sfx": [
+    {
+      "at": 0.0,
+      "type": "wav",
+      "gain": 0.85,
+      "what": "the stage lights hit the doors, just before the first word",
+      "file": "audio/fx/spot.wav"
+    },
+    {
+      "at": 0.04,
+      "type": "crackle",
+      "gain": 0.22,
+      "what": "the marquee bulbs chasing (above 4.5 kHz)",
+      "len": 3.6
+    },
+    {
+      "at": 14.72,
+      "type": "pop",
+      "gain": 0.35,
+      "what": "door 1 lights up for your pick",
+      "pitch": 1.25
+    },
+    {
+      "at": 21.28,
+      "type": "wav",
+      "gain": 0.6,
+      "what": "door 3 swings open on \"goat\" (low whump and high air: nothing under the word)",
+      "file": "audio/fx/door_soft.wav"
+    },
+    {
+      "at": 22.92,
+      "type": "wav",
+      "gain": 0.7,
+      "what": "the goat, revealed (in the gap)",
+      "file": "audio/fx/bleat_quick.wav"
+    },
+    {
+      "at": 23.0,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "the audience: ooh (in the gap)",
+      "file": "audio/fx/ooh_short.wav"
+    },
+    {
+      "at": 26.09,
+      "type": "tick",
+      "gain": 0.32,
+      "what": "the decision clock",
+      "pitch": 0.82
+    },
+    {
+      "at": 26.57,
+      "type": "tick",
+      "gain": 0.44,
+      "what": "the decision clock",
+      "pitch": 1.0
+    },
+    {
+      "at": 27.0333,
+      "type": "tick",
+      "gain": 0.32,
+      "what": "the decision clock",
+      "pitch": 0.82
+    },
+    {
+      "at": 27.48,
+      "type": "tick",
+      "gain": 0.44,
+      "what": "the decision clock",
+      "pitch": 1.0
+    },
+    {
+      "at": 27.91,
+      "type": "tick",
+      "gain": 0.32,
+      "what": "the decision clock",
+      "pitch": 0.82
+    },
+    {
+      "at": 27.99,
+      "type": "thunk",
+      "gain": 0.5,
+      "what": "time: the ring runs out"
+    },
+    {
+      "at": 47.04,
+      "type": "win",
+      "gain": 0.55,
+      "what": "switching wins: ding-ding (in the gap)"
+    },
+    {
+      "at": 49.96,
+      "type": "whoosh",
+      "gain": 0.3,
+      "what": "the three doors fly apart into a hundred",
+      "pitch": 0.8
+    },
+    {
+      "at": 50.76,
+      "type": "ticker",
+      "gain": 0.22,
+      "what": "ninety-seven doors pop in (above 4.5 kHz)",
+      "len": 1.1
+    },
+    {
+      "at": 55.88,
+      "type": "ticker",
+      "gain": 0.3,
+      "what": "ninety-eight doors flip open in a wave (above 4.5 kHz)",
+      "len": 2.2399999999999998
+    },
+    {
+      "at": 56.12,
+      "type": "shimmer",
+      "gain": 0.32,
+      "what": "each door's light flies to the one he kept (5-9 kHz)",
+      "len": 2.94
+    },
+    {
+      "at": 60.88,
+      "type": "boom",
+      "gain": 0.55,
+      "what": "99 IN 100: the kept door blazes (low, in the gap)",
+      "pitch": 1.4
+    },
+    {
+      "at": 69.35,
+      "type": "pop",
+      "gain": 0.18,
+      "what": "the three rows appear",
+      "pitch": 1.5
+    },
+    {
+      "at": 77.93,
+      "type": "stamplow",
+      "gain": 0.3,
+      "what": "the host opens the goats in rows two and three"
+    },
+    {
+      "at": 83.7,
+      "type": "win",
+      "gain": 0.5,
+      "what": "SWITCHING WINS 2 OF 3 (in the gap)",
+      "pitch": 0.9
+    },
+    {
+      "at": 85.34,
+      "type": "paper",
+      "gain": 0.42,
+      "what": "the 1990 page slides in on the cut"
+    },
+    {
+      "at": 95.284,
+      "type": "crackle",
+      "gain": 0.12,
+      "what": "the highlighter on \"switch\" (above 4.5 kHz)",
+      "len": 0.5
+    },
+    {
+      "at": 97.26,
+      "type": "riffle",
+      "gain": 0.22,
+      "what": "letters landing, then pouring (riffle, quiet under the words)",
+      "len": 6.215000000000003
+    },
+    {
+      "at": 109.63,
+      "type": "stamp",
+      "gain": 0.45,
+      "what": "a Ph.D. letter slaps down on the pile (in the gap)"
+    },
+    {
+      "at": 109.83,
+      "type": "papersnap",
+      "gain": 0.5,
+      "what": "the letter comes out of its envelope"
+    },
+    {
+      "at": 114.34,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the goat hears \"You are the goat!\": an indignant bleat (in the gap)",
+      "file": "audio/fx/bleat_short.wav"
+    },
+    {
+      "at": 115.88,
+      "type": "pop",
+      "gain": 0.4,
+      "what": "your hand points at door 2",
+      "pitch": 1.1
+    },
+    {
+      "at": 116.16,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "door 2 swings open on the car (in the gap before the words)",
+      "file": "audio/fx/door.wav"
+    },
+    {
+      "at": 116.52,
+      "type": "win",
+      "gain": 0.7,
+      "what": "the car! ding-ding (before the words)"
+    },
+    {
+      "at": 119.32,
+      "type": "applause",
+      "gain": 0.75,
+      "what": "the audience on its feet (after the words)",
+      "len": 1.0
+    },
+    {
+      "at": 119.4,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the cheer, closer (after the words)",
+      "file": "audio/fx/applause_short.wav"
+    },
+    {
+      "at": 123.0,
+      "type": "crackle",
+      "gain": 0.3,
+      "what": "gold dots pop in: G.O.A.T. (above 4.5 kHz)",
+      "len": 0.9
+    },
+    {
+      "at": 126.14,
+      "type": "chomp",
+      "gain": 0.5,
+      "what": "the goat chews the letter (in the gap)"
+    },
+    {
+      "at": 126.58,
+      "type": "chomp",
+      "gain": 0.44,
+      "what": "the goat chews the letter (in the gap)"
+    },
+    {
+      "at": 127.28,
+      "type": "wav",
+      "gain": 0.7,
+      "what": "the goat's last word: a bleat, done 0.3 s before the card",
+      "file": "audio/fx/bleat_short.wav"
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 1.0,
+      "what": "end card sound"
+    }
+  ]
+}
