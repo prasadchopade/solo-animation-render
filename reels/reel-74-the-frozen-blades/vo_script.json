@@ -1,0 +1,83 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "n01",
+   "text": "You've got one look: is your uncle's saw running, or off?"
+  },
+  {
+   "id": "n02",
+   "text": "Too late: your hand's already reaching over it for the wood on the far side."
+  },
+  {
+   "id": "u01",
+   "text": "Stop! It's on!"
+  },
+  {
+   "id": "n03",
+   "text": "That helicopter outside drowned out the sound."
+  },
+  {
+   "id": "n04",
+   "text": "So why did it look still?"
+  },
+  {
+   "id": "n05",
+   "text": "It's the trick that freezes helicopter blades in phone videos."
+  },
+  {
+   "id": "n06",
+   "text": "A phone video is just still pictures,"
+  },
+  {
+   "id": "n06b",
+   "text": "and that old tube light flickers too fast to notice, so it only lights the blade a flash at a time.",
+   "text_kokoro": "and that old [tube](/tjˈuːb/) light flickers too fast to [notice](/nˈOtɪs/), so it only lights the blade a flash at a time."
+  },
+  {
+   "id": "n07",
+   "text": "At this speed, between two flashes, each tooth lands exactly where another one was."
+  },
+  {
+   "id": "n08",
+   "text": "That light turned your eyes into a camera."
+  },
+  {
+   "id": "n09",
+   "text": "Daylight doesn't flicker, so there it is, spinning flat out."
+  },
+  {
+   "id": "n10",
+   "text": "If you caught the dust flying off it, you knew."
+  }
+ ],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart"
+ },
+ "ref_text": "The workshop opens at nine. Bring the planks in from the yard, and stack them by the wall.",
+ "cast_lines": [
+  "u01"
+ ],
+ "cast": [
+  {
+   "id": "k-omega",
+   "engine": "kokoro",
+   "voice": "hm_omega"
+  },
+  {
+   "id": "k-omega-96",
+   "engine": "kokoro",
+   "voice": "hm_omega",
+   "speed": 0.96
+  },
+  {
+   "id": "k-omega-104",
+   "engine": "kokoro",
+   "voice": "hm_omega",
+   "speed": 1.04
+  }
+ ]
+}
