@@ -226,8 +226,8 @@
   // the carriage's side wall, seen across the aisle: windows, the long bench, poles, the door at the right with the route map
   // over it. cam: { x (px pan), k (zoom about the centre) }; travel: how far the train has gone (px); speed 0..1
   function carriage(g, t, o = {}) {
-    const k = o.k || 1, cx = o.x || 0;
-    g.save(); g.translate(540, 960); g.scale(k, k); g.translate(-540 - cx, -960);
+    const k = o.k || 1, cx = o.x || 0, cy = o.y || 0;
+    g.save(); g.translate(540, 960); g.scale(k, k); g.translate(-540 - cx, -960 - cy);
     // the ceiling and its light strip
     g.fillStyle = PAL.ceilIn; g.fillRect(-600, -200, 2400, 560);
     g.fillStyle = '#ffffff'; g.fillRect(-600, 180, 2400, 34); g.fillStyle = '#cfd5dd'; g.fillRect(-600, 214, 2400, 8);

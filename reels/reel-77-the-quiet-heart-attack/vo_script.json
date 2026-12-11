@@ -1,12 +1,114 @@
 {
  "voice": "af_heart",
  "speed": 1.0,
- "note": "RE-VOICE RUN ONLY (round 7, the fresh review): n08's 'samosa' planned the Indian way (af_heart); 'Aunty' as /ˈɑːnti/ and a stressed 'not' (bm_daniel). The full script is restored in the next commit.",
+ "note": "Narration n01–n12 (af_heart; n02 plans 'close' as the verb /klˈOz/). Characters cast by the checks (HQ, 11 Dec: Indian voices first where they pass): the aunty hf_beta (a01, a02), the student am_eric (s01), the fan bm_daniel (f01b, f03, f04a, f04*), after hm_psi creaked 9–22 % on every line in two runs. 'No, no, no!' is cut (MOS 3.2 in every voice; his head shake carries it) and 'Six!' is on his phone's screen. f04b creaked on its last word in every take: f04c–f04i try other endings (run 3: none under 3 %; his 'acidity' ending read 0.0 %, so run 4 tries endings on a bright vowel). f03p plans 'Aunty' for non-Hindi voices. Fresh review (11 Dec): 'Aunty' must be /ˈɑːnti/ (the British dictionary said 'anti'): f03p and f04j; 'samosa' in n08 planned the Indian way, /səmˈOsɑː/; f04k stresses 'not'.",
  "lines": [
+  {
+   "id": "n01",
+   "text": "You're standing next to a heart attack."
+  },
+  {
+   "id": "n02",
+   "text": "It's one of these four. Find them before the doors close.",
+   "text_kokoro": "It's one of these four. Find them before the doors [close](/klˈOz/)."
+  },
+  {
+   "id": "s01",
+   "text": "Made it, made it!"
+  },
+  {
+   "id": "f01b",
+   "text": "My heart can't take this!"
+  },
+  {
+   "id": "a01",
+   "text": "No, no, I'm fine. Must be that samosa."
+  },
+  {
+   "id": "n03",
+   "text": "Who is it?"
+  },
+  {
+   "id": "n04",
+   "text": "Time's up, and nobody's getting off till the next stop."
+  },
+  {
+   "id": "n05",
+   "text": "The two men are fine: one ran for it, and one's watching the cricket."
+  },
+  {
+   "id": "n06",
+   "text": "And her heart's fine, just broken."
+  },
+  {
+   "id": "n07",
+   "text": "The heart attack is her, and she has no idea, because it's nothing like the films."
+  },
   {
    "id": "n08",
    "text": "Her chest does hurt, but it feels like acidity, so she blamed the samosa.",
    "text_kokoro": "Her chest does hurt, but it feels like acidity, so she blamed the [samosa](/səmˈOsɑː/)."
+  },
+  {
+   "id": "n09",
+   "text": "If you picked her, you saw it: she's sweating on a cold night, she's gone grey, and the ache's in her jaw."
+  },
+  {
+   "id": "n10",
+   "text": "She's riding home to lie down, and the longer she waits, the more of her heart she can lose."
+  },
+  {
+   "id": "n11",
+   "text": "Unless someone on this train has seen one before."
+  },
+  {
+   "id": "f03",
+   "text": "Aunty, you okay?"
+  },
+  {
+   "id": "f03p",
+   "text": "Aunty, you okay?",
+   "text_kokoro": "[Aunty](/ˈɑːnti/), you okay?"
+  },
+  {
+   "id": "a02",
+   "text": "Just acidity."
+  },
+  {
+   "id": "f04a",
+   "text": "That's not acidity."
+  },
+  {
+   "id": "f04b",
+   "text": "My brother said the same thing."
+  },
+  {
+   "id": "f04c",
+   "text": "My brother said the same thing!"
+  },
+  {
+   "id": "f04d",
+   "text": "My brother said that too."
+  },
+  {
+   "id": "f04e",
+   "text": "That's what my brother said."
+  },
+  {
+   "id": "f04f",
+   "text": "My brother said the same thing, Aunty."
+  },
+  {
+   "id": "f04g",
+   "text": "My brother said it was acidity."
+  },
+  {
+   "id": "f04h",
+   "text": "My brother said the same thing, Aunty!"
+  },
+  {
+   "id": "f04i",
+   "text": "My brother said the same thing, Aunty ji."
   },
   {
    "id": "f04j",
@@ -17,6 +119,10 @@
    "id": "f04k",
    "text": "That's not acidity.",
    "text_kokoro": "That's [not](/nˈɒt/) acidity."
+  },
+  {
+   "id": "n12",
+   "text": "Now you've seen one too."
   }
  ],
  "ref_text": "The train was late again, so I waited on the platform with everyone else, and watched the lights come in.",
@@ -102,16 +208,9 @@
    "voice": "bf_lily"
   }
  ],
- "take": [
-  {
-   "id": "af_heart",
-   "engine": "kokoro",
-   "voice": "af_heart"
-  },
-  {
-   "id": "bm_daniel",
-   "engine": "kokoro",
-   "voice": "bm_daniel"
-  }
- ]
+ "take": {
+  "id": "af_heart",
+  "engine": "kokoro",
+  "voice": "af_heart"
+ }
 }

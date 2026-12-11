@@ -19,7 +19,7 @@
     for (const w of W(pid)) {
       if (t < w.t0 - 0.02 || t > w.t1) continue;
       const d = w.t1 - w.t0, n = Math.max(1, Math.round(d / 0.17)), u = (t - w.t0) / d * n, f = u - Math.floor(u);
-      const o = Math.sin(PI * clamp(f * 1.15)) * (0.55 + 0.45 * ((Math.floor(u) * 7 + w.w.length) % 3) / 2);
+      const o = Math.sin(PI * clamp(f * 1.35)) * (0.55 + 0.45 * ((Math.floor(u) * 7 + w.w.length) % 3) / 2);
       return o;
     }
     return 0;
@@ -51,9 +51,9 @@
   // ---------------------------------------------------------------- the story's times (from the voice)
   const T = {};
   function times() {
-    T.doorsOpen = wt('n02', 5) + 0.25;                 // "Find them..." : the doors part
+    T.door0 = wt('n02', 7) - 0.1; T.door1 = pe('n02') + 0.28;   // "Find them" over the four; "before the doors close" on the doors
+    T.doorsOpen = T.door0 + 0.3;                        // the doors part in the door shot
     T.ring0 = T.doorsOpen + 0.35; T.ring1 = pe('n03') + 0.95;   // the ring runs from the doors opening to the pick
-    T.door0 = wt('n02', 5) - 0.12; T.door1 = pe('n02') + 0.28;
     T.stu0 = T.door1; T.fan0 = ph('f01b') - 0.62; T.aun0 = ph('a01') - 0.22; T.girl0 = pe('a01') + 0.12; T.pick0 = ph('n03') - 0.3;
     T.in0 = T.ring1 + 0.05;                            // inside, the doors closing
     T.wide0 = T.ring1 + 1.05;                          // the carriage: all four aboard, the train pulling out
@@ -100,10 +100,16 @@
     const warn = left < 0.3 ? 0.5 + 0.5 * Math.sin(TAU * 3 * t) : 0;
     g.strokeStyle = left < 0.3 ? `rgb(255,${Math.round(120 - 60 * warn)},80)` : '#ffd23e'; g.lineCap = 'round';
     if (left > 0.002) { g.beginPath(); g.arc(x, y, R * 0.82, -PI / 2, -PI / 2 + TAU * left); g.stroke(); }
-    // the door glyph: two leaves
-    const dw = R * 0.5, dh = R * 0.7, gap = R * 0.04 + R * 0.1 * (t > T.ring1 ? 0 : 1);
-    g.fillStyle = '#fbfaf6';
-    g.fillRect(x - dw / 2 - gap, y - dh / 2, dw / 2, dh); g.fillRect(x + gap, y - dh / 2, dw / 2, dh);
+    // the glyph: a doorway with two leaves, each with a window, sliding shut as the time runs out (two plain bars read as pause)
+    const fw = R * 0.86, fh = R * 0.98, open = clamp(left * 1.15), lw = Math.max(1.5, R * 0.05);
+    g.lineWidth = lw; g.strokeStyle = '#fbfaf6'; g.strokeRect(x - fw / 2, y - fh / 2, fw, fh);
+    g.fillStyle = 'rgba(255,210,62,0.35)'; g.fillRect(x - fw / 2 + lw, y - fh / 2 + lw, fw - 2 * lw, fh - 2 * lw);   // the lit gap between the leaves
+    const leaf = (fw / 2 - lw) * (1 - 0.72 * open);
+    for (const sd of [-1, 1]) {
+      const x0 = sd < 0 ? x - fw / 2 + lw : x + fw / 2 - lw - leaf;
+      g.fillStyle = '#fbfaf6'; g.fillRect(x0, y - fh / 2 + lw, leaf, fh - 2 * lw);
+      g.fillStyle = '#1c2233'; g.fillRect(x0 + leaf * 0.22, y - fh / 2 + fh * 0.16, leaf * 0.56, fh * 0.3);
+    }
     g.restore();
   }
 
@@ -143,11 +149,21 @@
     const jaw = ['jawR', 0.045, -0.02];
     const hr = toJaw > 0 ? [lerp(PP.body(PP.CAST.aunty, {}).A.chest[0], 0, 0), 0] : null;
     return {
-      hands: { l: ['earL', -0.035, -0.085], r: toJaw > 0.5 ? jaw : chest }, pole: { l: [0.0, 0.62, -0.42] }, hz: { l: 0.04, r: toJaw > 0.5 ? 0.08 : 0.14 },
-      hp: { l: 'fist', r: toJaw > 0.5 ? 'fist' : 'strip' }, phoneEar: 'l', thumb: { r: toJaw > 0.5 ? -1 : 1 },
-      sweat: o.sweat ?? 0.75, pale: 0.55, palePalm: 0.35, look: -0.1, eyes: blink(t, 23) * 0.72, brow: -0.3,
+      hands: { l: ['earL', -0.035, -0.085], r: toJaw > 0.5 ? jaw : chest }, pole: { l: [0.35, 0.8, -0.3] }, hz: { l: 0.04, r: toJaw > 0.5 ? 0.1 : 0.14 },
+      hp: { l: 'fist', r: 'strip' }, phoneEar: 'l', thumb: { r: 1 },
+      sweat: o.sweat ?? 0.8, pale: 0.9, palePalm: 0.3, look: -0.1, eyes: blink(t, 23) * 0.72, brow: -0.3,
       mouth: o.mouth || 0, shape: o.shape, smile: o.smile ?? -0.1,
     };
+  }
+  // her hand goes from her chest to her jaw (u 0..1) on an arc, the strip still in it: the elbow drops and swings out to her side
+  // (the default pole folded it across her body into an X), and the wrist turns so the strip sticks out away from her face
+  function jawMove(p, u, arc = 0.07) {
+    const B = PP.body(PP.CAST.aunty, p), a0 = B.A.chest, a1 = B.A.jawR;
+    p.hands.r = [lerp(a0[0] + 0.01, a1[0] + 0.02, u) + arc * Math.sin(PI * u), lerp(a0[1] + 0.02, a1[1] - 0.03, u)];
+    p.hz = { ...p.hz, r: lerp(0.14, 0.1, u) };
+    p.pole = { ...(p.pole || {}), r: [0.65, 0.95, -0.12] };
+    p.haTo = { r: [-0.35, mj(u)] };
+    p.hp = { ...p.hp, r: 'strip' };
   }
   function girlPose(t, o = {}) {
     // a sob: a quick catch of breath, then a slow fall, every couple of seconds
@@ -222,7 +238,7 @@
     const look = key(t, [[T.stu0, -0.1], [ph('s01') - 0.05, 0.05, 0.3]]);
     const o = mouth(t, 's01'), grin = t > ph('s01') - 0.08 && t < pe('s01') + 0.2;
     PP.draw(g, 0, 0, 1500 * k, 'student', { ...st, at: [520, 930 + (grin ? -20 * ease(ph('s01') - 0.1, ph('s01') + 0.2, t) : 0)],
-      nod: grin ? -0.25 : -0.35, look, shape: grin ? (o > 0.15 ? 'grin' : 'grin') : st.shape, mouth: grin ? Math.max(o, 0.3) : st.mouth });
+      nod: grin ? -0.25 : -0.35, look, shape: grin ? (o > 0.15 ? mouthShape(o) : 'grin') : st.shape, mouth: grin ? o : st.mouth });
     WD.stairRail(g, 1.6);
     tag(g, 1, 300, 640, 40);
     quote(g, '“Made it, made it!”', 520, 1478, 56, ease(ph('s01') - 0.1, ph('s01') + 0.1, t));
@@ -234,7 +250,7 @@
     const press = key(t, [[T.fan0, 0], [ph('f01b'), 0.03, 0.25], [pe('f01b'), 0.03]]);
     const p = fanPose(t, { shake: T.fan0 + 0.05, squint: speaking ? 0.6 : 1, shape: speaking && o > 0.15 ? mouthShape(o) : 'grit', mouth: o });
     p.hands.r = ['heartR', -0.01, 0.01 - press];
-    PP.draw(g, 0, 0, 1450 * k, 'fan', { ...p, at: [545, 880] });
+    PP.draw(g, 0, 0, 1450 * k, 'fan', { ...p, at: [545, 760] });
     tag(g, 2, 300, 620, 40);
     quote(g, '“My heart can’t take this!”', 515, 1478, 52, ease(ph('f01b') - 0.1, ph('f01b') + 0.1, t));
   }
@@ -244,12 +260,8 @@
     const o = mouth(t, 'a01'), speaking = t > ph('a01') - 0.05 && t < pe('a01') + 0.1;
     // her hand drifts up from her chest to her jaw as she says "samosa"
     const jaw = ease(wt('a01', 4) - 0.1, wt('a01', 4) + 0.45, t);
-    const p = auntyPose(t, { jaw: jaw > 0.5 ? 1 : 0, mouth: o, shape: speaking && o > 0.15 ? 'small' : 'closed', smile: speaking ? 0.2 : -0.1, sweat: 0.8 });
-    if (jaw > 0 && jaw < 1) {                                  // between the two holds: the hand travels on an arc (the pose swaps on its way)
-      const B = PP.body(PP.CAST.aunty, p), a0 = B.A.chest, a1 = B.A.jawR;
-      p.hands.r = [lerp(a0[0], a1[0] + 0.03, jaw) + 0.09 * Math.sin(PI * jaw), lerp(a0[1] + 0.02, a1[1] - 0.01, jaw)];
-      p.hp.r = jaw < 0.5 ? 'strip' : 'fist'; p.hz.r = lerp(0.14, 0.08, jaw);
-    }
+    const p = auntyPose(t, { mouth: o, shape: speaking && o > 0.15 ? 'small' : 'closed', smile: speaking ? 0.2 : -0.1, sweat: 0.85 });
+    if (jaw > 0) jawMove(p, jaw, 0.06);
     PP.draw(g, 0, 0, 1500 * k, 'aunty', { ...p, at: [535, 900] });
     tag(g, 3, 790, 625, 40);
     quote(g, '“No, no, I’m fine. Must be that samosa.”', 515, 1478, 52, ease(ph('a01') - 0.1, ph('a01') + 0.1, t));
@@ -341,29 +353,51 @@
     g.save(); g.beginPath(); g.roundRect(x - 10, y - 10, w + 20, h + 20, 34); g.fillStyle = '#1b1f2a'; g.fill(); g.lineWidth = 5; g.strokeStyle = PP.INK; g.stroke();
     g.beginPath(); g.roundRect(x, y, w, h, 26); g.clip(); draw(g); g.restore();
   }
+  // a phone in someone's two hands, seen as they see it: forearms in from below (nearer, wider), palms behind the phone with
+  // their edges round its sides, thumbs on the glass. land: held sideways (both ends gripped); else upright, typing
+  function povPhone(g, x, y, w, h, o, draw) {
+    const lw = 4, sk = o.skin, sides = [-1, 1];
+    const wrist = (sd) => o.land ? [sd < 0 ? x - 6 : x + w + 6, y + h * 0.86] : [sd < 0 ? x + w * 0.1 : x + w * 0.9, y + h + 26];
+    const elbow = (sd) => o.land ? [sd < 0 ? x - 330 : x + w + 330, 2060] : [sd < 0 ? x - 300 : x + w + 300, 2100];
+    for (const sd of sides) {                                   // forearms, then their cuffs
+      const W2 = wrist(sd), E2 = elbow(sd), M = [lerp(E2[0], W2[0], 0.5), lerp(E2[1], W2[1], 0.5)];
+      PP.limb(g, E2, M, W2, 230, 170, 116, o.sleeve, lw);
+      const a = Math.atan2(W2[1] - E2[1], W2[0] - E2[0]), cx = W2[0] - Math.cos(a) * 46, cy = W2[1] - Math.sin(a) * 46;
+      g.save(); g.translate(cx, cy); g.rotate(a); g.beginPath(); g.roundRect(-22, -66, 44, 132, 14); g.fillStyle = o.cuff; g.fill(); g.lineWidth = lw; g.strokeStyle = PP.INK; g.stroke(); g.restore();
+    }
+    for (const sd of sides) {                                   // palms behind the phone: only their edges show round it
+      const [px, py] = o.land ? [sd < 0 ? x + 8 : x + w - 8, y + h * 0.56] : [sd < 0 ? x + 26 : x + w - 26, y + h * 0.8];
+      PP.blob(g, px, py, o.land ? 64 : 74, o.land ? 112 : 120, sk, lw);
+    }
+    phoneScreen(g, x, y, w, h, draw);
+    for (const sd of sides) {                                   // thumbs on the glass, pointing in and up
+      const [tx, ty, ta] = o.land ? [sd < 0 ? x + 30 : x + w - 30, y + h * 0.74, sd < 0 ? -0.75 : -PI + 0.75] : [sd < 0 ? x + 34 : x + w - 40, y + h * (sd < 0 ? 0.86 : 0.97), sd < 0 ? -0.95 : -PI + 0.6];
+      g.save(); g.translate(tx, ty); g.rotate(ta);
+      g.beginPath(); g.roundRect(-14, -27, 104, 54, 27); g.fillStyle = sk; g.fill(); g.lineWidth = lw; g.strokeStyle = PP.INK; g.stroke();
+      g.beginPath(); g.roundRect(56, -16, 26, 32, 10); g.fillStyle = PP.mix(sk, '#ffffff', 0.35); g.fill();   // the nail
+      g.restore();
+    }
+  }
   function shotFanSix(g, t) {
     const tr = travel(t), six = T.six;
     WD.carriage(g, t, { travel: tr.x, speed: tr.v, k: 1.5, x: 300 });
     if (t < six + 0.05) {
-      // over his shoulder: the match on his phone (our own drawing: no channel, no logo)
-      phoneScreen(g, 225, 760, 660, 380, (c) => { c.translate(15, 140);
-        c.fillStyle = '#3f8f3a'; c.fillRect(210, 620, 660, 380);
-        c.fillStyle = '#5aa64f'; for (let i = 0; i < 6; i++) c.fillRect(210 + i * 120, 620, 60, 380);
-        c.fillStyle = '#d9c79a'; c.fillRect(500, 700, 80, 260);
+      // the match on his phone, as he sees it (our own drawing: no channel, no logo): his grey sleeves, the check shirt's cuffs
+      const X = 240, Y = 820, Wd = 600, Hd = 345;
+      povPhone(g, X, Y, Wd, Hd, { land: 1, skin: PP.CAST.fan.skin, sleeve: PP.CAST.fan.top, cuff: PP.CAST.fan.collar }, (c) => {
+        c.translate(X, Y); c.scale(Wd / 660, Hd / 380);
+        c.fillStyle = '#3f8f3a'; c.fillRect(0, 0, 660, 380);
+        c.fillStyle = '#5aa64f'; for (let i = 0; i < 6; i++) c.fillRect(i * 120, 0, 60, 380);
+        c.fillStyle = '#d9c79a'; c.fillRect(290, 80, 80, 260);
         const ball = ease(T.decFan, six, t);
-        c.fillStyle = '#ffffff'; c.beginPath(); c.arc(lerp(560, 840, ball), lerp(820, 640, ball) - 120 * Math.sin(PI * ball), 12, 0, TAU); c.fill();
-        c.fillStyle = 'rgba(10,14,30,0.8)'; c.fillRect(210, 940, 660, 60);
-        c.font = '600 34px Mono'; c.fillStyle = '#ffffff'; c.fillText('IND 248/6   NEED 4 OFF 2', 236, 982);
+        c.fillStyle = '#ffffff'; c.beginPath(); c.arc(lerp(350, 630, ball), lerp(200, 20, ball) - 120 * Math.sin(PI * ball), 12, 0, TAU); c.fill();
+        c.fillStyle = 'rgba(10,14,30,0.8)'; c.fillRect(0, 320, 660, 60);
+        c.font = '600 34px Mono'; c.fillStyle = '#ffffff'; c.fillText('IND 248/6   NEED 4 OFF 2', 60, 362);
         const sx = ease(six - 0.35, six - 0.2, t);
         if (sx > 0) { c.save(); c.globalAlpha = sx; c.font = '700 condensed 170px Bahn'; c.fillStyle = '#ffd23e'; c.strokeStyle = '#1b1f2a'; c.lineWidth = 10; c.textAlign = 'center';
-          c.strokeText('SIX!', 540, 860); c.fillText('SIX!', 540, 860); c.restore(); }
+          c.strokeText('SIX!', 330, 240); c.fillText('SIX!', 330, 240); c.restore(); }
       });
-      for (const [x0, y0, hx, hy, th] of [[305, 1500, 237, 1050, -1], [835, 1500, 880, 1050, 1]]) {
-        PP.limb(g, [x0, y0 + 300], [x0 - 20 * th, y0], [hx, hy + 40], 130, 118, 104, PP.CAST.fan.top, 4);
-        PP.hand(g, hx, hy, -PI / 2 + 0.25 * th, 46, 'fist', th, PP.CAST.fan.skin, 4);
-      }
-      PP.draw(g, 0, 0, 1400, 'fan', { at: [190, 1270], back: 1 });
-      label(g, 'WATCHING THE CRICKET', 520, 1470, ease(T.decFan + 0.05, T.decFan + 0.3, t));
+      label(g, 'WATCHING THE CRICKET', 520, 1450, ease(T.decFan + 0.05, T.decFan + 0.3, t));
     } else {
       const up = ease(six - 0.15, six + 0.15, t);
       PP.draw(g, 0, 0, 1300, 'fan', { at: [520, 880 - 30 * up], hands: { l: ['chest', -0.12, 0.1], r: ['earR', 0.04, 0.02 + 0.16 * up] }, hz: { l: 0.3, r: 0.2 }, pole: { r: [0.3, 0.1, 0.1] },
@@ -374,28 +408,25 @@
   function shotGirlHeart(g, t) {
     const tr = travel(t);
     WD.carriage(g, t, { travel: tr.x, speed: tr.v, k: 1.5, x: -120 });
-    // her phone, over her shoulder: a message that ends it, and the reply she types
-    phoneScreen(g, 290, 520, 500, 640, (c) => {
-      c.fillStyle = '#f3f1ee'; c.fillRect(290, 520, 500, 640);
-      c.fillStyle = '#e1dcd5'; c.beginPath(); c.roundRect(320, 600, 340, 100, 26); c.fill();
-      c.font = '600 semi-condensed 40px Bahn'; c.fillStyle = '#20232c'; c.fillText('it’s over. sorry.', 346, 664);
-      brokenHeart(c, 540, 840, 92);
+    // her phone, as she sees it, in her hands (denim sleeves, the cream hoodie's cuffs): a message that ends it, and the reply she types
+    const X = 330, Y = 640, Wd = 420, Hd = 538;
+    povPhone(g, X, Y, Wd, Hd, { skin: PP.CAST.girl.skin, sleeve: PP.CAST.girl.top, cuff: PP.CAST.girl.inner }, (c) => {
+      c.translate(X, Y); c.scale(Wd / 500, Hd / 640);
+      c.fillStyle = '#f3f1ee'; c.fillRect(0, 0, 500, 640);
+      c.fillStyle = '#e1dcd5'; c.beginPath(); c.roundRect(30, 80, 340, 100, 26); c.fill();
+      c.font = '600 semi-condensed 40px Bahn'; c.fillStyle = '#20232c'; c.fillText('it’s over. sorry.', 56, 144);
+      brokenHeart(c, 250, 320, 92);
       const typed = 'fine. whatever.'.slice(0, Math.floor(clamp((t - T.decGirl - 0.2) / 0.9) * 15));
-      c.fillStyle = '#4f6fa8'; c.beginPath(); c.roundRect(470, 1000, 290, 90, 26); c.fill();
-      c.font = '600 semi-condensed 38px Bahn'; c.fillStyle = '#ffffff'; c.fillText(typed, 492, 1058);
+      c.fillStyle = '#4f6fa8'; c.beginPath(); c.roundRect(180, 440, 290, 90, 26); c.fill();
+      c.font = '600 semi-condensed 38px Bahn'; c.fillStyle = '#ffffff'; c.fillText(typed, 202, 498);
     });
-    for (const [x0, hx, th] of [[380, 302, -1], [720, 778, 1]]) {
-      PP.limb(g, [x0, 1800], [x0 + 10 * th, 1480], [hx, 1150], 120, 108, 96, PP.CAST.girl.top, 4);
-      PP.hand(g, hx, 1120, -PI / 2 + 0.3 * th, 42, 'fist', th, PP.CAST.girl.skin, 4);
-    }
-    PP.draw(g, 0, 0, 1300, 'girl', { at: [860, 1300], back: 1, sit: 0.45 });
-    label(g, 'HEARTBROKEN', 520, 1470, ease(T.decGirl + 0.05, T.decGirl + 0.3, t));
+    label(g, 'HEARTBROKEN', 520, 1450, ease(T.decGirl + 0.05, T.decGirl + 0.3, t));
   }
   // the reveal: she sits by the door, eyes shut, head back against the partition; a slow push in
   function auntySeat(t, o = {}) {
     return { sit: SEATV, feet: { l: [-0.12, 0], r: [0.12, 0] }, hands: { l: ['lap', -0.08, 0.06], r: o.r || ['chest', 0.01 * Math.cos(t * 1.7), 0.02 + 0.01 * Math.sin(t * 1.7)] },
       hz: { l: 0.25, r: 0.14 }, hp: { l: 'open', r: o.hpR || 'strip' }, thumb: { r: 1 },
-      eyes: o.eyes ?? 0, sweat: o.sweat ?? 0.9, pale: 0.6, palePalm: 0.4, tilt: o.tilt ?? 0.12, nod: -0.25, brow: -0.35, look: -0.15, smile: -0.15 };
+      eyes: o.eyes ?? 0, sweat: o.sweat ?? 0.9, pale: 0.9, palePalm: 0.3, tilt: o.tilt ?? 0.12, nod: -0.25, brow: -0.35, look: -0.15, smile: -0.15 };
   }
   function shotReveal(g, t) {
     const tr = travel(t), u = ease(T.rev0, T.strip0 + 0.4, t);
@@ -424,13 +455,13 @@
     heart(-R * 0.08, -1); heart(R * 0.08, 1);
   }
   // a label: a key word on screen (muted viewers follow the story)
-  function label(g, text, cx, y, a = 1, col = '#fbfaf6') {
+  function label(g, text, cx, y, a = 1, col = '#fbfaf6', size = 76) {
     if (a <= 0) return;
-    g.save(); g.globalAlpha = a; g.font = '700 condensed 76px Bahn'; g.textBaseline = 'middle';
-    const w = g.measureText(text).width, pad = 26, x0 = clamp(cx - w / 2 - pad, 80, 950 - w - 2 * pad);
-    probeBox('label', x0, y - 52, x0 + w + 2 * pad, y + 52);
-    g.fillStyle = 'rgba(12,14,24,0.85)'; g.beginPath(); g.roundRect(x0, y - 52, w + 2 * pad, 104, 18); g.fill();
-    g.fillStyle = col; g.fillText(text, x0 + pad, y + 4);
+    g.save(); g.globalAlpha = a; g.font = `700 condensed ${size}px Bahn`; g.textBaseline = 'middle';
+    const w = g.measureText(text).width, pad = size * 0.34, hh = size * 0.68, x0 = clamp(cx - w / 2 - pad, 80, 950 - w - 2 * pad);
+    probeBox('label', x0, y - hh, x0 + w + 2 * pad, y + hh);
+    g.fillStyle = 'rgba(12,14,24,0.85)'; g.beginPath(); g.roundRect(x0, y - hh, w + 2 * pad, 2 * hh, size * 0.24); g.fill();
+    g.fillStyle = col; g.fillText(text, x0 + pad, y + size * 0.05);
     g.restore();
   }
 
@@ -444,10 +475,11 @@
   function shotStrip(g, t) {
     const tr = travel(t);
     WD.carriage(g, t, { travel: tr.x, speed: tr.v, k: 3.4, x: 150 });
-    const k = lerp(1, 1.06, ease(T.strip0, T.signs0, t)), s = 2900 * k;
+    // her face and her hand with the strip in one frame: the face clear of the top bar
+    const k = lerp(1, 1.04, ease(T.strip0, T.signs0, t)), s = 1900 * k;
     const p = auntySeat(t, {});
     p.hands.r = ['chest', 0.012 * Math.cos(t * 2.1), 0.03 + 0.012 * Math.sin(t * 2.1)];
-    PP.draw(g, 0, 0, s, 'aunty', { ...p, at: placeAt('aunty', p, s, 'chest', 520, 1060) });
+    PP.draw(g, 0, 0, s, 'aunty', { ...p, at: placeAt('aunty', p, s, 'chest', 520, 1250) });
     const a = ease(wt('n08', 8) - 0.05, wt('n08', 8) + 0.15, t);
     label(g, 'ACIDITY?', 540, 1440, a);
   }
@@ -462,30 +494,30 @@
   function shotSigns(g, t) {
     const tr = travel(t);
     WD.carriage(g, t, { travel: tr.x, speed: tr.v, k: 2.6, x: 175 });
-    const s = 2100, jawT = wt('n09', 21), toJaw = ease(jawT - 0.35, jawT + 0.1, t);
+    // her face, lower in the frame, the three signs' words stacked above her head as each is named, a ring on each sign
+    const s = 1900, jawT = wt('n09', 21), toJaw = ease(jawT - 0.4, jawT + 0.1, t);
     const p = auntySeat(t, { eyes: 0.15, sweat: 1 });
-    if (toJaw > 0) {                                   // her hand goes up to her jaw as "jaw" is said (an arc; the pose swaps on the way)
-      const B = PP.body(PP.CAST.aunty, p), a0 = B.A.chest, a1 = B.A.jawR;
-      p.hands.r = [lerp(a0[0], a1[0] + 0.03, toJaw) + 0.07 * Math.sin(PI * toJaw), lerp(a0[1] + 0.03, a1[1] - 0.02, toJaw)];
-      p.hp.r = toJaw < 0.5 ? 'strip' : 'fist'; p.hz.r = lerp(0.14, 0.08, toJaw);
-    }
-    const at = placeAt('aunty', p, s, [PP.body(PP.CAST.aunty, p).headU, PP.body(PP.CAST.aunty, p).headV], 495, 760);
-    PP.draw(g, 0, 0, s, 'aunty', { ...p, at });
-    const r = 0.083 * PP.CAST.aunty.h * s;
-    signRing(g, at[0] - r * 0.1, at[1] - r * 0.55, r * 0.5, ease(wt('n09', 8) - 0.05, wt('n09', 8) + 0.15, t), 'SWEATING', 300, 380);
-    signRing(g, at[0] + r * 0.05, at[1] + r * 0.45, r * 0.45, ease(wt('n09', 15) - 0.05, wt('n09', 15) + 0.15, t), 'GREY', 300, 500);
-    signRing(g, at[0] + r * 0.75, at[1] + r * 0.6, r * 0.42, ease(jawT - 0.05, jawT + 0.15, t), 'JAW', 300, 620);
+    if (toJaw > 0) jawMove(p, toJaw, 0.06);
+    const at = [530, 905];
+    const R = PP.draw(g, 0, 0, s, 'aunty', { ...p, at });
+    const r = 0.083 * PP.CAST.aunty.h * s, hand = R.arms.r.W;
+    signRing(g, at[0] - r * 0.02, at[1] - r * 0.42, r * 0.56, ease(wt('n09', 8) - 0.05, wt('n09', 8) + 0.15, t), 'SWEATING', 515, 340);
+    signRing(g, at[0] - r * 0.1, at[1] + r * 0.36, r * 0.44, ease(wt('n09', 15) - 0.05, wt('n09', 15) + 0.15, t), 'GREY', 515, 452);
+    signRing(g, hand[0] - r * 0.05, hand[1] - r * 0.12, r * 0.44, ease(jawT - 0.05, jawT + 0.15, t), 'JAW', 515, 564);
   }
   // she leans her head on the window, eyes shut; the route map: nine stops to hers
   function shotWindow(g, t) {
     const tr = travel(t);
     WD.carriage(g, t, { travel: tr.x, speed: tr.v, k: 2.1, x: 120, stops: 9, at: 1 });
     const s = 1800, p = auntySeat(t, { tilt: 0.28, sweat: 0.9 });
-    PP.draw(g, 0, 0, s, 'aunty', { ...p, at: [600, 900] });
-    // the route map, big, top: her stop at the far end
+    PP.draw(g, 0, 0, s, 'aunty', { ...p, at: [600, 975] });
+    // the route map, big, top: her stop at the far end; the nine stops under it; what waiting costs, at "the longer she waits"
     g.save(); g.translate(130, 330); WD.routeMap(g, 0, 0, 820, 9, 1, t); g.restore();
     g.save(); g.font = '600 30px Mono'; g.fillStyle = '#fbfaf6'; g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 8; g.fillText('HOME', 860, 470); g.restore();
-    label(g, '9 STOPS TO LIE DOWN', 540, 1460, ease(T.win0 + 0.2, T.win0 + 0.45, t));
+    label(g, '9 STOPS TO LIE DOWN', 515, 556, ease(T.win0 + 0.2, T.win0 + 0.45, t));
+    const lk = ease(wt('n10', 8) - 0.1, wt('n10', 8) + 0.12, t), lk2 = ease(wt('n10', 11) - 0.1, wt('n10', 11) + 0.12, t);
+    label(g, 'THE LONGER SHE WAITS,', 515, 1378, lk, '#fbfaf6', 64);
+    label(g, 'THE MORE HEART SHE CAN LOSE', 515, 1478, lk2, '#ff6b4a', 64);
   }
   // the fan looks up from the match at her, back down, and up again: and the phone comes down
   function shotDouble(g, t) {
@@ -520,10 +552,10 @@
   }
   function shotTell(g, t) {
     const tr = travel(t);
-    WD.carriage(g, t, { travel: tr.x, speed: tr.v, k: 1.8, x: -200 });
+    // he is crouched by her seat (her eye line): the bench across the aisle sits behind his shoulders; the phone is put away
+    WD.carriage(g, t, { travel: tr.x, speed: tr.v, k: 1.8, x: -200, y: 70 });
     const o = Math.max(mouth(t, 'f04a'), mouth(t, 'f04f'));
-    PP.draw(g, 0, 0, 1700, 'fan', { at: [520, 800], hands: { l: ['chest', -0.1, -0.05], r: ['chest', 0.12, -0.02] }, hz: { l: 0.3, r: 0.35 }, hp: { l: 'fist', r: 'open' }, tele: 'l',
-      look: -0.25, gaze: -0.4, eyes: 1, brow: -0.55, mouth: o, shape: o > 0.15 ? mouthShape(o) : 'closed', smile: -0.15 });
+    PP.draw(g, 0, 0, 1700, 'fan', { at: [520, 820], lean: 0.06, look: -0.25, gaze: -0.4, eyes: 1, brow: -0.55, mouth: o, shape: o > 0.15 ? mouthShape(o) : 'closed', smile: -0.15 });
     tag(g, 2, 300, 520, 40);
     const a1 = ease(ph('f04a') - 0.05, ph('f04a') + 0.1, t), a2 = ease(ph('f04f') - 0.05, ph('f04f') + 0.1, t);
     quote(g, '“That’s not acidity.”', 515, 1388, 52, a1);
@@ -535,6 +567,12 @@
     WD.soft(g, 8, (c2) => WD.carriage(c2, t, { travel: tr.x, speed: tr.v, k: 1.8, x: 100 }), 'bg');
     const u = ease(T.call0, T.call0 + 0.3, t);
     g.save(); g.translate(540, 1000 + 80 * (1 - u)); g.rotate(-0.05);
+    // his right hand round the phone: the forearm in from below, the palm behind it, four fingertips round its left edge, the thumb
+    // along its right edge
+    const sk = PP.CAST.fan.skin, lw = 4;
+    PP.limb(g, [420, 1100], [300, 760], [150, 470], 240, 200, 160, PP.CAST.fan.top, lw);
+    g.save(); g.translate(170, 520); g.rotate(Math.atan2(470 - 760, 150 - 300)); g.beginPath(); g.roundRect(-26, -86, 52, 172, 16); g.fillStyle = PP.CAST.fan.collar; g.fill(); g.lineWidth = lw; g.strokeStyle = PP.INK; g.stroke(); g.restore();
+    g.beginPath(); g.roundRect(-262, 40, 520, 440, 120); g.fillStyle = sk; g.fill(); g.lineWidth = lw; g.strokeStyle = PP.INK; g.stroke();
     phoneScreen(g, -230, -420, 460, 840, (c) => {
       c.fillStyle = '#1d2433'; c.fillRect(-240, -430, 480, 860);
       c.font = '600 34px Mono'; c.fillStyle = '#9fb0c8'; c.textAlign = 'center'; c.fillText('CALLING', 0, -230);
@@ -543,7 +581,11 @@
       c.beginPath(); c.arc(0, 250, 70, 0, TAU); c.fillStyle = '#e0473e'; c.fill();
       c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(-38, 238, 76, 24, 12); c.fill();
     });
-    PP.hand(g, -200, 260, -0.2, 70, 'fist', -1, PP.CAST.fan.skin, 4);
+    for (const [fy, fw] of [[70, 40], [150, 44], [230, 44], [310, 40]]) {          // fingertips curled round the left edge
+      g.beginPath(); g.roundRect(-256, fy, fw + 26, 66, 30); g.fillStyle = sk; g.fill(); g.lineWidth = lw; g.strokeStyle = PP.INK; g.stroke();
+    }
+    PP.limb(g, [262, 470], [238, 330], [176, 214], 84, 70, 58, sk, lw);           // the thumb along the right edge
+    g.beginPath(); g.ellipse(184, 228, 16, 22, -0.5, 0, TAU); g.fillStyle = PP.mix(sk, '#ffffff', 0.35); g.fill();
     g.restore();
   }
   // the next station: the doors open; then you, on the platform, with her strip in your hand
@@ -572,7 +614,7 @@
     const lift = ease(T.last0, T.last0 + 0.5, t);
     g.save(); g.translate(x, y + 140 * (1 - lift));
     // the sleeve from the bottom right, the hand open, palm up, pointing up and to the left
-    PP.limb(g, [430, 560], [300, 330], [120, 120], 200, 185, 165, '#556070', 5);
+    PP.limb(g, [430, 560], [300, 330], [120, 120], 200, 185, 165, '#4d5a3a', 5);
     PP.hand(g, 60, 70, -2.25, 95, 'open', 1, '#b07a52', 5);
     // the strip lying across the palm: five pockets, the first torn open and empty
     g.save(); g.translate(-40, -50); g.rotate(-0.6);
