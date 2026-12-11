@@ -1,0 +1,34 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "ref_text": "The hall went quiet before the music began. One light rose behind the stage, and the dancer stepped into it.",
+ "lines": [
+  { "id": "n01", "text": "You and your friend have front-row seats, and a bet on which way she's spinning." },
+  { "id": "f01", "text": "Loser buys biryani." },
+  { "id": "f01p", "text": "Loser buys biryani.", "text_kokoro": "Loser buys [biryani](/bɪɹjˈɑːni/)." },
+  { "id": "f01h", "text": "Loser buys biryani.", "text_kokoro": "लूज़र बाइज़ बिरयानी।" },
+  { "id": "n02", "text": "You see her going one way. He swears she's going the other." },
+  { "id": "n03", "text": "Clockwise, or anticlockwise?" },
+  { "id": "n04", "text": "Then the stage lights come on." },
+  { "id": "n05", "text": "She's been turning anticlockwise all along." },
+  { "id": "n06", "text": "If you saw clockwise, the biryani's on you.", "text_kokoro": "If you saw clockwise, the [biryani's](/bɪɹjˈɑːniz/) on you." },
+  { "id": "n07", "text": "But a silhouette has no front or back, so it never shows which way it turns." },
+  { "id": "n08", "text": "So if you saw clockwise, your brain filled it in as if you were looking down at her." },
+  { "id": "n08b", "text": "Most brains do, because most things we look at sit below our eyes." },
+  { "id": "n09", "text": "But you were in the front row, looking up, so it filled her in backwards." },
+  { "id": "n10", "text": "Up in the balcony, looking down, your brain would have got her right, and won you the biryani.", "text_kokoro": "Up in the balcony, looking down, your brain would have got her right, and won you the [biryani](/bɪɹjˈɑːni/)." },
+  { "id": "b1", "text": "the biryani's on you", "text_kokoro": "the [biryani's](/bɪTjˈɑːniz/) on you" },
+  { "id": "b2", "text": "the biryani's on you", "text_kokoro": "the [biryani's](/bˌɪɹiˈɑːniz/) on you" }
+ ],
+ "cast_lines": ["f01", "f01p", "f01h", "b1", "b2"],
+ "cast": [
+  { "id": "k-heart", "engine": "kokoro", "voice": "af_heart", "speed": 1.0 },
+  { "id": "k-psi", "engine": "kokoro", "voice": "hm_psi", "speed": 1.0 },
+  { "id": "k-fable", "engine": "kokoro", "voice": "bm_fable", "speed": 1.0 },
+  { "id": "k-daniel", "engine": "kokoro", "voice": "bm_daniel", "speed": 1.0 },
+  { "id": "k-eric", "engine": "kokoro", "voice": "am_eric", "speed": 1.0 },
+  { "id": "k-puck", "engine": "kokoro", "voice": "am_puck", "speed": 1.0 },
+  { "id": "k-george", "engine": "kokoro", "voice": "bm_george", "speed": 1.0 }
+ ],
+ "take": { "id": "k-heart", "engine": "kokoro", "voice": "af_heart", "speed": 1.0 }
+}
