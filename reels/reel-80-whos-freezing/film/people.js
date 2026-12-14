@@ -658,7 +658,8 @@
       for (const k of [0.1, 0.18]) { g.beginPath(); g.moveTo(...P(0.025 * H + tilt(shV), shV - 0.02 - k)); g.lineTo(...P(0.075 * H + tilt(shV), shV - 0.02 - k)); g.stroke(); }
     }
     if (c.hair === 'pony') {                                 // the ponytail over her left shoulder (the screen's right): one shape, locked to the head's side
-      shape(g, [P(0.06 * H + tilt(neckTop), neckTop + 0.03), P(0.11 * H + tilt(neckTop), neckTop - 0.02), P(0.1 * H + tilt(shV - 0.16), shV - 0.18), P(0.06 * H + tilt(shV - 0.12), shV - 0.14)], HAIR, lw);
+      const ps = pose.back ? -1 : 1;                         // from behind, her left shoulder is the screen's left
+      shape(g, [P(ps * 0.06 * H + tilt(neckTop), neckTop + 0.03), P(ps * 0.11 * H + tilt(neckTop), neckTop - 0.02), P(ps * 0.1 * H + tilt(shV - 0.16), shV - 0.18), P(ps * 0.06 * H + tilt(shV - 0.12), shV - 0.14)], HAIR, lw);
     }
 
     // ---- seated low with the knees up (on a bag on the floor): the thighs come at us, the knees sit in front of the body

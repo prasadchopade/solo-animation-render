@@ -12,7 +12,7 @@
   const mix = (a, b, k) => window.PEOPLE.mix(a, b, k);
 
   const SKIN = '#dba57f', ASH = '#a6a7a6';
-  const RED = '#d8382e', REDD = '#a92820', REDL = '#ea5a4c', FLEECE = '#d3c4a6', FLEECED = '#b7a684', RIB = '#bba98a', NECK = '#b98563';
+  const RED = '#d8382e', REDD = '#a92820', REDL = '#ea5a4c', FLEECE = '#55705a', FLEECED = '#46604b', RIB = '#4a6450', NECK = '#b98563';
 
   const probe = (kind, x0, y0, x1, y1) => { if (window.PROBE) window.PROBE.push({ kind, x0, y0, x1, y1 }); };
 
@@ -23,7 +23,8 @@
     const cx = o.cx ?? 540, top = o.top ?? 1445, zy = o.zy ?? 1490, open = clamp(o.open || 0), sc = o.s || 1;
     const lw = 3.2 * sc;
     // the fleece behind the collar's V and the open zip
-    // an oatmeal knit under the jacket, ribbed (final 3's review: slate grey read as a path running up to the group)
+    // a forest-green knit under the jacket, ribbed (final 3's review: slate read as a path; final 4's: oatmeal was your
+    // skin's colour, so your bare hands, the clue, stood out only by their outline)
     g.fillStyle = FLEECE; g.beginPath(); g.moveTo(cx - 140 * sc, top - 6 * sc); g.lineTo(cx + 140 * sc, top - 6 * sc); g.lineTo(cx + 300 * sc, 2000); g.lineTo(cx + 300 * sc, 2700); g.lineTo(cx - 300 * sc, 2700); g.lineTo(cx - 300 * sc, 2000); g.closePath(); g.fill();
     g.save(); g.clip(); g.strokeStyle = RIB; g.lineWidth = 4 * sc; for (let k = -16; k <= 16; k++) { g.beginPath(); g.moveTo(cx + k * 22 * sc, top); g.lineTo(cx + k * 22 * sc * 1.6, 2700); g.stroke(); } g.restore();
     g.fillStyle = FLEECED; g.beginPath(); g.ellipse(cx, top + 18 * sc, 110 * sc, 34 * sc, 0, 0, PI); g.fill();

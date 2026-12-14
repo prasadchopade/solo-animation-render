@@ -122,8 +122,8 @@
   function maxPose(wt) {
     const c = PP.CAST.max, B = PP.body(c, { sit: 0.47 }), s = POS.max.s;
     // thermos hand (screen left) and cup hand (screen right), keyed
-    const lap = [-0.06, 0.62], chestL = [-0.1, 0.95], pourL = [0.02, 1.02];
-    const cupLap = [0.12, 0.66], cupPour = [0.08, 0.82], cupMouth = [B.headU + 0.07, B.headV - 0.165];   // at his mouth, not his eye
+    const lap = [-0.06, 0.62], chestL = [-0.1, 0.95], pourL = [0.295, 0.986];   // the pour out to his side, over the snow
+    const cupLap = [0.12, 0.66], cupPour = [0.34, 0.74], cupMouth = [B.headU + 0.07, B.headV - 0.165];   // at his mouth, not his eye
     const offer = [(CUP_AT[0] - 14 - POS.max.X) / s, (POS.max.Y - CUP_AT[1] - 30) / s];
     const L = key(wt, [[0, lap], [1.0, chestL, 0.5], [1.5, pourL, 0.4], [2.9, chestL, 0.4], [3.6, lap, 0.5],
       [T.mxPour2, pourL, 0.5], [T.mxPour2 + 1.3, lap, 0.5]]);
@@ -327,6 +327,14 @@
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(OFF[2], 0, 0); g.restore();
     return res;
   }
+  // draw something at alpha a over what's there, rendered whole offscreen first (so its own layers don't show through)
+  function overlay(g, a, draw) {
+    const W0 = g.canvas.width, H0 = g.canvas.height;
+    while (OFF.length < 3) OFF.push(document.createElement('canvas'));
+    const c = OFF[0]; if (c.width !== W0 || c.height !== H0) { c.width = W0; c.height = H0; }
+    const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W0, H0); x.setTransform(g.getTransform()); draw(x);
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.drawImage(c, 0, 0); g.restore();
+  }
   function ridge(g, wt, o = {}) {
     const lookT = o.lookT;
     const lk = (delay) => (lookT == null ? 0 : mj(clamp((lookT - delay) / 0.6)));
@@ -345,12 +353,8 @@
     const drawJo = () => {
       const p = joPose(wt), c = PP.CAST.jo, l2 = look.jo;
       if (l2) { p.look = lerp(p.look, -0.35, l2); p.gaze = -0.3 * l2; p.brow = lerp(p.brow, -0.6, l2); p.smile = lerp(0.7, -0.2, l2); p.shape = l2 > 0.4 ? 'closed' : p.shape; p.mouth = l2 > 0.4 ? 0 : p.mouth; p.hands = l2 > 0.4 ? { l: ['belly', -0.03, -0.07], r: ['belly', 0.03, -0.07] } : p.hands; }
-      const k = clamp((wt - (T.joTied - 0.08)) / 0.17);                // five frames: a quick motion, not a ghost (final 3's review)
-      if (k > 0 && k < 1) {
-        // the shrugged-off jacket and the tied one, cross-dissolved offscreen (added, so her body never goes see-through)
-        const pa = joPose(T.joTied - 0.001), pb = joPose(Math.max(wt, T.joTied));
-        out.jo = dissolve(g, 1 - k, (h) => PP.draw(h, pa._X, pa._Y - pa.dip * pa._s, pa._s, c, pa), (h) => PP.draw(h, pb._X, pb._Y - pb.dip * pb._s, pb._s, c, pb));
-      } else out.jo = PP.draw(g, p._X, p._Y - p.dip * p._s, p._s, c, p);
+      // her pose swaps whole as your view jolts (final 4's review: a cross-dissolve showed four arms, a ghost)
+      out.jo = PP.draw(g, p._X, p._Y - p.dip * p._s, p._s, c, p);
       breathe(g, out.jo, wt, wt < T.joStop + 2 ? 0.8 : 2.2, 0.3, 24, -1, 0.9);
     };
     const joFar = joPose(wt)._s < 205;
@@ -358,6 +362,7 @@
     WD.sign(g, SIGN.x, SIGN.y, SIGN.s);
     {
       const p = avaPose(wt), c = PP.CAST.ava, l2 = look.ava;
+      if (o.calmAva) { p.hands = { l: [-0.18, 0.86], r: [0.18, 0.86] }; p.cross = 0; p.mouth = 0; p.shape = 'closed'; p.squint = 0; }   // still, so STUMBLES isn't read as hers
       if (l2) { p.look = lerp(p.look, 0.08, l2); p.gaze = lerp(p.gaze || 0, 0.15, l2); p.brow = lerp(p.brow, -0.5, l2); p.mouth = lerp(p.mouth, 0, l2); p.shape = l2 > 0.5 ? 'closed' : p.shape; p.smile = lerp(0.6, -0.3, l2); p.hands = l2 > 0.5 ? { l: [-0.18, 0.86], r: [0.18, 0.86] } : p.hands; p.squint = lerp(p.squint, 0, l2); p.cross = 0; p.gazeY = 0; }
       out.ava = PP.draw(g, POS.ava.X, POS.ava.Y, POS.ava.s, c, p);
       breathe(g, out.ava, wt, 2.9, 0.4, 26, 1, 0.75);
@@ -380,7 +385,7 @@
       if (aL) {
         // the pour: the thermos tips toward the cup with its mouth above it, and the tea runs in (final 2's review: tipped
         // away from the cup, it read as Max drinking from the thermos)
-        const tl = p._thermosTilt, ang = -0.15 + 1.9 * tl, tx = aL.W[0] + lerp(6, -20, tl), ty = aL.W[1] - 40;
+        const tl = p._thermosTilt, ang = -0.15 + 2.45 * tl, tx = aL.W[0] + lerp(6, -20, tl), ty = aL.W[1] - 40;   // mouth down over the cup (final 4's review: flat across his collar it read as a scarf)
         WD.thermos(g, tx, ty, 96, ang, 0);
         const run = clamp((tl - 0.6) / 0.3);
         if (run > 0 && aR) {
@@ -511,7 +516,7 @@
   // Jo, close: red-faced and sweating from the climb, her jacket round her waist, heat coming off her (n06b's first half)
   function shotJoHot(g, t) {
     const u = t - T.n06b;
-    WD.sky(g, 0, 1300); WD.sun(g, 860, 360, 48, t); WD.mountains(g, 950); WD.snowfield(g, 950, t);
+    WD.sky(g, 0, 1300); WD.sun(g, 150, 300, 48, t); WD.mountains(g, 950); WD.snowfield(g, 950, t);   // the sun top left, as in every other shot
     const c = PP.CAST.jo, s = 980, X = 560, Y = 2150 - 30 * mj(clamp(u / 2));   // her hands and the tied jacket above y 1536
     const pant = Math.sin(TAU * 1.6 * t);
     const d = PP.draw(g, X, Y + 6 * pant, s, c, { tied: 1, flush: 1, sweat: 1, look: -0.08, eyes: blink(t, 61), squint: 0.25, brow: 0.3,
@@ -578,31 +583,42 @@
     g.save(); g.filter = 'blur(1.2px)';
     PP.draw(g, 96, 912, 52, PP.CAST.thief, { look: 0.3, hands: { r: ['earR', 0.02, 0.12], l: [-0.16, 0.85] }, hz: { r: 0.15 }, hp: { r: 'flat', l: 'open' }, lw: 1.2 });   // far left, clear of the five (they stand now)
     g.restore();
-    // the five from behind, watching the helicopter come in (final 3's review: sitting on the snow drew their knees over
-    // their jackets, and a front zip on every back made them read as blank faces): the four stand close behind you, their
-    // gloved hands hanging at their sides; you sit on Max's pack in front, in a red knitted hat, Jo's jacket round you
-    const S = 310, X0 = 515, Y0 = 1560, [jx, jy] = shiver(t, 77, 2.5), down = { l: [-0.21, 0.9], r: [0.21, 0.9] }, hp = { l: 'fist', r: 'fist' };
-    PP.draw(g, 245, 1398, 286, PP.CAST.ava, { back: 1, hands: down, hp });
-    PP.draw(g, 795, 1404, 300, PP.CAST.max, { back: 1, hands: down, hp });
-    PP.draw(g, 650 + jx, 1384 + jy, 292, PP.CAST.leo, { back: 1, hands: down, hp });
-    PP.draw(g, 385, 1380, 280, PP.CAST.jo, { back: 1, jacketOff: 1, hands: down, hp });
-    const yh = PP.draw(g, X0, Y0 - 26, S, PP.CAST.you, { back: 1, sit: 0.4, hands: { l: [-0.1, 0.6], r: [0.1, 0.6] }, behind: { l: 1, r: 1 }, noHand: { l: 1, r: 1 } });
-    // the hat, seen from behind: its crown over the top of your head, a folded band, a white bobble (the rig's own hat
-    // showed only as a thin band from behind, so your head read as bare)
-    { const [hx, hy] = yh.head, hr = yh.r, lw = PP.lwFor(S);
+    // the five from behind as help comes (final 4's review: the four stood turned away from you, Jo's jacket read as a
+    // backpack and the red hat came from nowhere): Max and Jo stand at your sides with a gloved hand on each of your
+    // shoulders, Ava waves the helicopter in, Leo hugs himself; you sit on Max's pack inside Jo's jacket, its hood up
+    const S = 310, X0 = 515, Y0 = 1560, [jx, jy] = shiver(t, 77, 2.5), hp = { l: 'fist', r: 'fist' }, wave = Math.sin(TAU * 1.6 * t);
+    const crown = (d, col, band, bob) => {               // a knitted hat seen from behind: the crown over the hair, a band, a bobble
+      const [hx, hy] = d.head, hr = d.r, lw = Math.max(1.5, hr * 0.06);
       g.save(); g.beginPath(); g.arc(hx, hy, hr, 0, TAU); g.clip();
-      g.fillStyle = '#e8473b'; g.fillRect(hx - hr * 1.2, hy - hr * 1.2, hr * 2.4, hr * 1.12);
-      g.fillStyle = '#b8332a'; g.fillRect(hx - hr * 1.2, hy - hr * 0.26, hr * 2.4, hr * 0.3);
-      g.restore();
-      g.beginPath(); g.arc(hx, hy, hr, PI * 1.02, PI * 1.98); g.lineWidth = lw; g.strokeStyle = PP.INK; g.stroke();
-      PP.blob(g, hx, hy - hr * 1.02, hr * 0.3, hr * 0.26, '#fbfaf6', lw); }
-    // Jo's jacket round your shoulders
-    PP.rounded(g, [[X0 - 0.27 * S, Y0 - 26 - 0.95 * S], [X0 + 0.27 * S, Y0 - 26 - 0.95 * S], [X0 + 0.32 * S, Y0 - 26 - 0.55 * S], [X0 - 0.32 * S, Y0 - 26 - 0.55 * S]], PP.CAST.jo.top, 2.5);
+      g.fillStyle = col; g.fillRect(hx - hr * 1.2, hy - hr * 1.2, hr * 2.4, hr * 1.1); g.fillStyle = band; g.fillRect(hx - hr * 1.2, hy - hr * 0.28, hr * 2.4, hr * 0.3);
+      g.restore(); g.beginPath(); g.arc(hx, hy, hr, PI * 1.02, PI * 1.98); g.lineWidth = lw; g.strokeStyle = PP.INK; g.stroke();
+      if (bob) PP.blob(g, hx, hy - hr * 1.02, hr * 0.3, hr * 0.26, bob, lw);
+    };
+    const ava = PP.draw(g, 150, 1432, 268, PP.CAST.ava, { back: 1, hands: { l: [-0.21, 0.9], r: [0.3 + 0.05 * wave, 1.92] }, hp: { l: 'fist', r: 'open' } });
+    crown(ava, '#f1ebe0', '#d6cdbd', '#e2453c');
+    PP.draw(g, 856 + jx, 1434 + jy, 276, PP.CAST.leo, { back: 1, hands: { l: ['chest', 0.13, 0.02], r: ['chest', -0.13, -0.04] }, behind: { l: 1, r: 1 }, noHand: { l: 1, r: 1 } });
+    const yh = PP.draw(g, X0, Y0 - 26, S, PP.CAST.you, { back: 1, sit: 0.4, hands: { l: [-0.1, 0.6], r: [0.1, 0.6] }, behind: { l: 1, r: 1 }, noHand: { l: 1, r: 1 } });
     // Max's pack under you: its back panel, a flap and two straps, from your seat to the snow
     { const pw = 0.26 * S, top = Y0 - 26 - 0.47 * S, bot = Y0 + 4;
       PP.rounded(g, [[X0 - pw, top], [X0 + pw, top], [X0 + pw * 1.04, bot], [X0 - pw * 1.04, bot]], '#3f5d3a', 2.5);
       PP.rounded(g, [[X0 - pw * 0.9, top + 4], [X0 + pw * 0.9, top + 4], [X0 + pw * 0.82, top + 0.36 * (bot - top)], [X0 - pw * 0.82, top + 0.36 * (bot - top)]], '#557a4e', 2);
       for (const sx of [-0.45, 0.45]) { g.fillStyle = '#1d2230'; g.fillRect(X0 + sx * pw - 7, top + 0.3 * (bot - top), 14, 0.62 * (bot - top)); } }
+    // Jo's jacket round you, seen from behind: the empty sleeves hanging at your sides, its back over your shoulders,
+    // quilted, and its hood up over your head
+    { const jc = PP.CAST.jo, [hx, hy] = yh.head, hr = yh.r, top = hy + hr * 0.95, bot = hy + hr * 0.95 + 0.42 * S, w0 = 0.29 * S, w1 = 0.33 * S, lw = 2.5;
+      for (const sd of [-1, 1]) PP.rounded(g, [[hx + sd * (w0 - 6), top + 10], [hx + sd * (w0 + 30), top + 30], [hx + sd * (w1 + 34), bot + 34], [hx + sd * (w1 - 8), bot + 30]], jc.top, lw);
+      PP.rounded(g, [[hx - w0, top], [hx + w0, top], [hx + w1, bot], [hx - w1, bot]], jc.top, lw);
+      g.save(); g.beginPath(); g.moveTo(hx - w0, top); g.lineTo(hx + w0, top); g.lineTo(hx + w1, bot); g.lineTo(hx - w1, bot); g.closePath(); g.clip();
+      g.strokeStyle = jc.topD; g.lineWidth = 3; for (let k = 1; k <= 3; k++) { const yy = top + k * (bot - top) / 4; g.beginPath(); g.moveTo(hx - w1, yy); g.quadraticCurveTo(hx, yy + 8, hx + w1, yy); g.stroke(); }
+      g.restore();
+      PP.blob(g, hx, hy + hr * 0.08, hr * 1.18, hr * 1.14, jc.top, lw);                   // the hood
+      g.beginPath(); g.moveTo(hx, hy - hr * 1.0); g.lineTo(hx, hy + hr * 1.1); g.strokeStyle = jc.topD; g.lineWidth = 3; g.stroke(); }
+    // Max and Jo at your sides, a hand on each of your shoulders (their arms over the jacket)
+    const shL = [yh.head[0] - 0.21 * S, yh.head[1] + yh.r * 1.25], shR = [yh.head[0] + 0.21 * S, yh.head[1] + yh.r * 1.25];
+    const M = { X: 312, Y: 1548, s: 300 }, J = { X: 718, Y: 1552, s: 286 };
+    const md = PP.draw(g, M.X, M.Y, M.s, PP.CAST.max, { back: 1, hands: { l: [-0.21, 0.9], r: [(shL[0] - M.X) / M.s, (M.Y - shL[1]) / M.s] }, hp });
+    crown(md, '#26324f', '#1b2440', null);
+    PP.draw(g, J.X, J.Y, J.s, PP.CAST.jo, { back: 1, jacketOff: 1, hands: { l: [(shR[0] - J.X) / J.s, (J.Y - shR[1]) / J.s], r: [0.21, 0.9] }, hp });
   }
 
   // the rescue, through your eyes: you're sat down on Max's pack; Jo's jacket comes round your shoulders, Max closes your
@@ -672,12 +688,13 @@
     const p = leoPose(t, 'l02'), [jx, jy] = shiver(t, 3, 3.5);
     p.look = 0; p.brow = -1; p.eyes = blink(t, 91); p.gazeY = 0.25;
     p.hands = { l: ['chest', 0.13, 0.02], r: ['chest', -0.13, -0.04] };
-    const s = lerp(POS.leo.s, 900, come), X = lerp(POS.leo.X, 560, come) + jx, Y = lerp(POS.leo.Y, 2400, come) + jy;
+    const bob = come < 1 ? -16 * Math.abs(Math.sin(PI * 2 * come)) : 0;   // two steps, not a glide (final 4's review)
+    const s = lerp(POS.leo.s, 900, come), X = lerp(POS.leo.X, 560, come) + jx, Y = lerp(POS.leo.Y, 2400, come) + jy + bob * (s / POS.leo.s);
     const dl = PP.draw(g, X, Y, s, PP.CAST.leo, p);
     drawYou(g, T.ring1, { zy: 1900, open: 1 });
     // his line in a bubble, like every friend's (final 3's review): above his head, clear of the faces behind
-    const la = win(t, T.l02 - 0.1, T.l02 + 0.02, pe('l02') + 0.05, pe('l02') + 0.2);
-    if (la > 0) speech(g, W('l02').map((w) => w.w).join(' '), 560, 760, la, dl.head[0], dl.head[1] - dl.r * 0.2);
+    const la = win(t, T.l02 + 0.02, T.l02 + 0.12, pe('l02') + 0.05, pe('l02') + 0.2);   // on his first word, once he has stepped up
+    if (la > 0) speech(g, W('l02').map((w) => w.w).join(' '), 560, 700, la, dl.head[0], dl.head[1] - dl.r * 0.2);
   }
 
   // ---------------------------------------------------------------- the film: one canvas
@@ -724,7 +741,7 @@
         if (word === 'MUMBLES') { g.translate(500, 1255); g.scale(1.16, 1.16); g.translate(-540, -1300); }
         // STUMBLES: the friends hold still (paused just before Jo unzips), so the one thing moving is your stumble (final 3's
         // review: in the replay, Jo's jacket and her bubble took the eye, and STUMBLES read as hers)
-        if (word === 'STUMBLES') ridge(g, T.joUnzip - 0.1, { tags: 0, tag5: 0, label: 0, ringOn: 0, sway: sw, youWt: wt });
+        if (word === 'STUMBLES') ridge(g, T.joUnzip - 0.1, { tags: 0, tag5: 0, label: 0, ringOn: 0, sway: 1.6 * sw, youWt: wt, calmAva: 1 });   // the dip shown larger in the replay (final 4's review)
         else ridge(g, wt, { tags: 0, tag5: 0, label: 0, ringOn: 0, sway: sw });
         g.restore();
         const t0 = word === 'STUMBLES' ? T.r1 : word === 'MUMBLES' ? T.r2 : T.r3;
@@ -768,8 +785,8 @@
       } else if (t < T.last0) {
         shotWide(g, t);
       } else {
-        // the last picture: the wide shot lifts away like a sheet, and under it is frame 0, the first seconds again
-        const k = ease(T.last0, T.last0 + 1.0, t), wt = Math.max(0, t - (T.last0 + 0.6));
+        // the last picture: the wide shot dissolves into frame 0, the first seconds again
+        const k = ease(T.last0, T.last0 + 0.7, t), wt = Math.max(0, t - (T.last0 + 0.6));
         ridge(g, wt, { t: T.ring0 });
         // a ring drawn round the gloves as the line names them, in the stopwatch's orange (white was lost on the snow)
         const draw = ease(at('n09', 'gloves') - 0.05, at('n09', 'gloves') + 0.55, t);
@@ -778,7 +795,7 @@
           g.beginPath(); g.ellipse(812, 1313, 112, 62, -0.08, -2.2, -2.2 + TAU * 1.04 * draw); g.stroke(); g.restore();
           probeBox('glove-ring', 700, 1251, 924, 1375);
         }
-        if (k < 1) { g.save(); g.translate(1080 * 0.5, 0); g.rotate(-0.25 * k); g.translate(-540 + 1300 * k, -400 * k); shotWide(g, t); g.restore(); }
+        if (k < 1) overlay(g, 1 - k, (h) => shotWide(h, t));   // the wide shot dissolves away (final 4's review: sliding off to the right took faces under Instagram's buttons)
       }
       g.restore();
     },
