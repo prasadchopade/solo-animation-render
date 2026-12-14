@@ -1,0 +1,655 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "Who's Freezing to Death?",
+  "duration": 53.0,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab",
+    "voice": "af_heart",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": -7,
+    "sfx": -5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
+  },
+  "marks": {
+    "hook": 0,
+    "end": 100.0,
+    "done": 106.0
+  },
+  "sfx": [
+    {
+      "at": 0.0,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "the wind on the ridge, gusting (out of the voice band); it stops with the ring",
+      "file": "audio/fx/wind_search.wav"
+    },
+    {
+      "at": 4.986,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the stopwatch: a tick a second (above 5 kHz, a knock below 150 Hz)",
+      "file": "audio/fx/tick_00.wav"
+    },
+    {
+      "at": 6.986,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the stopwatch: a tick a second (above 5 kHz, a knock below 150 Hz)",
+      "file": "audio/fx/tick_01.wav"
+    },
+    {
+      "at": 8.986,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the stopwatch: a tick a second (above 5 kHz, a knock below 150 Hz)",
+      "file": "audio/fx/tick_02.wav"
+    },
+    {
+      "at": 10.986,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the stopwatch: a tick a second (above 5 kHz, a knock below 150 Hz)",
+      "file": "audio/fx/tick_03.wav"
+    },
+    {
+      "at": 12.986,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the stopwatch: a tick a second (above 5 kHz, a knock below 150 Hz)",
+      "file": "audio/fx/tick_04.wav"
+    },
+    {
+      "at": 14.986,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the stopwatch: a tick a second (above 5 kHz, a knock below 150 Hz)",
+      "file": "audio/fx/tick_05.wav"
+    },
+    {
+      "at": 16.986,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the stopwatch: a tick a second (above 5 kHz, a knock below 150 Hz)",
+      "file": "audio/fx/tick_06.wav"
+    },
+    {
+      "at": 18.986,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the stopwatch: a tick a second (above 5 kHz, a knock below 150 Hz)",
+      "file": "audio/fx/tick_07.wav"
+    },
+    {
+      "at": 20.986,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the stopwatch: a tick a second (above 5 kHz, a knock below 150 Hz)",
+      "file": "audio/fx/tick_08.wav"
+    },
+    {
+      "at": 21.986,
+      "type": "wav",
+      "gain": 0.62,
+      "what": "the stopwatch, faster at the end",
+      "file": "audio/fx/tick_09.wav"
+    },
+    {
+      "at": 22.986,
+      "type": "wav",
+      "gain": 0.62,
+      "what": "the stopwatch, faster at the end",
+      "file": "audio/fx/tick_10.wav"
+    },
+    {
+      "at": 23.986,
+      "type": "wav",
+      "gain": 0.62,
+      "what": "the stopwatch, faster at the end",
+      "file": "audio/fx/tick_11.wav"
+    },
+    {
+      "at": 24.866,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the stopwatch stops: the last sound before the silent freeze",
+      "file": "audio/fx/tick_stop.wav"
+    },
+    {
+      "at": 1.1,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "Max unscrews the thermos's lid",
+      "file": "audio/fx/unscrew.wav"
+    },
+    {
+      "at": 2.7,
+      "type": "wav",
+      "gain": 0.22,
+      "what": "Max pours his tea",
+      "file": "audio/fx/pour_hi.wav"
+    },
+    {
+      "at": 0.1,
+      "type": "wav",
+      "gain": 0.091,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_00.wav"
+    },
+    {
+      "at": 0.5167,
+      "type": "wav",
+      "gain": 0.095,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_01.wav"
+    },
+    {
+      "at": 0.9333,
+      "type": "wav",
+      "gain": 0.099,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_02.wav"
+    },
+    {
+      "at": 1.35,
+      "type": "wav",
+      "gain": 0.103,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_03.wav"
+    },
+    {
+      "at": 1.7667,
+      "type": "wav",
+      "gain": 0.106,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_04.wav"
+    },
+    {
+      "at": 2.1833,
+      "type": "wav",
+      "gain": 0.11,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_05.wav"
+    },
+    {
+      "at": 2.6,
+      "type": "wav",
+      "gain": 0.114,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_06.wav"
+    },
+    {
+      "at": 3.0167,
+      "type": "wav",
+      "gain": 0.118,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_07.wav"
+    },
+    {
+      "at": 3.4333,
+      "type": "wav",
+      "gain": 0.122,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_08.wav"
+    },
+    {
+      "at": 3.85,
+      "type": "wav",
+      "gain": 0.126,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_09.wav"
+    },
+    {
+      "at": 4.2667,
+      "type": "wav",
+      "gain": 0.13,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_00.wav"
+    },
+    {
+      "at": 4.6833,
+      "type": "wav",
+      "gain": 0.133,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_01.wav"
+    },
+    {
+      "at": 5.1,
+      "type": "wav",
+      "gain": 0.137,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_02.wav"
+    },
+    {
+      "at": 5.5167,
+      "type": "wav",
+      "gain": 0.141,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_03.wav"
+    },
+    {
+      "at": 5.9333,
+      "type": "wav",
+      "gain": 0.145,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_04.wav"
+    },
+    {
+      "at": 6.35,
+      "type": "wav",
+      "gain": 0.149,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_05.wav"
+    },
+    {
+      "at": 6.7667,
+      "type": "wav",
+      "gain": 0.153,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_06.wav"
+    },
+    {
+      "at": 7.1833,
+      "type": "wav",
+      "gain": 0.157,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_07.wav"
+    },
+    {
+      "at": 7.6,
+      "type": "wav",
+      "gain": 0.16,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_08.wav"
+    },
+    {
+      "at": 8.0167,
+      "type": "wav",
+      "gain": 0.164,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_09.wav"
+    },
+    {
+      "at": 8.4333,
+      "type": "wav",
+      "gain": 0.168,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_00.wav"
+    },
+    {
+      "at": 8.85,
+      "type": "wav",
+      "gain": 0.172,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_01.wav"
+    },
+    {
+      "at": 9.2667,
+      "type": "wav",
+      "gain": 0.176,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_02.wav"
+    },
+    {
+      "at": 9.6833,
+      "type": "wav",
+      "gain": 0.18,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_03.wav"
+    },
+    {
+      "at": 10.1,
+      "type": "wav",
+      "gain": 0.184,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_04.wav"
+    },
+    {
+      "at": 10.5167,
+      "type": "wav",
+      "gain": 0.187,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_05.wav"
+    },
+    {
+      "at": 10.9333,
+      "type": "wav",
+      "gain": 0.191,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_06.wav"
+    },
+    {
+      "at": 11.35,
+      "type": "wav",
+      "gain": 0.195,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_07.wav"
+    },
+    {
+      "at": 11.7667,
+      "type": "wav",
+      "gain": 0.199,
+      "what": "Jo's boots in the snow, jogging up the trail",
+      "file": "audio/fx/crunch_hi_08.wav"
+    },
+    {
+      "at": 11.84,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "Jo stops at the sign",
+      "file": "audio/fx/crunch_hi_03.wav"
+    },
+    {
+      "at": 12.38,
+      "type": "wav",
+      "gain": 0.35,
+      "what": "Jo's zip, one quick pull (above 5 kHz: under Ava's word)",
+      "file": "audio/fx/zip_quick.wav"
+    },
+    {
+      "at": 12.98,
+      "type": "wav",
+      "gain": 0.25,
+      "what": "Jo shrugs the jacket off her shoulders",
+      "file": "audio/fx/whoosh.wav"
+    },
+    {
+      "at": 2.4,
+      "type": "wav",
+      "gain": 0.28,
+      "what": "Leo's teeth chattering, under the first line",
+      "file": "audio/fx/chatter_hi_3.wav"
+    },
+    {
+      "at": 10.56,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "Leo's teeth after his line",
+      "file": "audio/fx/chatter_hi_0.wav"
+    },
+    {
+      "at": 16.65,
+      "type": "wav",
+      "gain": 0.28,
+      "what": "Leo's teeth, under Max's offer",
+      "file": "audio/fx/chatter_hi_0.wav"
+    },
+    {
+      "at": 19.9,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "Leo's teeth chattering, in the gap while you reach for the cup",
+      "file": "audio/fx/chatter_0.wav"
+    },
+    {
+      "at": 13.62,
+      "type": "wav",
+      "gain": 0.6,
+      "what": "your boot slips in the snow (above 5 kHz, your weight below 150 Hz)",
+      "file": "audio/fx/stumble.wav"
+    },
+    {
+      "at": 20.72,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "the metal cup knocks your fingers as you take it (a gap)",
+      "file": "audio/fx/cup_clink.wav"
+    },
+    {
+      "at": 22.44,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the cup lands in the snow, the hot tea hissing (a gap)",
+      "file": "audio/fx/cup_snow.wav"
+    },
+    {
+      "at": 22.22,
+      "type": "wav",
+      "gain": 0.6,
+      "what": "your murmur under the bubble \"I'm fine...\": wordless, no gendered voice (HQ)",
+      "file": "audio/fx/murmur.wav"
+    },
+    {
+      "at": 27.8,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "the other tags lift away (above 4.5 kHz)",
+      "file": "audio/fx/whoosh.wav"
+    },
+    {
+      "at": 29.426,
+      "type": "wav",
+      "gain": 0.85,
+      "what": "the hit, just before \"It's you.\" (its crack ends before the word; the boom is below 150 Hz)",
+      "file": "audio/fx/hit.wav"
+    },
+    {
+      "at": 32.636,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "Leo's glow: a warm swell below 150 Hz, a shimmer above 6 kHz",
+      "file": "audio/fx/warmth.wav"
+    },
+    {
+      "at": 32.936,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "Leo's teeth, close up",
+      "file": "audio/fx/chatter_hi_2.wav"
+    },
+    {
+      "at": 40.506,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "THE UMBLES lands",
+      "file": "audio/fx/chip.wav"
+    },
+    {
+      "at": 45.366,
+      "type": "wav",
+      "gain": 0.35,
+      "what": "the cut back into the search (STUMBLES)",
+      "file": "audio/fx/rewind.wav"
+    },
+    {
+      "at": 45.566,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "STUMBLES lands",
+      "file": "audio/fx/chip.wav"
+    },
+    {
+      "at": 47.166,
+      "type": "wav",
+      "gain": 0.35,
+      "what": "the cut back into the search (MUMBLES)",
+      "file": "audio/fx/rewind.wav"
+    },
+    {
+      "at": 47.366,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "MUMBLES lands",
+      "file": "audio/fx/chip.wav"
+    },
+    {
+      "at": 50.266,
+      "type": "wav",
+      "gain": 0.35,
+      "what": "the cut back into the search (FUMBLES)",
+      "file": "audio/fx/rewind.wav"
+    },
+    {
+      "at": 50.466,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "FUMBLES lands",
+      "file": "audio/fx/chip.wav"
+    },
+    {
+      "at": 45.806,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "STUMBLES: your boot slipping again",
+      "file": "audio/fx/stumble.wav"
+    },
+    {
+      "at": 47.606,
+      "type": "wav",
+      "gain": 0.6,
+      "what": "MUMBLES: your murmur again, under the bubble",
+      "file": "audio/fx/murmur.wav"
+    },
+    {
+      "at": 47.826,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "MUMBLES: the cup landing again behind it",
+      "file": "audio/fx/cup_snow.wav"
+    },
+    {
+      "at": 50.406,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "FUMBLES: the cup on your fingers again",
+      "file": "audio/fx/cup_clink.wav"
+    },
+    {
+      "at": 52.126,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "FUMBLES: the cup landing again",
+      "file": "audio/fx/cup_snow.wav"
+    },
+    {
+      "at": 58.776,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "your zip, pulled all the way down",
+      "file": "audio/fx/zip_long.wav"
+    },
+    {
+      "at": 60.976,
+      "type": "wav",
+      "gain": 0.35,
+      "what": "your jacket falling open",
+      "file": "audio/fx/cloth.wav"
+    },
+    {
+      "at": 72.886,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "the wind again, low (out of the voice band)",
+      "file": "audio/fx/wind_late.wav"
+    },
+    {
+      "at": 73.686,
+      "type": "wav",
+      "gain": 0.22,
+      "what": "the friends shift in the snow as they turn to you",
+      "file": "audio/fx/crunch_hi_00.wav"
+    },
+    {
+      "at": 74.786,
+      "type": "wav",
+      "gain": 0.22,
+      "what": "the friends shift in the snow as they turn to you",
+      "file": "audio/fx/crunch_hi_03.wav"
+    },
+    {
+      "at": 75.986,
+      "type": "wav",
+      "gain": 0.22,
+      "what": "the friends shift in the snow as they turn to you",
+      "file": "audio/fx/crunch_hi_06.wav"
+    },
+    {
+      "at": 78.316,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "Leo steps right up to you",
+      "file": "audio/fx/crunch_05.wav"
+    },
+    {
+      "at": 81.926,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "Leo's teeth, after his line",
+      "file": "audio/fx/chatter_hi_0.wav"
+    },
+    {
+      "at": 82.736,
+      "type": "wav",
+      "gain": 0.6,
+      "what": "you sit down on the pack (below 150 Hz)",
+      "file": "audio/fx/sitdown.wav"
+    },
+    {
+      "at": 83.536,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "Jo's jacket round your shoulders (above 5 kHz)",
+      "file": "audio/fx/cloth.wav"
+    },
+    {
+      "at": 85.236,
+      "type": "wav",
+      "gain": 0.25,
+      "what": "Leo, still shaking, beside you",
+      "file": "audio/fx/chatter_hi_2.wav"
+    },
+    {
+      "at": 89.176,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "the helicopter appears on \"help comes\" (below 150 Hz and above 5 kHz only)",
+      "file": "audio/fx/heli_in.wav"
+    },
+    {
+      "at": 91.196,
+      "type": "wav",
+      "gain": 0.6,
+      "what": "the rescue helicopter coming over the ridge (a gap)",
+      "file": "audio/fx/heli_full.wav"
+    },
+    {
+      "at": 93.616,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "the helicopter, under the last line (below 150 Hz and above 5 kHz only)",
+      "file": "audio/fx/heli_low.wav"
+    },
+    {
+      "at": 92.056,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "the picture lifted off: frame 0 again",
+      "file": "audio/fx/whoosh.wav"
+    },
+    {
+      "at": 94.066,
+      "type": "wav",
+      "gain": 0.35,
+      "what": "the ring drawn round your gloves",
+      "file": "audio/fx/chip.wav"
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 1.0,
+      "what": "end card sound"
+    }
+  ]
+}

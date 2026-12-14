@@ -1,0 +1,160 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "note": "Version A (HQ's story gate, 14 Dec). Narration n01–n09 in af_heart; n02 and n03 are separate lines for the real pause between them. n05 plans 'umbles' by hand (/ˈʌmbᵊlz/). Characters cast by the checks: Leo (l01, l02), Ava (a01), Max (m01), Jo (j01, j01b), and you (y01, a murmur, placed low). Voices from outside the 11 Dec batch first. Cast run 2 (14 Dec): every male voice creaked on 'Oh, it's so cold!' (5–24 %) and every voice's 'Mm...' was misheard, so Leo's line is tried shorter (l01s, l01c, l01o) with l02 for a matching voice, and your murmur as plain 'I'm fine.' (y01p), two voices also at 0.88. Picked from cast run 2 (run 49358777547): Leo am_michael ('It's so cold!' read as l01c, creak 0.0; l02 creak 1.0), you bm_fable ('I'm fine.' read as y01p, creak 0.0; placed under the ids l01 and y01, whose text now matches the read). Ava af_aoede, Max am_echo, Jo bf_emma from cast run 1 (run 49354200547). Re-voice run 3 (49374209201, after final 1's fresh review): n03 with 'you' stressed (/jˈu/, t3: 'you' 0.52 s against 0.47); n04 'how a body makes heat' (not 'your body', which played over Leo's face); n05 'the other signs' (the umbles come with shivering, not after it: NPR 2014); the new n06b clears Jo; n08 'sit you on a pack' (what the picture shows; NI Direct: something to rest on, off the cold ground). Placed from audio/vo_lab3.",
+  "lines": [
+    {
+      "id": "n01",
+      "text": "One of you is freezing to death, and you've got ten seconds to find them."
+    },
+    {
+      "id": "l01",
+      "text": "It's so cold!"
+    },
+    {
+      "id": "a01",
+      "text": "My eyebrows froze!"
+    },
+    {
+      "id": "m01",
+      "text": "Want some tea?"
+    },
+    {
+      "id": "y01",
+      "text": "I'm fine."
+    },
+    {
+      "id": "y01p",
+      "text": "I'm fine."
+    },
+    {
+      "id": "l01o",
+      "text": "Oh, so cold!"
+    },
+    {
+      "id": "l01c",
+      "text": "It's so cold!"
+    },
+    {
+      "id": "l01s",
+      "text": "So cold!"
+    },
+    {
+      "id": "j01",
+      "text": "Whoo, I'm roasting!"
+    },
+    {
+      "id": "j01b",
+      "text": "Man, I'm roasting!"
+    },
+    {
+      "id": "n02",
+      "text": "It's number five."
+    },
+    {
+      "id": "n03",
+      "text": "It's you.",
+      "text_kokoro": "It's [you](/jˈu/)."
+    },
+    {
+      "id": "n04",
+      "text": "Shivering is how a body makes heat, and yours stopped a while ago."
+    },
+    {
+      "id": "n05",
+      "text": "Doctors call the other signs the umbles.",
+      "text_kokoro": "Doctors call the other signs the [umbles](/ˈʌmbᵊlz/)."
+    },
+    {
+      "id": "n06",
+      "text": "Near the end, some people even feel warm and start taking their clothes off, and nobody's sure why."
+    },
+    {
+      "id": "n06b",
+      "text": "Jo's hot from the climb, but you feel warm while you're freezing."
+    },
+    {
+      "id": "n07",
+      "text": "The cold slows your brain, so you're the last to know."
+    },
+    {
+      "id": "l02",
+      "text": "Hey. Your lips are blue."
+    },
+    {
+      "id": "n08",
+      "text": "So they sit you on a pack, wrap you up, and keep you talking until help comes."
+    },
+    {
+      "id": "n09",
+      "text": "Your gloves were on the snow the whole time."
+    }
+  ],
+  "ref_text": "We stopped at the sign near the top, where the wind was cold and the sun was bright, and everyone wanted a break before the long way down.",
+  "cast_lines": [
+    "l01s",
+    "l01c",
+    "l01o",
+    "l02",
+    "y01p"
+  ],
+  "cast": [
+    {
+      "id": "am_michael",
+      "engine": "kokoro",
+      "voice": "am_michael"
+    },
+    {
+      "id": "bm_lewis",
+      "engine": "kokoro",
+      "voice": "bm_lewis"
+    },
+    {
+      "id": "am_onyx",
+      "engine": "kokoro",
+      "voice": "am_onyx"
+    },
+    {
+      "id": "bm_fable",
+      "engine": "kokoro",
+      "voice": "bm_fable"
+    },
+    {
+      "id": "bm_daniel",
+      "engine": "kokoro",
+      "voice": "bm_daniel"
+    },
+    {
+      "id": "am_adam",
+      "engine": "kokoro",
+      "voice": "am_adam"
+    },
+    {
+      "id": "af_bella",
+      "engine": "kokoro",
+      "voice": "af_bella"
+    },
+    {
+      "id": "af_sky",
+      "engine": "kokoro",
+      "voice": "af_sky"
+    },
+    {
+      "id": "am_michael_s",
+      "engine": "kokoro",
+      "voice": "am_michael",
+      "speed": 0.88
+    },
+    {
+      "id": "af_bella_s",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "speed": 0.88
+    }
+  ],
+  "take": {
+    "id": "af_heart",
+    "engine": "kokoro",
+    "voice": "af_heart"
+  }
+}
