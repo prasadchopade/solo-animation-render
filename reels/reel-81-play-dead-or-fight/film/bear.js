@@ -271,13 +271,17 @@
         // muzzle colour over the snout
         fill([hullOf(cap({ a: [Math.max(S.muzzle.a[0] + 0.02, S.eye.c[0] + 0.07), S.muzzle.a[1] - 0.008, 0], ra: S.muzzle.ra * 0.9, b: S.muzzle.b, rb: S.muzzle.rb }))], CO.muzzle);
         if (!jawOpen) fill([jawHull], CO.muzzle);
-        // teeth when open
+        // teeth when open: a canine at each side of each jaw (in a head-on view they stand apart, not in one stack)
         if (jawOpen) {
-          const tA = pr(HW([S.muzzle.b[0] - 0.02, S.muzzle.b[1] - S.muzzle.rb * 0.8, 0])), tB = pr(HW([S.jaw.b[0] - 0.02, S.jaw.b[1] + S.jaw.rb * 0.5, 0]));
-          const k = tA.k * 0.018 * sz;
+          const kk = (H.jaw || 0);
           g.fillStyle = '#f4efe4';
-          for (const [p, dir] of [[tA, 1], [tB, -1]]) {
-            g.beginPath(); g.moveTo(p.x - k, p.y); g.lineTo(p.x + k, p.y); g.lineTo(p.x, p.y + dir * k * 2.2); g.closePath(); g.fill();
+          for (const sd of [-1, 1]) {
+            const up = pr(HW([S.muzzle.b[0] - 0.035, S.muzzle.b[1] - S.muzzle.rb * 0.75, 0.026 * sd]));
+            const lo = pr(HW(V.add(S.jaw.hinge, M.ap(RJ, V.sub([S.jaw.b[0] - 0.04, S.jaw.b[1] + S.jaw.rb * 0.6, 0.022 * sd], S.jaw.hinge)))));
+            for (const [p, dir] of [[up, 1], [lo, -1]]) {
+              const k = p.k * 0.012 * sz;
+              g.beginPath(); g.moveTo(p.x - k, p.y); g.lineTo(p.x + k, p.y); g.lineTo(p.x, p.y + dir * k * 2.4 * Math.min(1, kk * 1.5)); g.closePath(); g.fill();
+            }
           }
         }
         // nose
@@ -326,5 +330,22 @@
     q = [q[0], q[1] + bob, q[2]];
     return V.add(pos, M.ap(Rb, V.mul(q, sz)));
   }
-  window.BEAR = { SPECIES, COATS, build, gait, restLegs, shadow, headPoint };
+  // the near ear's outline in screen space (the same ear the head drawing paints), for tracing on the plate
+  function earOutline(P, cam) {
+    const S = SPECIES[P.kind || 'black'], e = S.ear, eb = (P.head && P.head.ears) || 0;
+    const zOf = (p) => R3.toCam(cam, p)[2];
+    const side = zOf(headPoint(P, [0, 0, 0.1])) > zOf(headPoint(P, [0, 0, -0.1])) ? 1 : -1;
+    const c = [e.c[0] - eb * 0.035, e.c[1] - eb * 0.04, e.c[2] * side];
+    const N = V.norm(M.ap(M.rz(eb * 1.1), [e.n[0], e.n[1], e.n[2] * side]));
+    const up0 = M.ap(M.rz(eb * 1.1), [-0.12, 1, 0]);
+    const U = V.norm(V.sub(up0, V.mul(N, V.dot(up0, N)))), Rr = V.cross(U, N);
+    const hh = e.h * (1 - eb * 0.2), pts = [];
+    for (const d of R3.dirs(60)) {
+      const top = d[1] > 0 ? d[1] : 0;
+      const q = V.add(V.add(V.mul(N, d[0] * 0.028), V.mul(U, d[1] * hh * (1 + e.point * 0.12 * top))), V.mul(Rr, d[2] * e.w * (1 - e.point * 0.22 * top)));
+      pts.push(R3.proj(cam, headPoint(P, V.add(c, q))));
+    }
+    return R3.hull(pts);
+  }
+  window.BEAR = { SPECIES, COATS, build, gait, restLegs, shadow, headPoint, earOutline };
 })();

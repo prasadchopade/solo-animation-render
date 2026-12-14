@@ -104,19 +104,29 @@
   // the bear through the opening: stand and sniff, look at you, huff, slam, clack, head down, wheel and charge
   function trailBear(t) {
     const P = { ...BEAR0, head: {}, legs: BEAR.restLegs(BEAR.SPECIES.black) };
-    P.breathe = breath(t) + 0.8 * Math.exp(-Math.pow((t - T.huff - 0.12) / 0.12, 2)) + 0.6 * Math.exp(-Math.pow((t - T.huff - 0.42) / 0.1, 2));
+    const pump = Math.exp(-Math.pow((t - T.huff - 0.1) / 0.1, 2)) + 0.7 * Math.exp(-Math.pow((t - T.huff - 0.4) / 0.09, 2));
+    P.breathe = breath(t) + 2.2 * pump;
     const sniff = 0;
     P.head.yaw = key(t, [[T.turnHead, 0], [T.turnHead + 0.55, -0.95, 'smooth'], [T.headDown, -0.95], [T.headDown + 0.35, -1.15, 'smooth']]);
-    P.head.pitch = key(t, [[0, -0.02], [T.turnHead, -0.02], [T.turnHead + 0.55, 0.02, 'smooth'], [T.huff, 0.02], [T.huff + 0.12, -0.12, 'out'], [T.huff + 0.4, 0.0, 'smooth'],
+    P.head.pitch = key(t, [[0, -0.02], [T.turnHead, -0.02], [T.turnHead + 0.55, 0.02, 'smooth'], [T.huff, 0.02], [T.huff + 0.1, -0.3, 'snap'], [T.huff + 0.3, 0.05, 'smooth'], [T.huff + 0.42, -0.22, 'snap'], [T.huff + 0.75, 0.0, 'smooth'],
       [T.rear, 0.0], [T.rear + 0.3, 0.12, 'out'], [T.slam, -0.05, 'in'], [T.slam + 0.25, 0.0, 'smooth'], [T.headDown, 0.0], [T.headDown + 0.35, -0.38, 'smooth']]) + sniff;
     P.head.ears = key(t, [[T.headDown, 0], [T.headDown + 0.3, 1, 'smooth']]);
     // jaw: two clacks
     const clack = (t0) => { const u = (t - t0) / 0.16; return u <= 0 || u >= 1 ? 0 : Math.sin(u * PI); };
-    P.head.jaw = 0.14 * (1 - ramp(t, T.turnHead, T.turnHead + 0.4)) + clack(T.clack1) * 0.9 + clack(T.clack2) * 0.9;
+    const toss = clack(T.clack1) + clack(T.clack2);
+    P.head.jaw = 0.14 * (1 - ramp(t, T.turnHead, T.turnHead + 0.4)) + 0.35 * pump + toss * 1.0;
+    P.head.pitch += 0.16 * toss;
     // rear up on the front legs, then slam both paws down
-    P.rear = key(t, [[T.rear, 0], [T.rear + 0.32, 1, 'out'], [T.slam, -0.12, 'in'], [T.slam + 0.3, 0, 'smooth']]);
-    const lift = key(t, [[T.rear, 0], [T.rear + 0.32, 1, 'out'], [T.slam, 0, 'in']]);
-    for (const L of ['fl', 'fr']) { P.legs[L] = { ...P.legs[L], x: P.legs[L].x + 0.07 * lift, y: P.legs[L].y + 0.2 * lift, curl: 0.5 * lift }; }
+    P.rear = key(t, [[T.rear, 0], [T.rear + 0.6, 1.15, 'out'], [T.slam - 0.06, 1.2], [T.slam, -0.14, 'in'], [T.slam + 0.3, 0, 'smooth']]);
+    const lift = key(t, [[T.rear, 0], [T.rear + 0.6, 1, 'out'], [T.slam - 0.06, 1.05], [T.slam, 0, 'in']]);
+    for (const L of ['fl', 'fr']) { P.legs[L] = { ...P.legs[L], x: P.legs[L].x + 0.07 * lift, y: P.legs[L].y + 0.22 * lift, curl: 0.5 * lift }; }
+    // pawing the dirt during the question: the near front paw lifts, scrapes back along the ground, twice
+    const pw = (t0) => { const u = (t - t0) / 0.42; return u <= 0 || u >= 1 ? null : u; };
+    for (const t0 of [T.paw, T.paw + 0.44]) {
+      const u = pw(t0); if (u == null) continue;
+      const L0 = P.legs.fl;
+      P.legs.fl = { ...L0, x: L0.x + 0.1 - 0.24 * u, y: L0.y + 0.1 * Math.sin(Math.PI * Math.min(1, u * 1.6)) * (u < 0.6 ? 1 : 0), curl: 0.6 * Math.sin(Math.PI * u) };
+    }
     // the charge: wheel toward the lens while gathering, then gallop straight at it
     if (t > T.charge) {
       const u = t - T.charge, turnD = 0.55;
@@ -149,9 +159,12 @@
       const kk = K.kick(t, T.slam, 14); sx += kk.x; sy += kk.y;
       if (t > T.charge + 0.5) { const ph = (t - T.charge) / 0.3; const j = Math.pow(Math.abs(Math.sin(ph * PI)), 6) * 7 * ramp(t, T.charge + 0.5, T.impact); sy += j; sx += Math.sin(ph * 2.1) * j * 0.4; }
       g.translate(sx, sy);
-      const cam = TRAIL_CAM();
+      const cam = TRAIL_CAM({ pitch: -0.2 * ramp(t, T.charge + 0.5, T.impact) });
       WORLD.trailBack(g, cam, { t });
       const P = trailBear(t);
+      // the huff blows dust off the trail under its nose; the pawing kicks up scuffs
+      if (t >= T.huff && t < T.huff + 1) { const p = R3.proj(cam, [BEAR0.pos[0] + 1.25, 0, BEAR0.pos[2] + 0.1]); dust(g, p.x, p.y, p.k * 0.9, t - T.huff, 41, 8, 1.1); }
+      for (const t0 of [T.paw + 0.18, T.paw + 0.62]) if (t >= t0 && t < t0 + 0.9) { const p = R3.proj(cam, [BEAR0.pos[0] + 0.3, 0, BEAR0.pos[2] + 0.2]); dust(g, p.x, p.y, p.k * 0.7, t - t0, Math.round(t0 * 10), 6, 0.8); }
       if (t > T.charge + 0.2) {
         for (let i = 0; i < 7; i++) {
           const ts = T.charge + 0.35 + i * 0.27; if (t < ts) break;
@@ -175,12 +188,18 @@
       txt(g, 'CHARGE YOU.', 86, 560, 150, { fill: '#ffd23f' });
       const left = T.impact - t, frac = t < T.countFrom ? 1 : clamp(left / (T.impact - T.countFrom));
       const n = t < T.countFrom ? 5 : Math.max(1, Math.ceil(left - 1e-6));
+      const beat = t < T.countFrom ? Math.pow(Math.max(0, Math.sin(PI * ((t * 1.25) % 1))), 8) : 0;
+      g.save(); g.translate(862, 372); g.scale(1 + 0.09 * beat, 1 + 0.09 * beat); g.translate(-862, -372);
       ring(g, 862, 372, 66, frac, String(n), { col: left < 2 ? '#ff5a3c' : '#ffffff' });
+      g.restore();
       let x = 104;
       x += chip(g, 'RUN', x, 1336) + 26;
       x += chip(g, 'PLAY DEAD', x, 1336) + 26;
       chip(g, 'FIGHT BACK', x, 1336);
       g.restore();
+      // the white of the hit starts two frames early, over the bear's last stride
+      const pre = clamp((t - (T.impact - 0.11)) / 0.09);
+      if (pre > 0) { g.save(); g.globalAlpha = pre * 0.95; g.fillStyle = '#ffffff'; g.fillRect(0, 0, 1080, 1920); g.restore(); }
     },
   });
 
@@ -286,7 +305,7 @@
       g.fillStyle = '#ffffff'; g.fillRect(fp - 10, 620, 20, 680); g.fillStyle = '#e03a2f'; for (let i = 0; i < 7; i++) g.fillRect(fp - 10, 620 + i * 90, 20, 45);
       g.beginPath(); g.arc(fp, 610, 34, 0, 2 * PI); g.fillStyle = '#ffffff'; g.fill(); g.strokeStyle = '#e03a2f'; g.lineWidth = 8; g.stroke();
       // the horse (far) and the bear (near), neck and neck
-      const ph = (tt - T.race) * 2.35;
+      const ph = (tt - T.finish) * 2.35 + 0.28;                     // the photo catches the stride stretched out
       const horse = HORSE.build({ pos: [X - 0.95, 0, -2.6], phase: ph, size: 1.0 });
       const bearP = { kind: 'black', coat: 'brown', size: 1.2, yaw: 0, pos: [X - 0.5, 0, 0.4] };
       const G = BEAR.gait(BEAR.SPECIES.black, 'gallop', ph + 0.3, 1);
@@ -312,7 +331,7 @@
     run(t, b, S) {
       const g = S.g; clear(g); g.save();
       const u = t - T.playDead;
-      const cam = camera({ pos: [-0.05, 2.6 - u * 0.04, 2.9 - u * 0.05], f: 1550, cx: 560, cy: 1060, pitch: -0.62 });
+      const cam = camera({ pos: [-0.05, 2.6 - u * 0.04, 2.9 - u * 0.05], f: 1500, cx: 650, cy: 1040, pitch: -0.62 });
       WORLD.trailBack(g, cam, { t });
       // you, face-down along the trail's edge; the bear stands beyond you, nose down at your neck
       const sniffP = 0.5 + 0.5 * Math.sin(u * 5);
@@ -329,7 +348,7 @@
   });
 
   // ------------------------------------------------------------------ 5 · the twist, then the coat flipping in place
-  const FLIP = ['black', 'cinnamon', 'blond', 'white', 'brown'];
+  const FLIP = ['black', 'cinnamon', 'blond', 'brown'];
   scene({
     name: 'twist', from: B(T.twistCut), to: B(T.compare),
     build(root, S) { S.g = canvas(root); },
@@ -357,7 +376,6 @@
         txt(g, 'BLACK BEAR.', 0, 80, 158, { align: 'center', fill: '#ffd23f', alpha: clamp(p * 4) });
         g.restore();
       }
-      if (t >= T.yosemite) txt(g, 'IN YOSEMITE, MOST ARE BROWN', 540, 470, 54, { align: 'center', alpha: fadeIn(t, T.yosemite, 0.15), lw: 8 });
     },
   });
 
@@ -394,7 +412,7 @@
     const face = S.oneHull
       ? [HW([S.cranium.c[0] + 0.03, S.cranium.c[1] + S.cranium.r[1] + 0.015, 0]), HW([S.muzzle.b[0] + 0.02, S.muzzle.b[1] + S.muzzle.rb + 0.012, 0])]
       : [HW([S.forehead.c[0], S.forehead.c[1] + S.forehead.r[1] + 0.012, 0]), HW([S.muzzle.a[0] + 0.015, S.muzzle.a[1] + S.muzzle.ra - 0.005, 0]), HW([S.muzzle.b[0] + 0.02, S.muzzle.b[1] + S.muzzle.rb + 0.012, 0])];
-    return { back, ear, earR: (S.ear.h + 0.03) * sz * ear.k, face };
+    return { back, ear, earR: (S.ear.h + 0.03) * sz * ear.k, face, earPath: BEAR.earOutline(P, cam) };
   }
   scene({
     name: 'compare', from: B(T.compare), to: B(T.fight),
@@ -419,20 +437,21 @@
       BEAR.shadow(g, camG, grz); R3.render(g, camG, BEAR.build(grz));
       BEAR.shadow(g, camB, blk); R3.render(g, camB, BEAR.build(blk));
       const lk = fadeIn(t, T.compare + 0.3, 0.2);
-      txt(g, 'GRIZZLY', 80, 392, 104, { alpha: lk, lw: 12 });
+      txt(g, 'BROWN BEAR', 80, 392, 104, { alpha: lk, lw: 12 });
+      txt(g, '(GRIZZLY)', 82, 450, 50, { alpha: lk, lw: 7 });
       txt(g, 'BLACK BEAR', 80, 1092, 104, { alpha: lk, fill: '#ffd23f', lw: 12 });
       const LG = landmarks(camG, grz), LB = landmarks(camB, blk);
       const p1 = ramp(t, T.trace1 - 0.05, T.trace1 + 0.45), p2 = ramp(t, T.trace2 - 0.05, T.trace2 + 0.35), p3 = ramp(t, T.trace3 - 0.05, T.trace3 + 0.4);
       for (const Lm of [LG, LB]) {
         traceLine(g, Lm.back, p1);
-        if (p2 > 0) { g.save(); g.lineCap = 'round'; g.lineWidth = 16; g.strokeStyle = 'rgba(28,20,15,0.85)'; g.beginPath(); g.arc(Lm.ear.x, Lm.ear.y, Lm.earR, -PI / 2, -PI / 2 + 2 * PI * p2); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#ffe14d'; g.stroke(); g.restore(); }
+        if (p2 > 0 && Lm.earPath.length > 2) { const E = Lm.earPath; traceLine(g, [...E, E[0]], p2, '#ffe14d', 7); }
         traceLine(g, Lm.face, p3, '#ffe14d', 10);
       }
       // frame 0's chips come back as the answers, each beside its own bear's name
       const c1 = pop(t, T.chips), c2 = pop(t, T.chips + 0.18);
       // each chip starts a gap after its bear's name (measured, so a longer name never runs under it)
       const nameW = (s0) => { g.save(); g.font = '700 104px Bahn'; g.fontStretch = 'condensed'; const w = g.measureText(s0).width; g.restore(); return w; };
-      if (c1 > 0) chip(g, 'PLAY DEAD', 80 + nameW('GRIZZLY') + 34, 300, { s: c1, alpha: clamp(c1 * 3), size: 70 });
+      if (c1 > 0) chip(g, 'PLAY DEAD', 80 + nameW('BROWN BEAR') + 34, 300, { s: c1, alpha: clamp(c1 * 3), size: 70 });
       if (c2 > 0) chip(g, 'FIGHT BACK', 80 + nameW('BLACK BEAR') + 34, 1000, { s: c2, alpha: clamp(c2 * 3), bg: '#ffd23f', size: 70 });
       g.restore();
     },
@@ -452,7 +471,7 @@
       WORLD.trailBack(g, cam, { t });
       // the bear over your legs, facing your head (+x): lowers its head, takes the boot, lunges, takes the fist,
       // backs off, swats, turns and bolts
-      const hp = key(t, [[T.fight, -0.25], [T.kick - 0.3, -0.62, 'smooth'], [T.kick + 0.14, 0.22, 'snap'], [T.lunge - 0.25, 0.05, 'smooth'], [T.lunge, -0.68, 'in'], [T.punch, -0.6], [T.punch + 0.14, 0.15, 'snap'], [T.turnAway, 0.05, 'smooth']]);
+      const hp = key(t, [[T.fight, -0.3], [T.kick - 0.3, -0.72, 'smooth'], [T.kick + 0.14, 0.22, 'snap'], [T.lunge - 0.25, 0.05, 'smooth'], [T.lunge, -0.68, 'in'], [T.punch, -0.6], [T.punch + 0.14, 0.15, 'snap'], [T.turnAway, 0.05, 'smooth']]);
       const hyaw = key(t, [[T.punch, 0], [T.punch + 0.14, -0.5, 'snap'], [T.punch + 0.6, -0.15, 'smooth'], [T.turnAway, 0]]);
       const back = key(t, [[T.fight, 0], [T.kick, 0], [T.kick + 0.18, 0.22, 'out'], [T.lunge - 0.2, 0.12, 'smooth'], [T.lunge, -0.05, 'in'], [T.punch + 0.18, 0.3, 'out'], [T.swat + 0.3, 0.55, 'smooth']]);
       const jaw = key(t, [[T.fight, 0.2], [T.kick, 0.25], [T.kick + 0.1, 0.95, 'snap'], [T.kick + 0.6, 0.35, 'smooth'], [T.punch + 0.08, 0.95, 'snap'], [T.punch + 0.6, 0.3, 'smooth'], [T.swat, 0.65, 'smooth'], [T.turnAway, 0.2]]);
@@ -469,7 +488,7 @@
       const nose = BEAR.headPoint(P, [0.36, -0.02, 0]);
       const kick = key(t, [[T.fight, -0.25], [T.kick - 0.32, -0.75, 'smooth'], [T.kick, 1, 'in'], [T.kick + 0.4, 0.15, 'smooth'], [T.kick + 0.9, -0.3, 'smooth']]);
       const punch = key(t, [[T.fight, 0], [T.punch - 0.38, -0.8, 'smooth'], [T.punch, 1, 'in'], [T.punch + 0.35, 0.2, 'smooth'], [T.swat, 0.0, 'smooth']]);
-      const you = PEOPLE.backYou({ pos: [0, 0, 0], mirror: -1, lift: 0.35 + 0.15 * Math.max(0, kick), kick, kickAt: V.add(nose, [-0.05, -0.06, 0]), punch, punchAt: V.add(nose, [0.0, 0.02, 0.1]) });
+      const you = PEOPLE.backYou({ pos: [0, 0, 0], mirror: -1, lift: 0.35 + 0.15 * Math.max(0, kick), kick, kickAt: V.add(nose, [-0.04, -0.1, 0]), punch, punchAt: V.add(nose, [0.0, 0.02, 0.1]) });
       BEAR.shadow(g, cam, P, 1 - away);
       R3.render(g, cam, [...BEAR.build(P), ...you]);
       g.restore();
@@ -484,7 +503,8 @@
       const g = S.g; clear(g); g.save();
       // the turn: from the trail ahead to the grizzly on the meadow at the left, zooming in to frame it like frame 0
       const tilt = ramp(t, T.tilt, T.tilt + 1.25);
-      const cam = TRAIL_CAM({ pos: [0.3, 1.55, 3.2], f: lerp(1750, 3690, tilt), cy: lerp(760, 758, tilt), yaw: lerp(0.0, 0.233, tilt), pitch: lerp(-0.035, 0, tilt) });
+      const creep = 1 + 0.07 * ramp(t, T.tilt + 1.25, C.bt('end'));
+      const cam = TRAIL_CAM({ pos: [0.3, 1.55, 3.2], f: lerp(1750, 4010, tilt) * creep, cy: lerp(760, 758, tilt), yaw: lerp(0.0, 0.431, tilt), pitch: lerp(-0.035, 0, tilt) });
       WORLD.trailBack(g, cam, { t, treeZ: -13, skip: (T0) => T0.x < -1.2 && T0.z > -44 });
       // the black bear: gallops up the trail, slows, stops side-on by the trees on the right, looks back at you
       const run = clamp((t - T.wide) / (T.treeStop - T.wide));
@@ -492,13 +512,16 @@
       const P = { kind: 'black', coat: 'brown', size: 1.1, yaw: lerp(-0.55, 0, ramp(t, T.wide + 0.3, T.treeStop)), pos: [lerp(-0.1, 1.0, e), 0, lerp(-2.2, -8.5, e)], head: { yaw: key(t, [[T.lookBack, 0], [T.lookBack + 0.45, -1.0, 'smooth']]), pitch: 0.08, ears: 0.15 }, breathe: breath(t, 3.2) };
       if (t < T.treeStop + 0.3) { const G = BEAR.gait(BEAR.SPECIES.black, 'gallop', (t - T.wide) * 2.5, 1 - ramp(t, T.treeStop - 0.45, T.treeStop + 0.2)); Object.assign(P, { legs: G, bob: G.body.bob, pitch: G.body.pitch, flex: G.body.flex }); }
       // the grizzly on the meadow to the left: grazing, then lifts its head; side-on, facing left
-      const gz = { kind: 'grizzly', coat: 'darkGrizzly', size: 1.0, yaw: 0, pos: [-2.75, 0, -9.0], head: { pitch: key(t, [[T.grizzlyUp, -0.75], [T.grizzlyUp + 0.6, 0.06, 'smooth']]), ears: 0 }, breathe: breath(t, 2) };
+      const flick = (() => { const u = (t - T.earFlick) / 0.28; return u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * u); })();
+      const gz = { kind: 'grizzly', coat: 'darkGrizzly', size: 1.0, yaw: 0, pos: [-5.4, 0, -9.2],
+        head: { pitch: key(t, [[T.grizzlyUp, -0.75], [T.grizzlyUp + 0.6, 0.06, 'smooth']]), yaw: key(t, [[T.grizzlyLook, 0], [T.grizzlyLook + 0.7, -0.85, 'smooth']]), ears: 0.45 * flick },
+        breathe: 0.5 + 0.5 * Math.sin(t * 2.6) };
       BEAR.shadow(g, cam, gz, 0.8);
       R3.render(g, cam, BEAR.build(gz));
       BEAR.shadow(g, cam, P);
       R3.render(g, cam, BEAR.build(P));
       // you, sitting up, from behind, small at the lower left
-      if (tilt < 0.55) R3.render(g, cam, PEOPLE.sittingYou({ pos: [-0.62, 0, -0.45], breathe: Math.sin(t * 3) }));
+      if (tilt < 0.6) R3.render(g, cam, PEOPLE.sittingYou({ pos: [0.95, 0, -0.45], breathe: Math.sin(t * 3) }));
       g.restore();
       if (t >= T.question) {
         const p = pop(t, T.question);

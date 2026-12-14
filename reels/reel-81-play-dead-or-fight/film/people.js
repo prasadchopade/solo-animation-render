@@ -7,7 +7,7 @@
 
   const SKIN = '#b07a55', SKIN_SH = '#93633f';
   const COL = {
-    jacket: '#1f8a9a', jacketSh: '#176c79', pants: '#6f6a3e', pantsSh: '#585430', boot: '#5a3a22', bootSole: '#2c2119', bootLace: '#d8c39a',
+    jacket: '#1f8a9a', jacketSh: '#176c79', pants: '#6f6a3e', pantsSh: '#585430', boot: '#3d4b5c', bootSole: '#1e242b', bootLace: '#d8c39a',
     pack: '#e0612c', packSh: '#b84d22', cap: '#2a6fb5', hair: '#2a1d16', sock: '#d9d2c3',
   };
 
@@ -144,6 +144,24 @@
     // torso, head with the cap on the ground behind it
     items.push({ hulls: [cap(hip, 0.16, chest, 0.19)], fill: COL.jacket, anchor: V.lerp(hip, chest, 0.5) });
     items.push({ pts: sphPts(headC, 0.11, 60), fill: SKIN, anchor: headC, zBias: 0.005, probe: 'your head' });
+    // the face looks up: eyes, brows, a nose; your cap lies in the dirt where it fell
+    const fc = (dx, dy, dz) => V.add(headC, M.ap(Ry, [dx, dy, dz * mz]));
+    items.push({ anchor: fc(0, 0.13, 0), zBias: 0.02, draw(g, cam) {
+      const pr = (q) => R3.proj(cam, q);
+      for (const sd of [-1, 1]) {
+        const e = pr(fc(0.01, 0.1, 0.045 * sd)), b0 = pr(fc(0.04, 0.1, 0.07 * sd)), b1 = pr(fc(0.05, 0.095, 0.02 * sd));
+        const r = Math.max(1.5, 0.014 * e.k);
+        g.fillStyle = '#20150f'; g.beginPath(); g.ellipse(e.x, e.y, r, r * 1.15, 0, 0, 2 * Math.PI); g.fill();
+        g.strokeStyle = '#2a1d16'; g.lineWidth = Math.max(1.5, 0.008 * e.k); g.lineCap = 'round';
+        g.beginPath(); g.moveTo(b0.x, b0.y); g.lineTo(b1.x, b1.y); g.stroke();
+      }
+      const n = pr(fc(-0.035, 0.118, 0)); g.fillStyle = SKIN_SH; g.beginPath(); g.arc(n.x, n.y, Math.max(1.5, 0.016 * n.k), 0, 2 * Math.PI); g.fill();
+      const m0 = pr(fc(-0.07, 0.1, -0.025)), m1 = pr(fc(-0.07, 0.1, 0.025));
+      g.strokeStyle = '#6b3d2c'; g.lineWidth = Math.max(1.5, 0.008 * n.k); g.beginPath(); g.moveTo(m0.x, m0.y); g.lineTo(m1.x, m1.y); g.stroke();
+    } });
+    const capAt = at([0.9, 0.05, 0.2]);
+    items.push({ pts: ellPts(capAt, [0.12, 0.055, 0.11], M.I, 40), fill: COL.cap, anchor: capAt });
+    items.push({ pts: ellPts(V.add(capAt, [0.1, -0.03, 0]), [0.09, 0.015, 0.08], M.I, 30), fill: '#225c97', anchor: V.add(capAt, [0.1, -0.03, 0]), zBias: -0.01 });
     items.push({ pts: ellPts(V.add(headC, at([0.06, -0.045, 0]).map((v, i) => v - P[i])), [0.075, 0.07, 0.105], M.I, 40), fill: COL.hair, anchor: V.add(headC, at([0.1, -0.12, 0]).map((v, i) => v - P[i])), zBias: -0.02 });
     // arms: left guards the face (fist near the jaw), right punches
     const lSh = at([0.5, 0.22 + lift * 0.1, 0.17]), lFist = at([0.66, 0.42, 0.06]);

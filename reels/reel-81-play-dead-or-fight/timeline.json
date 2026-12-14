@@ -43,10 +43,10 @@
       "file": "audio/fx/growl.wav"
     },
     {
-      "at": 5.98,
+      "at": 5.72,
       "type": "wav",
       "gain": 0.9,
-      "what": "the huff, in the gap before \"Run\"",
+      "what": "the huff, in the gap after v01 and before \"Run\"",
       "file": "audio/fx/huff1.wav"
     },
     {
@@ -154,13 +154,13 @@
       "file": "audio/fx/growl.wav"
     },
     {
-      "at": 28.01,
+      "at": 28.16,
       "type": "sniff",
       "gain": 0.55,
       "what": "it sniffs your neck, after \"brown,\""
     },
     {
-      "at": 31.11,
+      "at": 31.31,
       "type": "hit",
       "gain": 0.8,
       "what": "IT'S A BLACK BEAR. lands, on the onset of \"black\" (after \"a\")"
@@ -172,28 +172,22 @@
       "what": "coat 1 (4.6-9 kHz)"
     },
     {
-      "at": 34.58,
+      "at": 34.8,
       "type": "coin",
       "gain": 0.3,
       "what": "coat 2 (4.6-9 kHz)"
     },
     {
-      "at": 35.46,
+      "at": 35.9,
       "type": "coin",
       "gain": 0.3,
       "what": "coat 3 (4.6-9 kHz)"
     },
     {
-      "at": 36.34,
+      "at": 37.0,
       "type": "coin",
       "gain": 0.3,
       "what": "coat 4 (4.6-9 kHz)"
-    },
-    {
-      "at": 37.22,
-      "type": "coin",
-      "gain": 0.3,
-      "what": "coat 5 (4.6-9 kHz)"
     },
     {
       "at": 39.5,
@@ -224,26 +218,28 @@
       "file": "audio/fx/tick_hi.wav"
     },
     {
-      "at": 49.29,
-      "type": "pop",
+      "at": 48.15,
+      "type": "wav",
       "gain": 0.5,
-      "what": "PLAY DEAD lands, after v07"
+      "what": "PLAY DEAD lands, on \"straight face\" (above 5 kHz)",
+      "file": "audio/fx/tick_hi.wav"
     },
     {
-      "at": 49.65,
-      "type": "pop",
+      "at": 48.51,
+      "type": "wav",
       "gain": 0.5,
-      "what": "FIGHT BACK lands"
+      "what": "FIGHT BACK lands (above 5 kHz)",
+      "file": "audio/fx/tick_hi.wav"
     },
     {
-      "at": 50.6,
+      "at": 52.6,
       "type": "wav",
       "gain": 0.4,
       "what": "the trail again: wind only",
       "file": "audio/fx/wind_bed.wav"
     },
     {
-      "at": 50.8,
+      "at": 52.8,
       "type": "wav",
       "gain": 0.55,
       "what": "over you: a low growl (below 250 Hz)",
@@ -306,16 +302,23 @@
       "file": "audio/fx/trail_bed_end.wav"
     },
     {
-      "at": 70.3,
+      "at": 69.5,
       "type": "whoosh",
       "gain": 0.22,
       "what": "the camera turns to the meadow"
     },
     {
-      "at": 71.0,
+      "at": 70.6,
       "type": "wav",
-      "gain": 0.55,
-      "what": "the grizzly lifts its head",
+      "gain": 0.5,
+      "what": "the grizzly lifts its head (before v09)",
+      "file": "audio/fx/grunt.wav"
+    },
+    {
+      "at": 75.9,
+      "type": "wav",
+      "gain": 0.6,
+      "what": "it turns and looks at you (after v09)",
       "file": "audio/fx/grunt.wav"
     },
     {
