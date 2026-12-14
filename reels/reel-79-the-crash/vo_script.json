@@ -1,0 +1,91 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "note": "n.. = the narrator (af_heart at 1.0, the takes task); o01 = the officer, auditioned in the cast task and placed from his cast read. Draft 3 (HQ's yes, 14 Dec). 'A third' in the voice, not 'one in three' (reel 78's 'one in a hundred' was heard as 'one and a hundred' on the mix); the screen says 1 IN 3. n10 shortened twice on 14 Dec (HQ: the 1974 beat 4-5 s at most): IN 1974 and HIT -> SMASHED are on screen, so the voice keeps only the finding.",
+ "lines": [
+  {
+   "id": "n01",
+   "text": "You're the only witness to this crash."
+  },
+  {
+   "id": "n02",
+   "text": "The officer didn't see it, but you saw everything."
+  },
+  {
+   "id": "o01",
+   "text": "You saw it. Which hand was her phone in?"
+  },
+  {
+   "id": "n03",
+   "text": "Be sure, because your answer decides who pays for both cars."
+  },
+  {
+   "id": "n04",
+   "text": "How sure are you?"
+  },
+  {
+   "id": "n05",
+   "text": "She never touched her phone."
+  },
+  {
+   "id": "n06",
+   "text": "If you asked, \"What phone?\", you win."
+  },
+  {
+   "id": "n07",
+   "text": "But he was on his, and he's the one who told the officer she was."
+  },
+  {
+   "id": "n08",
+   "text": "Pick a hand, and she pays for both cars, while he drives home."
+  },
+  {
+   "id": "n09",
+   "text": "One question put a phone in her hand."
+  },
+  {
+   "id": "n10",
+   "text": "A third of the people who heard \"smashed\" remembered broken glass."
+  },
+  {
+   "id": "n11",
+   "text": "There wasn't any."
+  },
+  {
+   "id": "n12",
+   "text": "So, which hand was his in?",
+   "text_kokoro": "So, which hand was [his](/hˈɪz/) in?"
+  }
+ ],
+ "ref_text": "The bakery on the corner opens at seven, and by eight the whole street smells of bread and coffee.",
+ "cast_lines": [
+  "o01"
+ ],
+ "cast": [
+  {
+   "id": "k-michael",
+   "engine": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "k-onyx",
+   "engine": "kokoro",
+   "voice": "am_onyx"
+  },
+  {
+   "id": "k-fable",
+   "engine": "kokoro",
+   "voice": "bm_fable"
+  },
+  {
+   "id": "k-lewis",
+   "engine": "kokoro",
+   "voice": "bm_lewis"
+  }
+ ],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart"
+ }
+}
