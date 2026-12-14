@@ -512,13 +512,6 @@
       "file": "audio/fx/murmur.wav"
     },
     {
-      "at": 47.826,
-      "type": "wav",
-      "gain": 0.4,
-      "what": "MUMBLES: the cup landing again behind it",
-      "file": "audio/fx/cup_snow.wav"
-    },
-    {
       "at": 50.406,
       "type": "wav",
       "gain": 0.4,
@@ -631,10 +624,10 @@
       "file": "audio/fx/heli_low.wav"
     },
     {
-      "at": 92.056,
+      "at": 92.496,
       "type": "wav",
       "gain": 0.3,
-      "what": "the picture lifted off: frame 0 again",
+      "what": "the white dip: frame 0 again",
       "file": "audio/fx/whoosh.wav"
     },
     {
