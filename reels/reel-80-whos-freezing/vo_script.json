@@ -1,0 +1,36 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "note": "Version A (HQ's story gate, 14 Dec). Narration n01–n09 in af_heart; n02 and n03 are separate lines for the real pause between them. n05 plans 'umbles' by hand (/ˈʌmbᵊlz/). Characters cast by the checks: Leo (l01, l02), Ava (a01), Max (m01), Jo (j01, j01b), and you (y01, a murmur, placed low). Voices from outside the 11 Dec batch first.",
+ "lines": [
+  {"id": "n01", "text": "One of you is freezing to death, and you've got ten seconds to find them."},
+  {"id": "l01", "text": "Oh, it's so cold!"},
+  {"id": "a01", "text": "My eyebrows froze!"},
+  {"id": "m01", "text": "Want some tea?"},
+  {"id": "y01", "text": "Mm... I'm fine."},
+  {"id": "j01", "text": "Whoo, I'm roasting!"},
+  {"id": "j01b", "text": "Man, I'm roasting!"},
+  {"id": "n02", "text": "It's number five."},
+  {"id": "n03", "text": "It's you."},
+  {"id": "n04", "text": "Shivering is how your body makes heat, and yours stopped a while ago."},
+  {"id": "n05", "text": "Doctors call the next signs the umbles.", "text_kokoro": "Doctors call the next signs the [umbles](/ˈʌmbᵊlz/)."},
+  {"id": "n06", "text": "Near the end, some people even feel warm and start taking their clothes off, and nobody's sure why."},
+  {"id": "n07", "text": "The cold slows your brain, so you're the last to know."},
+  {"id": "l02", "text": "Hey. Your lips are blue."},
+  {"id": "n08", "text": "So they get you off the snow, wrap you up, and keep you talking until help comes."},
+  {"id": "n09", "text": "Your gloves were on the snow the whole time."}
+ ],
+ "ref_text": "We stopped at the sign near the top, where the wind was cold and the sun was bright, and everyone wanted a break before the long way down.",
+ "cast_lines": ["l01", "a01", "m01", "y01", "j01", "j01b", "l02"],
+ "cast": [
+  {"id": "am_michael", "engine": "kokoro", "voice": "am_michael"},
+  {"id": "am_echo", "engine": "kokoro", "voice": "am_echo"},
+  {"id": "bm_george", "engine": "kokoro", "voice": "bm_george"},
+  {"id": "bm_lewis", "engine": "kokoro", "voice": "bm_lewis"},
+  {"id": "af_bella", "engine": "kokoro", "voice": "af_bella"},
+  {"id": "af_nicole", "engine": "kokoro", "voice": "af_nicole"},
+  {"id": "bf_emma", "engine": "kokoro", "voice": "bf_emma"},
+  {"id": "af_aoede", "engine": "kokoro", "voice": "af_aoede"}
+ ],
+ "take": {"id": "af_heart", "engine": "kokoro", "voice": "af_heart"}
+}
