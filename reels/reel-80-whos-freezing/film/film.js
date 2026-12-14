@@ -1,0 +1,619 @@
+// film/film.js — reel 80, Who's Freezing to Death? One canvas, one shot at a time, every shot a pure function of t.
+// The clock is the placed voice (film/words.js): every beat starts and ends on its line's words, so a re-voice re-times
+// the picture by itself. The search runs on world time, which the ring freezes, the umbles replay and the last shot
+// restarts. People: film/people.js; places and props: film/world.js; you, through your own eyes: film/pov.js.
+// Safe zones: key content inside x 80–950, y 269–1536.
+(() => {
+  const { scene, canvas, clamp, lerp } = C;
+  const K = window.KIT, U = window.UI, PP = window.PEOPLE, WD = window.WORLD, PV = window.POV;
+  C.fonts = ['700 condensed 100px Bahn', '600 semi-condensed 64px Bahn', '700 semi-condensed 46px Bahn'];
+  const TAU = Math.PI * 2, PI = Math.PI;
+
+  // ---------------------------------------------------------------- the voice's clock
+  const W = (pid) => K.words(pid);
+  const ph = (pid) => W(pid)[0].t0;
+  const pe = (pid) => W(pid)[W(pid).length - 1].t1;
+  const clean = (w) => w.toLowerCase().replace(/[^a-z']/g, '');
+  function at(pid, word, k = 0) { let n = 0; for (const w of W(pid)) if (clean(w.w) === word && n++ === k) return w.t0; throw new Error(`no "${word}" in ${pid}`); }
+  // a speaking mouth: open on each word's syllables, closed between words (three shapes and closed, never in-between)
+  function mouth(t, pid) {
+    for (const w of W(pid)) {
+      if (t < w.t0 - 0.02 || t > w.t1) continue;
+      const d = w.t1 - w.t0, n = Math.max(1, Math.round(d / 0.17)), u = (t - w.t0) / d * n, f = u - Math.floor(u);
+      return Math.sin(PI * clamp(f * 1.35)) * (0.55 + 0.45 * ((Math.floor(u) * 7 + w.w.length) % 3) / 2);
+    }
+    return 0;
+  }
+  const mouthShape = (o) => (o < 0.15 ? 'closed' : o < 0.55 ? 'small' : 'wide');
+
+  // ---------------------------------------------------------------- motion: key poses with minimum-jerk eases, holds, settles
+  const mj = (u) => { u = clamp(u); return u * u * u * (u * (u * 6 - 15) + 10); };
+  const ease = (a, b, t) => mj((t - a) / (b - a));
+  const win = (t, a0, a1, b0, b1) => ease(a0, a1, t) * (1 - ease(b0, b1, t));
+  // keys: [[t, value(, dur)], ...]: holds between keys, a minimum-jerk move into each key over dur before it
+  function key(t, keys, dur = 0.45) {
+    let v = keys[0][1];
+    for (let i = 1; i < keys.length; i++) {
+      const [tk, vk] = keys[i], d = keys[i][2] ?? dur, u = ease(tk - d, tk, t);
+      if (u <= 0) break;
+      v = Array.isArray(v) ? v.map((x, j) => lerp(x, vk[j], u)) : lerp(v, vk, u);
+    }
+    return v;
+  }
+  // which of a list of [t, value] holds is current (for poses that are swapped whole, never blended)
+  function step(t, list) { let v = list[0][1]; for (const [tk, vk] of list) if (t >= tk) v = vk; return v; }
+  const settle = (t, t0, amp, f = 3.2, damp = 7) => (t < t0 ? 0 : amp * Math.sin(TAU * f * (t - t0)) * Math.exp(-damp * (t - t0)));
+  function blink(t, seed) {
+    const r = C.mulberry32(seed); let x = r() * 2;
+    while (x < t + 1) { if (t >= x && t < x + 0.1) return 1 - Math.sin(PI * (t - x) / 0.1); x += 2.4 + r() * 2.6; }
+    return 1;
+  }
+  // a shiver: a fresh offset every frame (30 fps), so it reads as shaking at any speed; amp in px
+  const hsh = WD.hash;
+  const shiver = (t, seed, amp) => { const f = Math.floor(t * 30 + 1e-6); return [(hsh(f * 1.7 + seed) - 0.5) * 2 * amp, (hsh(f * 2.3 + seed * 3) - 0.5) * 1.4 * amp]; };
+
+  // ---------------------------------------------------------------- the story's times (from the voice)
+  const T = {};
+  T.ten = at('n01', 'ten'); T.ring0 = T.ten; T.ring1 = T.ten + 10;
+  T.l01 = ph('l01'); T.a01 = ph('a01'); T.m01 = ph('m01'); T.y01 = ph('y01'); T.j01 = ph('j01');
+  T.stumble = pe('a01') + 0.05;                                     // your view sways once, small
+  // the cup: your hand reaches it in Max's hand, takes it (he lets go and sits back), carries it toward you, and your
+  // fingers don't hold: it tips out of YOUR hand in front of you, with Max's hand already back in his lap (a drop near
+  // his hand would read as his fumble: the checklists, 34 and 42)
+  T.reach0 = pe('m01') + 0.03; T.touch = T.reach0 + 0.42; T.take = T.touch + 0.1; T.carry1 = T.take + 0.3;
+  T.tip = T.take + 0.36; T.land = T.tip + 0.3;
+  T.back0 = T.land + 0.45; T.back1 = T.back0 + 0.75;                 // your hand goes back to the zip
+  // Jo jogs up the trail from frame 0, stops, unzips, shrugs it off, ties it round her waist, then says she's roasting
+  T.joTied = ph('j01') - 0.15; T.joShrug = T.joTied - 0.45; T.joUnzip = T.joShrug - 0.3; T.joStop = T.joUnzip - 0.25; T.jo0 = 0;
+  T.mxOffer = T.m01 - 0.45; T.mxPour2 = 1e9;
+  T.n02 = ph('n02'); T.five = at('n02', 'five'); T.n03 = ph('n03');
+  T.shiv = at('n04', 'shivering'); T.yours = at('n04', 'yours');
+  T.n05 = ph('n05'); T.r2 = ph('y01r') - 0.2; T.r1 = T.r2 - 1.0; T.r3 = pe('y01r') + 0.2; T.r3e = ph('n06') - 0.25;
+  T.n06 = ph('n06'); T.n07 = ph('n07'); T.l02 = ph('l02'); T.n08 = ph('n08');
+  T.wide0 = pe('n08') + 0.25; T.last0 = ph('n09') - 0.9; T.end = C.bt('end');
+  window.T80 = T;
+
+  // ---------------------------------------------------------------- the layout of the ridge (frame 0)
+  const HZ = 760;                                                    // the horizon (the far ridge's foot)
+  const POS = {
+    ava: { X: 168, Y: 1100, s: 312 },
+    max: { X: 330, Y: 1338, s: 352 },
+    leo: { X: 655, Y: 1112, s: 326 },
+    jo: { X: 845, Y: 1102, s: 306 },
+  };
+  const SIGN = { x: 540, y: 1040, s: 262 };
+  const GLOVES = [[770, 1300, 96, -0.35], [852, 1326, 96, 0.25]];
+  const TAG5 = [540, 1346];
+  const ZIP = { cx: 540, top: 1372, y0: 1388 };
+  const CUP_AT = [528, 1226];                                        // where the cup changes hands
+  const CARRY = [612, 1270], SPILL = [690, 1346];                     // where your hand brings it, where it lands
+  const CUP_OFF = [62, 78];                                          // your wrist, from the cup in your fingers
+  const JO_FAR = { X: 840, Y: 985, s: 222 };                         // Jo coming up the trail at frame 0, near enough to count
+
+  // ---------------------------------------------------------------- the four friends, as functions of world time
+  function avaPose(wt, look2 = 0) {
+    const talk = mouth(wt, 'a01');
+    const laugh = win(wt, T.a01 - 0.15, T.a01 + 0.1, pe('a01') + 0.8, pe('a01') + 1.3);
+    const pointK = 1 - ease(T.jo0 + 1.1, T.jo0 + 1.6, wt);           // points at her brow until Jo comes up
+    const cross = (1 - ease(T.a01 - 0.4, T.a01, wt)) * pointK;       // cross-eyed at her own brows, then laughing
+    const toJo = ease(T.joStop - 0.6, T.joStop, wt);
+    const bounce = laugh * Math.abs(Math.sin(TAU * 2.6 * wt)) * 0.012;
+    const c = PP.CAST.ava, B = PP.body(c, {});
+    const brow = [B.headU + 0.24, B.headV + 0.07];
+    const pose = {
+      look: lerp(0.12, 0.45, toJo) * (1 - look2) + look2 * 0.15, tilt: -0.1 * laugh, nod: -0.35 * laugh + 0.05,
+      eyes: blink(wt, 11) * (1 - 0.6 * laugh), squint: 0.55 * laugh, gaze: lerp(0, 0.4, toJo) * (1 - look2), gazeY: -1 * cross,
+      cross, brow: 0.4 * cross + 0.2 * laugh, frost: 1, dip: bounce,
+      mouth: talk > 0.05 ? talk : laugh > 0.4 ? 0.7 : cross > 0.5 ? 0.3 : 0, shape: talk > 0.05 ? undefined : laugh > 0.4 ? 'grin' : cross > 0.5 ? 'o' : 'closed', smile: 0.6,
+      hands: {
+        r: pointK > 0.5 ? brow : ['belly', 0.02, -0.02],
+        l: laugh > 0.3 ? ['belly', -0.04, 0.02] : [-0.18, 0.86],
+      },
+      hz: { r: pointK > 0.5 ? 0.1 : 0.1, l: 0.1 }, hp: { r: pointK > 0.5 ? 'point' : 'open', l: 'open' }, ha: pointK > 0.5 ? { r: PI - 0.25 } : undefined,
+    };
+    return pose;
+  }
+
+  function maxPose(wt) {
+    const c = PP.CAST.max, B = PP.body(c, { sit: 0.47 }), s = POS.max.s;
+    // thermos hand (screen left) and cup hand (screen right), keyed
+    const lap = [-0.06, 0.62], chestL = [-0.1, 0.95], pourL = [0.02, 1.02];
+    const cupLap = [0.12, 0.66], cupPour = [0.08, 0.82], cupMouth = [B.headU + 0.06, B.headV - 0.12];
+    const offer = [(CUP_AT[0] - 14 - POS.max.X) / s, (POS.max.Y - CUP_AT[1] - 30) / s];
+    const L = key(wt, [[0, lap], [1.0, chestL, 0.5], [1.5, pourL, 0.4], [2.9, chestL, 0.4], [3.6, lap, 0.5],
+      [T.mxPour2, pourL, 0.5], [T.mxPour2 + 1.3, lap, 0.5]]);
+    const R = key(wt, [[0, cupLap], [1.4, cupPour, 0.45], [2.9, cupPour], [3.5, cupMouth, 0.5], [4.6, cupMouth], [5.2, cupLap, 0.5],
+      [T.mxOffer, offer, 0.5], [T.take, offer], [T.take + 0.5, cupLap, 0.5], [T.mxPour2, cupPour, 0.5], [T.mxPour2 + 1.3, cupLap, 0.5]]);
+    const sip = win(wt, 3.4, 3.6, 4.6, 4.8);
+    const talk = mouth(wt, 'm01');
+    const surprised = win(wt, T.land - 0.1, T.land + 0.15, T.land + 1.1, T.land + 1.5);
+    return {
+      sit: 0.47, feet: { l: [-0.2, 0], r: [0.17, 0] },
+      look: lerp(0.18, 0.05, ease(T.mxOffer - 0.5, T.mxOffer, wt)), nod: 0.25 * surprised + 0.1 * sip, tilt: -0.1 * sip,
+      eyes: blink(wt, 23) * (1 - 0.7 * sip), gazeY: 0.6 * surprised, brow: surprised * 1 + (talk > 0.05 ? 0.3 : 0),
+      mouth: talk > 0.05 ? talk : surprised > 0.4 ? 0.3 : 0, shape: talk > 0.05 ? undefined : surprised > 0.4 ? 'o' : 'closed', smile: 0.4,
+      hands: { l: L, r: R }, hz: { l: 0.14, r: 0.18 }, hp: { l: 'fist', r: 'fist' },
+      _cup: wt < T.take, _thermosTilt: Math.max(win(wt, 1.2, 1.5, 2.6, 2.9), win(wt, T.mxPour2 - 0.2, T.mxPour2 + 0.1, T.mxPour2 + 1.0, T.mxPour2 + 1.3)),
+      _sip: sip,
+    };
+  }
+
+  function leoPose(wt, speakPid = 'l01') {
+    const talk = mouth(wt, speakPid);
+    const hop = Math.sin(TAU * 1.55 * wt);
+    return {
+      look: 0.05, nod: 0.12, tilt: 0.04 * Math.sin(TAU * 0.6 * wt),
+      eyes: blink(wt, 37) * 0.85, squint: 0.25, brow: -0.6,
+      mouth: talk > 0.05 ? talk : 0.4, shape: talk > 0.05 ? undefined : 'chatter', gap: 0.5 + 0.5 * Math.sin(TAU * 9 * wt),
+      flush: 0.35,
+      hands: { l: ['chest', 0.13, 0.02], r: ['chest', -0.13, -0.04] }, hz: { l: 0.16, r: 0.2 }, hp: { l: 'fist', r: 'fist' },
+      feet: { l: [-0.09, 0.055 * Math.max(0, hop)], r: [0.09, 0.055 * Math.max(0, -hop)] },
+      dip: 0.02 * Math.abs(hop),
+    };
+  }
+
+  function joPose(wt) {
+    const c = PP.CAST.jo;
+    const jogU = (() => { const u = clamp((wt - T.jo0) / (T.joStop - T.jo0)); return u < 0.75 ? u * 0.9 : 0.675 + (1 - Math.pow(1 - (u - 0.75) / 0.25, 2)) * 0.325; })();   // steady up the trail, easing into her mark
+    const jogging = wt < T.joStop + 0.1;
+    const ph2 = TAU * 2.4 * wt;
+    const swing = Math.sin(ph2);
+    const pant = Math.sin(TAU * 1.7 * wt);
+    const open = ease(T.joUnzip, T.joUnzip + 0.22, wt);
+    const shrug = wt >= T.joShrug && wt < T.joTied;
+    const tied = wt >= T.joTied;
+    const talk = mouth(wt, 'j01');
+    const fan = tied && wt < T.j01 + 0.9 ? ease(T.j01 - 0.45, T.j01 - 0.2, wt) : 0;
+    let hands, hz = { l: 0.1, r: 0.1 }, behind = null, hp = { l: 'fist', r: 'fist' };
+    if (jogging) { hands = { l: [-0.19, 0.98 + 0.1 * swing], r: [0.19, 0.98 - 0.1 * swing] }; hz = { l: 0.1 + 0.08 * swing, r: 0.1 - 0.08 * swing }; }
+    else if (wt < T.joUnzip + 0.25) { hands = { l: [-0.16, 0.78], r: [0.02, key(wt, [[0, 1.3], [T.joUnzip + 0.22, 0.88, 0.22]])] }; hp = { l: 'open', r: 'fist' }; }
+    else if (shrug) { hands = { l: [-0.17, 0.92], r: [0.17, 0.92] }; behind = { l: 1, r: 1 }; hp = { l: 'fist', r: 'fist' }; }
+    else if (fan > 0) {
+      // the back of her hand wiped across her forehead (the "phew" of someone hot from the climb)
+      const B = PP.body(c, {}), sw2 = mj(clamp((wt - (T.j01 - 0.2)) / 0.55));
+      hands = { l: ['belly', -0.02, -0.06], r: [B.headU + lerp(0.13, -0.05, sw2), B.headV + 0.09] }; hz = { l: 0.12, r: 0.2 }; hp = { l: 'fist', r: 'flat' };
+      if (wt > T.j01 + 0.6) hands.r = ['belly', 0.03, -0.07];
+    } else { hands = { l: ['belly', -0.03, -0.07], r: ['belly', 0.03, -0.07] }; hp = { l: 'fist', r: 'fist' }; }
+    return {
+      _X: lerp(JO_FAR.X, POS.jo.X, jogU), _Y: lerp(JO_FAR.Y, POS.jo.Y, jogU), _s: lerp(JO_FAR.s, POS.jo.s, jogU),
+      look: jogging ? -0.25 : -0.12, nod: jogging ? 0.05 : -0.05 * Math.abs(pant), tilt: jogging ? 0.04 * swing : 0,
+      eyes: blink(wt, 53), brow: 0.25, flush: 1, sweat: 0.85,
+      mouth: talk > 0.05 ? talk : tied ? 0.6 : 0.35 + 0.15 * pant, shape: talk > 0.05 ? undefined : tied ? 'grin' : 'small', smile: 0.7,
+      open, tied, behind, hands, hz, hp, lean: jogging ? -0.06 : 0,
+      feet: jogging ? { l: [-0.09 + 0.1 * swing, 0.09 * Math.max(0, swing)], r: [0.09 - 0.1 * swing, 0.09 * Math.max(0, -swing)] } : { l: [-0.09, 0], r: [0.09, 0] },
+      dip: jogging ? 0.03 * Math.abs(swing) : 0.006 * pant,
+    };
+  }
+
+  // ---------------------------------------------------------------- you: the zip, the hands (world time)
+  // the right hand paws at the zip's tab, pinches, tugs, slips, paws again: fixed poses swapped whole, positions eased
+  function youPose(wt) {
+    const PER = 1.45;                                                 // one paw-pinch-tug-slip cycle
+    const busy = (wt >= T.reach0 - 0.1 && wt < T.back1 + 0.2);
+    const cyc = ((wt + 0.3) % PER) / PER, nCyc = Math.floor((wt + 0.3) / PER);
+    // the slider creeps down a little with each tug that holds (every other one), never far
+    const holds = Math.min(nCyc, 8) * 0.5 + (cyc > 0.62 && nCyc % 2 === 0 ? 0.5 : 0);
+    const zy = ZIP.y0 + holds * 6.5;
+    let pose = 'paw', wx = 0, wy = 0, swing = 0;
+    if (cyc < 0.3) { pose = 'paw'; wy = -10 * Math.sin(PI * cyc / 0.3); }
+    else if (cyc < 0.62) { pose = 'pinch'; wy = 10 * mj((cyc - 0.3) / 0.32); }
+    else if (cyc < 0.82) { pose = 'slip'; wy = 10 + 4 * mj((cyc - 0.62) / 0.2); swing = 0.35 * Math.sin(TAU * 2.2 * (cyc - 0.62) * PER) * Math.exp(-4 * (cyc - 0.62) * PER); }
+    else { pose = 'paw'; wy = 14 * (1 - mj((cyc - 0.82) / 0.18)); }
+    // the right wrist sits below and right of the tab: the hand points up and left at it
+    let R = [ZIP.cx + 92 + wx, zy + 66 + wy], rPose = pose, rAng = null;
+    if (busy) {
+      const out = ease(T.reach0, T.touch, wt), carry = ease(T.take, T.carry1, wt), back = ease(T.back0, T.back1, wt);
+      const reachPt = [CUP_AT[0] + CUP_OFF[0], CUP_AT[1] + CUP_OFF[1]], carryPt = [CARRY[0] + CUP_OFF[0], CARRY[1] + CUP_OFF[1]];
+      const held = [lerp(reachPt[0], carryPt[0], carry), lerp(reachPt[1], carryPt[1], carry)];
+      R = [lerp(lerp(R[0], held[0], out), R[0], back), lerp(lerp(R[1], held[1], out), R[1], back)];
+      rPose = wt < T.touch - 0.1 ? 'reach' : wt < T.tip ? 'hold' : wt < T.back0 + 0.35 ? 'limp' : 'paw';
+    }
+    const L = [ZIP.cx - 110, ZIP.top + 78 + 4 * Math.sin(TAU * 0.4 * wt)];
+    return { zy, R, rPose, L, lPose: 'grip', swing, holds };
+  }
+
+  // the cup: in Max's hand, then held out, then in your fingers for a moment, then tipping into the snow
+  function cupState(wt, maxHand) {
+    if (wt < T.touch) return maxHand ? { x: maxHand[0] + 8, y: maxHand[1] - 26, ang: 0, fill: 1 } : null;
+    if (wt < T.tip) { const c = ease(T.take, T.carry1, wt); return { x: lerp(CUP_AT[0], CARRY[0], c), y: lerp(CUP_AT[1], CARRY[1], c), ang: -0.06 * c, fill: 1, inHand: 1 }; }
+    if (wt < T.land) {
+      const u = (wt - T.tip) / (T.land - T.tip);
+      return { x: lerp(CARRY[0], SPILL[0], u), y: lerp(CARRY[1], SPILL[1] - 14, u * u), ang: -0.06 + 1.85 * mj(u), fill: 1 - u };
+    }
+    return { x: SPILL[0], y: SPILL[1] - 14, ang: 1.8, fill: 0, down: wt - T.land };
+  }
+
+  // ---------------------------------------------------------------- type: the frame-0 label, the ring, the tags
+  // a box for tools/safe_scan.mjs, in screen pixels: the corners go through the canvas's current transform
+  const probeBox = (kind, x0, y0, x1, y1, g) => {
+    if (!window.PROBE) return;
+    if (!g) { window.PROBE.push({ kind, x0, y0, x1, y1 }); return; }
+    const m = g.getTransform(), pts = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => m.transformPoint(new DOMPoint(x, y)));
+    window.PROBE.push({ kind, x0: Math.min(...pts.map((q) => q.x)), x1: Math.max(...pts.map((q) => q.x)), y0: Math.min(...pts.map((q) => q.y)), y1: Math.max(...pts.map((q) => q.y)) });
+  };
+  function label(g, lines, x, y, size, o = {}) {
+    const a = o.alpha ?? 1; if (a <= 0) return;
+    g.save(); g.globalAlpha *= a; g.translate(o.dx || 0, o.dy || 0);
+    g.font = `700 condensed ${size}px Bahn`; g.textBaseline = 'alphabetic';
+    const lh = size * 0.98, w = Math.max(...lines.map((l) => g.measureText(l).width)), pad = size * 0.22;
+    const bx = x - pad, by = y - size * 0.86 - pad * 0.7, bw = w + 2 * pad, bh = lines.length * lh + pad * 0.9;
+    probeBox('label', bx, by, bx + bw, by + bh, g);
+    g.save(); g.translate(bx + bw / 2, by + bh / 2); g.rotate(o.rot ?? -0.012); g.translate(-(bx + bw / 2), -(by + bh / 2));
+    g.fillStyle = 'rgba(20,30,60,0.22)'; g.beginPath(); g.roundRect(bx + 7, by + 9, bw, bh, 10); g.fill();
+    g.fillStyle = o.bg || '#fbfaf6'; g.beginPath(); g.roundRect(bx, by, bw, bh, 10); g.fill();
+    g.fillStyle = o.col || '#161a26';
+    lines.forEach((ln, i) => g.fillText(ln, x, y + i * lh));
+    g.restore(); g.restore();
+  }
+  // the ring: white, a red arc that runs out over ten seconds (no digits: a count beside numbered people reads as an answer)
+  function ring(g, t, o = {}) {
+    const a = o.alpha ?? 1; if (a <= 0) return;
+    const cx = 860, cy = 378, R = 56;
+    const u = clamp((t - T.ring0) / (T.ring1 - T.ring0)), left = 1 - u;
+    const half = win(t, T.ring0 + 4.9, T.ring0 + 5.0, T.ring0 + 5.05, T.ring0 + 5.3);
+    const late = t > T.ring1 - 1.6 && t < T.ring1;
+    const [jx, jy] = late ? shiver(t, 5, 3) : [0, 0];
+    g.save(); g.globalAlpha *= a; g.translate(cx + jx + (o.dx || 0), cy + jy + (o.dy || 0)); g.scale(1 + 0.08 * half, 1 + 0.08 * half);
+    probeBox('ring', -R - 6, -R - 30, R + 6, R + 6, g);
+    // the crown and its button, so it reads as a stopwatch at a glance
+    g.fillStyle = '#161a26'; g.beginPath(); g.roundRect(-9, -R - 16, 18, 14, 3); g.fill();
+    g.beginPath(); g.roundRect(-17, -R - 27, 34, 12, 5); g.fill();
+    g.fillStyle = 'rgba(20,30,60,0.22)'; g.beginPath(); g.arc(5, 7, R, 0, TAU); g.fill();
+    g.fillStyle = '#fbfaf6'; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+    g.lineWidth = 4; g.strokeStyle = '#161a26'; g.stroke();
+    // the time left: a thick band round the face, running out clockwise from twelve
+    if (left > 0.001) {
+      g.strokeStyle = late ? '#e8322a' : '#f07a2c'; g.lineWidth = 15; g.lineCap = 'butt';
+      g.beginPath(); g.arc(0, 0, R - 14, -PI / 2, -PI / 2 + TAU * left); g.stroke();
+    }
+    // four ticks and the hand
+    g.strokeStyle = '#161a26'; g.lineWidth = 3; g.lineCap = 'round';
+    for (let k = 0; k < 4; k++) { const an = k * PI / 2; g.beginPath(); g.moveTo(Math.cos(an) * (R - 26), Math.sin(an) * (R - 26)); g.lineTo(Math.cos(an) * (R - 31), Math.sin(an) * (R - 31)); g.stroke(); }
+    const ha = -PI / 2 + TAU * u;
+    g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(ha) * (R - 24), Math.sin(ha) * (R - 24)); g.stroke();
+    g.fillStyle = '#161a26'; g.beginPath(); g.arc(0, 0, 5, 0, TAU); g.fill();
+    g.restore();
+  }
+  function tag(g, n, x, y, o = {}) {
+    const a = o.alpha ?? 1; if (a <= 0) return;
+    const r = 31;
+    g.save(); g.globalAlpha *= a; g.translate(x + (o.dx || 0), y + (o.dy || 0)); g.rotate(o.rot || 0);
+    probeBox(n === 5 ? 'tag5' : 'tag', -r - 3, -r - 3, r + 3, r + 3, g);
+    g.fillStyle = 'rgba(20,30,60,0.25)'; g.beginPath(); g.arc(3, 5, r, 0, TAU); g.fill();
+    g.fillStyle = '#fbfaf6'; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill(); g.lineWidth = 3; g.strokeStyle = '#161a26'; g.stroke();
+    g.fillStyle = '#161a26'; g.font = '700 condensed 46px Bahn'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 0, 3);
+    g.restore();
+  }
+  // a piece of paper lifted off: it rises, tips and fades (k 0..1)
+  const lift = (k) => ({ dy: -260 * mj(k), dx: 40 * mj(k), alpha: 1 - mj(clamp(k * 1.4)), rot: 0.25 * mj(k) });
+
+  // ---------------------------------------------------------------- the ridge through your eyes, at world time wt
+  // o: { tags: 0..1 visible, tag5: 0..1, label: 0..1, ringOn: 0..1, t: film time for the ring, lifted: k for the tags 1–4,
+  //      labelLift: k, look2: 0..1 the friends looking at you (after the twist), you: show your body (default 1) }
+  function ridge(g, wt, o = {}) {
+    const look2 = o.look2 || 0;
+    WD.sky(g, 0, HZ + 40);
+    WD.sun(g, 150, 250, 46, wt);
+    WD.mountains(g, HZ);
+    WD.snowfield(g, HZ, wt);
+    WD.trail(g, HZ);
+    WD.sparkles(g, wt, [60, HZ + 30, 1020, 1300], 30, 7);
+    const out = {};
+    // Jo (4): jogging up the trail from far off, then at her mark
+    const drawJo = () => {
+      const p = joPose(wt), c = PP.CAST.jo;
+      if (look2) { p.look = lerp(p.look, -0.35, look2); p.gaze = -0.3 * look2; p.brow = lerp(p.brow, -0.6, look2); p.smile = lerp(0.7, -0.2, look2); p.shape = look2 > 0.4 ? 'closed' : p.shape; p.mouth = look2 > 0.4 ? 0 : p.mouth; p.hands = look2 > 0.4 ? { l: ['belly', -0.03, -0.07], r: ['belly', 0.03, -0.07] } : p.hands; }
+      out.jo = PP.draw(g, p._X, p._Y - p.dip * p._s, p._s, c, p);
+      breathe(g, out.jo, wt, wt < T.joStop + 2 ? 0.8 : 2.2, 0.3, 24, -1, 0.9);
+    };
+    const joFar = joPose(wt)._s < 205;
+    if (joFar) drawJo();
+    WD.sign(g, SIGN.x, SIGN.y, SIGN.s);
+
+    // Ava (1)
+    {
+      const p = avaPose(wt, look2), c = PP.CAST.ava;
+      if (look2) { p.look = lerp(p.look, 0.08, look2); p.gaze = lerp(p.gaze || 0, 0.15, look2); p.brow = lerp(p.brow, -0.5, look2); p.mouth = lerp(p.mouth, 0, look2); p.shape = look2 > 0.5 ? 'closed' : p.shape; p.smile = lerp(0.6, -0.3, look2); p.hands = look2 > 0.5 ? { l: [-0.18, 0.86], r: [0.18, 0.86] } : p.hands; p.squint = lerp(p.squint, 0, look2); p.cross = 0; p.gazeY = 0; }
+      out.ava = PP.draw(g, POS.ava.X, POS.ava.Y, POS.ava.s, c, p);
+      breathe(g, out.ava, wt, 2.9, 0.4, 26, 1, 0.75);
+    }
+    // Leo (3)
+    {
+      const p = leoPose(wt), c = PP.CAST.leo, [jx, jy] = shiver(wt, 3, 3.2);
+      if (look2) { p.look = lerp(p.look, -0.1, look2); p.brow = -0.9; }
+      g.save(); g.translate(jx, jy);
+      out.leo = PP.draw(g, POS.leo.X, POS.leo.Y - p.dip * POS.leo.s, POS.leo.s, c, p);
+      g.restore();
+      breathe(g, out.leo, wt, 1.6, 0.1, 22, -1, 0.85);
+    }
+    if (!joFar) drawJo();
+    // Max (2), on his rock, with the thermos and the cup
+    {
+      const p = maxPose(wt), c = PP.CAST.max;
+      if (look2) { p.look = lerp(p.look, 0.0, look2); p.brow = lerp(p.brow, -0.6, look2); p.gazeY = 0; p.nod = lerp(p.nod, 0, look2); p.mouth = look2 > 0.4 ? 0 : p.mouth; p.shape = look2 > 0.4 ? 'closed' : p.shape; }
+      WD.rock(g, 288, 1334, 286, 186);
+      out.max = PP.draw(g, POS.max.X, POS.max.Y, POS.max.s, c, p);
+      const aL = out.max.arms.l, aR = out.max.arms.r;
+      if (aL) WD.thermos(g, aL.W[0] + 6, aL.W[1] - 40, 96, -0.15 - 1.5 * p._thermosTilt, 0);
+      out.maxHandR = aR ? aR.W : null;
+      if (!p._sip) breathe(g, out.max, wt, 3.1, 0.7, 26, 1, 0.8);
+    }
+    // the gloves on the snow, the spill, the cup
+    for (const [x, y, len, a] of GLOVES) WD.glove(g, x, y, len, a);
+    const cs = cupState(wt, out.maxHandR);
+    if (cs && cs.down != null) WD.spill(g, cs.x - 10, cs.y + 30, 52, cs.down, wt);
+    if (cs && !cs.inHand && !(cs.down > 0.6)) WD.cup(g, cs.x, cs.y, 44, cs.ang, wt, cs.fill, cs.fill);
+    // you
+    if (o.you !== 0) out.you = drawYou(g, wt, o);
+    if (cs && cs.inHand && o.you !== 0) WD.cup(g, cs.x, cs.y, 44, cs.ang, wt, cs.fill, cs.fill);
+    // the tags (up and right of each head), the label and the ring
+    const tg = o.tags ?? 1, lk = o.lifted || 0;
+    if (tg > 0) {
+      const L = lift(lk);
+      const spot = (who, n, dx = 46, dy = -78) => { const h = out[who]; if (h) tag(g, n, h.head[0] + dx, h.head[1] + dy, { alpha: tg * L.alpha, dx: L.dx, dy: L.dy, rot: L.rot }); };
+      spot('ava', 1); spot('max', 2); spot('leo', 3, 42); if (out.jo) spot('jo', 4, 30);
+    }
+    if ((o.tag5 ?? 1) > 0) tag(g, 5, TAG5[0], TAG5[1], { alpha: o.tag5 ?? 1 });
+    if ((o.label ?? 1) > 0) { const L = lift(o.labelLift || 0); label(g, ['ONE OF YOU IS', 'FREEZING TO DEATH.'], 104, 372, 84, { alpha: (o.label ?? 1) * L.alpha, dx: L.dx, dy: L.dy }); }
+    if ((o.ringOn ?? 1) > 0) { const L = lift(o.labelLift || 0); ring(g, o.t ?? wt, { alpha: (o.ringOn ?? 1) * L.alpha, dx: L.dx, dy: L.dy }); }
+    return out;
+  }
+
+  // breath: one small cloud per breath from a person's mouth (period, phase, size, drift side, the part of a breath it shows)
+  function breathe(g, d, wt, per, phase, size, dir, len) {
+    if (!d) return;
+    const k = (((wt + phase * per) % per) / per) / len;
+    const sc = d.r / 40;
+    WD.breath(g, d.head[0] + dir * d.r * 0.62, d.head[1] + d.r * 0.82, k, size * sc, dir);
+  }
+
+  // your arms in your own view: the shoulders sit below the frame's corners and each forearm points from its wrist back
+  // toward its shoulder, so it always comes in diagonally from below; the elbow is below the frame. FORE is the forearm's
+  // length on screen; past the elbow the upper arm continues off the frame toward the shoulder.
+  const ARM = { l: [-330, 2380], r: [1410, 2380], FORE: 640 };
+  function povArm(S, Wr) {
+    const dx = S[0] - Wr[0], dy = S[1] - Wr[1], d = Math.hypot(dx, dy) || 1;
+    const E = [Wr[0] + dx / d * ARM.FORE, Wr[1] + dy / d * ARM.FORE];
+    return { S: [E[0] + dx / d * 400, E[1] + dy / d * 400], E, W: Wr };
+  }
+  // your body: the bib, the slider, the two arms and hands; your own breath, small and slow, rising from below
+  function drawYou(g, wt, o = {}) {
+    const y = youPose(wt);
+    const open = o.open || 0, zy = o.zy ?? y.zy;
+    WD.breath(g, 548, 1378, ((wt + 1.3) % 4.2) / 4.2 / 0.6, 20, 1);
+    PV.bib(g, { cx: ZIP.cx, top: ZIP.top, zy, open });
+    if (open < 0.5) PV.slider(g, ZIP.cx, zy, y.swing);
+    // the left arm: from below left, the hand gripping the jacket's left edge
+    const LA = povArm(ARM.l, o.L || y.L);
+    const lAng = PV.sleeve(g, LA, 170, 140, 104, PV.RED, PV.REDD);
+    PV.hand(g, LA.W[0], LA.W[1], o.lAng ?? lAng, 46, 'l', o.lPose || y.lPose, 0.62);
+    // the right arm: from below right, the hand at the zip (or reaching for the cup)
+    const RA = povArm(ARM.r, o.R || y.R);
+    const rAng = PV.sleeve(g, RA, 170, 140, 104, PV.RED, PV.REDD);
+    PV.hand(g, RA.W[0], RA.W[1], o.rAng ?? rAng, 48, 'r', o.rPose || y.rPose, 0.62);
+    return { R: RA.W, L: LA.W };
+  }
+
+  // ---------------------------------------------------------------- the shots after the twist
+  // Leo, close, shaking: a warm glow pulses in his arms and chest (shivering makes heat)
+  function shotLeoGlow(g, t) {
+    const u = t - T.shiv;
+    WD.sky(g, 0, 1300); WD.mountains(g, 1180); WD.snowfield(g, 1180, t);
+    const p = leoPose(T.ring1 + u, 'none'), c = PP.CAST.leo, [jx, jy] = shiver(t, 9, 7);
+    const s = 1120, X = 540 + jx, Y = 2520 + jy - 40 * mj(clamp(u / 1.5));
+    const pulse = 0.6 + 0.4 * Math.sin(TAU * 2.4 * t);
+    // the warmth behind him first, so it glows round his outline
+    const gb = g.createRadialGradient(X, Y - 1.2 * s, 0, X, Y - 1.2 * s, 0.75 * s);
+    gb.addColorStop(0, `rgba(255,170,80,${0.55 * pulse})`); gb.addColorStop(1, 'rgba(255,170,80,0)');
+    g.fillStyle = gb; g.beginPath(); g.arc(X, Y - 1.2 * s, 0.75 * s, 0, TAU); g.fill();
+    const d = PP.draw(g, X, Y - p.dip * s * 0.3, s, c, p);
+    // the glow inside his arms and chest: warm light breathing in time with the shivering
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (const [dx, dy, r] of [[0, 1.18, 0.3], [-0.16, 1.2, 0.17], [0.16, 1.2, 0.17], [-0.25, 1.32, 0.13], [0.25, 1.32, 0.13]]) {
+      const gx = X + dx * s, gy = Y - dy * s, gr = g.createRadialGradient(gx, gy, 0, gx, gy, r * s);
+      gr.addColorStop(0, `rgba(255,140,50,${0.7 * pulse})`); gr.addColorStop(1, 'rgba(255,110,30,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(gx, gy, r * s, 0, TAU); g.fill();
+    }
+    g.restore();
+    // heat shimmer rising off his shoulders
+    g.save(); g.strokeStyle = `rgba(255,170,90,${0.7 * pulse})`; g.lineWidth = 8; g.lineCap = 'round';
+    for (const sx of [-0.32, -0.16, 0.16, 0.32]) {
+      const bx = X + sx * s, by = Y - 1.46 * s;
+      g.beginPath(); g.moveTo(bx, by); for (let k = 1; k <= 6; k++) g.lineTo(bx + Math.sin(t * 7 + k + sx * 9) * 12, by - k * 26); g.stroke();
+    }
+    g.restore();
+    breathe(g, d, t, 1.6, 0.1, 30, -1, 0.85);
+  }
+  // your hands, close: still, pale, no glow; framed in the middle with the gloves on the snow in shot
+  function shotStill(g, t, o = {}) {
+    WD.sky(g, 0, 700); WD.mountains(g, 600); WD.snowfield(g, 600, t); WD.trail(g, 600);
+    g.save(); g.translate(560, 1130); g.scale(1.55, 1.55); g.translate(-620, -1440);
+    for (const [x, y, len, a] of GLOVES) WD.glove(g, x, y, len, a);
+    const y = youPose(T.ring1);
+    drawYou(g, T.ring1, { zy: o.zy ?? y.zy, open: o.open || 0, R: o.R, rPose: o.rPose });
+    g.restore();
+  }
+
+  // the umbles' word over a replay
+  function umbleWord(g, word, k) {
+    label(g, [word], 104, 380, 96, { alpha: clamp(k * 6), bg: '#161a26', col: '#fbfaf6', rot: -0.02 });
+  }
+  // your murmur, written where you are (bottom centre, over your collar), its letters a little slurred
+  function murmur(g, text, k, a) {
+    if (a <= 0) return;
+    g.save(); g.globalAlpha = a; g.font = '600 semi-condensed 58px Bahn'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const w = g.measureText(text).width + 48;
+    probeBox('murmur', 540 - w / 2, 1262, 540 + w / 2, 1338, g);
+    g.fillStyle = 'rgba(22,26,38,0.82)'; g.beginPath(); g.roundRect(540 - w / 2, 1262, w, 76, 38); g.fill();
+    let x = 540 - (w - 48) / 2;
+    g.textAlign = 'left';
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], cw = g.measureText(ch).width, wob = Math.sin(k * 5 + i * 1.3) * 4;
+      g.fillStyle = '#fbfaf6'; g.save(); g.translate(x, 1300 + wob); g.rotate(Math.sin(i * 2.1 + k * 3) * 0.06); g.fillText(ch, 0, 0); g.restore();
+      x += cw;
+    }
+    g.restore();
+  }
+
+  // the wide shot from behind and above: five huddled on the ridge, the helicopter coming
+  function shotWide(g, t) {
+    const u = t - T.wide0;
+    WD.sky(g, 0, 900); WD.sun(g, 160, 330, 40, t);
+    WD.mountains(g, 900);
+    WD.snowfield(g, 900, t);
+    g.fillStyle = '#e3ebfa'; g.beginPath(); g.moveTo(-50, 1560); g.quadraticCurveTo(420, 1160, 1130, 1230); g.lineTo(1130, 1960); g.lineTo(-50, 1960); g.fill();
+    // the helicopter, coming in over the peaks toward them
+    const hk = mj(clamp(u / 2.4));
+    WD.helicopter(g, lerp(960, 640, hk), lerp(470, 600, hk), lerp(110, 150, hk), t);
+    // the season's thief: tiny and soft on a far ridge, shading his eyes at the helicopter (never near the five)
+    g.save(); g.filter = 'blur(1.2px)';
+    PP.draw(g, 905, 1000, 58, PP.CAST.thief, { look: 0.3, hands: { r: ['earR', 0.02, 0.12], l: [-0.16, 0.85] }, hz: { r: 0.15 }, hp: { r: 'flat', l: 'open' }, lw: 1.2 });
+    g.restore();
+    // the five, huddled close round you, seen from behind and a little above
+    const S = 235, X0 = 520, Y0 = 1470, [jx, jy] = shiver(t, 77, 2);
+    PP.draw(g, X0 - 215, Y0 - 25, S, PP.CAST.ava, { back: 1, sit: 0.32, sitFloor: 1, hands: { l: [-0.12, 0.8], r: [0.2, 1.0] }, hz: { r: 0.25 } });
+    PP.draw(g, X0 + 225, Y0 - 15, S, PP.CAST.max, { back: 1, sit: 0.32, sitFloor: 1, hands: { l: [-0.3, 0.85], r: [0.1, 0.8] }, hz: { l: 0.25 } });
+    PP.draw(g, X0, Y0, S, PP.CAST.you, { back: 1, sit: 0.4, hatOn: 1, hat: 'beanie', hatCol: '#26324f', hatD: '#1b2440', hands: { l: [-0.1, 0.8], r: [0.1, 0.8] } });
+    // Jo's jacket round your shoulders
+    PP.rounded(g, [[X0 - 0.27 * S, Y0 - 0.95 * S], [X0 + 0.27 * S, Y0 - 0.95 * S], [X0 + 0.32 * S, Y0 - 0.55 * S], [X0 - 0.32 * S, Y0 - 0.55 * S]], PP.CAST.jo.top, 2.5);
+    PP.draw(g, X0 + 120 + jx, Y0 + 30 + jy, S, PP.CAST.leo, { back: 1, sit: 0.32, sitFloor: 1, hands: { l: [-0.45, 1.05], r: [0.1, 0.8] }, hz: { l: 0.2 } });
+    PP.draw(g, X0 - 110, Y0 + 40, S, PP.CAST.jo, { back: 1, sit: 0.3, sitFloor: 1, tied: 1, hands: { l: [0.1, 0.8], r: [0.35, 1.05] }, hz: { r: 0.2 } });
+  }
+
+  // the rescue, through your eyes: you're sat down on Max's pack; Jo's jacket comes round your shoulders, Max closes your
+  // hands round a warm cup, Ava calls for help, Leo (still shaking) stays close and keeps you talking
+  function shotRescue(g, t) {
+    const u = t - T.n08;
+    const drop = mj(clamp(u / 0.6));
+    g.save(); g.translate(0, -260 * drop);
+    WD.sky(g, 0, HZ + 40); WD.sun(g, 150, 250, 46, t); WD.mountains(g, HZ); WD.snowfield(g, HZ, t); WD.trail(g, HZ);
+    WD.sign(g, SIGN.x, SIGN.y, SIGN.s);
+    g.restore();
+    const talk = (pid) => mouth(t, pid);
+    // Ava kneeling on the left, calling for help
+    PP.draw(g, 175, 1330, 400, PP.CAST.ava, { sit: 0.3, sitFloor: 1, look: 0.25, gaze: 0.2, gazeY: 0.4, brow: -0.6, frost: 0.8, tele: 'r', hands: { r: ['chest', 0.06, 0.12], l: ['chest', -0.02, 0.06] }, hz: { r: 0.3, l: 0.28 }, hp: { l: 'fist' }, eyes: blink(t, 71), mouth: 0.2 + 0.25 * Math.abs(Math.sin(TAU * 2.3 * t)), shape: 'small' });
+    // Leo kneeling on the right, still shaking, talking to you
+    const [jx, jy] = shiver(t, 41, 3.2);
+    PP.draw(g, 905 + jx, 1365 + jy, 410, PP.CAST.leo, { sit: 0.3, sitFloor: 1, look: -0.35, gaze: -0.4, brow: -0.7, eyes: blink(t, 75), hands: { l: ['chest', 0.13, 0.02], r: ['chest', -0.13, -0.04] }, hz: { l: 0.16, r: 0.2 }, hp: { l: 'fist', r: 'fist' }, mouth: u > 2.6 ? 0.25 + 0.3 * Math.abs(Math.sin(TAU * 2.8 * t)) : 0.4, shape: u > 2.6 ? 'small' : 'chatter', gap: 0.5 + 0.5 * Math.sin(TAU * 9 * t), flush: 0.35 });
+    // Max crouched in front, his gloved hands closing yours round the warm cup
+    const cupIn = mj(clamp((u - 1.3) / 0.6));
+    const reachK = cupIn;
+    const mx = PP.draw(g, 540, 1560, 470, PP.CAST.max, { sit: 0.32, sitFloor: 1, look: 0, brow: -0.5, nod: 0.25, gazeY: 0.5, eyes: blink(t, 79),
+      hands: { l: [lerp(-0.3, -0.17, reachK), lerp(0.6, 0.56, reachK)], r: [lerp(0.3, 0.17, reachK), lerp(0.6, 0.56, reachK)] }, hz: { l: 0.4, r: 0.4 }, noHand: { l: 1, r: 1 } });
+    // you: the open jacket, Jo's purple jacket wrapping round your shoulders from both sides
+    const wrap = mj(clamp((u - 0.4) / 0.8));
+    PV.bib(g, { cx: ZIP.cx, top: ZIP.top + 30, zy: 1900, open: 1 });
+    if (wrap > 0) for (const sd of [-1, 1]) {
+      // Jo's puffer draped over your shoulders: it comes down over each shoulder and hangs open at the front
+      const top = ZIP.top + 30, ox = sd * 420 * (1 - wrap), oy = -260 * (1 - wrap);
+      const pts = [[540 + sd * 165, top - 18], [540 + sd * 300, top - 40], [540 + sd * 800, top + 360], [540 + sd * 800, 1960], [540 + sd * 445, 1960], [540 + sd * 340, top + 250], [540 + sd * 215, top + 50]].map(([x, y]) => [x + ox, y + oy]);
+      PP.rounded(g, pts, PP.CAST.jo.top, 3.2);
+      g.save(); g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip();
+      g.strokeStyle = PP.CAST.jo.topD; g.lineWidth = 3.5;
+      for (let k = 0; k < 6; k++) { const yy = top + 40 + k * 110 + oy; g.beginPath(); g.moveTo(540 + sd * 200 + ox, yy); g.quadraticCurveTo(540 + sd * 480 + ox, yy + 40, 540 + sd * 820 + ox, yy + 300); g.stroke(); }
+      g.restore();
+    }
+    const y = youPose(T.ring1);
+    const R0 = [620, 1432], L0 = [440, 1424];                     // your hands, resting on your open jacket, before the cup
+    const R = [lerp(R0[0], 610, cupIn), lerp(R0[1], 1336, cupIn)], L = [lerp(L0[0], 472, cupIn), lerp(L0[1], 1342, cupIn)];
+    const LA = povArm(ARM.l, L), RA = povArm(ARM.r, R);
+    PV.sleeve(g, LA, 170, 140, 104, PV.RED, PV.REDD); PV.sleeve(g, RA, 170, 140, 104, PV.RED, PV.REDD);
+    if (cupIn > 0.2) WD.cup(g, 541, 1284, 72, 0, t, 1, 1);
+    PV.hand(g, LA.W[0], LA.W[1], -0.55, 44, 'l', cupIn > 0.5 ? 'hold' : 'limp', 0.5);
+    PV.hand(g, RA.W[0], RA.W[1], PI + 0.55, 46, 'r', cupIn > 0.5 ? 'hold' : 'limp', 0.5);
+    // Max's gloved hands on the ends of his own arms, closing over yours (drawn last: they're on top)
+    { const mg = PP.CAST.max.glove, al = mx.arms.l, ar = mx.arms.r; if (al) PP.hand(g, al.W[0], al.W[1], al.ang, 54, 'fist', -1, mg, 3); if (ar) PP.hand(g, ar.W[0], ar.W[1], ar.ang, 54, 'fist', 1, mg, 3); }
+  }
+
+  // Leo comes right up to you and looks at your face
+  function shotLeoClose(g, t) {
+    const u = t - (T.l02 - 0.55);
+    const wt = T.ring1;
+    WD.sky(g, 0, HZ + 40); WD.sun(g, 150, 250, 46, t); WD.mountains(g, HZ); WD.snowfield(g, HZ, t); WD.trail(g, HZ);
+    WD.sign(g, SIGN.x, SIGN.y, SIGN.s);
+    const come = mj(clamp(u / 0.7));
+    const p = leoPose(t, 'l02'), [jx, jy] = shiver(t, 3, 3.5);
+    p.look = 0; p.brow = -1; p.eyes = blink(t, 91); p.gazeY = 0.25;
+    p.hands = { l: ['chest', 0.13, 0.02], r: ['chest', -0.13, -0.04] };
+    const s = lerp(POS.leo.s, 900, come), X = lerp(POS.leo.X, 560, come) + jx, Y = lerp(POS.leo.Y, 2400, come) + jy;
+    PP.draw(g, X, Y, s, PP.CAST.leo, p);
+    drawYou(g, T.ring1, { zy: 1900, open: 1 });
+  }
+
+  // ---------------------------------------------------------------- the film: one canvas
+  scene({
+    name: 'film', from: 'hook', to: 'end',
+    build(root, S) { S.g = canvas(root); },
+    run(t, b, S) {
+      const g = S.g; K.clear(g);
+      g.save();
+      if (t < T.ring1) {
+        // the search: the world runs; the view sways once
+        const sw = win(t, T.stumble, T.stumble + 0.3, T.stumble + 0.45, T.stumble + 0.95);
+        g.translate(540, 1100); g.rotate(0.035 * sw * Math.sin(PI * clamp((t - T.stumble) / 0.95))); g.translate(-540, -1100); g.translate(0, 20 * sw);
+        ridge(g, t, { t });
+      } else if (t < T.shiv) {
+        // the freeze; the answer; the view comes down to your hands
+        const k5 = ease(T.five - 0.1, T.five + 0.5, t), push = ease(T.n03 - 0.15, T.n03 + 0.75, t);
+        g.translate(560, lerp(1420, 1120, push)); g.scale(1 + 0.62 * push, 1 + 0.62 * push); g.translate(-560, -1420);
+        ridge(g, T.ring1, { t: T.ring1, lifted: k5, labelLift: ease(T.n02 - 0.2, T.n02 + 0.6, t) });
+      } else if (t < T.yours) {
+        shotLeoGlow(g, t);
+      } else if (t < T.r1) {
+        if (t < T.n05 - 0.1) shotStill(g, t);
+        else { ridge(g, T.ring1, { tags: 0, tag5: 0, label: 0, ringOn: 0 }); g.restore(); g.save(); umbleWord(g, 'THE UMBLES', (t - T.n05 + 0.1)); }
+      } else if (t < T.r3e) {
+        // the three replays: STUMBLES, MUMBLES, FUMBLES
+        let wt, word;
+        if (t < T.r2) { wt = T.stumble - 0.2 + (t - T.r1); word = 'STUMBLES'; }
+        else if (t < T.r3) { wt = T.y01 - 0.2 + (t - T.r2); word = 'MUMBLES'; }
+        else { wt = T.touch - 0.35 + (t - T.r3); word = 'FUMBLES'; }
+        const sw = word === 'STUMBLES' ? win(wt, T.stumble, T.stumble + 0.3, T.stumble + 0.45, T.stumble + 0.95) : 0;
+        g.translate(540, 1100); g.rotate(0.035 * sw * Math.sin(PI * clamp((wt - T.stumble) / 0.95))); g.translate(-540, -1100); g.translate(0, 20 * sw);
+        if (word === 'FUMBLES') { g.translate(520, 1258); g.scale(1.3, 1.3); g.translate(-520, -1330); }
+        if (word === 'MUMBLES') { g.translate(500, 1255); g.scale(1.16, 1.16); g.translate(-540, -1300); }
+        ridge(g, wt, { tags: 0, tag5: 0, label: 0, ringOn: 0 });
+        g.restore(); g.save();
+        const t0 = word === 'STUMBLES' ? T.r1 : word === 'MUMBLES' ? T.r2 : T.r3;
+        umbleWord(g, word, t - t0);
+        if (word === 'MUMBLES') murmur(g, "I'm fine...", t - t0, win(t, ph('y01r') - 0.05, ph('y01r') + 0.1, pe('y01r') + 0.1, pe('y01r') + 0.3));
+      } else if (t < T.n07 - 0.2 && t >= at('n06', "nobody's") - 0.1) {
+        // "...and nobody's sure why": the frozen ridge again, your jacket open
+        ridge(g, T.ring1, { tags: 0, tag5: 0, label: 0, ringOn: 0, open: 1, zy: 1900 });
+      } else if (t < T.n07 - 0.2) {
+        // undressing: the zip all the way down, the jacket falls open
+        const pull = ease(T.n06 + 0.6, T.n06 + 1.6, t), fall = ease(T.n06 + 1.5, T.n06 + 2.3, t);
+        const y = youPose(T.ring1);
+        shotStill(g, t, { zy: lerp(y.zy, 1900, pull), open: fall, R: [lerp(y.R[0], 600, pull), lerp(y.R[1], 1560, pull)], rPose: pull > 0.05 && pull < 0.99 ? 'pinch' : 'limp' });
+      } else if (t < T.l02 - 0.55) {
+        // the four look at you, one by one
+        const u = t - T.n07;
+        g.save();
+        ridge(g, T.ring1 + 0.0, { tags: 0, tag5: 0, label: 0, ringOn: 0, look2: mj(clamp(u / 1.2)), open: 1, zy: 1900 });
+        g.restore();
+      } else if (t < T.n08) {
+        shotLeoClose(g, t);
+      } else if (t < T.wide0) {
+        shotRescue(g, t);
+      } else if (t < T.last0) {
+        shotWide(g, t);
+      } else {
+        // the last picture: the wide shot lifts away like a sheet, and under it is frame 0, the first seconds again
+        const k = ease(T.last0, T.last0 + 1.0, t), wt = Math.max(0, t - (T.last0 + 0.6));
+        ridge(g, wt, { t: T.ring0 });
+        // a ring drawn round the gloves as the line names them (after the twist, pointing is the point)
+        const draw = ease(at('n09', 'gloves') - 0.05, at('n09', 'gloves') + 0.55, t);
+        if (draw > 0) {
+          g.save(); g.strokeStyle = '#fbfaf6'; g.lineWidth = 9; g.lineCap = 'round'; g.shadowColor = 'rgba(20,30,60,0.35)'; g.shadowBlur = 8;
+          g.beginPath(); g.ellipse(812, 1313, 112, 62, -0.08, -2.2, -2.2 + TAU * 1.04 * draw); g.stroke(); g.restore();
+          probeBox('glove-ring', 700, 1251, 924, 1375);
+        }
+        if (k < 1) { g.save(); g.translate(1080 * 0.5, 0); g.rotate(-0.25 * k); g.translate(-540 + 1300 * k, -400 * k); shotWide(g, t); g.restore(); }
+      }
+      g.restore();
+    },
+  });
+
+  U.endcard();
+  C.start();
+})();
