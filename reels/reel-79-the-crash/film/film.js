@@ -25,8 +25,8 @@
       bump, titleOut: bump + 0.12, punch: bump + 0.55,
       close: at('o01') - 0.42, pick: en('o01') + 0.06, sure: at('n04'),
       twist: at('n05') - 0.45, she: at('n05') - 0.05, herPh: wi('n05', 3) - 0.05, win: at('n06') - 0.16, tick: en('n06') - 0.12, whatPhone: wi('n06', 3) - 0.05, pocket: at('n07') - 0.18, told: wi('n07', 10) - 0.12,
-      ticket: at('n08') - 0.22, bubble: at('n09') - 0.28, herPhone: wi('n09', 4), y1974: at('n10') - 0.1, smashed: wi('n10', 7), glassAt: wi('n10', 8) - 0.05,
-      noglass: at('n11') - 0.06, last: en('n11') + 0.15, ask: at('n12') - 0.05, ask2: wi('n12', 3) - 0.05, broken: wi('n10', 9) - 0.05, end: tb('end'),
+      ticket: at('n08') - 0.22, bubble: at('n09') - 0.28, herPhone: wi('n09', 4), y1974: at('n10') - 0.1, smashed: wi('n10', 4), glassAt: wi('n10', 7) - 0.05,
+      noglass: at('n11') - 0.06, last: en('n11') + 0.15, ask: at('n12') - 0.05, ask2: wi('n12', 3) - 0.05, end: tb('end'),
     };
     T.ringEnd = T.pick + 4.0; T.stake = wi('n03', 3) - 0.05;
     return T;
@@ -130,16 +130,25 @@
   // ------------------------------------------------------------------ shots
   function shotStreet(g, t) {
     const TT = times();
-    const sh = shakeAt(t, TT.bump, 12);
+    const sh = shakeAt(t, TT.bump, 22);
     if (t < TT.punch) {
       const k = mj(clamp(t / (TT.bump + 0.1)));                 // the camera leans in on the two cars as they come together
-      cam(g, 1 + 0.35 * k, lerp(572, 542, k), lerp(1150, 1092, k), 540 + sh[0], lerp(1150, 1110, k) + sh[1]);
+      cam(g, 1 + 0.35 * k, lerp(580, 548, k), lerp(1150, 1092, k), 540 + sh[0], lerp(1150, 1110, k) + sh[1]);
     } else { const v = t - TT.punch; cam(g, 1.6 + 0.05 * sstep(0, TT.close - TT.punch, v), 400, 1140, 540, 1110); }
     world(g, t);
     // your table and your coffee (the coffee jumps at the bump)
     g.setTransform(1, 0, 0, 1, 0, 0);
     D.table(g);
     D.coffeeHand(g, 770, 1630 + jolt(t, TT.bump, 4, 8) * 6, 0.86, { rot: -0.12, slosh: jolt(t, TT.bump, 5, 7) });
+    // the impact: a quick white burst where the bumpers meet (a cartoon "bump", no glass)
+    if (t >= TT.bump && t < TT.bump + 0.3 && t < TT.punch) {
+      const u2 = (t - TT.bump) / 0.3, k2 = mj(clamp((t / (TT.bump + 0.1)))), sc2 = 1 + 0.35 * k2;
+      const px = 540 + (494 - lerp(580, 548, k2)) * sc2, py = lerp(1150, 1110, k2) + (1140 - lerp(1150, 1092, k2)) * sc2;
+      g.save(); g.translate(px, py); g.scale(0.6 + u2 * 0.8, 0.6 + u2 * 0.8); g.globalAlpha *= 1 - u2;
+      g.fillStyle = '#ffffff'; g.strokeStyle = 'rgba(255,200,60,0.9)'; g.lineWidth = 6; g.beginPath();
+      for (let i = 0; i < 16; i++) { const a = (i / 16) * D.TAU, r = i % 2 ? 34 : 78; i ? g.lineTo(Math.cos(a) * r, Math.sin(a) * r) : g.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+      g.closePath(); g.fill(); g.stroke(); g.restore();
+    }
     // frame 0's headline and the WATCH ring that closes on the bump
     const out = sstep(TT.titleOut, TT.titleOut + 0.35, t);
     g.save(); g.translate(0, -out * 60); g.globalAlpha *= 1 - out;
@@ -227,9 +236,11 @@
     if (!o.win) {
       // the clock: a ring that runs out (no numbers), and what's at stake
       const k = 1 - clamp((t - TT.pick) / (TT.ringEnd - TT.pick));
-      ring(g, 540, 1350, 40, k, k < 0.26 ? RED : SUN, 11);
-      wordsLine(g, t, [['YOUR', W_('n03', 3)], ['ANSWER', W_('n03', 4)], ['DECIDES', W_('n03', 5)]], 540, 1440, 54, RED, { kind: 'semi', fit: 700 });
-      wordsLine(g, t, [['WHO', W_('n03', 6)], ['PAYS', W_('n03', 7)], ['FOR', W_('n03', 8)], ['BOTH', W_('n03', 9)], ['CARS.', W_('n03', 10)]], 540, 1500, 54, RED, { kind: 'semi', fit: 700 });
+      if (t < TT.ringEnd + 0.25) { g.save(); g.globalAlpha *= 1 - sstep(TT.ringEnd, TT.ringEnd + 0.25, t); ring(g, 540, 1350, 40, k, k < 0.26 ? RED : SUN, 11); g.restore(); }
+      wordsLine(g, t, [['HOW', W_('n04', 0)], ['SURE', W_('n04', 1)], ['ARE', W_('n04', 2)], ['YOU?', W_('n04', 3)]], 540, 1452, 84, NAVY, { kind: 'semi' });
+      const stakeA = 1 - sstep(TT.ringEnd, TT.ringEnd + 0.3, t);       // the stake gives way to the next line once the clock is out
+      wordsLine(g, t, [['YOUR', W_('n03', 3)], ['ANSWER', W_('n03', 4)], ['DECIDES', W_('n03', 5)]], 540, 1440, 54, RED, { kind: 'semi', fit: 700, a: stakeA });
+      wordsLine(g, t, [['WHO', W_('n03', 6)], ['PAYS', W_('n03', 7)], ['FOR', W_('n03', 8)], ['BOTH', W_('n03', 9)], ['CARS.', W_('n03', 10)]], 540, 1500, 54, RED, { kind: 'semi', fit: 700, a: stakeA });
     } else {
       // your answer, in your handwriting: WHAT PHONE? and a tick
       const w = sstep(TT.whatPhone, TT.whatPhone + 0.55, t);
@@ -282,8 +293,8 @@
     if (u < split + 0.3) {
       const k = sstep(0.35, 0.6, u) * (1 - sstep(split, split + 0.3, u));
       g.save(); g.globalAlpha *= k;
-      g.strokeStyle = 'rgba(19,33,58,0.88)'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(640, 1186); g.lineTo(566, 1040); g.stroke();
-      g.fillStyle = '#9fe3ff'; ell(g, 560, 1028, 9, 9); g.fill();
+      g.strokeStyle = 'rgba(19,33,58,0.88)'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(620, 1186); g.lineTo(500, 1018); g.stroke();
+      g.fillStyle = '#9fe3ff'; ell(g, 494, 1006, 9, 9); g.fill();
       R(g, 560, 1186, 370, 96, 26); g.fillStyle = 'rgba(19,33,58,0.88)'; g.fill();
       txt(g, 'STILL ON A CALL', 745, 1250, 48, '#9fe3ff', { align: 'center', kind: 'semi', fit: 330 });
       g.restore();
@@ -297,9 +308,10 @@
     const on = u > 0.8;
     const sad = sstep(0.9, 1.5, u);
     const inside = true, door = 0;
-    const leave = key(u, [[1.5, 0], [3.6, 1]]);
+    const leave = 1;
     cam(g, 1.32, 500, 1150, 540, 1060);
     world(g, tw, { mole: false, copX: 176, copY: 1330, copFace: 1, copTicket: tuck, copHeld: !on, ticket: on, handsUp: 0, sad, inside, door, leave, point: 0, himPhone: 1 });
+    { const d = mj(clamp(u / 3.8)), sc = lerp(0.62, 0.34, d); pickupRear(g, D.VP[0] + 30 * sc, lerp(1010, 820, d), sc); }
     g.setTransform(1, 0, 0, 1, 0, 0);
     D.table(g); D.coffeeHand(g, 770, 1630, 0.86, { rot: -0.12 });
   }
@@ -318,21 +330,23 @@
     D.table(g); D.coffeeHand(g, 770, 1630, 0.86, { rot: -0.12 });
     const k = mj(clamp(u / 0.4));
     for (const [cx0, cy0, r] of [[700, 1420, 20], [640, 1340, 30]]) { ell(g, cx0, cy0, r * k, r * k); g.fillStyle = '#ffffff'; g.fill(); }
-    g.save(); g.translate(540, 820); g.scale(k, k); g.translate(-540, -820);
-    bubble(g, 540, 820, 420, 380); g.fillStyle = '#ffffff'; g.fill(); g.strokeStyle = 'rgba(19,33,58,0.25)'; g.lineWidth = 6; g.stroke();
-    g.save(); bubble(g, 540, 820, 392, 352); g.clip();
+    g.save(); g.translate(540, 880); g.scale(k, k); g.translate(-540, -880);
+    bubble(g, 540, 880, 420, 360); g.fillStyle = '#ffffff'; g.fill(); g.strokeStyle = 'rgba(19,33,58,0.25)'; g.lineWidth = 6; g.stroke();
+    g.save(); bubble(g, 540, 880, 392, 334); g.clip();
     // inside: her windscreen at the moment before the bump, close
     const tw = B - 0.6;
     const p = clamp(tw / B), z = lerp(2.05, 1, p), sc = 1 / z;
     const cx = D.VP[0] + (300 - D.VP[0]) * sc, cy = D.VP[1] + (1214 - D.VP[1]) * sc;
-    g.translate(540, 900); g.scale(2.6, 2.6); g.translate(-(cx + 52 * sc), -(cy - 250 * sc));
+    g.translate(540, 960); g.scale(2.6, 2.6); g.translate(-(cx + 52 * sc), -(cy - 250 * sc));
     const phoneIn = sstep(TT.herPhone + 0.1, TT.herPhone + 0.7, t);
     D.scenery(g, tw, { mole: false });
     D.herCar(g, cx, cy, sc, { tw, sing: 0.6, op: 0.25, close: 0.3, smile: 0.4, notes: 0, phoneIn });
     g.restore(); g.restore();
+    wordsLine(g, t, [['ONE', W_('n09', 0)], ['QUESTION', W_('n09', 1)], ['PUT', W_('n09', 2)]], 540, 352, 74, '#ffffff', { stroke: NAVY, sw: 0.15 });
+    wordsLine(g, t, [['A', W_('n09', 3)], ['PHONE', W_('n09', 4)], ['IN', W_('n09', 5)], ['HER', W_('n09', 6)], ['HAND.', W_('n09', 7)]], 540, 434, 74, SUN, { stroke: NAVY, sw: 0.15, fit: 800 });
     // the officer's words drifting into the bubble
     const wk = sstep(TT.bubble + 0.35, TT.herPhone + 0.2, t);
-    if (wk < 1) { g.save(); g.globalAlpha *= sstep(0, 0.2, wk) * (1 - sstep(0.85, 1, wk)); txt(g, 'HER PHONE', lerp(720, 600, wk), lerp(1300, 820, wk), lerp(84, 40, wk), NAVY, { align: 'center', kind: 'round' }); g.restore(); }
+    if (wk < 1) { g.save(); g.globalAlpha *= sstep(0, 0.2, wk) * (1 - sstep(0.85, 1, wk)); txt(g, 'HER PHONE', lerp(720, 600, wk), lerp(1300, 880, wk), lerp(92, 52, wk), NAVY, { align: 'center', kind: 'round' }); g.restore(); }
   }
   // 1974: HIT and SMASHED, and glass appearing in a memory bubble, then wiped away
   const SHARDS = (() => { const r = C.mulberry32(74); return Array.from({ length: 16 }, () => ({ x: (r() - 0.5) * 520, y: 20 + (r() - 0.5) * 120, w: 14 + r() * 30, h: 16 + r() * 30, a: r() * 6 })); })();
@@ -347,10 +361,9 @@
     const TT = times(), u = t - TT.y1974;
     g.fillStyle = lg(g, 0, 0, 0, H, [0, '#f5ead2'], [1, '#eadcbd']); g.fillRect(0, 0, W, H);
     land(g, t, TT.y1974, () => txt(g, 'IN 1974', 540, 382, 88, NAVY, { align: 'center' }));
-    wordsLine(g, t, [['THEY', W_('n10', 6)], ['HEARD', W_('n10', 6)]], 540, 446, 42, '#5a6478', { kind: 'semi' });
+    wordsLine(g, t, [['THE', W_('n10', 1)], ['QUESTION', W_('n10', 2)], ['SAID', W_('n10', 3)]], 540, 446, 42, '#5a6478', { kind: 'semi' });
     // the word, swapped: HIT, crossed out; SMASHED written over it, on its word
-    const t0 = TT.smashed - 0.45;
-    const hitA = sstep(TT.y1974 + 0.05, TT.y1974 + 0.25, t), cross = sstep(t0, t0 + 0.25, t), sm = sstep(t0 + 0.2, t0 + 0.5, t);
+    const hitA = sstep(TT.y1974 + 0.05, TT.y1974 + 0.25, t), cross = sstep(TT.smashed - 0.3, TT.smashed - 0.06, t), sm = sstep(TT.smashed - 0.04, TT.smashed + 0.22, t);
     txt(g, 'HIT', 540, 560, 132, '#5a6478', { align: 'center', a: hitA * (1 - sm * 0.6) });
     if (cross > 0) { g.strokeStyle = RED; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(436, 520); g.lineTo(436 + 210 * cross, 508 - 10 * cross); g.stroke(); }
     if (sm > 0) { g.save(); g.globalAlpha *= sm; g.translate(540, 676); g.rotate(-0.04); g.scale(lerp(1.3, 1, sm), lerp(1.3, 1, sm)); txt(g, 'SMASHED', 0, 0, 150, RED, { align: 'center' }); g.restore(); }
@@ -370,14 +383,14 @@
     }
     g.restore();
     // one in three: three people, one lit
-    const pk = sstep(W_('n10', 1), W_('n10', 1) + 0.25, t);
+    const pk = sstep(W_('n10', 6), W_('n10', 6) + 0.25, t);
     g.save(); g.globalAlpha *= pk;
     for (let i = 0; i < 3; i++) {
       const x = 196 + i * 92, lit = i === 0;
       g.fillStyle = lit ? RED : '#9aa3b2'; ell(g, x, 1392, 24, 24); g.fill(); R(g, x - 31, 1422, 62, 66, 24); g.fill();
     }
     g.restore();
-    wordsLine(g, t, [['1', W_('n10', 1)], ['IN', W_('n10', 1)], ['3', W_('n10', 1)], ['SAW', W_('n10', 10)], ['GLASS', W_('n10', 10)]], 930, 1466, 70, NAVY, { align: 'right' });
+    wordsLine(g, t, [['1', W_('n10', 6)], ['IN', W_('n10', 6)], ['3', W_('n10', 6)], ['SAW', W_('n10', 9)], ['GLASS', W_('n10', 9)]], 930, 1466, 70, NAVY, { align: 'right' });
     wordsLine(g, t, [["THERE", W_('n11', 0)], ["WASN'T", W_('n11', 1)], ['ANY.', W_('n11', 2)]], 540, 892, 66, RED, {});
     txt(g, 'LOFTUS & PALMER, 1974', 540, 1528, 28, '#5a6478', { align: 'center', kind: 'mono', a: pk });
   }
@@ -398,10 +411,11 @@
     const s = lerp(1.08, 1.0, mj(clamp(u / 1.2)));
     cam(g, s, 540, 1150, 540, 1150);
     world(g, B + 6, { mole: false, copX: 150, copY: 1400, copFace: 1, ticket: true, sad: 1, leave: 1, inside: true, door: 0 });
+    { const d = clamp(u / 5), sc = lerp(0.3, 0.2, d); pickupRear(g, D.VP[0] + 30 * sc, lerp(812, 770, d), sc); }
     g.setTransform(1, 0, 0, 1, 0, 0);
     D.table(g); D.coffeeHand(g, 770, 1630, 0.86, { rot: -0.12 });
     wordsLine(g, t, [['SO,', W_('n12', 0)], ['WHICH', W_('n12', 1)], ['HAND', W_('n12', 2)]], 540, 430, 120, '#ffffff', { stroke: NAVY, sw: 0.15, shadow: 'rgba(19,33,58,0.35)' });
-    wordsLine(g, t, [['WAS', W_('n12', 3)], ['HIS', W_('n12', 4)], ['IN?', W_('n12', 5)]], 540, 570, 140, SUN, { stroke: NAVY, sw: 0.14, shadow: 'rgba(19,33,58,0.35)' });
+    wordsLine(g, t, [['WAS', W_('n12', 3)], ['HIS', W_('n12', 4)], ['PHONE', W_('n12', 5)], ['IN?', W_('n12', 6)]], 540, 566, 132, SUN, { stroke: NAVY, sw: 0.14, shadow: 'rgba(19,33,58,0.35)', fit: 800 });
   }
 
   // ------------------------------------------------------------------ the film: one canvas, one shot at a time

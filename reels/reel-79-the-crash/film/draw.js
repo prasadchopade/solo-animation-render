@@ -44,7 +44,7 @@
   // ------------------------------------------------------------------ people
   const PEOPLE = {
     her: { skin: '#c68a5e', skinD: '#9b6440', skinH: '#dfa77b', hair: '#2a1a12', hairH: '#4a2e1f', lip: '#a63f4f', brow: 13, ew: 46, eh: 26, iris: '#2b1a10', top: '#18a39a', topD: '#0f7f78' },
-    him: { skin: '#efc3a0', skinD: '#c9906c', skinH: '#f8dcc4', hair: '#7a4a26', hairH: '#9a6438', lip: '#b46a5e', shirt: '#ef5a2e', shirtD: '#c2401b', jeans: '#3b5b8f', jeansD: '#2c456e' },
+    him: { skin: '#c99064', skinD: '#a06a45', skinH: '#dfaa80', hair: '#7a4a26', hairH: '#9a6438', lip: '#b46a5e', shirt: '#ef5a2e', shirtD: '#c2401b', jeans: '#3b5b8f', jeansD: '#2c456e' },
     cop: { skin: '#8a5a3c', skinD: '#69412a', skinH: '#a8764f', hair: '#1c120c', lip: '#6b3a2c', brow: 15, ew: 44, eh: 24, iris: '#1f130c', navy: '#22385e', navyD: '#172848', navyH: '#2f4b7a' },
   };
 
@@ -671,21 +671,25 @@
     // the forearm in a sleeve from the lower right
     g.fillStyle = lg(g, 100, 200, 500, 700, [0, '#5b6f9e'], [1, '#3e4f78']);
     g.beginPath(); g.moveTo(110, 150); g.bezierCurveTo(140, 110, 220, 110, 250, 150); g.lineTo(640, 640); g.lineTo(360, 820); g.closePath(); g.fill();
-    // the cup: a paper cup with a lid and a sleeve (the coffee jolts at the bump: o.slosh)
+    // your fingers round the far side of the cup: only their tips show past its left edge
     const sl = o.slosh ?? 0;
+    g.fillStyle = lg(g, -150, 0, -60, 0, [0, skD], [1, sk]);
+    for (let i = 0; i < 4; i++) { R(g, -134 + i * 4, -36 + i * 40, 70, 34, 17); g.fill(); }
+    // the cup: a paper cup with a lid and a sleeve (the coffee jolts at the bump: o.slosh)
     g.save(); g.translate(sl * 6, 0); g.rotate(sl * 0.03);
     g.fillStyle = lg(g, -110, 0, 110, 0, [0, '#ffffff'], [1, '#dcd6ca']);
     g.beginPath(); g.moveTo(-100, -150); g.lineTo(100, -150); g.lineTo(78, 190); g.lineTo(-78, 190); g.closePath(); g.fill();
     g.fillStyle = lg(g, -100, 0, 100, 0, [0, '#c9884d'], [1, '#9c5f2c']); poly(g, [[-92, -40], [92, -40], [84, 90], [-84, 90]]); g.fill();
-    g.fillStyle = '#fbf7ec'; ell(g, 0, 26, 26, 26); g.fill(); txt(g, '♥', 0, 40, 34, '#c9884d', { align: 'center', kind: 'semi', bg: true });
+    g.fillStyle = '#fbf7ec'; ell(g, -10, 26, 24, 24); g.fill(); txt(g, '♥', -10, 39, 32, '#c9884d', { align: 'center', kind: 'semi', bg: true });
     g.fillStyle = '#3d2b22'; R(g, -112, -186, 224, 40, 14); g.fill(); g.fillStyle = '#54403a'; R(g, -96, -206, 192, 26, 10); g.fill();
     g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-84, -140, 16, 90);
     g.restore();
-    // the hand: the palm at the cup's right, fingers round its front, the thumb at its near side
-    g.fillStyle = lg(g, 60, -40, 220, 150, [0, skH], [1, skD]); ell(g, 128, 30, 84, 102); g.fill();
-    g.fillStyle = lg(g, -130, -40, 110, 110, [0, sk], [1, skD]);
-    for (let i = 0; i < 4; i++) { R(g, -112 + i * 6, -40 + i * 40, 236 - i * 8, 36, 18); g.fill(); }
-    g.save(); g.translate(150, 10); g.rotate(Math.PI + 0.25); R(g, 0, -26, 160, 52, 26); g.fillStyle = lg(g, 0, -26, 0, 26, [0, skH], [1, sk]); g.fill(); R(g, 124, -16, 30, 32, 12); g.fillStyle = '#f2d6c0'; g.fill(); g.restore();
+    // the back of your hand on the cup's right, the knuckles toward the far side, the thumb across the front
+    g.fillStyle = lg(g, 60, -60, 220, 160, [0, skH], [1, skD]);
+    g.beginPath(); g.moveTo(70, -60); g.bezierCurveTo(130, -90, 210, -60, 222, 20); g.bezierCurveTo(232, 100, 200, 160, 140, 170); g.bezierCurveTo(100, 172, 74, 130, 70, 80); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(120,70,40,0.25)'; g.lineWidth = 4; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(96, -40 + i * 46); g.quadraticCurveTo(84, -26 + i * 46, 90, -8 + i * 46); g.stroke(); }
+    g.save(); g.translate(118, -6); g.rotate(Math.PI + 0.18); R(g, 0, -24, 150, 48, 24); g.fillStyle = lg(g, 0, -24, 0, 24, [0, skH], [1, sk]); g.fill();
+    R(g, 116, -15, 30, 30, 12); g.fillStyle = '#f2d6c0'; g.fill(); g.restore();
     g.restore();
   }
 
