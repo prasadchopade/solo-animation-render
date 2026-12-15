@@ -368,9 +368,13 @@
       // out of HER window (the driver's side, our right), outlined in navy so they hold over pale shopfronts at phone size
       const ph = (tw * 0.8 + i * 0.25) % 1, x = 130 + ph * 90 + Math.sin((tw + i) * 4) * 8, y = -300 - ph * 120;
       g.save(); g.globalAlpha *= k * Math.sin(ph * Math.PI); g.translate(x + 40, y + 40); g.rotate(0.2); g.scale(1.7, 1.7);
-      g.fillStyle = '#ffffff'; g.strokeStyle = 'rgba(19,33,58,0.9)'; g.lineWidth = 4;
-      ell(g, 0, 0, 11, 8, -0.4); g.fill(); g.stroke(); g.fillRect(9, -34, 4, 34);
-      if (i % 2) { ell(g, 22, -6, 11, 8, -0.4); g.fill(); g.stroke(); g.fillRect(31, -40, 4, 34); g.fillRect(9, -38, 26, 6); }
+      // fade out before the safe line wherever the camera puts them (the close replay carried them to x 1060, under the buttons)
+      { const m = g.getTransform(), right = m.e + 40 * Math.hypot(m.a, m.b); g.globalAlpha *= 1 - sstep(880, 940, right); }
+      // filled navy heads and stems with a white edge: hollow white heads read as rings at close size
+      g.fillStyle = '#1d2b44'; g.strokeStyle = '#ffffff'; g.lineWidth = 3;
+      const stem = (sx, sy) => { g.beginPath(); g.rect(sx, sy, 4, 34); g.fill(); };
+      ell(g, 0, 0, 11, 8, -0.4); g.stroke(); g.fill(); g.lineWidth = 2; g.strokeRect(9, -34, 4, 34); stem(9, -34); g.lineWidth = 3;
+      if (i % 2) { ell(g, 22, -6, 11, 8, -0.4); g.stroke(); g.fill(); g.lineWidth = 2; g.strokeRect(31, -40, 4, 34); stem(31, -40); g.fillRect(9, -38, 26, 6); }
       g.restore();
     }
   }
