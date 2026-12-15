@@ -182,12 +182,21 @@
     // the mouth
     g.strokeStyle = '#7a3c30'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(-122, 106 + op * 14); g.lineTo(-96, 110 + op * 18); g.stroke();
     if (op > 0.05) { g.fillStyle = '#4a0d16'; g.beginPath(); g.moveTo(-124, 106); g.quadraticCurveTo(-108, 112 + op * 40, -94, 110 + op * 12); g.quadraticCurveTo(-108, 102, -124, 106); g.fill(); }
-    // short hair over the top and the back, a sideburn in front of the ear
+    // short hair over the top, cut short at the back (it used to reach his nape and, small in the cab, he could read as a woman),
+    // a sideburn running into a short beard along his jaw and chin, and a moustache; all locked to the head
     g.fillStyle = L.hair;
-    g.beginPath(); g.moveTo(-104, -156); g.bezierCurveTo(-90, -236, 40, -276, 150, -214); g.bezierCurveTo(206, -180, 222, -90, 206, 10);
-    g.bezierCurveTo(196, 60, 176, 96, 150, 120); g.bezierCurveTo(160, 40, 140, -40, 100, -60); g.bezierCurveTo(60, -80, 40, -120, 20, -150);
+    g.beginPath(); g.moveTo(-104, -156); g.bezierCurveTo(-90, -236, 40, -276, 150, -214); g.bezierCurveTo(206, -180, 222, -110, 210, -30);
+    g.bezierCurveTo(204, 4, 190, 24, 172, 34); g.bezierCurveTo(158, -8, 136, -46, 100, -60); g.bezierCurveTo(60, -80, 40, -120, 20, -150);
     g.bezierCurveTo(-20, -170, -70, -164, -104, -156); g.closePath(); g.fill();
     g.beginPath(); g.moveTo(30, -60); g.lineTo(44, 40); g.lineTo(26, 40); g.lineTo(16, -50); g.closePath(); g.fill();
+    g.fillStyle = L.hair; g.globalAlpha *= 0.92;
+    g.beginPath(); g.moveTo(40, 50); g.bezierCurveTo(62, 84, 100, 116, 118, 148);                    // from the sideburn (under the ear) to the jaw's corner
+    g.bezierCurveTo(88, 192, 40, 228, -20, 230);                                                     // along the jaw
+    g.bezierCurveTo(-72, 233, -108, 216, -116, 188 + op * 30);                                       // round the chin
+    g.bezierCurveTo(-120, 168 + op * 30, -114, 150 + op * 26, -108, 138 + op * 20);                  // up the chin's front to under the lip
+    g.bezierCurveTo(-80, 150 + op * 16, -40, 140, -10, 112); g.bezierCurveTo(10, 90, 20, 64, 26, 40); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-130, 90); g.bezierCurveTo(-122, 80, -104, 82, -88, 92); g.bezierCurveTo(-100, 100, -118, 100, -130, 98); g.closePath(); g.fill();   // moustache
+    g.globalAlpha /= 0.92;
     g.fillStyle = L.hairH; g.globalAlpha *= 0.55; ell(g, 30, -222, 74, 16, -0.15); g.fill(); g.globalAlpha /= 0.55;
     // sunglasses pushed up on his hair
     g.fillStyle = '#16181d'; g.beginPath(); g.moveTo(-96, -198); g.quadraticCurveTo(-40, -232, 34, -222); g.lineTo(44, -198); g.quadraticCurveTo(-30, -206, -90, -180); g.closePath(); g.fill();
@@ -355,9 +364,10 @@
   }
   function notes(g, k, tw) {
     for (let i = 0; i < 4; i++) {
-      const ph = (tw * 0.8 + i * 0.25) % 1, x = -210 - ph * 90 + Math.sin((tw + i) * 4) * 8, y = -300 - ph * 120;
-      g.save(); g.globalAlpha *= k * Math.sin(ph * Math.PI); g.translate(x + 40, y + 40); g.rotate(-0.2); g.scale(1.7, 1.7);
-      g.fillStyle = '#ffffff'; g.strokeStyle = 'rgba(20,40,80,0.55)'; g.lineWidth = 3;
+      // out of HER window (the driver's side, our right), outlined in navy so they hold over pale shopfronts at phone size
+      const ph = (tw * 0.8 + i * 0.25) % 1, x = 130 + ph * 90 + Math.sin((tw + i) * 4) * 8, y = -300 - ph * 120;
+      g.save(); g.globalAlpha *= k * Math.sin(ph * Math.PI); g.translate(x + 40, y + 40); g.rotate(0.2); g.scale(1.7, 1.7);
+      g.fillStyle = '#ffffff'; g.strokeStyle = 'rgba(19,33,58,0.9)'; g.lineWidth = 4;
       ell(g, 0, 0, 11, 8, -0.4); g.fill(); g.stroke(); g.fillRect(9, -34, 4, 34);
       if (i % 2) { ell(g, 22, -6, 11, 8, -0.4); g.fill(); g.stroke(); g.fillRect(31, -40, 4, 34); g.fillRect(9, -38, 26, 6); }
       g.restore();
@@ -477,7 +487,7 @@
     const mix = (A, B2, u) => ({ E: [lerp(A.E[0], B2.E[0], u), lerp(A.E[1], B2.E[1], u)], W: [lerp(A.W[0], B2.W[0], u), lerp(A.W[1], B2.W[1], u)] });
     const eb = (u) => 0.6 * u + 0.4 * mj(u);      // the phone's own key is already eased: a second full ease bunched the swing into two frames
     let J, pose, rot;
-    if (point > 0) { J = point < 0.5 ? mix(P.pocket, P.lift, mj(point / 0.5)) : mix(P.lift, P.point, mj((point - 0.5) / 0.5)); pose = point > 0.35 ? 'point' : 'flat'; }
+    if (point > 0) { J = point < 0.5 ? mix(P.pocket, P.lift, eb(point / 0.5)) : mix(P.lift, P.point, eb((point - 0.5) / 0.5)); pose = point > 0.35 ? 'point' : 'flat'; }
     else { J = phone < 0.5 ? mix(P.ear, P.back, eb(phone / 0.5)) : mix(P.back, P.pocket, eb((phone - 0.5) / 0.5)); pose = phone < 0.92 ? 'phone' : 'flat'; }
     const Sh = [sh[0], sh[1]], E = [J.E[0], J.E[1] - bob], Wr = [J.W[0], J.W[1] - bob];
     limb(g, Sh, E, 26 * 1.05, 26 * 0.9, L.shirt, L.shirtD);
@@ -486,7 +496,10 @@
     rot = Math.atan2(Wr[1] - E[1], Wr[0] - E[0]);
     hand(g, pose, Wr[0], Wr[1], 0.95, rot, { skin: L.skin, skinD: L.skinD, flip: Math.cos(rot) < 0 ? -1 : 1, case: '#e2342f', phoneTurn: pose === 'phone' ? sstep(0.55, 0.9, phone) : 0 });
     if (phone >= 0.92 || point > 0) {           // the phone in his back pocket, its top out and its screen lit (over the hand that let go of it)
-      g.save(); g.translate(32, -150 - bob); g.rotate(0.12); R(g, -9, -20, 20, 34, 4); g.fillStyle = '#e2342f'; g.fill(); R(g, -6, -17, 14, 12, 2); g.fillStyle = '#9fe3ff'; g.fill(); g.restore();
+      g.save(); g.translate(0, -bob); g.rotate(-(o.lean ?? 0) * 0.08);          // with his torso, so the pocket and the phone stay together
+      g.save(); g.translate(32, -150); g.rotate(0.12); R(g, -9, -20, 20, 34, 4); g.fillStyle = '#e2342f'; g.fill(); R(g, -6, -17, 14, 12, 2); g.fillStyle = '#9fe3ff'; g.fill(); g.restore();
+      g.fillStyle = L.jeansD; R(g, 22, -150, 22, 26, 4); g.fill();               // the pocket over its lower half: in the pocket, not stuck on his hip
+      g.restore();
     }
     g.restore();
   }

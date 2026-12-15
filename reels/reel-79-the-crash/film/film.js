@@ -77,7 +77,7 @@
       const mx = pkx + 100 - step * 40, my = 1276;
       // ear -> past his hip -> pocket over 0.9 s (it read as a two-frame flick at 0.6 s), then the point
       const phoneK = o.himPhone ?? key(tw, [[B + 0.85, 0], [B + 1.75, 1]]);
-      const point = o.point ?? key(tw, [[B + 1.8, 0], [B + 2.15, 1], [B + 3.2, 1], [B + 3.6, 0.55]]);
+      const point = o.point ?? key(tw, [[B + 1.8, 0], [B + 2.3, 1], [B + 3.2, 1], [B + 3.6, 0.55]]);     // his hand eases off the pocket
       const talk = tw > B + 1.6 ? 0.18 + 0.32 * Math.max(0, Math.sin(tw * 11.5)) * (0.5 + 0.5 * Math.sin(tw * 2.7)) : 0;
       const claim = key(tw, [[B + 2.2, 0], [B + 2.45, 1], [B + 4.0, 1], [B + 4.3, 0]]) * (o.claimK ?? 1);
       D.himStanding(g, mx, my, 0.95, { walking: step > 0 && step < 1 ? 1 : 0, walk: tw * 1.6, phone: phoneK, point, op: o.himOp ?? talk, lean: point * 0.4, brow: point * 0.6, claim });
@@ -370,7 +370,8 @@
   function shot1974(g, t) {
     const TT = times(), u = t - TT.y1974;
     g.fillStyle = lg(g, 0, 0, 0, H, [0, '#f5ead2'], [1, '#eadcbd']); g.fillRect(0, 0, W, H);
-    land(g, t, TT.y1974, () => txt(g, 'IN 1974', 540, 382, 88, NAVY, { align: 'center' }));
+    // a test, said outright (IN 1974 alone could read as a real case, and "the question" as the officer's)
+    land(g, t, TT.y1974, () => txt(g, 'IN A 1974 TEST', 540, 382, 88, NAVY, { align: 'center', fit: 760 }));
     wordsLine(g, t, [['THE', W_('n10', 1)], ['QUESTION', W_('n10', 2)], ['SAID', W_('n10', 3)]], 540, 450, 52, '#5a6478', { kind: 'semi' });
     // the word, swapped: HIT, crossed out; SMASHED written over it, on its word
     const hitA = sstep(TT.y1974 + 0.05, TT.y1974 + 0.25, t), cross = sstep(TT.smashed - 0.3, TT.smashed - 0.06, t), sm = sstep(TT.smashed - 0.04, TT.smashed + 0.22, t);
@@ -404,7 +405,7 @@
     wordsLine(g, t, [['1', W_('n10', 6)], ['IN', W_('n10', 6)], ['3', W_('n10', 6)], ['“SAW”', W_('n10', 9)], ['GLASS', W_('n10', 9)]], 930, 1466, 70, NAVY, { align: 'right', fit: 500 });
     wordsLine(g, t, [["THERE", W_('n11', 0)], ["WASN'T", W_('n11', 1)], ['ANY.', W_('n11', 2)]], 540, 892, 66, RED, {});
     // the source, and the baseline the card would otherwise hide: with "hit", 7 of 50 said yes too (Table 2)
-    txt(g, 'LOFTUS & PALMER, 1974 · WITH “HIT”: 1 IN 7', 540, 1528, 28, '#5a6478', { align: 'center', kind: 'mono', a: pk, fit: 820 });
+    txt(g, 'LOFTUS & PALMER, 1974 · WITH “HIT”: 1 IN 7', 540, 1524, 32, '#5a6478', { align: 'center', kind: 'mono', a: pk, fit: 840 });
   }
   // the last question: his pickup far up the road from behind, the junction settling back to frame 0's view
   function pickupRear(g, x, y, s, brake = 0) {
@@ -426,7 +427,7 @@
     // the street goes on (not a frozen frame): the officer back at his parking ticket, head down, writing (the pen's sound is in
     // cues.py); his pickup waits at the far lights, brakes on, and once the question's been asked it pulls away up the road
     world(g, B + 6 + u, { mole: false, copX: 150, copY: 1400, copFace: 1, copWrite: true, ticket: true, sad: 1, leave: 1, inside: true, door: 0 });
-    { const go = clamp((t - en('n12') - 0.3) / 2.4), d = go * go, sc = lerp(0.34, 0.2, d);
+    { const go = clamp((t - en('n12') - 0.2) / 2.0), d = go * go, sc = lerp(0.34, 0.2, d);
       pickupRear(g, D.VP[0] + 30 * sc, lerp(828, 733, d), sc, 1 - sstep(0, 0.12, go)); }
     g.setTransform(1, 0, 0, 1, 0, 0);
     D.table(g); D.coffeeHand(g, 770, 1630, 0.86, { rot: -0.12 });
