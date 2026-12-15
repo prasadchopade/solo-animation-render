@@ -183,20 +183,20 @@
     g.strokeStyle = '#7a3c30'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(-122, 106 + op * 14); g.lineTo(-96, 110 + op * 18); g.stroke();
     if (op > 0.05) { g.fillStyle = '#4a0d16'; g.beginPath(); g.moveTo(-124, 106); g.quadraticCurveTo(-108, 112 + op * 40, -94, 110 + op * 12); g.quadraticCurveTo(-108, 102, -124, 106); g.fill(); }
     // short hair over the top, cut short at the back (it used to reach his nape and, small in the cab, he could read as a woman),
-    // a sideburn running into a short beard along his jaw and chin, and a moustache; all locked to the head
+    // a short sideburn, then a strip of skin, then a short DARK beard along his jaw and chin, and a moustache: a beard the colour of
+    // his hair joined it at the ear and wrapped his face like long hair at phone size. All locked to the head
     g.fillStyle = L.hair;
     g.beginPath(); g.moveTo(-104, -156); g.bezierCurveTo(-90, -236, 40, -276, 150, -214); g.bezierCurveTo(206, -180, 222, -110, 210, -30);
     g.bezierCurveTo(204, 4, 190, 24, 172, 34); g.bezierCurveTo(158, -8, 136, -46, 100, -60); g.bezierCurveTo(60, -80, 40, -120, 20, -150);
     g.bezierCurveTo(-20, -170, -70, -164, -104, -156); g.closePath(); g.fill();
-    g.beginPath(); g.moveTo(30, -60); g.lineTo(44, 40); g.lineTo(26, 40); g.lineTo(16, -50); g.closePath(); g.fill();
-    g.fillStyle = L.hair; g.globalAlpha *= 0.92;
-    g.beginPath(); g.moveTo(40, 50); g.bezierCurveTo(62, 84, 100, 116, 118, 148);                    // from the sideburn (under the ear) to the jaw's corner
+    g.beginPath(); g.moveTo(30, -60); g.lineTo(40, 6); g.lineTo(24, 6); g.lineTo(16, -50); g.closePath(); g.fill();
+    g.fillStyle = '#2e1d12';
+    g.beginPath(); g.moveTo(44, 66); g.bezierCurveTo(64, 92, 100, 118, 118, 148);                    // from under the ear (skin above it) to the jaw's corner
     g.bezierCurveTo(88, 192, 40, 228, -20, 230);                                                     // along the jaw
     g.bezierCurveTo(-72, 233, -108, 216, -116, 188 + op * 30);                                       // round the chin
     g.bezierCurveTo(-120, 168 + op * 30, -114, 150 + op * 26, -108, 138 + op * 20);                  // up the chin's front to under the lip
-    g.bezierCurveTo(-80, 150 + op * 16, -40, 140, -10, 112); g.bezierCurveTo(10, 90, 20, 64, 26, 40); g.closePath(); g.fill();
+    g.bezierCurveTo(-80, 150 + op * 16, -40, 140, -10, 112); g.bezierCurveTo(10, 96, 24, 80, 32, 66); g.closePath(); g.fill();
     g.beginPath(); g.moveTo(-130, 90); g.bezierCurveTo(-122, 80, -104, 82, -88, 92); g.bezierCurveTo(-100, 100, -118, 100, -130, 98); g.closePath(); g.fill();   // moustache
-    g.globalAlpha /= 0.92;
     g.fillStyle = L.hairH; g.globalAlpha *= 0.55; ell(g, 30, -222, 74, 16, -0.15); g.fill(); g.globalAlpha /= 0.55;
     // sunglasses pushed up on his hair
     g.fillStyle = '#16181d'; g.beginPath(); g.moveTo(-96, -198); g.quadraticCurveTo(-40, -232, 34, -222); g.lineTo(44, -198); g.quadraticCurveTo(-30, -206, -90, -180); g.closePath(); g.fill();
@@ -313,8 +313,9 @@
     g.restore();
     // the dashboard edge and the wiper
     g.fillStyle = YD; R(g, -150, -214, 300, 14, 6); g.fill();
-    g.strokeStyle = '#1d1f25'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(-110, -208); g.lineTo(-10, -222); g.stroke();
-    if (o.ticket) { g.save(); g.translate(-40, -232); g.rotate(-0.08); { const tk = o.ticket === true ? 1 : o.ticket; g.scale(tk, tk); } g.fillStyle = 'rgba(30,40,60,0.25)'; R(g, -52, -40, 108, 74, 5); g.fill(); g.fillStyle = '#fffdf2'; R(g, -56, -44, 108, 74, 5); g.fill(); g.fillStyle = '#e2301a'; g.fillRect(-56, -44, 108, 27); txt(g, 'AT FAULT', -2, -23, 22, '#ffffff', { align: 'center', kind: 'semi' }); g.fillStyle = 'rgba(30,40,60,0.5)'; for (let i = 0; i < 3; i++) g.fillRect(-44, -6 + i * 11, 80 - i * 16, 4); g.restore(); }
+    const wiper = () => { g.strokeStyle = '#1d1f25'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(-110, -208); g.lineTo(-10, -222); g.stroke(); };
+    if (!o.ticket) wiper();
+    if (o.ticket) { g.save(); g.translate(-40, -232); g.rotate(-0.08); { const tk = o.ticket === true ? 1 : o.ticket; g.scale(tk, tk); } g.fillStyle = 'rgba(30,40,60,0.25)'; R(g, -52, -40, 108, 74, 5); g.fill(); g.fillStyle = '#fffdf2'; R(g, -56, -44, 108, 74, 5); g.fill(); g.fillStyle = '#e2301a'; g.fillRect(-56, -44, 108, 27); txt(g, 'AT FAULT', -2, -23, 22, '#ffffff', { align: 'center', kind: 'semi' }); g.fillStyle = 'rgba(30,40,60,0.5)'; for (let i = 0; i < 3; i++) g.fillRect(-44, -6 + i * 11, 80 - i * 16, 4); g.restore(); wiper(); }   // the wiper across it: tucked under, not a sticker
     // headlights, grille, bumper (dented on her left, our right)
     for (const k of [-1, 1]) { ell(g, k * 130, -112, 36, 30); g.fillStyle = '#fff6d6'; g.fill(); ell(g, k * 130, -112, 22, 18); g.fillStyle = '#ffe9a6'; g.fill(); }
     g.fillStyle = '#2b2f38'; R(g, -70, -96, 140, 34, 12); g.fill();

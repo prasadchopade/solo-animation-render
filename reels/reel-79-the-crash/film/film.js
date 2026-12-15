@@ -274,7 +274,7 @@
     const zoomK = mj(clamp((u - 0.1) / 0.5));
     const s = lerp(1.15, 3.3 / Math.max(sc, 0.5) * 0.62, zoomK);
     cam(g, s, lerp(540, fx, zoomK), lerp(1150, fy, zoomK), 540, 1040);
-    world(g, tw);
+    world(g, tw, { copX: 40 });      // the officer a step further off: the pull-out brought his face up under the bottom line (y 1600)
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (zoomK < 1) { g.save(); g.translate(0, zoomK * 640); D.table(g); D.coffeeHand(g, 770, 1630, 0.86, { rot: -0.12 }); g.restore(); }
     // a rewind tint and chip while it runs backwards
@@ -297,8 +297,8 @@
     if (u >= split) { const k = mj(clamp((u - split) / 0.6)); g.save(); g.translate(0, (1 - k) * 500); D.table(g); D.coffeeHand(g, 770, 1630, 0.86, { rot: -0.12 }); g.restore(); }
     txt(g, 'REPLAY', 940, 330, 44, '#ffffff', { align: 'right', kind: 'semi', stroke: NAVY, sw: 0.18, a: 0.85 });
     // the call still running on the screen in his pocket
-    if (u < split + 0.3) {
-      const k = sstep(0.35, 0.6, u) * (1 - sstep(split, split + 0.3, u));
+    if (u < split + 0.12) {
+      const k = sstep(0.35, 0.6, u) * (1 - sstep(split, split + 0.12, u));      // gone fast once the camera pulls back (it floated free)
       g.save(); g.globalAlpha *= k;
       g.strokeStyle = 'rgba(19,33,58,0.88)'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(620, 1186); g.lineTo(500, 1018); g.stroke();
       g.fillStyle = '#9fe3ff'; ell(g, 494, 1006, 9, 9); g.fill();
@@ -317,13 +317,18 @@
     const sad = sstep(0.65, 1.25, u);
     const inside = true, door = 0;
     const leave = 1;
-    cam(g, 1.32, 500, 1150, 540, 1060);
+    // three pictures for the line (a still wide for 3 s lost viewers): the ticket goes on, wide; on "she", close on her and the
+    // ticket (AT FAULT readable); on "while", back out and a slow push up the road after his pickup, driving off in its lane
+    const cutClose = W_('n08', 4) - TT.ticket, cutAway = W_('n08', 9) - TT.ticket;
+    const close = u >= cutClose && u < cutAway, kAway = u >= cutAway ? mj(clamp((u - cutAway) / 1.6)) : 0;
+    if (close) cam(g, 2.6, 300, 950, 540, 1040);
+    else cam(g, lerp(1.32, 1.9, kAway), lerp(500, D.VP[0] + 40, kAway), lerp(1150, 900, kAway), 540, lerp(1060, 1000, kAway));
     // he stands a step left of her windscreen, so the slip in his fingers meets the ticket's spot under the wiper (it opens out
     // there from the slip's size) and the ticket sits clear of his cap
     world(g, tw, { mole: false, copX: 156, copY: 1330, copFace: 1, copTicket: tuck, copHeld: !on, ticket: on ? lerp(0.45, 1, sstep(0.55, 0.73, u)) : 0, handsUp: 0, sad, inside, door, leave, point: 0, himPhone: 1 });
-    { const d = mj(clamp(u / 3.8)), sc = lerp(0.62, 0.34, d); pickupRear(g, D.VP[0] + 30 * sc, lerp(1010, 820, d), sc); }
+    if (!close) { const d = mj(clamp(u / 3.8)), sc = lerp(0.62, 0.34, d); pickupRear(g, D.VP[0] + 90 * sc, lerp(1010, 820, d), sc); }
     g.setTransform(1, 0, 0, 1, 0, 0);
-    D.table(g); D.coffeeHand(g, 770, 1630, 0.86, { rot: -0.12 });
+    if (!close) { g.save(); g.translate(0, kAway * 420); D.table(g); D.coffeeHand(g, 770, 1630, 0.86, { rot: -0.12 }); g.restore(); }
   }
   // the memory: a thought bubble over your table replays her at the wheel; the question's words drift in and a phone draws itself in
   function bubble(g, x, y, rx, ry) {
@@ -374,7 +379,7 @@
     land(g, t, TT.y1974, () => txt(g, 'IN A 1974 TEST', 540, 382, 88, NAVY, { align: 'center', fit: 760 }));
     wordsLine(g, t, [['THE', W_('n10', 1)], ['QUESTION', W_('n10', 2)], ['SAID', W_('n10', 3)]], 540, 450, 52, '#5a6478', { kind: 'semi' });
     // the word, swapped: HIT, crossed out; SMASHED written over it, on its word
-    const hitA = sstep(TT.y1974 + 0.05, TT.y1974 + 0.25, t), cross = sstep(TT.smashed - 0.3, TT.smashed - 0.06, t), sm = sstep(TT.smashed - 0.04, TT.smashed + 0.22, t);
+    const hitA = sstep(W_('n10', 2), W_('n10', 2) + 0.2, t), cross = sstep(TT.smashed - 0.3, TT.smashed - 0.06, t), sm = sstep(TT.smashed - 0.04, TT.smashed + 0.22, t);
     txt(g, 'HIT', 540, 560, 132, '#5a6478', { align: 'center', a: hitA * (1 - sm * 0.6) });
     if (cross > 0) { g.strokeStyle = RED; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(436, 520); g.lineTo(436 + 210 * cross, 508 - 10 * cross); g.stroke(); }
     if (sm > 0) { g.save(); g.globalAlpha *= sm; g.translate(540, 676); g.rotate(-0.04); g.scale(lerp(1.3, 1, sm), lerp(1.3, 1, sm)); txt(g, 'SMASHED', 0, 0, 150, RED, { align: 'center' }); g.restore(); }
@@ -428,7 +433,7 @@
     // cues.py); his pickup waits at the far lights, brakes on, and once the question's been asked it pulls away up the road
     world(g, B + 6 + u, { mole: false, copX: 150, copY: 1400, copFace: 1, copWrite: true, ticket: true, sad: 1, leave: 1, inside: true, door: 0 });
     { const go = clamp((t - en('n12') - 0.2) / 2.0), d = go * go, sc = lerp(0.34, 0.2, d);
-      pickupRear(g, D.VP[0] + 30 * sc, lerp(828, 733, d), sc, 1 - sstep(0, 0.12, go)); }
+      pickupRear(g, D.VP[0] + 90 * sc, lerp(828, 733, d), sc, 1 - sstep(0, 0.12, go)); }     // in his own lane, right of the centre line
     g.setTransform(1, 0, 0, 1, 0, 0);
     D.table(g); D.coffeeHand(g, 770, 1630, 0.86, { rot: -0.12 });
     wordsLine(g, t, [['SO,', W_('n12', 0)], ['WHICH', W_('n12', 1)], ['HAND', W_('n12', 2)]], 540, 430, 120, '#ffffff', { stroke: NAVY, sw: 0.15, shadow: 'rgba(19,33,58,0.35)' });
