@@ -84,10 +84,10 @@
     }
     // ---- the officer: writing, startled, turns his back to look, listens, then turns to you
     const B0 = B;
-    const face = o.copFace ?? key(tw, [[B0 + 0.2, 1], [B0 + 0.8, 0], [B0 + 2.75, 0], [B0 + 3.2, 1]]);    // turns: 0.6 s away, 0.45 s back
+    const face = o.copFace ?? key(tw, [[B0 + 0.2, 1], [B0 + 0.8, 0], [B0 + 2.5, 0], [B0 + 3.2, 1]]);    // turns: 0.6 s away, 0.7 s back to you
     const startle = jolt(tw, B0 + 0.05, 2.5, 7) * 10;
     const copX = o.copX ?? 150, copY = o.copY ?? 1400;
-    D.copStanding(g, copX, copY - startle, 1.0, { face, write: tw < B0 ? tw : (o.copWrite ? tw : 0), down: tw < B0 || o.copWrite ? 1 : 0, look: face > 0.5 ? (tw < B0 || o.copWrite ? [0, 24] : [0, 0]) : [0, 0], headTurn: key(tw, [[B0 + 0.7, 0], [B0 + 1.0, 0.45], [B0 + 2.7, 0.45], [B0 + 2.9, 0]]), op: 0, ticket: o.copTicket ?? 0, held: o.copHeld ?? true });
+    D.copStanding(g, copX, copY - startle, 1.0, { face, write: tw < B0 ? tw : (o.copWrite ? tw : 0), down: tw < B0 || o.copWrite ? 1 : 0, look: face > 0.5 ? (tw < B0 || o.copWrite ? [0, 24] : [0, 0]) : [0, 0], headTurn: key(tw, [[B0 + 0.7, 0], [B0 + 1.0, 0.45], [B0 + 2.3, 0.45], [B0 + 2.5, 0]]), op: 0, ticket: o.copTicket ?? 0, held: o.copHeld ?? true });
     return { cx, cy, sc, pkx, pky };
   }
 
@@ -321,7 +321,7 @@
     // ticket (AT FAULT readable); on "while", back out and a slow push up the road after his pickup, driving off in its lane
     const cutClose = W_('n08', 4) - TT.ticket, cutAway = W_('n08', 9) - TT.ticket;
     const close = u >= cutClose && u < cutAway, kAway = u >= cutAway ? mj(clamp((u - cutAway) / 1.6)) : 0;
-    if (close) cam(g, 2.6, 326, 968, 540, 1040);      // her and the ticket only: with him in it, his pad and hands sat under 1536
+    if (close) cam(g, lerp(2.5, 2.75, clamp((u - cutClose) / (cutAway - cutClose))), 326, 968, 540, 1040);   // a slow push: it sat dead still      // her and the ticket only: with him in it, his pad and hands sat under 1536
     else cam(g, lerp(1.32, 1.9, kAway), lerp(500, D.VP[0] + 40, kAway), lerp(1150, 900, kAway), 540, lerp(1060, 1000, kAway));
     // he stands a step left of her windscreen, so the slip in his fingers meets the ticket's spot under the wiper (it opens out
     // there from the slip's size) and the ticket sits clear of his cap
@@ -380,8 +380,8 @@
     wordsLine(g, t, [['THE', W_('n10', 1)], ['QUESTION', W_('n10', 2)], ['SAID', W_('n10', 3)]], 540, 450, 52, '#5a6478', { kind: 'semi' });
     // the word, swapped: HIT, crossed out; SMASHED written over it, on its word
     const hitA = sstep(W_('n10', 2), W_('n10', 2) + 0.2, t), cross = sstep(TT.smashed - 0.3, TT.smashed - 0.06, t), sm = sstep(TT.smashed - 0.04, TT.smashed + 0.22, t);
-    txt(g, 'HIT', 540, 560, 132, '#5a6478', { align: 'center', a: hitA * (1 - sm * 0.6) });
-    if (cross > 0) { g.strokeStyle = RED; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(436, 520); g.lineTo(436 + 210 * cross, 508 - 10 * cross); g.stroke(); }
+    txt(g, 'HIT', 540, 560, 132, '#5a6478', { align: 'center', a: hitA * (1 - sm * 0.3) });      // struck but still readable
+    if (cross > 0) { g.strokeStyle = RED; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(424, 548); g.lineTo(424 + 232 * cross, 548 - 76 * cross); g.stroke(); }   // a diagonal strike: level, it ran along the H's crossbar and HIT read IIIT
     if (sm > 0) { g.save(); g.globalAlpha *= sm; g.translate(540, 676); g.rotate(-0.04); g.scale(lerp(1.3, 1, sm), lerp(1.3, 1, sm)); txt(g, 'SMASHED', 0, 0, 150, RED, { align: 'center' }); g.restore(); }
     // the memory bubble, two cars bumped, and the glass that draws itself in (and wipes away)
     const by = 1050;

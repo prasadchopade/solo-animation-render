@@ -191,11 +191,12 @@
     g.bezierCurveTo(-20, -170, -70, -164, -104, -156); g.closePath(); g.fill();
     g.beginPath(); g.moveTo(30, -60); g.lineTo(40, 6); g.lineTo(24, 6); g.lineTo(16, -50); g.closePath(); g.fill();
     g.fillStyle = '#2e1d12';
-    g.beginPath(); g.moveTo(44, 66); g.bezierCurveTo(64, 92, 100, 118, 118, 148);                    // from under the ear (skin above it) to the jaw's corner
-    g.bezierCurveTo(88, 192, 40, 228, -20, 230);                                                     // along the jaw
+    // the beard on his chin and the front of his jaw only, with skin behind it to his nape (a beard back to the jaw's corner read
+    // as hair falling to his shoulder at phone size)
+    g.beginPath(); g.moveTo(67, 200); g.quadraticCurveTo(22, 232, -20, 230);                         // the front half of the jaw
     g.bezierCurveTo(-72, 233, -108, 216, -116, 188 + op * 30);                                       // round the chin
     g.bezierCurveTo(-120, 168 + op * 30, -114, 150 + op * 26, -108, 138 + op * 20);                  // up the chin's front to under the lip
-    g.bezierCurveTo(-80, 150 + op * 16, -40, 140, -10, 112); g.bezierCurveTo(10, 96, 24, 80, 32, 66); g.closePath(); g.fill();
+    g.bezierCurveTo(-80, 152 + op * 16, -30, 150, 10, 160); g.quadraticCurveTo(44, 170, 67, 200); g.closePath(); g.fill();
     g.beginPath(); g.moveTo(-130, 90); g.bezierCurveTo(-122, 80, -104, 82, -88, 92); g.bezierCurveTo(-100, 100, -118, 100, -130, 98); g.closePath(); g.fill();   // moustache
     g.fillStyle = L.hairH; g.globalAlpha *= 0.55; ell(g, 30, -222, 74, 16, -0.15); g.fill(); g.globalAlpha /= 0.55;
     // sunglasses pushed up on his hair
