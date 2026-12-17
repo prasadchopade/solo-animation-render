@@ -7,28 +7,10 @@
    "engine": "kokoro",
    "voice": "af_heart",
    "speed": 1.0
-  },
-  {
-   "id": "k-nova",
-   "engine": "kokoro",
-   "voice": "af_nova",
-   "speed": 1.0
-  },
-  {
-   "id": "k-jessica",
-   "engine": "kokoro",
-   "voice": "af_jessica",
-   "speed": 1.0
-  },
-  {
-   "id": "k-emma",
-   "engine": "kokoro",
-   "voice": "bf_emma",
-   "speed": 1.0
   }
  ],
  "cast": [],
- "note": "Narration: af_heart (k-heart) for every n line. The barista's one line (b01) is cast by the checks from k-nova, k-jessica and k-emma (all four voices read every line; only b01 is taken from the barista candidates).",
+ "note": "Narration: af_heart (k-heart). The barista's line (b01) was cast by the checks in run 50149382404: af_jessica take 3 (placed from that run). This run re-voices n04 only (\"A doorway is\": both Whispers heard the contraction \"doorway's\" as \"doorway is\"); only n04's takes are merged.",
  "lines": [
   {
    "id": "n01",
@@ -48,7 +30,7 @@
   },
   {
    "id": "n04",
-   "text": "A doorway's no stronger than the wall."
+   "text": "A doorway is no stronger than the wall."
   },
   {
    "id": "n05",
