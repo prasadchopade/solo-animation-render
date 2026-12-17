@@ -98,8 +98,8 @@
       const u = E.io(inv(T.turn0, T.turn1, w));
       J = { x: lerp(tapPt.x, chest.x, u), y: lerp(tapPt.y - 16, chest.y, u) - Math.sin(u * Math.PI) * 18, rot: lerp(-6, 4, u), mirror: u < 0.5 };
     } else if (w < T.step1) J = { x: chest.x, y: chest.y + Math.sin(w * 9) * 3, rot: 4 + Math.sin(w * 7) * 2, mirror: false };
-    else if (w < T.back1) { const u = E.io(inv(T.step1, T.back1, w)); J = { x: lerp(chest.x, X + 118 * s, u), y: lerp(chest.y, Y - 292 * s, u), rot: lerp(4, -40, u), mirror: false }; }
-    else { const u = E.in2(inv(T.back1, T.stop, w)); J = { x: lerp(X + 118 * s, X - 34 * s, u), y: lerp(Y - 292 * s, Y - 208 * s, u), rot: lerp(-40, 34, u), mirror: false }; }
+    else if (w < T.back1) { const u = E.io(inv(T.step1, T.back1, w)); J = { x: lerp(chest.x, X + 84 * s, u), y: lerp(chest.y, Y - 292 * s, u), rot: lerp(4, -40, u), mirror: false }; }
+    else { const u = E.in2(inv(T.back1, T.stop, w)); J = { x: lerp(X + 84 * s, X - 34 * s, u), y: lerp(Y - 292 * s, Y - 208 * s, u), rot: lerp(-40, 34, u), mirror: false }; }
     J.s = s * 0.95; J.fill = 0.82; J.bulge = 0;
     if (w > T.stop - 0.1 && w <= T.stop + 0.001) J.bulge = 1.0 * inv(T.stop - 0.1, T.stop, w);
     // ---- after the unfreeze: the swing stops dead, the water sloshes on, he watches, puts it down
@@ -210,7 +210,7 @@
     // your right arm: the spatula, the STOP palm, then out of shot; in from the bottom right corner to grip and turn the knob,
     // out again; in to catch his wrist, out again. A hand at rest is never left at the frame's edge.
     const w = worldT(t);
-    const rest0 = { x: 900, y: 1650 }, up = { x: 846, y: 1300 }, away = { x: 1040, y: 2330 };
+    const rest0 = { x: 876, y: 1478 }, up = { x: 796, y: 1300 }, away = { x: 1040, y: 2330 };
     if (t < T.stop) {
       const a = E.in2(inv(T.stop - 0.3, T.stop - 0.16, w)), s2 = E.back(inv(T.stop - 0.16, T.stop, w));
       const hand = { x: lerp(rest0.x + nz(41)(w) * 4, up.x, s2), y: lerp(rest0.y + nz(42)(w * 1.3) * 4 + a * 22, up.y, s2) };
@@ -285,11 +285,11 @@
     // the answer: back from the rewind, then toward the lid
     if (t >= T.rew1 && t < T.fl0) {
       const k = E.io(inv(T.ans0 - 0.05, T.ans0 + 0.35, t));
-      c.s = lerp(1.03, 1.07, k); c.ox = lerp(760, 420, k); c.oy = lerp(1100, 1250, k); c.x = 0; c.y = 0;
+      c.s = lerp(1.03, 1.05, k); c.ox = lerp(760, 420, k); c.oy = lerp(1100, 1250, k); c.x = 0; c.y = 0;
     }
     if (t >= T.flRew1 && t < T.unf) {
       const k = E.io(inv(T.flRew1, T.flRew1 + 0.5, t));
-      c.s = lerp(1.07, 1.1, k); c.ox = lerp(420, 760, k); c.oy = lerp(1250, 1060, k); c.x = 0; c.y = 0;
+      c.s = lerp(1.05, 1.1, k); c.ox = lerp(420, 760, k); c.oy = lerp(1250, 1060, k); c.x = 0; c.y = 0;
     }
     if (t >= T.unf && t < T.gag) {
       const k = E.io(inv(T.unf, T.unf + 0.5, t));
@@ -462,7 +462,7 @@
     g.restore();
     // the hit: a white ring from your hand
     const u = inv(T.stop, T.stop + 0.45, t);
-    if (u > 0 && u < 1) { g.strokeStyle = `rgba(255,255,255,${0.9 * (1 - u)})`; g.lineWidth = 18 * (1 - u) + 2; ell(g, 846, 1180, 80 + u * 900, 80 + u * 900); g.stroke(); }
+    if (u > 0 && u < 1) { g.strokeStyle = `rgba(255,255,255,${0.9 * (1 - u)})`; g.lineWidth = 18 * (1 - u) + 2; ell(g, 796, 1180, 80 + u * 900, 80 + u * 900); g.stroke(); }
     if (t >= T.stop && t < T.stop + 0.07) { g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(0, 0, 1080, 1920); }
   }
   function cameo(g, t, x, y, w, h) {
@@ -512,8 +512,8 @@
       // the condition, small, under the tick
       const ek = E.out(inv(T.escape, T.escape + 0.3, t)) * (1 - inv(T.swing, T.swing + 0.3, t));
       if (ek > 0) {
-        D.plate(g, 'BIGGER THAN THE PAN?', 330, 1452, 44, ek, { bg: PAL.navy, color: '#ffffff' });
-        D.plate(g, 'GET OUT. SHUT THE DOOR.', 330, 1512, 44, ek, { bg: PAL.navy, color: '#ffd23a' });
+        D.plate(g, 'BIGGER THAN THE PAN?', 330, 1436, 44, ek, { bg: PAL.navy, color: '#ffffff' });
+        D.plate(g, 'GET OUT. SHUT THE DOOR.', 330, 1496, 44, ek, { bg: PAL.navy, color: '#ffd23a' });
       }
     }
     // STOP!

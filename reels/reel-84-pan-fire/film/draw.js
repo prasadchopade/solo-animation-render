@@ -176,7 +176,7 @@
   const ISL = { y0: 1118, y1: 1770 };
   const PANP = { x: 520, y: 1336, rx: 188, ry: 74 };            // the pan's rim on the front-left burner
   const LIDHOME = { x: 196, y: 1350, rx: 176, ry: 69 };         // the lid on the counter, left of the pan, at the pan's depth
-  const KNOB = { x: 470, y: 1520 };                             // the pan's burner knob, on the cooktop's front strip
+  const KNOB = { x: 470, y: 1452 };                             // the pan's burner knob, on the cooktop's front strip (above 1536 with a hand on it)
   function island(g, L = {}) {
     // the island top, receding from your hands to the far side
     g.fillStyle = lg(g, 0, ISL.y0, 0, ISL.y1, [[0, '#efe5d3'], [1, PAL.island]]);
@@ -186,10 +186,10 @@
     g.fillStyle = PAL.counterD; poly(g, [[-320, ISL.y1], [1400, ISL.y1], [1400, ISL.y1 + 26], [-320, ISL.y1 + 26]]); g.fill();
     g.fillStyle = PAL.islandFront; g.fillRect(-320, ISL.y1 + 26, 1800, 600);
     // the cooktop (steel) with its front strip of knobs
-    const ck = [[300, 1150], [900, 1150], [960, 1556], [250, 1556]];
-    g.fillStyle = lg(g, 0, 1150, 0, 1556, [[0, '#c3cbd2'], [1, '#dbe2e7']]); poly(g, ck); g.fill();
+    const ck = [[300, 1150], [900, 1150], [950, 1494], [260, 1494]];
+    g.fillStyle = lg(g, 0, 1150, 0, 1494, [[0, '#c3cbd2'], [1, '#dbe2e7']]); poly(g, ck); g.fill();
     g.strokeStyle = '#a7b1ba'; g.lineWidth = 4; poly(g, ck); g.stroke();
-    g.fillStyle = '#b7c0c8'; poly(g, [[262, 1488], [950, 1488], [960, 1556], [250, 1556]]); g.fill();
+    g.fillStyle = '#b7c0c8'; poly(g, [[270, 1420], [940, 1420], [950, 1494], [260, 1494]]); g.fill();
     // the back burner's grate (empty)
     grate(g, 720, 1205, 120, 44, 0);
     // knobs (front strip): the pan's burner is the second
