@@ -1,0 +1,57 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "take": [
+  {
+   "id": "k-heart",
+   "engine": "kokoro",
+   "voice": "af_heart",
+   "speed": 1.0
+  }
+ ],
+ "cast": [],
+ "note": "Narration: af_heart (k-heart). The barista's line (b01) was cast by the checks in run 50149382404: af_jessica take 3 (placed from that run). This run re-voices n04 only (\"A doorway is\": both Whispers heard the contraction \"doorway's\" as \"doorway is\"); only n04's takes are merged.",
+ "lines": [
+  {
+   "id": "n01",
+   "text": "Earthquake! Run outside, the doorway, or under the table?"
+  },
+  {
+   "id": "b01",
+   "text": "My grandma always said the doorway!"
+  },
+  {
+   "id": "n02",
+   "text": "Only one keeps you safe."
+  },
+  {
+   "id": "n03",
+   "text": "Outside, the glass and the signs come down."
+  },
+  {
+   "id": "n04",
+   "text": "A doorway is no stronger than the wall."
+  },
+  {
+   "id": "n05",
+   "text": "But under the table, the lamp hits wood, not you."
+  },
+  {
+   "id": "n06",
+   "text": "Hold the leg, because in a quake, tables slide."
+  },
+  {
+   "id": "n07",
+   "text": "Then an aftershock, and this time everyone's under the table."
+  },
+  {
+   "id": "n08",
+   "text": "The doorway idea came from an old photo like this: a mud-brick house, and only its door frame standing.",
+   "text_kokoro": "The doorway idea came from an old [photo](/fˈOtO/) like this: a mud-brick house, and only its door frame standing."
+  },
+  {
+   "id": "n09",
+   "text": "So she sends her grandma a new one."
+  }
+ ]
+}
