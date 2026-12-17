@@ -1,0 +1,37 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ "ref_text": "It was a bright morning, and the station was busy. People checked their phones, held their coffee, and watched the end of the platform for the train.",
+ "cast_lines": ["p01", "p02", "p03"],
+ "cast": [
+  {"id": "c-emma", "engine": "kokoro", "voice": "bf_emma", "speed": 1.0},
+  {"id": "c-alice", "engine": "kokoro", "voice": "bf_alice", "speed": 1.0},
+  {"id": "c-lily", "engine": "kokoro", "voice": "bf_lily", "speed": 1.0},
+  {"id": "c-nova", "engine": "kokoro", "voice": "af_nova", "speed": 1.0},
+  {"id": "c-onyx", "engine": "kokoro", "voice": "am_onyx", "speed": 1.0},
+  {"id": "c-lewis", "engine": "kokoro", "voice": "bm_lewis", "speed": 1.0}
+ ],
+ "lines": [
+  {"id": "n01", "text": "You're on the jury, and this video decides if he goes to prison."},
+  {"id": "n02", "text": "He says it was an accident."},
+  {"id": "p01", "text": "Watch it in slow motion."},
+  {"id": "p02", "text": "He looks at the train."},
+  {"id": "p03", "text": "Then he pushes."},
+  {"id": "n03", "text": "So, did he mean to push him onto the tracks?"},
+  {"id": "n04", "text": "Here's that same second, at both speeds."},
+  {"id": "n05", "text": "You had four seconds to decide."},
+  {"id": "n06", "text": "He had less than one."},
+  {"id": "n07", "text": "And look at his hands."},
+  {"id": "n08", "text": "They were already coming up before he looked at the train."},
+  {"id": "n09", "text": "Slow motion shows you what happened."},
+  {"id": "n10", "text": "But it also makes it look like he had time to think. He didn't."},
+  {"id": "n11", "text": "And courts still let juries watch it in slow motion."},
+  {"id": "n12", "text": "This is all the time he had."}
+ ]
+}
