@@ -165,8 +165,8 @@
     const hR = [lerp(handsTable[1][0], handsChest[1][0], pull), lerp(handsTable[1][1], handsChest[1][1], pull)];
     PPL.front(g, {
       x: A2.x, y, u, lean: 0, breath: breath(t, 1.3), turn: -0.2,
-      armL: { tx: hL[0], ty: hL[1], bend: -1, pose: pull > 0.5 ? 'fist' : 'grip' },
-      armR: { tx: hR[0], ty: hR[1], bend: 1, pose: pull > 0.5 ? 'fist' : 'grip' },
+      armL: { tx: hL[0], ty: hL[1], bend: 1, pose: pull > 0.5 ? 'fist' : 'grip' },
+      armR: { tx: hR[0], ty: hR[1], bend: -1, pose: pull > 0.5 ? 'fist' : 'grip' },
       head: { turn: keys(t, [[0, 0.3], [6.4, 0.3], [6.6, 0.5], [7.6, 0.45]]), tilt: fl * 0.12, blink: Math.max(blink(t, 22), fl > 0.5 ? 1 : 0),
         brow: -0.2 - fl * 0.6 + pull * 0.2, mouth: fl > 0.3 ? 'o' : 'flat', look: [0.5, 0] },
     }, sty);
@@ -241,7 +241,7 @@
     const S = T.strike;
     const jolt = win(t, S + 0.02, S + 0.09, S + 0.2, S + 0.55);
     // the bites: hand to mouth, open, close, chew
-    const bites = [2.1, LN.g01.t1 + 0.15, S + 1.35, LN.n03.t0 + 1.4];
+    const bites = [2.1, LN.g01.t1 + 0.15, word('n02', 'still') + 0.15, LN.n03.t0 + 1.6];
     let toMouth = 0, chew = 0, bite = 0;
     for (const b0 of bites) { toMouth = Math.max(toMouth, win(t, b0 - 0.35, b0, b0 + 0.25, b0 + 0.6)); bite = Math.max(bite, win(t, b0 - 0.18, b0 - 0.06, b0, b0 + 0.08)); chew = Math.max(chew, win(t, b0 + 0.1, b0 + 0.2, b0 + 1.2, b0 + 1.4)); }
     const neckY = hy - 30 * u;
@@ -271,7 +271,7 @@
       : { tx: hx + 9 * u, ty: hy - 12 * u, bend: 1, pose: 'open' };
     PPL.front(g, {
       x: hx, y: hy - jolt * 5, u, lean: reachBack * 0.12, breath: breath(t, 2.0), turn: -0.3,
-      armL: { tx: hand[0], ty: hand[1], bend: -1, pose: 'grip', held },
+      armL: { tx: hand[0], ty: hand[1], bend: 1, pose: 'grip', held },
       armR: rArm,
       head,
     }, sty);
@@ -302,7 +302,7 @@
     PPL.front(g, {
       x: hx, y: hy - rise * 14 * u, u, lean: -0.08, breath: breath(t, 3.1), turn: -0.35,
       armL: { tx: hand[0], ty: hand[1], bend: -1, pose: reach > 0.5 ? 'palm' : 'open', hang: reach > 0.5 ? Math.PI * 0.55 : undefined },
-      armR: { tx: hx + 9 * u, ty: hy - 10 * u, bend: 1, pose: 'open' },
+      armR: { tx: hx + 9 * u, ty: hy - 10 * u, bend: -1, pose: 'open' },
       head: { turn, tilt: -upLook * 0.18 + down * 0.15, look: [down ? 0 : turn, down * 0.9 - upLook * 1.0], blink: blink(t, 55), brow: t > T.strike ? 0.7 + upLook * 0.4 : 0.3,
         mouth: gulp > 0.3 ? 'gulp' : t > T.strike ? 'flat' : 'grin', mouthK: talk(t, 'c01') || talk(t, 'c02') || undefined },
     }, sty);
@@ -533,7 +533,7 @@
     g.fillStyle = '#454c5c'; rr(g, 120, 620, 840, 640, 70); g.fill();
     g.fillStyle = '#505869'; [300, 540, 780].forEach((x) => { rr(g, x - 76, 600, 152, 96, 30); g.fill(); });
     const atHer = ramp(t, LN.n06.t0 + 0.25, LN.n06.t0 + 0.7);
-    const share = win(t, LN.n06.t0 - 0.3, LN.n06.t0 + 0.3, LN.n06.t1 - 0.7, LN.n06.t1 - 0.3);
+    const share = ramp(t, LN.n06.t0 + 0.9, LN.n06.t0 + 1.5), took = t > LN.n06.t0 + 1.45;   // she offers him half her sandwich; he takes it
     const BU = 3.7;
     // the three in the back: the man (left), the boy with his ball (middle), the woman (right); they turn to her as the line lands
     PPL.front(g, { x: 300, y: 980, u: BU, breath: breath(t, 0.2), turn: 0.1,
@@ -542,24 +542,25 @@
     PPL.front(g, { x: 780, y: 980, u: BU, breath: breath(t, 1.2), turn: -0.1,
       armL: { tx: 740, ty: 1030, bend: -1, pose: 'none' }, armR: { tx: 820, ty: 1030, bend: 1, pose: 'none' },
       head: { turn: lerp(-0.2, 0.3, atHer), look: [lerp(-0.2, 0.6, atHer), 0.1], blink: blink(t, 82), mouth: 'smile', brow: 0.1 } }, STY.p2);
-    const boyHand = [lerp(600, 652, share), lerp(1050, 1004, share)];
+    const boyHand = [604, 1052];
     PPL.front(g, { x: 540, y: 1004, u: BU, breath: breath(t, 2.2), turn: 0,
       armL: { tx: 498, ty: 1062, bend: -1, pose: 'grip' },
       armR: { tx: boyHand[0], ty: boyHand[1], bend: 1, pose: 'grip' },
-      head: { turn: lerp(0, 0.45, atHer), look: [lerp(0, 0.8, atHer), 0.2], blink: blink(t, 83), mouth: share > 0.6 ? 'grin' : 'smile', brow: 0.3 } }, STY.p3);
+      head: { turn: lerp(0, 0.45, atHer), look: [lerp(0, 0.8, atHer), 0.2], blink: blink(t, 83), mouth: 'grin', brow: 0.3 } }, STY.p3);
     ball(g, 540, 1080, 46);
     // the two in front, near us: the convertible's driver (left), her at the wheel (right); seat backs behind them
     g.fillStyle = '#3b404d'; rr(g, 70, 1150, 390, 600, 70); g.fill(); rr(g, 620, 1150, 390, 600, 70); g.fill();
     g.fillStyle = '#464c5a'; rr(g, 180, 1090, 170, 110, 34); g.fill(); rr(g, 730, 1090, 170, 110, 34); g.fill();
     const FU = 5.2;
+    const meet = [560, 1470], his = took ? [lerp(meet[0], 380, ramp(t, LN.n06.t0 + 1.5, LN.n06.t0 + 2.0)), lerp(meet[1], 1540, ramp(t, LN.n06.t0 + 1.5, LN.n06.t0 + 2.0))] : [lerp(352, meet[0] - 24, ramp(t, LN.n06.t0 + 1.15, LN.n06.t0 + 1.45)), lerp(1560, meet[1] + 6, ramp(t, LN.n06.t0 + 1.15, LN.n06.t0 + 1.45))];
     PPL.front(g, { x: 264, y: 1600, u: FU, breath: breath(t, 0.7), turn: 0.2,
-      armL: { tx: 210, ty: 1680, bend: -1, pose: 'none' },
-      armR: { tx: 352, ty: 1560, bend: 1, pose: 'grip', held: (gg, x, y) => sandwich(gg, x + 4, y - 10, -0.2, 3.2, 1) },
-      head: { turn: lerp(0.25, 0.55, atHer), look: [lerp(0.4, 0.8, atHer), 0], blink: blink(t, 84), mouth: 'chew', open: 0.5 + 0.5 * Math.sin(t * 13), brow: 0.2 } }, STY.p5);
+      armL: { tx: 210, ty: 1680, bend: 1, pose: 'none' },
+      armR: { tx: his[0], ty: his[1], bend: -1, pose: 'grip', held: took ? (gg, x, y) => sandwich(gg, x + 4, y - 10, -0.2, 3.2, 1) : null },
+      head: { turn: lerp(0.25, 0.55, atHer), look: [lerp(0.4, 0.8, atHer), 0], blink: blink(t, 84), mouth: took ? 'chew' : 'smile', open: 0.5 + 0.5 * Math.sin(t * 13), brow: 0.2 } }, STY.p5);
     const shrug = win(t, LN.n06.t1 - 0.6, LN.n06.t1 - 0.4, LN.n06.t1 + 0.1, LN.n06.t1 + 0.4);
-    const passHand = [lerp(760, 676, share), lerp(1600, 1080, share)];
+    const passHand = took ? [lerp(meet[0] + 20, 760, ramp(t, LN.n06.t0 + 1.5, LN.n06.t0 + 2.0)), lerp(meet[1], 1600, ramp(t, LN.n06.t0 + 1.5, LN.n06.t0 + 2.0))] : [lerp(760, meet[0] + 20, share), lerp(1600, meet[1], share)];
     PPL.front(g, { x: 816, y: 1600 - shrug * 18, u: FU, breath: breath(t, 1.7), turn: -0.2,
-      armL: { tx: passHand[0], ty: passHand[1], bend: -1, pose: 'grip', held: share > 0.05 ? (gg, x, y) => sandwich(gg, x - 4, y - 12, 0.3, 3.2, 0) : null },
+      armL: { tx: passHand[0], ty: passHand[1], bend: 1, pose: 'grip', held: !took ? (gg, x, y) => sandwich(gg, x - 4, y - 12, 0.3, 3.2, 0) : null },
       armR: { tx: 880, ty: 1680, bend: 1, pose: 'none' },
       head: { turn: lerp(-0.3, 0.05, shrug), look: [lerp(-0.5, 0.0, shrug), 0], blink: blink(t, 85), mouth: shrug > 0.3 ? 'grin' : 'smile', brow: 0.3 + shrug * 0.5 } }, STY.p4);
   }
@@ -569,7 +570,7 @@
     // the strip and the stopwatch: on frame 0, gone when time runs out
     const out = ramp(t, T.ring1 + 0.05, T.ring1 + 0.35);
     if (out < 1) {
-      g.save(); g.globalAlpha *= 1 - out; g.translate(0, -out * 60);
+      g.save(); g.globalAlpha *= 1 - out; g.translate(0, out * 30);
       UI.strip(g, 'ONLY ONE OF THEM', { x: 64, y: 288, size: 108, rot: -0.012 });
       UI.strip(g, 'IS SAFE.', { x: 64, y: 424, size: 108, rot: -0.012 });
       const k = 1 - clamp((t - T.ring0) / 10);
@@ -588,9 +589,9 @@
       UI.bubble(g, text, cx, cy, mx, my, { k, size: o.size || 46, maxW: o.maxW || 420 });
     };
     if (t < T.ring1 + 0.6) {
-      bub('b01', 'GET AWAY FROM THE TREE!', 640, 1104, A3.x - 10, A3.y - 96, { maxW: 360 });
-      bub('c01', 'RUBBER TYRES. I’M SAFE.', 236, 1176, P5H[0] - 4, P5H[1] - 66, { maxW: 300 });
-      bub('g01', 'OH, IT’S MILES AWAY.', 770, 1176, P4H[0] + 4, P4H[1] - 66, { maxW: 300 });
+      bub('b01', 'GET AWAY FROM THE TREE!', 592, 988, A3.x - 22, A3.y - 98, { maxW: 360, stop: 22 });
+      bub('c01', 'RUBBER TYRES. I’M SAFE.', 206, 1166, P5H[0] - 16, P5H[1] - 86, { maxW: 290, stop: 6 });
+      bub('g01', 'OH, IT’S MILES AWAY.', 596, 1166, P4H[0] - 16, P4H[1] - 92, { maxW: 290, stop: 6 });
     }
     // her tag in the medium, with its tick; the diagram's label
     if (t >= T.push0 + 0.2 && t < T.d1) {
@@ -609,12 +610,12 @@
     }
     // his car: "Same tyres…", then the cloth roof
     if (t >= T.d3 && t < T.e) {
-      bub('c02', 'SAME TYRES…', 700, 640, ...toScreen(cam, P5H[0] + 30, P5H[1] - 70), { screen: true, maxW: 400 });
+      bub('c02', 'SAME TYRES…', 758, 846, ...toScreen(cam, P5H[0] + 13, P5H[1] - 78), { screen: true, maxW: 400, size: 58, stop: 8, out: T.cage5 - 0.2 });
       if (t > T.cage5) { const [lx, ly] = toScreen(cam, ...CARS.toWorld(O5, 50, -160)); UI.label(g, 'CLOTH ROOF', 540, 560, { k: ramp(t, T.cage5, T.cage5 + 0.15), align: 'center', size: 64, lx, ly }); }
     }
     // "Get in!" and the boy's answer
-    if (t >= T.e && t < T.f) bub('g02', 'GET IN!', 560, 620, ...toScreen(cam, P4H[0] + 10, P4H[1] - 66), { screen: true });
-    if (t >= T.f && t < T.go) bub('b02', 'CROUCHING IS SAFER!', 640, 700, ...toScreen(cam, A3.x - 30, A3.y - 100), { screen: true, maxW: 420 });
+    if (t >= T.e && t < T.f) bub('g02', 'GET IN!', 250, 720, ...toScreen(cam, P4H[0] - 15, P4H[1] - 84), { screen: true, size: 58, stop: 8 });
+    if (t >= T.f && t < T.go) bub('b02', 'CROUCHING IS SAFER!', 742, 756, ...toScreen(cam, A3.x - 14, A3.y - 104), { screen: true, maxW: 420, stop: 14 });
     // the tags staying where they were, from the run to the end (the fork's what-if, then the hop onto her roof)
     const showSpots = (t > T.go && t < T.g2) || (t > T.fork && t < T.i) || t > T.j;
     if (showSpots) {

@@ -30,6 +30,7 @@
   function hand(g, x, y, ang, u, pose, skin, side = 1, outline = null) {
     if (pose === 'none') return;
     g.save(); g.translate(x, y); g.rotate(ang); g.scale(u, u * side);
+    if (window.UI88) window.UI88.rec(g, 'hand', -1, -3.2, 10, 6.4);
     g.fillStyle = skin;
     const ln = outline || 'rgba(0,0,0,0.18)';
     if (pose === 'fist') {
@@ -126,6 +127,7 @@
     if (H.blush) { g.fillStyle = 'rgba(240,110,110,0.22)'; ell(g, fx - 4.6 * u, 3.6 * u, 1.8 * u, 1.1 * u); g.fill(); ell(g, fx + 4.6 * u, 3.6 * u, 1.8 * u, 1.1 * u); g.fill(); }
     hairFront(g, u, k, sty);
     if (sty.glasses) glasses(g, u, fx, k, sty);
+    if (window.UI88) window.UI88.rec(g, 'face', -rx, -ry - 2 * u, 2 * rx, 2 * ry + 2 * u);
     g.restore();
   }
   function eyes(g, u, fx, k, H, sty) {

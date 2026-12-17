@@ -3,6 +3,13 @@
 (() => {
   const { TAU, clamp, lerp, rr, ell, poly } = window.WD;
   const INK = '#151a24';
+  // safe-zone probe (tools/safe_scan.mjs): every drawn box, in screen pixels through the canvas's own transform
+  function rec(g, kind, x, y, w, h) {
+    if (!window.SAFE_ON) return;
+    const m = g.getTransform(), P = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => [m.a * a + m.c * b + m.e, m.b * a + m.d * b + m.f]);
+    const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]);
+    (window.SAFE_BOXES = window.SAFE_BOXES || []).push({ kind, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) });
+  }
   const DISP = (px) => `700 condensed ${px}px Bahn`;  // Barlow Condensed Bold (film/index.html's 'Bahn' at 75 % stretch)
   const SEMI = (px) => `700 semi-condensed ${px}px Bahn`;
 
@@ -16,6 +23,7 @@
     g.fillStyle = 'rgba(0,0,0,0.22)'; rr(g, 6, 8, w + pad * 2, h + pad * 0.9, 6); g.fill();
     g.fillStyle = o.bg || '#ffffff'; rr(g, 0, 0, w + pad * 2, h + pad * 0.9, 6); g.fill();
     g.fillStyle = o.color || INK; g.fillText(text, pad, h * 0.86 + pad * 0.25);
+    rec(g, 'strip ' + text, 0, 0, w + pad * 2 + 6, h + pad * 0.9 + 8);
     g.restore();
     return { x: o.x, y: o.y, w: w + pad * 2, h: h + pad * 0.9 };
   }
@@ -43,6 +51,7 @@
     g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = 'round';
     g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a0) * (R - 10), Math.sin(a0) * (R - 10)); g.stroke();
     g.fillStyle = INK; ell(g, 0, 0, 7, 7); g.fill();
+    rec(g, 'stopwatch', -R - 8, -R - 28, 2 * R + 16, 2 * R + 36);
     g.restore();
   }
 
@@ -56,6 +65,7 @@
     g.fillStyle = o.bg || '#ffffff'; ell(g, 0, 0, r, r); g.fill();
     g.strokeStyle = INK; g.lineWidth = 4; ell(g, 0, 0, r - 2, r - 2); g.stroke();
     g.fillStyle = INK; g.font = DISP(r * 1.42); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 0, r * 0.08);
+    rec(g, 'tag ' + n, -r, -r, 2 * r + 4, 2 * r + 4);
     const tk = o.tick || 0;
     if (tk > 0) {
       const ts = 0.6 + 0.4 * Math.min(1, tk * 1.4) + (tk < 1 ? Math.sin(tk * Math.PI) * 0.15 : 0);
@@ -81,14 +91,21 @@
     const s = k < 1 ? 0.6 + 0.4 * k + Math.sin(k * Math.PI) * 0.12 : 1;
     g.translate(x, y); g.scale(s, s); g.translate(-x, -y);
     g.globalAlpha *= clamp(k * 3);
-    // the tail
-    const cx = clamp(tx, bx + 30, bx + bw - 30), cy = ty < by ? by : by + bh;
+    // the tail: from the edge nearest its speaker, stopping `stop` px short of the point (a face's edge, never on it)
+    let ex = tx, ey = ty;
+    const beside = ty > by + 14 && ty < by + bh - 14;
+    let c1, c2;
+    if (beside) { const sx = tx < bx ? bx : bx + bw, yy = clamp(ty, by + 26, by + bh - 26); c1 = [sx, yy - 16]; c2 = [sx, yy + 16]; }
+    else { const cx = clamp(tx, bx + 30, bx + bw - 30), cy = ty < by ? by : by + bh; c1 = [cx - 18, cy]; c2 = [cx + 18, cy]; }
+    const st = o.stop || 0, mx0 = (c1[0] + c2[0]) / 2, my0 = (c1[1] + c2[1]) / 2, L0 = Math.hypot(ex - mx0, ey - my0) || 1;
+    ex -= (ex - mx0) / L0 * Math.min(st, L0 * 0.6); ey -= (ey - my0) / L0 * Math.min(st, L0 * 0.6);
     g.fillStyle = 'rgba(0,0,0,0.2)'; rr(g, bx + 5, by + 6, bw, bh, 22); g.fill();
     g.fillStyle = o.bg || '#ffffff';
-    g.beginPath(); g.moveTo(cx - 18, cy); g.lineTo(tx, ty); g.lineTo(cx + 18, cy); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(c1[0], c1[1]); g.lineTo(ex, ey); g.lineTo(c2[0], c2[1]); g.closePath(); g.fill();
     rr(g, bx, by, bw, bh, 22); g.fill();
     g.fillStyle = o.color || INK; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     lines.forEach((l, i) => g.fillText(l, x, by + pad * 0.62 + size * 0.86 + i * size * 1.02));
+    rec(g, 'bubble ' + text, bx, by, bw + 5, bh + 6);
     g.restore();
     return { x: bx, y: by, w: bw, h: bh };
   }
@@ -110,6 +127,7 @@
     g.fillStyle = 'rgba(0,0,0,0.25)'; rr(g, bx + 4, by + 5, w, h, 10); g.fill();
     g.fillStyle = o.bg || '#ffe45c'; rr(g, bx, by, w, h, 10); g.fill();
     g.fillStyle = o.color || INK; g.textBaseline = 'middle'; g.fillText(text, bx + pad, by + h / 2 + size * 0.05);
+    rec(g, 'label ' + text, bx, by, w + 4, h + 5);
     g.restore();
     return { x: bx, y: by, w, h };
   }
@@ -137,5 +155,5 @@
     g.stroke(); g.restore();
   }
 
-  window.UI88 = { INK, DISP, SEMI, strip, measure, stopwatch, tag, bubble, label, ghostOutline };
+  window.UI88 = { rec, INK, DISP, SEMI, strip, measure, stopwatch, tag, bubble, label, ghostOutline };
 })();
