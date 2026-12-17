@@ -6,7 +6,7 @@
   const { rr, poly, ell, limb, ik, hand, mj, key } = D;
   const clamp = C.clamp, lerp = C.lerp;
   const SIS = P.SIS;
-  const YOU = { hair: '#1f1813', hairL: '#33271f', tee: '#e0a63a', teeD: '#c98d27', skin: D.SKIN };
+  const YOU = { hair: '#1f1813', hairL: '#33271f', tee: '#7d4fb5', teeD: '#653f95', skin: D.SKIN };
   const KSKIN = { base: SIS.skin, shade: SIS.skinD, light: SIS.skinL, nail: '#e8b9a0' };
 
   // a child's arm, shoulder S → hand H (thin), with a small hand pose
@@ -28,7 +28,7 @@
   function youBack(g, x, y, s, o = {}) {
     g.save(); g.translate(x, y); g.scale(s, s); g.rotate(o.tilt || 0);
     if (!o.noBody) {
-      g.fillStyle = o.wet ? '#c4891f' : YOU.tee; rr(g, -190, 90, 380, 420, 150); g.fill(); g.strokeStyle = OUT; g.lineWidth = 5; g.stroke();
+      g.fillStyle = o.wet ? '#6a4199' : YOU.tee; rr(g, -190, 90, 380, 420, 150); g.fill(); g.strokeStyle = OUT; g.lineWidth = 5; g.stroke();
       g.fillStyle = YOU.teeD; rr(g, -40, 100, 80, 380, 40); g.fill();
       g.fillStyle = YOU.skin.shade; rr(g, -50, 40, 100, 90, 34); g.fill();
     }

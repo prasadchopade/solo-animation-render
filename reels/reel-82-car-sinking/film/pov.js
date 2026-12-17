@@ -150,7 +150,7 @@
       const A = o[side]; if (!A) continue;
       const J = ik(SH[side], A.hand, ARM.a, ARM.b, side === 'L' ? -1 : 1);
       const onRim = A.pose === 'grip';
-      arm(g, J, { pose: onRim ? 'none' : A.pose, dir: A.dir, flip: side === 'L', hs: A.hs ?? 1.25, ru: 78, rf0: 62, rf1: 46, sleeveCol: '#e0a63a', shadeSide: side === 'L' ? -1 : 1 });
+      arm(g, J, { pose: onRim ? 'none' : A.pose, dir: A.dir, flip: side === 'L', hs: A.hs ?? 1.25, ru: 78, rf0: 62, rf1: 46, sleeveCol: '#7d4fb5', shadeSide: side === 'L' ? -1 : 1 });
       if (onRim) {
         const { cx, cy } = G.wheel, th = Math.atan2(-(J.H[1] - cy), J.H[0] - cx);
         const tan = side === 'L' ? Math.atan2(Math.cos(th), Math.sin(th)) : Math.atan2(-Math.cos(th), -Math.sin(th));

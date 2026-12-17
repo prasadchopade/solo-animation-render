@@ -11,6 +11,7 @@
   // ---------------------------------------------------------------- the clock, from the placed words
   const has = (p) => K.words(p).length > 0;
   const V8 = has('v08') ? 'v08' : 'v08b';
+  const V11 = ['v11', 'v11e', 'v11b', 'v11c'].find(has);
   const PS = (p) => K.pStart(p), PEd = (p) => K.pEnd(p), WT = (p, i) => K.words(p)[Math.min(i, K.words(p).length - 1)].t0;
   const END = C.bt('end');
   const T = {};
@@ -29,9 +30,9 @@
   T.call = PS('v10') - 0.15;                     // what-if 4: the call
   T.real = PEd('v10') + 0.15;                    // back in real colour: the window is down
   T.unclip = T.real + 0.8;                       // the open window holds for 0.8 s, then the back seat
-  T.esc = PS('v11') - 0.05;                      // outside: her out first, then you
+  T.esc = PS(V11) - 0.05;                      // outside: her out first, then you
   T.youOut = T.esc + 1.05;
-  T.swim = PEd('v11') + 0.55;
+  T.swim = PEd(V11) + 0.55;
   T.bank = PS('v12') - 2.0;
   T.phone = PS('v12') - 0.35;
   window.T82 = T;
@@ -55,13 +56,14 @@
     if (a <= 0) return;
     g.save(); g.globalAlpha = a;
     g.shadowColor = 'rgba(10,30,50,0.35)'; g.shadowBlur = 18; g.shadowOffsetY = 6;
-    txt(g, 'YOUR CAR', 80, 405 + y0, 124, '#ffffff', { lw: 18 });
-    txt(g, 'IS SINKING', 76, 572 + y0, 172, YEL, { lw: 22 });
+    txt(g, 'YOUR CAR', 80, 392 + y0, 124, '#ffffff', { lw: 18 });
+    txt(g, 'IS SINKING', 76, 556 + y0, 172, YEL, { lw: 22 });
+    txt(g, 'WHAT DO YOU DO?', 82, 628 + y0, 52, '#ffffff', { lw: 12, stretch: 'semi-condensed' });
     g.restore();
   }
   // the four choices, 2×2, all alike until the answer
   const CHIPS = [['CALL', 'FOR HELP', 'phone'], ['UNBUCKLE', 'YOUR SISTER', 'buckle'], ['OPEN', 'THE DOOR', 'door'], ['OPEN', 'THE WINDOW', 'window']];
-  const CHIP_XY = [[80, 612], [522, 612], [80, 758], [522, 758]], CW = 428, CH = 132;
+  const CHIP_XY = [[80, 648], [522, 648], [80, 790], [522, 790]], CW = 428, CH = 128;
   function icon(g, kind, x, y, s, col) {
     g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.strokeStyle = col; g.lineWidth = 7; g.lineJoin = 'round'; g.lineCap = 'round';
     if (kind === 'phone') { rr(g, -20, -36, 40, 72, 9); g.stroke(); g.fillRect(-6, 24, 12, 5); }
@@ -99,10 +101,10 @@
     g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = NAVY; rr(g, -9, -r - 22, 18, 18, 5); g.fill(); g.restore();
     ell(g, x, y, r, r); g.fillStyle = '#ffffff'; g.fill();
     g.shadowColor = 'rgba(0,0,0,0)';
-    const f = clamp(left), a0 = -Math.PI / 2;
-    if (f > 0) { g.beginPath(); g.moveTo(x, y); g.arc(x, y, r - 10, a0, a0 + f * Math.PI * 2); g.closePath(); g.fillStyle = '#2b9be0'; g.fill(); }
+    const f = clamp(left), a0 = -Math.PI / 2, ah0 = a0 + (1 - f) * Math.PI * 2;
+    if (f > 0) { g.beginPath(); g.moveTo(x, y); g.arc(x, y, r - 10, ah0, a0 + Math.PI * 2); g.closePath(); g.fillStyle = '#2b9be0'; g.fill(); }
     g.lineWidth = 9; g.strokeStyle = NAVY; ell(g, x, y, r, r); g.stroke();
-    const ah = a0 + f * Math.PI * 2; g.strokeStyle = '#ff3b2f'; g.lineWidth = 7; g.lineCap = 'round';
+    const ah = ah0; g.strokeStyle = '#ff3b2f'; g.lineWidth = 7; g.lineCap = 'round';
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ah) * (r - 14), y + Math.sin(ah) * (r - 14)); g.stroke();
     g.fillStyle = NAVY; ell(g, x, y, 9, 9); g.fill();
     g.restore();
@@ -110,13 +112,14 @@
   const RING = [872, 440, 66];
   const ringLeft = (t) => 1 - clamp((t - PS('v02')) / 60);
   // what-if header: a navy band with the chip's words, a question mark, then a red cross
-  function header(g, text, a, cross = 0) {
+  function header(g, text, a, cross = 0, sub = 'WHAT IF…', good = 0) {
     if (a <= 0) return;
     g.save(); g.globalAlpha = a;
-    rr(g, 70, 286, 760, 108, 26); g.fillStyle = 'rgba(15,26,42,0.9)'; g.fill();
-    txt(g, 'WHAT IF…', 104, 330, 34, '#9fb7c9', { stroke: false, stretch: 'semi-condensed', weight: 600 });
-    txt(g, text, 104, 378, 54, '#ffffff', { stroke: false });
-    if (cross > 0) { g.save(); g.translate(770, 340); g.scale(0.6 + 0.4 * out3(cross), 0.6 + 0.4 * out3(cross)); g.strokeStyle = '#ff3b2f'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(-30, -30); g.lineTo(30, 30); g.moveTo(30, -30); g.lineTo(-30, 30); g.stroke(); g.restore(); }
+    rr(g, 70, 286, 720, 120, 26); g.fillStyle = 'rgba(15,26,42,0.92)'; g.fill();
+    txt(g, sub, 102, 334, 42, '#ffffff', { stroke: false, stretch: 'semi-condensed', weight: 700 });
+    txt(g, text, 102, 390, 56, '#ffd23f', { stroke: false });
+    if (cross > 0) { g.save(); g.translate(735, 346); g.scale(0.6 + 0.4 * out3(cross), 0.6 + 0.4 * out3(cross)); g.strokeStyle = '#ff3b2f'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(-30, -30); g.lineTo(30, 30); g.moveTo(30, -30); g.lineTo(-30, 30); g.stroke(); g.restore(); }
+    if (good > 0) tick(g, 735, 346, 0.9 * (0.6 + 0.4 * out3(good)), 1, true);
     g.restore();
   }
   function tag(g, text, x, y, size, col, a = 1, o = {}) {
@@ -198,7 +201,7 @@
     W.sky(g, 0, wl); W.farBank(g, wl - 380, { s: 1.0 }); W.lake(g, wl - 380, wl + 6, t);
     const win = o.open ? 1 : clamp((t - T.press) / 2.6);
     const people = (gg) => {
-      gg.fillStyle = '#e0a63a'; D.rr(gg, -170, -250, 150, 130, 50); gg.fill();
+      gg.fillStyle = '#7d4fb5'; D.rr(gg, -170, -250, 150, 130, 50); gg.fill();
       gg.fillStyle = '#b9805a'; ell(gg, -95, -262, 34, 40); gg.fill(); gg.fillStyle = '#1f1813'; ell(gg, -98, -284, 38, 26); gg.fill();
       gg.fillStyle = '#ffc93a'; D.rr(gg, 150, -235, 110, 90, 40); gg.fill();
       gg.fillStyle = '#c28a62'; ell(gg, 205, -250, 26, 30); gg.fill(); gg.fillStyle = '#231a16'; ell(gg, 205, -268, 28, 18); gg.fill(); ell(gg, 232, -248, 10, 18); gg.fill(); ell(gg, 178, -248, 10, 18); gg.fill();
@@ -259,7 +262,6 @@
     W.bubbles(g, 640, 1000, t, 14, 700, 110, 41, 1.6);
   }
   function overBuckle(g, t) {
-    tag(g, 'HER BELT', 540, 520, 120, '#ffffff', span(t, W7(1) - 0.1, W7(1) + 0.15));
     const u = span(t, W7(4), W7(4) + 0.25);
     tag(g, 'STILL OPENS', 540, 1388, 120, '#ffffff', u); tag(g, 'IN A MINUTE', 540, 1488, 84, YEL, span(t, W7(6), W7(6) + 0.2));
     tick(g, 870, 960, 1.6, u, true);
@@ -283,16 +285,16 @@
     W.sky(g, Math.min(-60, surfY - 1000), Math.max(surfY, -40));
     W.underwater(g, Math.max(surfY, -20), 1940, t, { top: mixc('#36aed0', '#0f6596', deep), bottom: mixc('#0b5585', '#021b30', deep) });
     if (surfY > -20 && surfY < 1940) { g.strokeStyle = 'rgba(240,252,255,0.95)'; g.lineWidth = 7; g.beginPath(); for (let x = -20; x <= 1100; x += 12) { const y = surfY + Math.sin(x * 0.02 + t * 1.6) * 7; x === -20 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); }
-    g.save(); g.translate(540, FL);
+    g.save(); g.translate(540, FL); g.scale(-1, 1);            // drawn as the left, shown mirrored: left-hand drive faces us with the driver on the right
     const outline = [];
     for (let y = 0; y >= REDGE; y -= 10) outline.push([sideX(y), y]);
     for (let x = -300; x <= 300; x += 20) outline.push([x, REDGE - (RTOP - REDGE) * -1 * (1 - (x / 300) ** 2)]);
     for (let y = REDGE; y <= 0; y += 10) outline.push([-sideX(y), y]);
     // the cabin: its shadow, the seats, you at the wheel
     g.fillStyle = '#3b3e47'; poly(g, outline); g.fill();
-    g.fillStyle = '#e0a03c'; rr(g, -300, -330, 210, 320, 44); g.fill(); rr(g, 90, -330, 210, 320, 44); g.fill();
-    g.fillStyle = '#c98a2c'; rr(g, -270, -420, 150, 100, 36); g.fill(); rr(g, 120, -420, 150, 100, 36); g.fill();
-    g.fillStyle = '#e0a63a'; rr(g, -285, -300, 190, 200, 70); g.fill();
+    g.fillStyle = '#4a4f5c'; rr(g, -300, -330, 210, 320, 44); g.fill(); rr(g, 90, -330, 210, 320, 44); g.fill();
+    g.fillStyle = '#3c404b'; rr(g, -270, -420, 150, 100, 36); g.fill(); rr(g, 120, -420, 150, 100, 36); g.fill();
+    g.fillStyle = '#7d4fb5'; rr(g, -285, -300, 190, 200, 70); g.fill();
     g.fillStyle = '#9c6744'; rr(g, -215, -330, 50, 40, 16); g.fill();
     g.fillStyle = '#b9805a'; ell(g, -190, -385, 56, 64); g.fill();
     g.fillStyle = '#1f1813'; g.beginPath(); g.ellipse(-190, -404, 60, 48, 0, Math.PI, 0); g.fill();
@@ -303,7 +305,7 @@
     // your fist on the glass, twice, while the lake holds it
     const f1 = Math.sin(Math.PI * span(t, W8(14) - 0.1, W8(14) + 0.15)), f2 = Math.sin(Math.PI * span(t, W8(14) + 0.3, W8(14) + 0.55));
     const fist = !inV9 && t > W8(12) - 0.3;
-    if (fist) { const gx = sideX(BELT - 80) + 50; const J = ik([-250, -260], [gx + 10 - 14 * (f1 + f2), BELT - 80], 140, 130, 1); D.arm(g, J, { pose: 'fist', hs: 0.7, ru: 30, rf0: 26, rf1: 20, dir: Math.PI * 0.95 }); }
+    if (fist) { const gx = sideX(BELT - 12) + 46; const J = ik([-255, -235], [gx - 14 * (f1 + f2), BELT - 12], 140, 130, -1); D.arm(g, J, { pose: 'fist', hs: 0.7, ru: 30, rf0: 26, rf1: 20, dir: Math.PI, sleeveCol: '#7d4fb5' }); }
     // the water inside
     if (inRel < -2) { g.save(); poly(g, outline); g.clip(); W.wavePath(g, -HW - 40, HW + 40, inRel, 30, t, 5, 0.05, 2.2); g.fillStyle = 'rgba(30,128,172,0.86)'; g.fill(); g.restore(); }
     // the shell: the doors (the left one swings out when the car is full), the glass, the roof and the floor
@@ -329,17 +331,17 @@
     g.fillStyle = '#2a2c33'; rr(g, -360, -10, 720, 34, 14); g.fill();
     // the push: on both sides, from the surface down, as long as the outside depth less the inside depth
     g.strokeStyle = '#ffd23f'; g.fillStyle = '#ffd23f'; g.lineCap = 'round'; g.lineJoin = 'round';
-    for (let y = REDGE + 20; y <= -14; y += 34) {
+    for (let y = REDGE + 30; y <= -14; y += 52) {
       if (y < surfRel + 6) continue;
       // once the cabin is full (no air left) the water inside carries the lake's own pressure: the push is gone
       const full = inRel <= RTOP + 12, head = full ? surfRel : inRel;
       const outD = y - surfRel, inD = y > head ? y - head : 0, net = Math.max(0, outD - inD);
-      const len = Math.min(230, 30 + net * 0.55); if (net < 8) continue;
+      const len = Math.min(150, 40 + net * 0.4); if (net < 8) continue;
       for (const sgn of [-1, 1]) {
         const x0 = sgn * (sideX(y) - 8), x1 = x0 + sgn * len * -1 * -1 * (sgn < 0 ? 1 : -1) * -1;
         const xa = sgn < 0 ? x0 - len : x0 + len;
-        g.lineWidth = 10; g.beginPath(); g.moveTo(xa, y); g.lineTo(x0, y); g.stroke();
-        g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 - sgn * -1 * 0 + (sgn < 0 ? -26 : 26), y - 16); g.lineTo(x0 + (sgn < 0 ? -26 : 26), y + 16); g.closePath(); g.fill();
+        g.lineWidth = 12; g.beginPath(); g.moveTo(xa, y); g.lineTo(x0 + (sgn < 0 ? -22 : 22), y); g.stroke();
+        g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + (sgn < 0 ? -40 : 40), y - 24); g.lineTo(x0 + (sgn < 0 ? -40 : 40), y + 24); g.closePath(); g.fill();
       }
     }
     if (inV9 && t > W9(2)) W.bubbles(g, 0, RTOP - 40, t, 18, 900, 180, 61, 1.7);
@@ -349,10 +351,11 @@
     const inV9 = t >= W9(0) - 0.25;
     if (!inV9) {
       const u = span(t, W8(10) - 0.05, W8(10) + 0.2);
-      tag(g, 'HELD SHUT', 540, 560, 140, '#ffffff', u);
-      tag(g, 'ALMOST IMPOSSIBLE', 540, 660, 76, YEL, span(t, W8(13), W8(13) + 0.2)); tag(g, 'TO BREAK', 540, 740, 76, YEL, span(t, W8(13), W8(13) + 0.2));
+      tag(g, 'HELD SHUT', 540, 650, 140, '#ffffff', u);
+      tag(g, 'ALMOST IMPOSSIBLE', 540, 746, 76, YEL, span(t, W8(13), W8(13) + 0.2)); tag(g, 'TO BREAK', 540, 826, 76, YEL, span(t, W8(13), W8(13) + 0.2));
     } else {
-      tag(g, 'OPENS ONLY ONCE', 540, 560, 104, '#ffffff', span(t, W9(2), W9(2) + 0.2)); tag(g, 'IT\u2019S FULL', 540, 670, 120, YEL, span(t, W9(8), W9(8) + 0.2));
+      const uf = span(t, W9(8) - 0.08, W9(8) + 0.15);
+      tag(g, 'ONLY WHEN', 540, 650, 110, '#ffffff', uf); tag(g, 'IT\u2019S FULL', 540, 760, 120, YEL, uf);
       tag(g, 'AND DEEP UNDER', 540, 1478, 84, YEL, span(t, W9(10), W9(10) + 0.2));
     }
     g.save(); g.globalAlpha = 0.8; K.font(g, 26, 600, 'semi-condensed'); g.fillStyle = '#dbe8f2'; g.textAlign = 'center';
@@ -366,9 +369,10 @@
     g.strokeStyle = '#8d8f94'; g.lineWidth = 36; g.lineCap = 'round';
     g.beginPath(); g.moveTo(-40, 1100); g.bezierCurveTo(400, 1060, 700, 1130, 760, 1340); g.bezierCurveTo(820, 1560, 960, 1650, 1120, 1720); g.stroke();
     g.fillStyle = '#e2432f'; ell(g, 590, 1250, 26, 26); g.fill(); g.strokeStyle = '#ffffff'; g.lineWidth = 6; ell(g, 590, 1250, 26, 26); g.stroke();
-    const ax = lerp(1040, 1000, u), ay = lerp(1700, 1684, u);
-    g.fillStyle = '#ffffff'; rr(g, ax - 48, ay - 32, 96, 60, 12); g.fill(); g.fillStyle = '#2b9be0'; rr(g, ax - 16, ay - 48, 32, 16, 6); g.fill();
-    g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 7; g.setLineDash([18, 16]); g.beginPath(); g.moveTo(ax - 50, ay - 20); g.bezierCurveTo(900, 1580, 800, 1480, 630, 1270); g.stroke(); g.setLineDash([]);
+    const ax = lerp(860, 840, u), ay = lerp(1470, 1462, u);
+    g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 7; g.setLineDash([18, 16]); g.beginPath(); g.moveTo(ax - 70, ay - 30); g.bezierCurveTo(760, 1420, 700, 1330, 625, 1268); g.stroke(); g.setLineDash([]);
+    g.save(); g.translate(ax, ay); g.fillStyle = '#ffffff'; rr(g, -64, -40, 128, 74, 14); g.fill(); g.fillStyle = '#e8403a'; g.fillRect(-64, -4, 128, 14);
+    g.fillStyle = '#2b9be0'; rr(g, -22, -56, 44, 18, 6); g.fill(); g.fillStyle = '#9fd6ee'; rr(g, 26, -32, 30, 26, 6); g.fill(); g.fillStyle = '#1d2026'; ell(g, -36, 36, 14, 14); g.fill(); ell(g, 38, 36, 14, 14); g.fill(); g.restore();
     g.save(); g.translate(540, 620); g.rotate(-0.05);
     g.fillStyle = '#1d2026'; rr(g, -200, -330, 400, 680, 56); g.fill();
     g.fillStyle = '#0f3d5c'; rr(g, -176, -300, 352, 620, 40); g.fill();
@@ -384,14 +388,14 @@
     tag(g, 'THAN A MINUTE', 540, 1486, 90, YEL, span(t, W10(4), W10(4) + 0.2));
   }
   // the tint: what-ifs are desaturated, cooled and framed, with the stopwatch still running in the corner
-  function tinted(g, off, draw, over, t, label, cross) {
+  function tinted(g, off, draw, over, t, label, cross, sub, good) {
     K.clear(off); off.save(); draw(off, t); off.restore();
     g.save(); g.filter = 'saturate(0.35) brightness(0.94) contrast(0.97)'; g.drawImage(off.canvas, 0, 0); g.restore();
     g.fillStyle = 'rgba(50,80,110,0.24)'; g.fillRect(0, 0, 1080, 1920);
     const vg = g.createRadialGradient(540, 960, 600, 540, 960, 1250); vg.addColorStop(0, 'rgba(10,20,30,0)'); vg.addColorStop(1, 'rgba(10,20,30,0.55)');
     g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
     g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 6; g.setLineDash([26, 18]); rr(g, 34, 250, 1012, 1320, 40); g.stroke(); g.setLineDash([]);
-    header(g, label, 1, cross);
+    header(g, label, 1, cross, sub, good);
     if (over) over(g, t);
   }
 
@@ -417,7 +421,7 @@
     if (hp === 1) {
       // your arm from inside the window, your hand on her shoulder, pushing her out first
       const sh = [700, sill - 95];
-      g.save(); poly(g, winPts); g.clip(); PE.adultArm(g, [860, sill - 330], sh, -1, 'none', 0, 0.62); g.restore();
+      g.save(); poly(g, winPts); g.clip(); PE.youBack(g, 760, sill - 230, 0.62, { noBody: true }); PE.adultArm(g, [860, sill - 330], sh, -1, 'none', 0, 0.62); g.restore();
       PE.herFront(g, 560, sill - 150, 0.95, { t, fear: 0.75, tilt: 0.1, arms: [[[-120, 170], [-230, 330], 1, 'open'], [[120, 170], [210, 340], -1, 'open']] });
       D.hand(g, 'grab', sh[0], sh[1], Math.PI * 0.62, 0.62, false, PE.YOU.skin);
     }
@@ -444,6 +448,7 @@
   // the swim, side-on at the water's level, close: you breaststroke for the bank (left) with her on your back. Each
   // stroke your shoulders lift for a breath and your hand skims forward along the surface; the car sinks behind you.
   function shotSwim(g, t) {
+    g.save(); g.translate(1080, 0); g.scale(-1, 1);              // mirrored: she stays on your left, as on the bank
     const u = span(t, T.swim, T.bank), cyc = (t * 0.85) % 1;
     const lift = Math.sin(Math.PI * clamp((cyc - 0.15) / 0.5)) * (cyc > 0.15 && cyc < 0.65 ? 1 : 0);   // the breath
     const wl = 990 + Math.sin(t * 2.3) * 7;
@@ -460,10 +465,10 @@
     const Hd = cyc < 0.35 ? lerp2(TUCK, REACH, mj(cyc / 0.35)) : cyc < 0.7 ? lerp2(REACH, SWEEP, mj((cyc - 0.35) / 0.35)) : lerp2(SWEEP, TUCK, mj((cyc - 0.7) / 0.3));
     PE.adultArm(g, S, Hd, -1, 'open', Math.PI, 0.78, 1.3);
     // you: shoulders and the back of your head, turned to the bank; her on your back, her face over your shoulder
-    g.fillStyle = '#c4891f'; D.rr(g, hx - 40, hy + 40, 300, 200, 90); g.fill(); g.strokeStyle = PE.OUT; g.lineWidth = 5; g.stroke();
+    g.fillStyle = '#6a4199'; D.rr(g, hx - 40, hy + 40, 300, 200, 90); g.fill(); g.strokeStyle = PE.OUT; g.lineWidth = 5; g.stroke();
     P.sisHead(g, hx + 190, hy - 95 + up * 0.3, 0.62, { fear: 0.3, t, wet: true });
     PE.youBack(g, hx, hy, 0.72, { wet: true, noBody: true, tilt: -0.55 });
-    PE.kidArm(g, [hx + 150, hy + 10], [hx - 20, hy + 70], 1, 'open', Math.PI, 0.95);
+    PE.kidArm(g, [hx + 150, hy + 10], [hx + 20, hy + 96], 1, 'open', Math.PI * 0.8, 1.05);
     // the lake over everything under the surface
     g.save(); W.wavePath(g, -20, 1100, wl, 1960, t, 7, 0.02, 1.9); g.clip();
     g.fillStyle = 'rgba(24,128,170,0.76)'; g.fillRect(0, 0, 1080, 1960);
@@ -474,6 +479,7 @@
     if (cyc > 0.22 && cyc < 0.42) D.hand(g, 'open', Hd[0], wl - 4, Math.PI, 0.78, false, PE.YOU.skin);
     g.strokeStyle = 'rgba(240,252,255,0.8)'; g.lineWidth = 6; g.beginPath(); g.moveTo(hx - 120, wl - 2); g.quadraticCurveTo(hx - 40, wl - 18 - up * 0.3, hx + 40, wl - 6); g.stroke();
     const k0 = Math.floor((t - 0.3 / 0.85) * 0.85); for (let i = k0 - 1; i <= k0 + 1; i++) W.splash(g, hx - 250, wl, t, (i + 0.3) / 0.85 + 0.12, 0.75, 40 + ((i % 7) + 7) % 7);
+    g.restore();
   }
 
   // the bank: the two of you from behind, side by side on the grass, arms round each other, the phone at your ear,
@@ -504,7 +510,7 @@
     // your right arm: the phone to your ear on "Now call for help." (elbow out, a hand round the phone)
     const ph = mj(span(t, T.phone, T.phone + 0.7));
     const H = [lerp(880, 772, ph), lerp(1540, 1132 + br, ph)];
-    PE.adultArm(g, [800, 1270 + br], H, -1, ph > 0.55 ? 'phone' : 'open', -Math.PI / 2 - 0.15, 0.8, 1.0);
+    PE.adultArm(g, [800, 1270 + br], H, 1, ph > 0.55 ? 'phone' : 'open', -Math.PI / 2 - 0.15, 1.0, 1.0);
   }
 
   // ---------------------------------------------------------------- the film
@@ -522,10 +528,10 @@
       else if (t < T.whip2 + 0.22) whip(g, t, T.whip2, back, front, 1);
       else if (t < T.side) shotFront(g, t, { thief: true, lit: span(t, T.press - 0.1, T.press + 0.1) });
       else if (t < T.buckle) { shotSide(g, t); overSide(g, t); }
-      else if (t < T.sect) tinted(g, S.off, cardBuckle, overBuckle, t, 'YOU UNBUCKLE HER FIRST', 0);
-      else if (t < T.door) tinted(g, S.off, section, overSection, t, 'YOU UNBUCKLE HER FIRST', span(t, W8(10), W8(10) + 0.25));
-      else if (t < T.call) tinted(g, S.off, section, overSection, t, 'YOU OPEN THE DOOR', span(t, W9(2), W9(2) + 0.25));
-      else if (t < T.real) tinted(g, S.off, cardCall, overCall, t, 'YOU CALL FOR HELP', span(t, W10(3), W10(3) + 0.25));
+      else if (t < T.sect) tinted(g, S.off, cardBuckle, overBuckle, t, 'HER BELT', 0, 'A MINUTE FROM NOW…', span(t, W7(4), W7(4) + 0.25));
+      else if (t < T.door) tinted(g, S.off, section, overSection, t, 'THE WINDOW', span(t, W8(10), W8(10) + 0.25), 'A MINUTE FROM NOW…');
+      else if (t < T.call) tinted(g, S.off, section, overSection, t, 'YOU OPEN THE DOOR', span(t, T.door, T.door + 0.2));
+      else if (t < T.real) tinted(g, S.off, cardCall, overCall, t, 'YOU CALL FOR HELP', span(t, T.call, T.call + 0.2));
       // 2. back in real colour: the window is down; turn round, unclip her, pull her to you
       else if (t < T.unclip) shotSide(g, t, { open: true });
       else if (t < T.esc) shotUnclip(g, t);
@@ -553,12 +559,13 @@
     const k1 = 0.28 * dur, k2 = 0.42 * dur, k3 = 0.62 * dur;  // at the buckle, the click done, at her wrist
     const belted = 1 - mj(span(u, k1, k2));
     const lean = mj(span(u, k3, dur + 0.05));
-    shotBack(g, t, { fear: 0.85, belted, lean, grip: u > k3 });
+    shotBack(g, t, { fear: 0.85, belted, lean, grip: u > k2 });
     const sc = (1 + 0.28 * lean) * 0.94, at = (lx, ly) => [540 + (lx - 540) * sc, 1160 + 140 * lean + (ly - 1250) * sc];
-    const buckle = at(705, 1590), wrist = at(610, 1400);
+    const buckle = at(705, 1590), wrist = at(790, 1440);
     const H = u < k2 ? key(u, [[0, [380, 2150]], [k1, buckle]]) : u < k3 ? key(u, [[k2, buckle], [k3, wrist]]) : wrist;
     const J = ik([-40, 2320], H, 700, 640, 1);
-    D.arm(g, J, { pose: u < k2 ? 'pinch' : u < k3 - 0.06 ? 'open' : 'grab', hs: 1.35, ru: 80, rf0: 64, rf1: 46, dir: u >= k3 - 0.06 ? -Math.PI * 0.32 : undefined });
+    if (u > k2) PE.kidArm(g, at(640, 1200), wrist, -1, 'open', Math.PI * 0.35, sc * 1.15);
+    D.arm(g, J, { pose: u < k2 ? 'pinch' : u < k3 - 0.06 ? 'open' : 'grab', hs: 1.35, ru: 80, rf0: 64, rf1: 46, sleeveCol: '#7d4fb5', dir: u >= k3 - 0.06 ? -Math.PI * 0.32 : undefined });
   }
 
   U.endcard();

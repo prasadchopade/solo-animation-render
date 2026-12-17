@@ -113,7 +113,7 @@
       limb(g, 16, -26, 48, -8, 12, 10); g.fillStyle = L; g.fill();
     } else if (pose === 'phone') {
       // holding a phone to the ear, seen from behind: the back of the hand, the phone's edge
-      g.fillStyle = '#1d2026'; rr(g, 20, -64, 30, 128, 10); g.fill();
+      g.fillStyle = '#1d2026'; rr(g, 10, -80, 46, 160, 12); g.fill(); g.fillStyle = '#3a3f4a'; rr(g, 16, -72, 34, 144, 8); g.fill();
       rr(g, -6, -30, 64, 60, 26); g.fillStyle = B; g.fill();
       for (let i = 0; i < 4; i++) { ell(g, 54, -20 + i * 14, 10, 8); g.fillStyle = i % 2 ? D : B; g.fill(); }
     }
@@ -147,7 +147,7 @@
     limb(g, E[0], E[1], H[0], H[1], rf0 * 0.6, rf1 * 0.6); g.fillStyle = skin.shade; g.globalAlpha = 0.55; g.fill();
     g.restore();
     // upper arm: the sleeve
-    if (o.sleeve !== false) { limb(g, S[0], S[1], E[0], E[1], ru, rf0 * 1.02); g.fillStyle = o.sleeveCol || '#e0a63a'; g.fill(); }
+    if (o.sleeve !== false) { limb(g, S[0], S[1], E[0], E[1], ru, rf0 * 1.02); g.fillStyle = o.sleeveCol || '#7d4fb5'; g.fill(); }
     else { limb(g, S[0], S[1], E[0], E[1], ru * 0.85, rf0); g.fillStyle = skin.base; g.fill(); }
     // the hand, along the forearm unless told otherwise
     const dir = o.dir ?? a;
