@@ -350,8 +350,8 @@
     const brace = ramp(t, go + 0.45, go + 0.8, 'back');
     const P = {
       x: xk, y: yk, s, ch, who: 'barista', face,
-      armL: brace > 0.5 ? { to: [804, yk - 300], pose: 'flat', bend: 1, handAbs: -Math.PI / 2, thumb: -1 } : { to: [lerp(xk - 90, 804, brace), lerp(yk - 130, yk - 300, brace)], pose: 'open', bend: 1 },
-      armR: brace > 0.5 ? { to: [956, yk - 300], pose: 'flat', bend: -1, handAbs: -Math.PI / 2, thumb: 1 } : { to: [lerp(xk + 90, 956, brace), lerp(yk - 130, yk - 300, brace)], pose: 'open', bend: -1 },
+      armL: brace > 0.5 ? { to: [812, yk - 300], pose: 'flat', bend: 1, handAbs: -Math.PI / 2, thumb: -1 } : { to: [lerp(xk - 90, 812, brace), lerp(yk - 130, yk - 300, brace)], pose: 'open', bend: 1 },
+      armR: brace > 0.5 ? { to: [940, yk - 300], pose: 'flat', bend: -1, handAbs: -Math.PI / 2, thumb: 1 } : { to: [lerp(xk + 90, 940, brace), lerp(yk - 130, yk - 300, brace)], pose: 'open', bend: -1 },
       legL: { to: [xk - 50, yk + 300] }, legR: { to: [xk + 50, yk + 300] },
     };
     if (inDoor < 0.01) {          // behind the counter: draw her, then the counter front again over her legs
@@ -439,7 +439,7 @@
     g.fillStyle = '#e3c7a6'; for (let i = 0; i < 5; i++) { g.fillRect(WX2 + 20 + i * 92, 1040, 70, 46); }
     g.fillStyle = '#9aa5ad'; g.fillRect(WX2, 1230, 500, 130);
     g.fillStyle = '#ffffff'; for (let i = 0; i < 4; i++) g.fillRect(WX2 + 30 + i * 110, 1290, 60, 8);
-    g.save(); g.globalAlpha = 0.8; thiefTiny(g, 960, 1196, 0.4, t); g.restore();
+    g.save(); g.globalAlpha = 0.8; thiefTiny(g, 880, 1196, 0.4, t); g.restore();
     g.fillStyle = '#cfc9bd'; g.fillRect(WX2, 1360, 500, GY - 1360);
     g.fillStyle = '#d9d4c9'; g.fillRect(WX2, GY, 500, H - GY + 80);
     g.strokeStyle = 'rgba(0,0,0,0.1)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(WX2 + 60 + i * 100, GY); g.lineTo(WX2 + 20 + i * 120, H + 40); g.stroke(); }
@@ -584,7 +584,7 @@
   function star(g, x, y, r) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); } g.closePath(); g.fillStyle = '#ffd23c'; g.fill(); g.strokeStyle = '#1b1410'; g.lineWidth = 3; g.stroke(); }
 
   // ------------------------------------------------------------------ shots D–F: the table, side on (the answer, hold the leg, the stop)
-  const TBL = { x0: 70, x1: 1010, top: 980, th: 58, floor: 1640 };
+  const TBL = { x0: 20, x1: 920, top: 980, th: 58, floor: 1640 };        // the right leg (and your hand on it) inside x 950
   function tableSide(g, dx, crashK = 0) {
     const { x0, x1, top, th, floor } = TBL;
     const j = crashK * 12;
@@ -666,7 +666,7 @@
       const s = 0.5, y = 1636 - 770 * s;
       const fP = { x: lerp(-260, 60, k), y, s, ch: CH.friend, who: 'friend', dir: 1, lean: 0.12, face: { eyes: 'open', brows: 'worried', mouth: 'oh' } };
       Object.assign(fP, runTargets(fP, TAU * 0.95 * t, k < 1 ? 0.45 : 0));
-      const bP = { x: lerp(1340, 1050, k), y, s, ch: CH.barista, who: 'barista', dir: -1, lean: 0.12, face: { eyes: 'open', brows: 'worried', mouth: 'rest', bump: 1 } };
+      const bP = { x: lerp(1340, 905, k), y, s, ch: CH.barista, who: 'barista', dir: -1, lean: 0.12, face: { eyes: 'open', brows: 'worried', mouth: 'rest', bump: 1 } };
       Object.assign(bP, runTargets(bP, TAU * 0.95 * t + 1, k < 1 ? 0.45 : 0));
       bP.armF = { to: [bP.x - 40 * s, y - 800 * s], pose: 'flat', bend: 1, handAng: 2.4 };          // a hand on her bump
       if (t > T.after) {           // the aftershock: the friend dives first (key-posed: knees give, then down and in); the cut lands on the squeeze
@@ -697,7 +697,7 @@
     g.fillStyle = 'rgba(120,64,24,0.25)'; for (let i = 0; i < 4; i++) g.fillRect(-60, UF.top + 30 + i * 36, W + 120, 3);
     g.fillStyle = '#8a5228'; g.fillRect(-60, UF.rail - 34, W + 120, 34);
     g.fillStyle = '#d9995a'; g.fillRect(-60, UF.top - 44, W + 120, 48);                       // the top's front edge
-    g.fillStyle = '#93582a'; rr(g, 6, UF.rail - 10, 74, H, 10); g.fill(); rr(g, 1000, UF.rail - 10, 74, H, 10); g.fill();
+    g.fillStyle = '#93582a'; rr(g, 14, UF.rail - 10, 70, H, 10); g.fill(); rr(g, 900, UF.rail - 10, 70, H, 10); g.fill();
     if (o.lampOnTop) { g.save(); g.translate(610, UF.top - 74); g.rotate(-0.4); drawShade(g, 170, { glow: false, col: '#f0c030', col2: '#d8941a' }); g.restore(); }
     g.restore();
     return { sx, sy };
@@ -729,27 +729,36 @@
       g.save(); g.translate(f[0], f[1]); rr(g, -74 * s + side * 10 * s, -20 * s, 148 * s, 58 * s, 26 * s); g.fillStyle = ch.shoe; g.fill(); g.restore();
     }
     for (const [h, k] of [[hipL, kneeL], [hipR, kneeR]]) { limb(g, h, [lerp(h[0], k[0], 0.5), lerp(h[1], k[1], 0.5)], k, 150 * s, 140 * s, 132 * s, ch.legs); ell(g, k[0], k[1] - 10 * s, 70 * s, 62 * s); g.fillStyle = shade(ch.legs, 0.08); g.fill(); }
-    // arms behind the head (a cover), the neck and the head, then arms in front
+    // a cover: the hand behind the neck, the elbow forward beside the face (seen from the front: a short upper arm rising
+    // beside the cheek, the hand hidden behind the head, its fingertips over the crown); drawn before the head
+    const neckArm = (sh, sideArm) => {
+      const el = [hc[0] + sideArm * 150 * s, hc[1] + 30 * s], w = 104 * s;
+      limb(g, sh, [lerp(sh[0], el[0], 0.5), lerp(sh[1], el[1], 0.5)], el, w * (who === 'barista' ? 0.86 : 1.06), w * 0.95, w * 0.95, who === 'barista' ? ch.skin : ch.top);
+      if (who === 'barista') limb(g, sh, sh, [lerp(sh[0], el[0], 0.25), lerp(sh[1], el[1], 0.25)], w * 1.08, w, w, ch.top);
+      ell(g, el[0], el[1], w * 0.5, w * 0.5); g.fillStyle = shade(who === 'barista' ? ch.skin : ch.top, -0.12); g.fill();     // the elbow, pointing at us
+      for (let i = 0; i < 3; i++) { rr(g, hc[0] - sideArm * (20 - i * 26) * s - 13 * s, hc[1] - 240 * s - i * 5 * s, 26 * s, 50 * s, 13 * s); g.fillStyle = ch.skin; g.fill(); }   // fingertips over the crown
+    };
+    if (P.armL && P.armL.neck) neckArm(shL, -1);
+    if (P.armR && P.armR.neck) neckArm(shR, 1);
     if (P.armL && P.armL.mid) arm(g, ch, shL, P.armL.to, armO(P.armL, -1));
     if (P.armR && P.armR.mid) arm(g, ch, shR, P.armR.to, armO(P.armR, 1));
     rr(g, neck[0] - 54 * s, neck[1] - 62 * s, 108 * s, 100 * s, 30 * s); g.fillStyle = ch.skinD; g.fill();
     if (who === 'friend' || who === 'you') { g.beginPath(); g.ellipse(neck[0], neck[1] + 26 * s, 150 * s, 46 * s, 0, Math.PI, TAU); g.fillStyle = shade(ch.top, -0.18); g.fill(); }
     headFront(g, ch, hc[0], hc[1], s, { ...(P.face || {}), bow, tilt: P.tilt || 0 }, who);
-    if (P.armL && !P.armL.behind && !P.armL.mid) arm(g, ch, shL, P.armL.to, armO(P.armL, -1));
-    if (P.armR && !P.armR.behind && !P.armR.mid) arm(g, ch, shR, P.armR.to, armO(P.armR, 1));
+    if (P.armL && !P.armL.behind && !P.armL.mid && !P.armL.neck) arm(g, ch, shL, P.armL.to, armO(P.armL, -1));
+    if (P.armR && !P.armR.behind && !P.armR.mid && !P.armR.neck) arm(g, ch, shR, P.armR.to, armO(P.armR, 1));
     return { hc, shL, shR, kneeL, kneeR };
   }
-  const UNDER = { s: 0.8, xs: [300, 540, 780] };
+  const UNDER = { s: 0.78, xs: [282, 522, 768] };
   // one crouched person: a hand on the table, the other arm behind the head (or resting on a knee)
   function underPerson(g, who, x, s, f, grip, cover, o = {}) {
     const ch = CH[who], fy = UF.floor + (o.dy || 0), bow = o.bow ?? 0;
     const chestY = fy - 560 * s + 46 * s * bow, hc = [x + (o.headDx || 0) * s, chestY - 36 * s - 186 * s + 34 * s * bow];
     const side = grip[0] < x ? -1 : 1;
-    const coverTo = [hc[0] - side * 60 * s, hc[1] - 120 * s], restTo = [x - side * 125 * s, fy - 330 * s];
+    const restTo = [x - side * 118 * s, fy - 340 * s];                  // the free hand resting on its own knee
     const cv = clamp(cover);
-    const coverT = [lerp(restTo[0], coverTo[0], cv), lerp(restTo[1], coverTo[1], cv)];
-    const gripA = { to: grip, pose: o.gripPose || 'grip', bend: o.gripBend ?? -side, handAng: o.gripAng ?? (side < 0 ? 3.14 : 0) };
-    const coverA = { to: coverT, pose: cv > 0.5 ? 'flat' : 'open', bend: -side, handAng: 0, mid: cv > 0.2 };
+    const gripA = { to: grip, pose: o.gripPose || 'grip', bend: o.gripBend ?? -side, handAng: o.gripAng ?? (side < 0 ? 3.14 : 0), handAbs: o.gripAbs };
+    const coverA = cv > 0.5 ? { neck: true } : { to: restTo, pose: 'flat', bend: -side, handAbs: Math.PI / 2 - side * 0.3 };
     const Q = { x, y: fy, s, ch, who, face: f, bow, tilt: o.tilt || 0, headDx: o.headDx || 0, lean: o.lean || 0 };
     if (side < 0) { Q.armL = gripA; Q.armR = coverA; } else { Q.armR = gripA; Q.armL = coverA; }
     if (o.arms) Object.assign(Q, o.arms);
@@ -758,15 +767,15 @@
   function shotG(g, t) {
     const { sx, sy } = underFront(g, t, { lampOnTop: true });
     const s = UNDER.s;
-    const cover = t < T.afterEnd ? ramp(t, T.under - 0.15, T.under + 0.1) : 1 - ramp(t, T.afterEnd, T.afterEnd + 0.4);
+    const cover = ramp(t, T.under - 0.15, T.under + 0.1);        // they keep holding on through the laugh (resting hands on knees crossed the next person)
     const bow = t < T.afterEnd ? 1 : 1 - ramp(t, T.afterEnd, T.afterEnd + 0.35);
     const laughing = t > T.laugh;
     const bounce = laughing ? Math.abs(Math.sin(TAU * 2.2 * (t - T.laugh))) * 12 : 0;
     const face = (look) => laughing ? { eyes: 'laugh', brows: 'laugh', mouth: 'grin' } : t > T.afterEnd ? { eyes: 'open', brows: 'up', mouth: 'oh', look } : { eyes: 'wide', brows: 'worried', mouth: 'grit', look: [look[0] * 0.5, 6] };
     // you in the middle, a little behind (a hand up on the rail); the friend left (the near-left leg); the barista right (the near-right leg)
-    underPerson(g, 'you', UNDER.xs[1] + sx, s * 0.94, face([0, -6]), [UNDER.xs[1] + 150 + sx, UF.rail - 10 + sy], cover, { gripAng: -1.57, bow, dy: -bounce + sy - 10 });
-    underPerson(g, 'friend', UNDER.xs[0] + sx, s, face([12, -2]), [44 + sx, 1340 + sy], cover, { tilt: 0.08, gripAng: 2.2, bow, dy: -bounce + sy });
-    underPerson(g, 'barista', UNDER.xs[2] + sx, s, { ...face([-12, -2]), bump: 1 }, [1036 + sx, 1340 + sy], cover, { tilt: -0.08, gripAng: 0.9, bow, dy: -bounce + sy });
+    underPerson(g, 'you', UNDER.xs[1] + sx, s * 0.88, face([0, -6]), [UNDER.xs[1] + 120 + sx, UF.rail - 10 + sy], cover, { gripAng: -1.57, bow, dy: -bounce + sy + 30 });
+    underPerson(g, 'friend', UNDER.xs[0] + sx, s, face([12, -2]), [126 + sx, 1460 + sy], cover, { tilt: 0.08, gripAbs: Math.PI + 0.25, bow, dy: -bounce + sy });
+    underPerson(g, 'barista', UNDER.xs[2] + sx, s, { ...face([-12, -2]), bump: 1 }, [858 + sx, 1460 + sy], cover, { tilt: -0.08, gripAbs: -0.25, bow, dy: -bounce + sy });
     if (t < T.afterEnd) label(g, 'AFTERSHOCK', 540, 1500, null, null, { size: 54, bg: '#d8321e' });
   }
 
@@ -780,7 +789,7 @@
     underPerson(g, 'you', UNDER.xs[1] + sx, s * 0.94, smile, [0, 0], 0, { headDx: 30 * lean, dy: sy - 10, arms: { armL: knee(UNDER.xs[1], -1), armR: knee(UNDER.xs[1], 1) } });
     underPerson(g, 'friend', UNDER.xs[0] + 24 * lean + sx, s, smile, [0, 0], 0, { tilt: 0.16 * lean, dy: sy, arms: { armL: knee(UNDER.xs[0], -1), armR: knee(UNDER.xs[0], 1) } });
     underPerson(g, 'barista', UNDER.xs[2] - 24 * lean + sx, s, { ...smile, bump: 1 }, [0, 0], 0, { tilt: -0.16 * lean, dy: sy,
-      arms: { armL: knee(UNDER.xs[2], -1), armR: still ? { to: [1110, 1150], pose: 'none', bend: 1 } : { to: [lerp(900, 950, up), lerp(1400, 1150, up)], pose: 'phone', bend: -1, handAng: -1.4, screen: '#23262d' } } });
+      arms: { armL: knee(UNDER.xs[2], -1), armR: still ? { to: [1110, 1150], pose: 'none', bend: 1 } : { to: [lerp(860, 880, up), lerp(1400, 1130, up)], pose: 'phone', bend: -1, handAng: -1.4, screen: '#23262d' } } });
   }
   function shotSelfie(g, t) {
     selfieScene(g, t);
