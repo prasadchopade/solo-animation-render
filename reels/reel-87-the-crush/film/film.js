@@ -208,8 +208,8 @@
       g.restore(); ell(g, cx, cy - ry * 0.98, rx * 0.12, ry * 0.08, shade(p.hatCol, -0.2));
     } else if (p.hat === 'bucket') {
       if (p.style === 2) {                                   // the ponytail out under the brim
-        g.beginPath(); g.moveTo(cx - rx * 0.22, cy + ry * 0.05); g.quadraticCurveTo(cx - rx * 0.42, cy + ry * 1.3, cx - rx * 0.05, cy + ry * 1.75);
-        g.quadraticCurveTo(cx + rx * 0.32, cy + ry * 1.25, cx + rx * 0.22, cy + ry * 0.05); g.closePath(); g.fillStyle = hc; g.fill(); g.strokeStyle = ol; g.lineWidth = lw; g.stroke();
+        g.beginPath(); g.moveTo(cx - rx * 0.26, cy + ry * 0.05); g.quadraticCurveTo(cx - rx * 0.5, cy + ry * 0.95, cx - rx * 0.06, cy + ry * 1.3);
+        g.quadraticCurveTo(cx + rx * 0.42, cy + ry * 0.9, cx + rx * 0.26, cy + ry * 0.05); g.closePath(); g.fillStyle = hc; g.fill(); g.strokeStyle = ol; g.lineWidth = lw; g.stroke();
       }
       g.beginPath(); g.moveTo(cx - rx * 0.84, cy - ry * 0.4); g.quadraticCurveTo(cx - rx * 0.86, cy - ry * 1.16, cx, cy - ry * 1.12);
       g.quadraticCurveTo(cx + rx * 0.86, cy - ry * 1.16, cx + rx * 0.84, cy - ry * 0.4); g.closePath(); g.fillStyle = p.hatCol; g.fill(); g.strokeStyle = ol; g.lineWidth = lw; g.stroke();
@@ -688,13 +688,15 @@
     const reach = eio((tf - (kickT + 0.15)) / 0.5);
     drawSide(g, 420, Y, s, YOU, lerpPose(Q.bend, Q.bendDeep, reach), 1, { tag: false });
     // the person behind you tips over your back
-    const tip = eio((tf - tipT) / 0.55);
+    const tip = eio((tf - tipT) / 0.55) * 0.62;
     const behind = { ...SIDEPPL[3] };
     g.save();
-    const piv = [200, Y];
-    g.translate(piv[0], piv[1]); g.rotate(tip * 34 * DEG); g.translate(-piv[0], -piv[1]);
-    drawSide(g, 200, Y, s, behind, lerpPose(Q.lean, Q.tip, tip), 1, { mouth: tip > 0.3 ? 'o' : null });
+    const piv = [190, Y];
+    g.translate(piv[0], piv[1]); g.rotate(tip * 26 * DEG); g.translate(-piv[0], -piv[1]);
+    drawSide(g, 190, Y, s, behind, lerpPose(Q.lean, Q.tip, tip), 1, { mouth: tip > 0.2 ? 'o' : null });
     g.restore();
+    if (tip > 0.15) { g.save(); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 7; g.lineCap = 'round';
+      for (const [dx, dy] of [[0, 0], [40, 30], [-40, 26]]) { g.beginPath(); g.moveTo(300 + dx, 760 + dy); g.lineTo(250 + dx, 700 + dy); g.stroke(); } g.restore(); }
     if (t >= freezeT) { g.save(); g.fillStyle = `rgba(255,255,255,${0.5 * clamp(1 - (t - freezeT) / 0.12)})`; g.fillRect(0, 0, 1080, 1920); g.fillStyle = 'rgba(60,70,90,0.18)'; g.fillRect(0, 0, 1080, 1920); g.restore(); }
     youTagAt(g, 420, Y, s, lerpPose(Q.bend, Q.bendDeep, reach));
     whatIf(g, t, T.phone, 'YOU GRAB YOUR PHONE');
@@ -837,7 +839,7 @@
     g.restore();
   }
   // a wave starts at the back every 1.45 s and runs towards the stage at 6 m a second
-  const WAVE_P = 1.45, WAVE_V = 6, WAVE_Y0 = 14;
+  const WAVE_P = 1.25, WAVE_V = 6, WAVE_Y0 = 14;
   const waveAt = (y, tt) => { let d = 0; for (let n = -2; n < 8; n++) d += bump(tt - n * WAVE_P - (WAVE_Y0 - y) / WAVE_V, 0.26); return d; };
   function shotTop(g, t) {
     const u = t - T.top, k = TK;
@@ -888,8 +890,8 @@
     g.save(); g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.beginPath(); g.arc(ux * k, uy * k, 0.36 * k, 0, TAU); g.stroke(); g.restore();
     youTag(g, ux * k + 0.08 * k, (uy - 0.42) * k, 44);
     // the words
-    g.save(); g.fillStyle = 'rgba(11,29,58,0.92)'; rr2(g, 64, 1318, 952, 204, 26); g.fill(); g.restore();
     const a1 = clamp((t - (A('n08') - 0.05)) / 0.12), p2 = popIn(t, WT('n08', 'step') - 0.05);
+    g.save(); g.globalAlpha = a1; g.fillStyle = 'rgba(11,29,58,0.92)'; rr2(g, 64, 1318, 952, 204, 26); g.fill(); g.restore();
     g.save(); g.globalAlpha = a1; txt(g, 'WHEN IT EASES:', 100, 1400, 66, YEL, { stroke: false }); g.restore();
     if (p2.a > 0) { g.save(); g.globalAlpha = p2.a; txt(g, 'STEP DIAGONALLY TO THE EDGE', 100, 1488, 70, '#ffffff', { stroke: false }); g.restore(); }
   }
