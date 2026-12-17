@@ -1,0 +1,33 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "ref_text": "The morning was bright and still, and the car park was filling up with people on their way to work.",
+ "take": {"id": "k-heart", "engine": "kokoro", "voice": "af_heart", "speed": 1.0},
+ "cast_lines": ["c01", "c02", "c02b"],
+ "cast": [
+  {"id": "f-jessica", "engine": "kokoro", "voice": "af_jessica", "speed": 1.0},
+  {"id": "f-nicole", "engine": "kokoro", "voice": "af_nicole", "speed": 1.0},
+  {"id": "f-aoede", "engine": "kokoro", "voice": "af_aoede", "speed": 1.0},
+  {"id": "f-emma", "engine": "kokoro", "voice": "bf_emma", "speed": 1.0},
+  {"id": "f-kore", "engine": "kokoro", "voice": "af_kore", "speed": 1.0},
+  {"id": "f-sarah", "engine": "kokoro", "voice": "af_sarah", "speed": 1.0},
+  {"id": "m-echo", "engine": "kokoro", "voice": "am_echo", "speed": 1.0},
+  {"id": "m-fable", "engine": "kokoro", "voice": "bm_fable", "speed": 1.0},
+  {"id": "m-george", "engine": "kokoro", "voice": "bm_george", "speed": 1.0},
+  {"id": "m-michael", "engine": "kokoro", "voice": "am_michael", "speed": 1.0},
+  {"id": "m-adam", "engine": "kokoro", "voice": "am_adam", "speed": 1.0},
+  {"id": "m-onyx", "engine": "kokoro", "voice": "am_onyx", "speed": 1.0}
+ ],
+ "lines": [
+  { "id": "n01", "text": "You've got ten seconds to find the baby asleep in one of these cars." },
+  { "id": "n02", "text": "It's number four, and the only place you could see her was that little mirror." },
+  { "id": "n03", "text": "Her dad's right up there at his desk, and he's sure she's at daycare." },
+  { "id": "n04", "text": "Her mother usually drops her off, so his brain drove him straight to work." },
+  { "id": "n05", "text": "And she slept the whole way, facing backwards, so he couldn't see her either." },
+  { "id": "n06", "text": "She's out in time, and she's going to be okay." },
+  { "id": "n07", "text": "Now his bag goes on the back seat, right next to her." },
+  { "id": "c01", "text": "Hi, it's Jo from daycare. Is Mia coming in today?" },
+  { "id": "c02", "text": "She's with you. I dropped her off." },
+  { "id": "c02b", "text": "She's with you. I dropped her off this morning." }
+ ]
+}

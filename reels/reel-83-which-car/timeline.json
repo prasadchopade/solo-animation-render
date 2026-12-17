@@ -1,0 +1,383 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "Which Car Has the Baby?",
+  "duration": 53.0,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab",
+    "voice": "af_heart (narrator); af_aoede (Jo); am_adam (the dad)",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": -7,
+    "sfx": -5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
+  },
+  "marks": {
+    "hook": 0,
+    "end": 100.0,
+    "done": 106.0
+  },
+  "sfx": [
+    {
+      "at": 0.0,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the car park under the first line: far traffic below 200 Hz, birds above 4.3 kHz",
+      "file": "audio/fx/lotbed.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 3.046,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the stopwatch: 9 left",
+      "file": "audio/fx/tick.wav",
+      "pan": 0.5
+    },
+    {
+      "at": 5.046,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the stopwatch: 8 left",
+      "file": "audio/fx/tick.wav",
+      "pan": 0.5
+    },
+    {
+      "at": 7.046,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the stopwatch: 7 left",
+      "file": "audio/fx/tick.wav",
+      "pan": 0.5
+    },
+    {
+      "at": 9.046,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the stopwatch: 6 left",
+      "file": "audio/fx/tick.wav",
+      "pan": 0.5
+    },
+    {
+      "at": 11.046,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the stopwatch: 5 left",
+      "file": "audio/fx/tick.wav",
+      "pan": 0.5
+    },
+    {
+      "at": 13.046,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the stopwatch: 4 left",
+      "file": "audio/fx/tick.wav",
+      "pan": 0.5
+    },
+    {
+      "at": 15.046,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the stopwatch: 3 left",
+      "file": "audio/fx/tick.wav",
+      "pan": 0.5
+    },
+    {
+      "at": 17.046,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the stopwatch: 2 left",
+      "file": "audio/fx/tick.wav",
+      "pan": 0.5
+    },
+    {
+      "at": 19.046,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the stopwatch: 1 left",
+      "file": "audio/fx/tick.wav",
+      "pan": 0.5
+    },
+    {
+      "at": 21.046,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the stopwatch: 0 left",
+      "file": "audio/fx/tick.wav",
+      "pan": 0.5
+    },
+    {
+      "at": 8.31,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "the pram's baby crying as it goes by (the decoy: a baby out in the open, awake)",
+      "file": "audio/fx/cry.wav",
+      "pan": -0.35
+    },
+    {
+      "at": 8.67,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "a trolley rolling across",
+      "file": "audio/fx/trolley.wav",
+      "pan": 0.3
+    },
+    {
+      "at": 11.0,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "number one's double chirp: locked from the shop door",
+      "file": "audio/fx/chirp.wav",
+      "pan": -0.4
+    },
+    {
+      "at": 13.9,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "the man in number five snores; his head drops",
+      "file": "audio/fx/snore.wav",
+      "pan": -0.3
+    },
+    {
+      "at": 22.386,
+      "type": "pop",
+      "gain": 0.32,
+      "what": "a bubble opens on a wrong car (1)",
+      "pitch": 1.0
+    },
+    {
+      "at": 23.786,
+      "type": "pop",
+      "gain": 0.32,
+      "what": "a bubble opens on a wrong car (2)",
+      "pitch": 0.95
+    },
+    {
+      "at": 25.186,
+      "type": "pop",
+      "gain": 0.32,
+      "what": "a bubble opens on a wrong car (3)",
+      "pitch": 0.9
+    },
+    {
+      "at": 26.586,
+      "type": "pop",
+      "gain": 0.32,
+      "what": "a bubble opens on a wrong car (5)",
+      "pitch": 0.85
+    },
+    {
+      "at": 27.986,
+      "type": "pop",
+      "gain": 0.32,
+      "what": "a bubble opens on a wrong car (6)",
+      "pitch": 0.8
+    },
+    {
+      "at": 29.346,
+      "type": "whoosh",
+      "gain": 0.24,
+      "what": "the push into number four (it peaks before \"It's\")",
+      "len": 0.35
+    },
+    {
+      "at": 38.056,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "your call ringing out (in the gap before his line)",
+      "file": "audio/fx/ringback.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 41.376,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "his typing, above the voice",
+      "file": "audio/fx/typing.wav",
+      "pan": -0.2
+    },
+    {
+      "at": 46.776,
+      "type": "pop",
+      "gain": 0.22,
+      "what": "the map lands (in the gap)",
+      "pitch": 0.8
+    },
+    {
+      "at": 55.346,
+      "type": "wav",
+      "gain": 0.6,
+      "what": "the car on the road, below 200 Hz",
+      "file": "audio/fx/drivehum.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 63.916,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "his car locked at 8:45",
+      "file": "audio/fx/chirp.wav",
+      "pan": 0.2
+    },
+    {
+      "at": 64.336,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the clock spinning (high ticks) and the heat swelling (low)",
+      "file": "audio/fx/heat.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 67.236,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "his phone on the desk: buzz and chime",
+      "file": "audio/fx/deskring.wav",
+      "pan": 0.25
+    },
+    {
+      "at": 78.386,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "a siren, far off (in the gap)",
+      "file": "audio/fx/siren.wav",
+      "pan": 0.3
+    },
+    {
+      "at": 80.306,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "his chair scraping back",
+      "file": "audio/fx/chair.wav",
+      "pan": 0.2
+    },
+    {
+      "at": 79.826,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "Mia crying (alive and loud), just before the line",
+      "file": "audio/fx/cryshort.wav",
+      "pan": -0.25
+    },
+    {
+      "at": 80.566,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "his running steps",
+      "file": "audio/fx/step.wav",
+      "pan": 0.3
+    },
+    {
+      "at": 81.206,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "his running steps",
+      "file": "audio/fx/step.wav",
+      "pan": 0.3
+    },
+    {
+      "at": 81.846,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "his running steps",
+      "file": "audio/fx/step.wav",
+      "pan": 0.3
+    },
+    {
+      "at": 82.486,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "his running steps",
+      "file": "audio/fx/step.wav",
+      "pan": 0.3
+    },
+    {
+      "at": 86.426,
+      "type": "birds",
+      "gain": 0.32,
+      "what": "morning birds, above 4.3 kHz",
+      "len": 2.9
+    },
+    {
+      "at": 90.786,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the back door shut on his bag beside her (a thump below 200 Hz, a latch above 4.5 kHz)",
+      "file": "audio/fx/doorshut.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 92.686,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "his car locked as he walks off",
+      "file": "audio/fx/chirp.wav",
+      "pan": -0.3
+    },
+    {
+      "at": 92.586,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "his steps away from the car",
+      "file": "audio/fx/step.wav",
+      "pan": 0.15
+    },
+    {
+      "at": 93.586,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "his steps away from the car",
+      "file": "audio/fx/step.wav",
+      "pan": 0.25
+    },
+    {
+      "at": 94.586,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "his steps away from the car",
+      "file": "audio/fx/step.wav",
+      "pan": 0.35
+    },
+    {
+      "at": 95.446,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "two pats at his hip: no bag",
+      "file": "audio/fx/pats.wav",
+      "pan": 0.2
+    },
+    {
+      "at": 96.646,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "the back door opening",
+      "file": "audio/fx/dooropen.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 97.366,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "Mia giggling at him",
+      "file": "audio/fx/giggle.wav",
+      "pan": 0.0
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 1.0,
+      "what": "end card sound"
+    }
+  ]
+}
