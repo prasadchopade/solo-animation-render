@@ -186,7 +186,7 @@
     {
       "at": 35.04,
       "type": "wav",
-      "gain": 1.0,
+      "gain": 0.85,
       "what": "THE LAMP HITS THE TABLE: the answer's hit, 150 ms before \"hits\", after 0.4 s of silence",
       "file": "audio/fx/lampcrash.wav"
     },
