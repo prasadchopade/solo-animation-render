@@ -181,7 +181,8 @@
     drawTorso(g, J, P);
     if (P.block && P.drawBlock) { g.save(); g.translate(P.block.x, P.block.y); g.rotate(P.block.r || 0); P.drawBlock(g); g.restore(); }
     drawLeg(g, J.legs.n, false);
-    drawHeadProfile(g, J, P);
+    if (P.frontHead) { g.save(); g.translate(J.C[0], J.C[1] + 4); g.scale(Math.sign(1), 1); frontHead(g, { face: P.fface || 'neutral', blink: P.blink, lookUp: P.lookUp || 0 }); g.restore(); }
+    else drawHeadProfile(g, J, P);
     drawArm(g, J.arms.n, false, P.nHand || 'open');
     g.restore();
     return J;
@@ -273,8 +274,8 @@
     // arms (IK from each shoulder; elbows bend outward and down)
     const SH = { l: [sx0 - 25, Sy + 6], r: [sx0 + 25, Sy + 6] };
     const arm = (sh, tgt, bend, pose, far) => {
-      const r = ik(sh, tgt, K.LU, K.LF + 6, bend);
-      const wr = add(r.mid, norm(sub(r.end, r.mid)), K.LF);
+      const r = ik(sh, tgt, K.LU + 4, K.LF + 9, bend);
+      const wr = add(r.mid, norm(sub(r.end, r.mid)), K.LF + 3);
       seg(g, sh, r.mid, 9.5, 8.5, far ? COL.skinDk : COL.skin);
       seg(g, sh, add(sh, norm(sub(r.mid, sh)), 13), 12, 11, COL.romper);
       seg(g, r.mid, wr, 8.5, 7.2, far ? COL.skinDk : COL.skin);
@@ -288,18 +289,7 @@
     const tilt = F.headTilt || 0;
     const Cn = [sx0 + Math.sin(tilt) * 34, Sy - 40];
     g.save(); g.translate(Cn[0], Cn[1]); g.rotate(tilt);
-    seg(g, [0, 30], [0, 18], 12, 12, COL.skinDk);
-    circ(g, [0, -2], K.RH + 2, COL.hair);
-    elli(g, [-38, 4], 8, 10, 0, COL.skinDk); elli(g, [38, 4], 8, 10, 0, COL.skinDk);
-    circ(g, [0, 2], K.RH, COL.skin);
-    elli(g, [0, 16], 30, 22, 0, COL.skin);
-    // hair cap and fringe
-    g.save(); g.beginPath(); g.arc(0, 2, K.RH + 1, 0, TAU); g.clip();
-    g.fillStyle = COL.hair; g.beginPath();
-    g.moveTo(-50, -50); g.lineTo(50, -50); g.lineTo(46, -8); g.quadraticCurveTo(26, -20, 6, -14); g.quadraticCurveTo(-18, -22, -46, -6); g.closePath(); g.fill();
-    g.restore();
-    circ(g, [0, -48], 9, COL.hair); elli(g, [0, -40], 9, 5, 0, COL.tie);
-    g.save(); g.translate(0, -(F.lookUp || 0) * 12); face(g, F.face || 'neutral', F.blink || 0); g.restore();
+    frontHead(g, F);
     g.restore();
     // arms over the body (both reach forward/up in front)
     const pose = F.hands || ['open', 'open'];
@@ -307,6 +297,19 @@
     F.wr = arm(SH.r, F.rh || [sx0 + 44, 0], -1, pose[1], false);
     if (F.held) F.held(g, F);
     g.restore();
+  }
+  function frontHead(g, F) {
+    seg(g, [0, 30], [0, 18], 12, 12, COL.skinDk);
+    circ(g, [0, -2], K.RH + 2, COL.hair);
+    elli(g, [-38, 4], 8, 10, 0, COL.skinDk); elli(g, [38, 4], 8, 10, 0, COL.skinDk);
+    circ(g, [0, 2], K.RH, COL.skin);
+    elli(g, [0, 16], 30, 22, 0, COL.skin);
+    g.save(); g.beginPath(); g.arc(0, 2, K.RH + 1, 0, TAU); g.clip();
+    g.fillStyle = COL.hair; g.beginPath();
+    g.moveTo(-50, -50); g.lineTo(50, -50); g.lineTo(46, -8); g.quadraticCurveTo(26, -20, 6, -14); g.quadraticCurveTo(-18, -22, -46, -6); g.closePath(); g.fill();
+    g.restore();
+    circ(g, [0, -48], 9, COL.hair); elli(g, [0, -40], 9, 5, 0, COL.tie);
+    g.save(); g.translate(0, -(F.lookUp || 0) * 12); face(g, F.face || 'neutral', F.blink || 0); g.restore();
   }
   function face(g, e, blink) {
     const eyeY = 2, ex = 15;

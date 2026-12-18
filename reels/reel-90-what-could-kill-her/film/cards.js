@@ -8,6 +8,17 @@
   const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
   const INK = '#1b2430', RED = '#e8382b';
 
+  // ------------------------------------------------------------------ the safe zones (top 269, right 950, bottom 1536), checked by tools/safe_scan.mjs
+  window.SAFE_HITS = window.SAFE_HITS || [];
+  function safe(g, name, x0, y0, x1, y1) {
+    if (!window.SAFE_ON) return;
+    const m = g.getTransform();
+    const xs = [], ys = [];
+    for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) { xs.push(m.a * x + m.c * y + m.e); ys.push(m.b * x + m.d * y + m.f); }
+    const top = Math.min(...ys), bot = Math.max(...ys), right = Math.max(...xs), left = Math.min(...xs);
+    if (top < 269 || bot > 1536 || right > 950 || left < 40) window.SAFE_HITS.push({ s: name, top: Math.round(top), bot: Math.round(bot), right: Math.round(right), left: Math.round(left) });
+  }
+
   // ------------------------------------------------------------------ text helpers
   function font(g, size, w = 700, stretch = 'condensed') { g.font = `${w} ${stretch} ${size}px Bahn`; }
   // a white label with dark text; a = 0..1 (pops in over its first 0.12 s, set by the caller)
@@ -22,6 +33,7 @@
     const bw = w + pad * 2;
     const ax = o.align === 'center' ? x - bw / 2 : o.align === 'right' ? x - bw : x;
     g.translate(ax + bw / 2, y + h / 2); g.scale(s, s); g.translate(-(ax + bw / 2), -(y + h / 2));
+    safe(g, lines.map((l) => l.t).join(' / '), ax, y, ax + bw, y + h);
     g.fillStyle = 'rgba(0,0,0,0.16)'; R.rr(g, ax + 5, y + 7, bw, h, 14); g.fill();
     g.fillStyle = o.bg || '#ffffff'; R.rr(g, ax, y, bw, h, 14); g.fill();
     let yy = y + pad * 0.55;
@@ -40,6 +52,7 @@
     font(g, o.size || 66);
     const w = g.measureText(text).width + 52;
     const x = o.x ?? 60;
+    safe(g, text, x, y, x + w, y + (o.size || 66) * 1.1 + 18);
     g.fillStyle = o.bg || '#203a66'; R.rr(g, x, y, w, (o.size || 66) * 1.1 + 18, 14); g.fill();
     g.fillStyle = '#ffffff'; g.textBaseline = 'top'; g.fillText(text, x + 26, y + 12);
     g.restore();
@@ -48,6 +61,7 @@
   // ------------------------------------------------------------------ the stopwatch (its hand runs clockwise)
   function stopwatch(g, cx, cy, r, u, o = {}) {
     g.save();
+    safe(g, 'stopwatch', cx - r - 6, cy - r - r * 0.38, cx + r + 6, cy + r + 6);
     g.fillStyle = INK; R.rr(g, cx - r * 0.2, cy - r - r * 0.38, r * 0.4, r * 0.28, 4); g.fill();
     g.fillStyle = 'rgba(0,0,0,0.16)'; g.beginPath(); g.arc(cx + 5, cy + 7, r + 6, 0, TAU); g.fill();
     g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, r + 6, 0, TAU); g.fill();
@@ -74,28 +88,30 @@
     // card
     g.fillStyle = 'rgba(0,0,0,0.12)'; R.rr(g, -276, -330, 560, 680, 34); g.fill();
     g.fillStyle = '#eef6ff'; R.rr(g, -280, -336, 560, 680, 34); g.fill();
-    // the silhouette (no face): skull, a soft nose and chin, the neck, the shoulders
+    // the silhouette (no face): a toddler's round head, a small nose and chin, a short neck, the shoulders
     g.fillStyle = '#cfe2f6';
     g.beginPath();
-    g.moveTo(-170, 330); g.lineTo(-170, 120);
-    g.bezierCurveTo(-200, 60, -210, -40, -190, -120);
-    g.bezierCurveTo(-170, -250, -40, -300, 40, -260);
-    g.bezierCurveTo(110, -230, 130, -160, 120, -110);
-    g.bezierCurveTo(150, -96, 150, -76, 126, -66);                 // nose
-    g.bezierCurveTo(132, -50, 128, -34, 118, -28);                 // lips
-    g.bezierCurveTo(124, -10, 110, 10, 84, 12);                    // chin
-    g.bezierCurveTo(70, 40, 60, 80, 62, 120);                      // front of the neck
-    g.bezierCurveTo(120, 140, 190, 170, 220, 230);                 // the shoulder and chest
-    g.lineTo(220, 330); g.closePath(); g.fill();
+    g.moveTo(-170, 344); g.lineTo(-170, 200);
+    g.bezierCurveTo(-170, 150, -120, 120, -110, 80);
+    g.bezierCurveTo(-150, 40, -175, -40, -170, -110);
+    g.bezierCurveTo(-160, -250, -20, -300, 70, -250);
+    g.bezierCurveTo(130, -215, 150, -160, 138, -112);
+    g.bezierCurveTo(158, -100, 160, -80, 140, -72);
+    g.bezierCurveTo(146, -60, 140, -50, 132, -46);
+    g.bezierCurveTo(140, -36, 134, -26, 124, -22);
+    g.bezierCurveTo(124, -4, 106, 8, 84, 10);
+    g.bezierCurveTo(72, 30, 66, 60, 68, 104);
+    g.bezierCurveTo(130, 120, 200, 150, 226, 230);
+    g.lineTo(226, 344); g.closePath(); g.fill();
     g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.stroke();
     // the food pipe: from the back of the mouth down the neck into the chest
-    const path = [[70, -36], [40, -20], [14, 10], [6, 60], [8, 120], [12, 190], [16, 260], [18, 330]];
+    const path = [[96, -40], [56, -30], [24, 0], [10, 50], [8, 110], [10, 180], [14, 260], [16, 334]];
     g.strokeStyle = '#f39ab0'; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 40;
     g.beginPath(); path.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))); g.stroke();
     g.strokeStyle = '#ffc2d0'; g.lineWidth = 22;
     g.beginPath(); path.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))); g.stroke();
     // the burn: a red-orange ring on the pipe's wall round the disc's resting place
-    const rest = [9, 150];
+    const rest = [9, 146];
     if ((o.burn || 0) > 0) {
       const b = clamp(o.burn);
       const gr = g.createRadialGradient(rest[0], rest[1], 6, rest[0], rest[1], 30 + 46 * b);
@@ -139,7 +155,7 @@
     // the label for the pipe
     if (o.throatLabel) {
       g.save(); g.globalAlpha *= clamp(o.throatLabel);
-      font(g, 46); g.fillStyle = INK; g.textBaseline = 'middle'; g.fillText('THROAT', -150, 150);
+      font(g, 46); g.fillStyle = INK; g.textBaseline = 'middle'; g.fillText('THROAT', -150, 150); safe(g, 'THROAT', -150, 125, -30, 175);
       g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(-22, 150); g.lineTo(-14, 150); g.stroke();
       g.restore();
     }
@@ -236,5 +252,5 @@
     g.restore();
   }
 
-  window.CARDS = { font, label, header, stopwatch, diagram, honeyJar, teaspoon, hospital, yourHand, YOU, INK, RED, ease, easeOut };
+  window.CARDS = { safe, font, label, header, stopwatch, diagram, honeyJar, teaspoon, hospital, yourHand, YOU, INK, RED, ease, easeOut };
 })();

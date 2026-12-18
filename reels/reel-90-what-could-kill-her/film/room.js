@@ -58,7 +58,7 @@
     tv: { x: 776, y: 600, w: 166, h: 96 },
     shelf: { x: 186, y: 668, w: 196 },
     socket: { x: 360, y: 942 },
-    gate: { x0: 58, x1: 300, top: 1000, bot: 1246 },
+    gate: { x0: 50, x1: 304, top: 936, bot: 1246 },
     bed: { cx: 690, cy: 1052, rx: 134, ry: 46 },
     counter: { x: 812, top: 896, bot: 1300 },
     rug: { cx: 530, cy: 1335, rx: 345, ry: 128 },
@@ -303,14 +303,14 @@
     // handrail and balusters
     g.strokeStyle = '#ffffff'; g.lineCap = 'round';
     for (let i = 0; i <= 8; i++) {
-      const bx = 296 - i * 30, by = 1116 - i * 74;
+      const bx = 296 - i * 30, by = 1060 - i * 74;
       g.lineWidth = 7; g.beginPath(); g.moveTo(bx, by); g.lineTo(bx, by - 120); g.stroke();
     }
-    g.lineWidth = 14; g.strokeStyle = P.wood; g.beginPath(); g.moveTo(318, 976); g.lineTo(40, 286); g.stroke();
-    g.lineWidth = 4; g.strokeStyle = P.woodLt; g.beginPath(); g.moveTo(314, 970); g.lineTo(37, 282); g.stroke();
+    g.lineWidth = 14; g.strokeStyle = P.wood; g.beginPath(); g.moveTo(322, 920); g.lineTo(40, 230); g.stroke();
+    g.lineWidth = 4; g.strokeStyle = P.woodLt; g.beginPath(); g.moveTo(318, 914); g.lineTo(37, 226); g.stroke();
     // newel post
-    rr(g, 300, 956, 34, 300, 4); fill(g, '#ffffff');
-    rr(g, 296, 942, 42, 22, 5); fill(g, P.wood);
+    rr(g, 304, 900, 34, 356, 4); fill(g, '#ffffff');
+    rr(g, 300, 886, 42, 22, 5); fill(g, P.wood);
   }
   // the gate: a white panel of bars between two posts; dx shakes the panel (the rattle), latched to the newel
   function gate(g, t, dx = 0) {

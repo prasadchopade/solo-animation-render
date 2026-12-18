@@ -30,14 +30,14 @@
       const v = lerpV(V0, V_ANS, u);
       return { ...v, s: v.s * (1 + 0.025 * seg01(t, TM.ans + 1.6, TM.resume)) };
     }
-    const u = ease(seg01(t, TM.resume, TM.resume + 0.45));
+    const u = ease(seg01(t, TM.resume + 0.42, TM.resume + 0.86));   // she turns out of shot first, then we pull back to the race
     return lerpV({ ...V_ANS, s: V_ANS.s * 1.025 }, V_RACE, u);
   }
 
   // ------------------------------------------------------------------ where she is
-  const G0 = [468, 1300], G1 = [352, 1262], G2 = [548, 1322];
-  const depthS = (gy) => 1.1 + (gy - 1300) * 0.0009;
-  const T_CRAWL1 = [4.15, 6.05], T_CRAWL2 = [17.72, 18.62];
+  const G0 = [468, 1300], G1 = [352, 1262], G2 = [478, 1318];
+  const depthS = (gy) => 1.3 + (gy - 1300) * 0.0011;
+  const T_CRAWL1 = [4.15, 6.05], T_CRAWL2 = [TM.resume + 0.52, TM.resume + 1.42];
   const D1 = Math.hypot(G1[0] - G0[0], G1[1] - G0[1]) / depthS(1281), D2 = Math.hypot(G2[0] - G1[0], G2[1] - G1[1]) / depthS(1292);
   const BLINKS = [1.9, 5.2, 9.6, 16.0, 20.4, 22.2];
   const blinkAt = (t) => (BLINKS.some((b) => t >= b && t < b + 0.12) ? 1 : 0);
@@ -77,7 +77,9 @@
       return profileAt(P, G1, -1);
     }
     // 7.6 – 7.82: she drops back onto her bottom (profile), then on the bump turns to face us
-    if (t < 7.82) return profileAt(KD.mix(Pz.kneelGrip, { ...Pz.sitRest, nHand: 'open', fHand: 'open' }, ease(seg01(t, 7.6, 7.82))), G1, -1);
+    if (t < 7.72) return profileAt(KD.mix(Pz.kneelGrip, { ...Pz.sitRest, nHand: 'open', fHand: 'open' }, ease(seg01(t, 7.6, 7.72))), G1, -1);
+    // the turn: her head comes round to us first (three frames), then her body follows
+    if (t < 7.82) return profileAt({ ...Pz.sitRest, nHand: 'open', fHand: 'open', frontHead: true, lookUp: 0.25, blink: 0 }, G1, -1);
     // 7.82 – 11.4 (and through the freeze), and the first 0.27 s after it: facing us under the shelf, reaching for the tea
     if (t < TM.resume + 0.27) return frontGate(t);
     // then she turns and crawls for the battery
@@ -100,7 +102,7 @@
     const x = t - 6.55;
     if (x < 0 || x > 1.0) return 0;
     const env = Math.sin(Math.PI * clamp(x / 1.0));
-    return 9 * Math.sin(TAU * x / 0.5) * env;                     // two pull-push shakes
+    return 14 * Math.sin(TAU * x / 0.5) * env;                    // two pull-push shakes
   }
   function profileAt(P, gp, dir) {
     const s = depthS(gp[1]);
@@ -121,8 +123,8 @@
     const ph = (t - 8.6) * 2.4;
     const lOpen = Math.sin(ph * TAU) > 0, rOpen = Math.sin(ph * TAU + Math.PI) > 0;
     const bobL = k * Math.sin(ph * TAU) * 5, bobR = k * Math.sin(ph * TAU + Math.PI) * 5;
-    F.lh = [lerp(-44, -40, k), lerp(0, -150, k) + bobL];
-    F.rh = [lerp(44, 40, k), lerp(0, -150, k) + bobR];
+    F.lh = [lerp(-44, -84, k), lerp(0, -168, k) + bobL];
+    F.rh = [lerp(44, 84, k), lerp(0, -168, k) + bobR];
     F.hands = k > 0.6 ? [lOpen ? 'open' : 'fist', rOpen ? 'open' : 'fist'] : ['fist', 'fist'];
     F.face = k > 0.6 ? (Math.sin(ph * TAU * 0.5) > 0.2 ? 'o' : 'neutral') : 'neutral';
     if (t >= 8.6 && t < TM.ringEnd) F.bounce += Math.max(0, Math.sin((t - 8.6) * TAU * 1.2)) * -3;
@@ -131,16 +133,16 @@
 
   // ------------------------------------------------------------------ the dropped block: from her hands to the rug, a bounce and a tumble
   function blockA(g, t) {
-    const t0 = 3.45;
+    const t0 = 3.4;                                                  // the frame her hands open, the block leaves them
     if (t < t0) return;   // in her hands (drawn by the rig)
-    const st0 = kidState(3.44), s = st0.s;
+    const st0 = kidState(3.399), s = st0.s;
     const held = [st0.hip[0] - 72 * s, st0.hip[1] - 44 * s];
-    const rest = [412, 1338];
+    const rest = [446, 1398];                                       // it bounces toward us, out of her way
     const x = t - t0;
     let p, r;
-    if (x < 0.32) { const u = x / 0.32; p = [lerp(held[0], rest[0] + 8, u), lerp(held[1], rest[1], u * u)]; r = -0.4 * u; }
-    else if (x < 0.58) { const u = (x - 0.32) / 0.26; p = [lerp(rest[0] + 8, rest[0], u), rest[1] - Math.sin(Math.PI * u) * 16]; r = lerp(-0.4, -0.15, u); }
-    else { p = rest; r = -0.15; }
+    if (x < 0.34) { const u = x / 0.34; p = [lerp(held[0], rest[0] - 14, u), lerp(held[1], rest[1], u * u)]; r = 0.5 * u; }
+    else if (x < 0.62) { const u = (x - 0.34) / 0.28; p = [lerp(rest[0] - 14, rest[0], u), rest[1] - Math.sin(Math.PI * u) * 18]; r = lerp(0.5, 0.12, u); }
+    else { p = rest; r = 0.12; }
     R.block(g, p[0], p[1], 52 * s, '#ff5a5f', 'A', r);
   }
 
@@ -159,10 +161,10 @@
     R.counter(g, tt);
     R.rug(g);
     R.sunPatches(g);
-    R.stacker(g, 404, 1282);
+    R.stacker(g, 236, 1386);
     R.block(g, 340, 1392, 58, '#3d8bff', 'B', -0.12);
     R.ball(g, 812, 1262, 32);
-    R.remote(g, R.L.remote.x, R.L.remote.y, R.L.remote.rot, { tray: 1 });
+    if (!o.noRemote) R.remote(g, R.L.remote.x, R.L.remote.y, R.L.remote.rot, { tray: 1 });
     if (!o.noBattery) R.battery(g);
     R.gate(g, tt, o.gateDx || 0);
     return dogInfo;
@@ -192,6 +194,7 @@
     g.font = '700 condensed 70px Bahn'; const w1 = g.measureText(l1).width;
     g.font = '700 condensed 118px Bahn'; const w2 = g.measureText(l2).width;
     const x = 54, y = 292, pad = 22, w = Math.max(w1, w2) + pad * 2, h = 70 + 118 + 34;
+    CD.safe(g, 'banner', x, y, x + w, y + h);
     g.fillStyle = 'rgba(0,0,0,0.16)'; R.rr(g, x + 6, y + 8, w, h, 16); g.fill();
     g.fillStyle = '#ffffff'; R.rr(g, x, y, w, h, 16); g.fill();
     g.textBaseline = 'alphabetic';
@@ -208,7 +211,7 @@
   }
 
   // ------------------------------------------------------------------ the race: your hand from the bottom-right corner
-  const T_HAND = { in: 18.1, at: 18.46, pinch: 18.52, lift: 18.62, out: 19.05 };
+  const T_HAND = { in: TM.resume + 0.9, at: TM.resume + 1.26, pinch: TM.resume + 1.32, lift: TM.resume + 1.42, out: TM.resume + 1.85 };
   function handRace(g, t, v) {
     if (t < T_HAND.in || t > T_HAND.out + 0.1) return;
     const B = R.L.batt;
@@ -227,10 +230,10 @@
   function closeUp(g, t) {
     const s = depthS(G2[1]);
     const hip = [G2[0] + 6, G2[1] - 24 * s];
-    const v = { s: 2.55, cx: hip[0] + 30, cy: hip[1] - 70 };
+    const v = { s: 2.9, cx: hip[0] + 24, cy: hip[1] - 82 };
     setCam(g, v);
     drawRoom(g, t, { noBattery: true });
-    const give = TM.cut1 + 0.35, take = TM.cut1 + 0.78;
+    const give = TM.cut1 + 0.45, take = TM.cut1 + 0.95;
     const F = { face: 'pout', blink: blinkAt(t), hands: ['fist', 'fist'], lookUp: 0.55, lh: [-44, 0], rh: [44, 0] };
     if (t >= take) { F.face = t > take + 0.12 ? 'grin' : 'o'; F.hands = ['grip', 'grip']; const u = ease(seg01(t, take, take + 0.3)); F.lh = [lerp(-44, -24, u), lerp(0, -40, u)]; F.rh = [lerp(44, 24, u), lerp(0, -40, u)]; F.lookUp = lerp(0.55, 0.3, u); }
     const held = t >= take ? (gg) => { const u = ease(seg01(t, take, take + 0.3)); R.block(gg, 0, lerp(-10, -52, u), 50, '#ff5a5f', 'A', 0); } : null;
@@ -260,15 +263,15 @@
   function playing(g, t, hip, s) {
     const ph = (t - TM.wi0) * 1.6;
     const bang = Math.max(0, Math.sin(ph * TAU));
-    const F = { face: Math.sin(ph * TAU) > 0.4 ? 'grin' : 'smile', blink: blinkAt(t), hands: ['grip', 'grip'], lh: [-26, -30 - bang * 30], rh: [26, -30 - bang * 30], lookUp: 0 };
-    const held = (gg) => R.block(gg, 0, -40 - bang * 30, 50, '#ff5a5f', 'A', 0);
+    const F = { face: Math.sin(ph * TAU) > 0.4 ? 'grin' : 'smile', blink: blinkAt(t), hands: ['grip', 'grip'], lh: [-30, 4 - bang * 22], rh: [30, 4 - bang * 22], lookUp: 0 };
+    const held = (gg) => R.block(gg, 0, -6 - bang * 22, 46, '#ff5a5f', 'A', 0);
     KD.drawFront(g, { ...F, held }, hip, s);
   }
 
   function whatIfA(g, t) {
     const s = depthS(G2[1]);
     const hip = [G2[0] + 6, G2[1] - 24 * s];
-    setCam(g, { s: 1.9, cx: hip[0] + 10, cy: hip[1] - 120 });
+    setCam(g, { s: 2.4, cx: hip[0] + 8, cy: hip[1] - 96 });
     drawRoom(g, t, { noBattery: true });
     playing(g, t, hip, s);
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -277,66 +280,58 @@
   }
 
   function whatIfB(g, t) {
-    setCam(g, { s: 1.3, cx: 540, cy: 1100 }); drawRoom(g, t, { noBattery: true });
-    g.setTransform(1, 0, 0, 1, 0, 0); tint(g);
-    g.fillStyle = 'rgba(20,40,90,0.25)'; g.fillRect(0, 0, 1080, 1920);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    const bg = g.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, '#5f86c9'); bg.addColorStop(1, '#3d5f9e');
+    g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
     CD.header(g, "WHAT IF SHE'D SWALLOWED IT?", 300);
     const a = easeOut(seg01(t, TM.diag0, TM.diag0 + 0.3));
     const slide = ease(seg01(t, TM.wThroat - 0.35, TM.wThroat + 0.45));
     const burn = ease(seg01(t, TM.wBurn, TM.wHours + 1.4)) * 0.9;
     g.save(); g.globalAlpha = a;
-    CD.diagram(g, 470, 1010, lerp(0.92, 1.0, a), { u: slide, burn, spark: t >= TM.wBurn ? t : -1, throatLabel: seg01(t, TM.wThroat, TM.wThroat + 0.2) });
+    CD.diagram(g, 420, 930, lerp(1.0, 1.08, a), { u: slide, burn, spark: t >= TM.wBurn ? t : -1, throatLabel: seg01(t, TM.wThroat, TM.wThroat + 0.2) });
     g.restore();
     // the stopwatch to 2 hours (its hand runs clockwise: one turn an hour)
     if (t >= TM.wBurn - 0.2) {
       const u = ease(seg01(t, TM.wBurn, TM.wHours + 0.6));
-      CD.stopwatch(g, 846, 690, 72, u, { fillTo: true, fillCol: '#ff8a3d', handTurns: u * 2 });
-      const mins = Math.round(u * 120);
-      CD.label(g, [{ t: mins >= 120 ? '2 HOURS' : `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')}`, size: 58 }], 846, 790, { align: 'center', a: seg01(t, TM.wBurn, TM.wBurn + 0.15) });
+      CD.stopwatch(g, 826, 590, 80, u, { fillTo: true, fillCol: '#ff8a3d', handTurns: u * 2 });
+      CD.label(g, [{ t: '2 HOURS', size: 62 }], 826, 700, { align: 'center', a: seg01(t, TM.wHours - 0.1, TM.wHours + 0.05) });
     }
-    CD.label(g, [{ t: 'SERIOUS BURNS IN 2 HOURS', size: 70, c: '#e8382b' }], 540, 1388, { align: 'center', a: seg01(t, TM.wHours - 0.1, TM.wHours + 0.05) });
+    CD.label(g, [{ t: 'SERIOUS BURNS IN 2 HOURS', size: 74, c: '#e8382b' }], 540, 1330, { align: 'center', a: seg01(t, TM.wHours - 0.1, TM.wHours + 0.05) });
     // she may seem fine: her, playing, in a circle
     if (t >= TM.wFine - 0.25) {
       const k = easeOut(seg01(t, TM.wFine - 0.25, TM.wFine + 0.1));
       g.save();
-      const cx = 820, cy = 1070, r = 150 * k;
+      const cx = 776, cy = 990, r = 150 * k;
       g.fillStyle = 'rgba(0,0,0,0.18)'; g.beginPath(); g.arc(cx + 6, cy + 8, r + 8, 0, TAU); g.fill();
       g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, r + 8, 0, TAU); g.fill();
       g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.clip();
       const s = depthS(G2[1]), hip = [G2[0] + 6, G2[1] - 24 * s];
-      const vv = { s: 1.55 * k + 0.01, cx: hip[0], cy: hip[1] - 70 };
+      const vv = { s: 1.35 * k + 0.01, cx: hip[0], cy: hip[1] - 80 };
       g.setTransform(vv.s, 0, 0, vv.s, cx - vv.s * vv.cx, cy - vv.s * vv.cy);
       drawRoom(g, t, { noBattery: true });
       playing(g, t, hip, s);
       g.restore();
-      CD.label(g, [{ t: 'SHE MAY SEEM FINE', size: 62 }], 820, 1240, { align: 'center', a: seg01(t, TM.wFine, TM.wFine + 0.15) });
+      tint(g, 0.0);
+      CD.label(g, [{ t: 'SHE MAY SEEM FINE', size: 56 }], 716, 1160, { align: 'center', a: seg01(t, TM.wFine, TM.wFine + 0.15) });
     }
   }
 
-  // IF YOU THINK SHE HAS: you lift her, the honey off the counter, the hospital
+  // IF YOU THINK SHE HAS: you lift her up, then the hospital
   function advice(g, t) {
-    const t1 = TM.adv0 + 1.9, t2 = TM.wHosp - 0.25;
-    if (t < t1) {
+    const t2 = TM.wHosp - 0.3;
+    if (t < t2) {
       const s = depthS(G2[1]);
-      const lift = ease(seg01(t, TM.adv0 + 0.35, TM.adv0 + 1.1));
-      const hip = [G2[0] + 6, G2[1] - 24 * s - lift * 150];
-      setCam(g, { s: 1.7, cx: G2[0] + 10, cy: G2[1] - 190 }); drawRoom(g, t, { noBattery: true });
-      KD.drawFront(g, { face: 'o', blink: 0, hands: ['open', 'open'], lh: [-50, -20], rh: [50, -20], lookUp: 0.3 }, hip, s);
+      const lift = ease(seg01(t, TM.adv0 + 0.3, TM.adv0 + 1.0));
+      const hip = [G2[0] + 6, G2[1] - 24 * s - lift * 170];
+      setCam(g, { s: 1.75, cx: G2[0] + 6, cy: G2[1] - 230 }); drawRoom(g, t, { noBattery: true });
+      KD.drawFront(g, { face: 'o', blink: 0, hands: ['open', 'open'], lh: [-60, -10], rh: [60, -10], lookUp: 0.2 }, hip, s);
       for (const sx of [-1, 1]) {
-        const wr = [hip[0] + sx * 58 * s, hip[1] - 52 * s];
+        const wr = [hip[0] + sx * 64 * s, hip[1] - 40 * s];
         g.save();
         if (sx < 0) { g.translate(wr[0], 0); g.scale(-1, 1); g.translate(-wr[0], 0); }
-        CD.yourHand(g, wr, [wr[0] + 240, wr[1] + 420], 'flat', 0.95);
+        CD.yourHand(g, wr, [wr[0] + 70, wr[1] + 420], 'flat', 0.6);
         g.restore();
       }
-      g.setTransform(1, 0, 0, 1, 0, 0); tint(g);
-    } else if (t < t2) {
-      setCam(g, { s: 2.2, cx: 900, cy: 860 }); drawRoom(g, t, { noBattery: true });
-      const grab = ease(seg01(t, t1 + 0.15, t1 + 0.45)), away = ease(seg01(t, t1 + 0.55, t2));
-      const jar = [930 - away * 40, 836 - away * 260];
-      CD.honeyJar(g, jar[0], jar[1], 0.34, {});
-      const wr = [lerp(1040, jar[0] + 44, grab) - away * 40, lerp(980, jar[1] + 10, grab) - away * 260];
-      CD.yourHand(g, wr, [wr[0] + 120, wr[1] + 260], grab > 0.9 ? 'hold' : 'open', 0.5);
       g.setTransform(1, 0, 0, 1, 0, 0); tint(g);
     } else {
       g.setTransform(1, 0, 0, 1, 0, 0);
@@ -344,7 +339,6 @@
       g.fillStyle = '#9fd28a'; g.fillRect(0, 1340, 1080, 580);
       const k = easeOut(seg01(t, t2, t2 + 0.35));
       CD.hospital(g, 540, 1010, lerp(0.92, 1.0, k), t);
-      tint(g, 0.55);
     }
     g.setTransform(1, 0, 0, 1, 0, 0);
     CD.header(g, 'IF YOU THINK SHE HAS:', 300);
@@ -357,7 +351,6 @@
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.fillStyle = '#fff3d6'; g.fillRect(0, 0, 1080, 1920);
     g.fillStyle = '#ffe3a3'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(120 + i * 120, 1700 + (i % 2) * 40, 70, 0, TAU); g.fill(); }
-    tint(g, 0.35);
     CD.header(g, 'OVER 1 YEAR OLD?', 300);
     const k = easeOut(seg01(t, TM.honey0, TM.honey0 + 0.35));
     const slow = seg01(t, TM.wSlow - 0.2, TM.wSlow + 0.1);
@@ -365,9 +358,9 @@
     const dip = (t - TM.honey0) % 2.2, f = dip < 0.6 ? ease(dip / 0.6) : dip < 1.6 ? 1 : 1 - ease((dip - 1.6) / 0.6);
     if (slow < 1) {
       g.save(); g.globalAlpha *= 1 - slow;
-      CD.teaspoon(g, 720, 660 + f * 20, 1.1, -0.35, f);
-      CD.stopwatch(g, 760, 900, 70, 0, { fillTo: true, fillCol: '#ffb627', handTurns: ((t - TM.honey0) / 3) % 1 });
-      CD.label(g, [{ t: 'EVERY 10 MIN', size: 46 }], 760, 990, { align: 'center' });
+      CD.teaspoon(g, 600, 600 + f * 30, 1.7, 0.5, f);
+      CD.stopwatch(g, 800, 900, 66, 0, { fillTo: true, fillCol: '#ffb627', handTurns: ((t - TM.honey0) / 3) % 1 });
+      CD.label(g, [{ t: 'EVERY 10 MIN', size: 46 }], 800, 985, { align: 'center' });
       g.restore();
     }
     if (slow > 0) {
@@ -375,10 +368,10 @@
       const burn = 0.25 + 0.12 * seg01(t, TM.wSlow, TM.wSlow + 2);
       CD.diagram(g, 770, 800, 0.62, { u: 1, burn, honey: seg01(t, TM.wSlow - 0.1, TM.wSlow + 0.5), spark: -1 });
       g.restore();
-      CD.label(g, [{ t: 'CAN SLOW THE BURN', size: 52 }], 770, 1035, { align: 'center', a: seg01(t, TM.wSlow + 0.1, TM.wSlow + 0.25) });
+      CD.label(g, [{ t: 'CAN SLOW THE BURN', size: 52 }], 716, 1035, { align: 'center', a: seg01(t, TM.wSlow + 0.1, TM.wSlow + 0.25) });
     }
     CD.label(g, [{ t: '2 TEASPOONS OF HONEY', size: 80 }, { t: 'EVERY 10 MINUTES, ON THE WAY', size: 56, c: '#9a5a1a' }], 540, 1110, { align: 'center', a: seg01(t, TM.honey0 + 0.25, TM.honey0 + 0.45) });
-    CD.label(g, [{ t: 'Up to 6 times · within 12 hours · never instead of the hospital', size: 34, w: 600, stretch: 'semi-condensed' }, { t: "US Poison Control's guideline", size: 30, w: 600, stretch: 'semi-condensed', c: '#55606c' }], 540, 1330, { align: 'center', a: seg01(t, TM.honey0 + 0.6, TM.honey0 + 0.8) });
+    CD.label(g, [{ t: 'NEVER INSTEAD OF THE HOSPITAL', size: 54, c: '#e8382b' }, { t: 'Up to 6 times, within 12 hours of swallowing', size: 38, w: 600, stretch: 'semi-condensed' }, { t: "US Poison Control's guideline", size: 32, w: 600, stretch: 'semi-condensed', c: '#55606c' }], 540, 1300, { align: 'center', a: seg01(t, TM.honey0 + 0.6, TM.honey0 + 0.8) });
   }
 
   // ------------------------------------------------------------------ the ending: the tape, the shelf, her grin (no words)
@@ -393,30 +386,30 @@
     } else if (t < tC) {
       setCam(g, { s: 2.6, cx: 300, cy: 650 });
       const put = ease(seg01(t, tB, tB + 0.45));
-      const rp = [lerp(330, 300, put), lerp(760, 640, put)];
-      drawRoom(g, t, { noBattery: true });
+      const rp = [lerp(290, 258, put), lerp(760, 642, put)];
+      drawRoom(g, t, { noBattery: true, noRemote: true });
       R.remote(g, rp[0], rp[1], lerp(0.3, 0, put), { tray: 0, batt: true, tape: 1 });
       const wr = [rp[0] + 70, rp[1] + 40];
       const away = ease(seg01(t, tB + 0.45, tB + 0.6));
       if (t < tB + 0.6) CD.yourHand(g, [wr[0] + away * 80, wr[1] + away * 120], [wr[0] + 160, wr[1] + 300], put > 0.95 ? 'open' : 'hold', 0.48);
     } else {
-      setCam(g, { s: 1.22, cx: 520, cy: 1000 });
-      drawRoom(g, t, { noBattery: true, tvThief: true, shelfExtra: (gg) => R.remote(gg, 300, 640, 0, { tray: 0, batt: true, tape: 1 }) });
-      const s = depthS(G1[1]);
-      const hip = [G1[0] + 20, G1[1] - 24 * s];
+      // she sits on the rug: the shelf (the tea and the taped remote) up on the left, the TV (the little thief waves) on the right
+      const push = ease(seg01(t, tC + 1.25, tC + 2.4));            // a slow push in on her grin; the shelf stays in the top-left
+      setCam(g, { s: lerp(1.38, 1.7, push), cx: lerp(540, 480, push), cy: lerp(1000, 1150, push) });
+      drawRoom(g, t, { noBattery: true, noRemote: true, tvThief: true, shelfExtra: (gg) => R.remote(gg, 258, 642, 0, { tray: 0, batt: true, tape: 1 }) });
+      const s = depthS(1318);
+      const hip = [556, 1318 - 24 * s];
       const reach = ease(seg01(t, tC + 0.05, tC + 0.35)), give = ease(seg01(t, tC + 0.95, tC + 1.2)), show = ease(seg01(t, tC + 1.25, tC + 1.6));
       const ph = (t - tC) * 2.4;
       const kk = reach * (1 - give);
-      const F = { face: kk > 0.6 ? 'o' : 'neutral', blink: 0, lookUp: kk, hands: kk > 0.6 ? [Math.sin(ph * TAU) > 0 ? 'open' : 'fist', Math.sin(ph * TAU) > 0 ? 'fist' : 'open'] : ['fist', 'fist'] };
-      F.lh = [lerp(-44, -40, kk), lerp(0, -150, kk)]; F.rh = [lerp(44, 40, kk), lerp(0, -150, kk)];
+      const F = { face: kk > 0.6 ? 'o' : 'neutral', blink: 0, lookUp: kk, headTilt: -0.12 * kk, hands: kk > 0.6 ? [Math.sin(ph * TAU) > 0 ? 'open' : 'fist', Math.sin(ph * TAU) > 0 ? 'fist' : 'open'] : ['fist', 'fist'] };
+      F.lh = [lerp(-44, -96, kk), lerp(0, -160, kk)]; F.rh = [lerp(44, 60, kk), lerp(0, -170, kk)];
       let held = null;
       if (show > 0) {
-        F.face = show > 0.5 ? 'grin' : 'smile'; F.hands = ['grip', 'grip']; F.lookUp = 0;
-        F.lh = [-24, lerp(-30, -96, show)]; F.rh = [24, lerp(-30, -96, show)];
-        held = (gg) => R.block(gg, 0, lerp(-40, -108, show), 50, '#ff5a5f', 'A', 0);
-      } else if (give > 0) {
-        held = (gg) => R.block(gg, 46 * (1 - give) + 40, 10, 50, '#ff5a5f', 'A', 0);
-      }
+        F.face = show > 0.5 ? 'grin' : 'smile'; F.hands = ['grip', 'grip']; F.lookUp = 0; F.headTilt = 0;
+        F.lh = [-30, lerp(4, -30, show)]; F.rh = [30, lerp(4, -30, show)];
+        held = (gg) => R.block(gg, 0, lerp(-6, -40, show), 46, '#ff5a5f', 'A', 0);
+      } else held = (gg) => R.block(gg, 70, 20, 50, '#ff5a5f', 'A', 0.1);
       KD.drawFront(g, { ...F, held }, hip, s);
     }
   }
@@ -433,7 +426,7 @@
         const v = roomView(t);
         setCam(g, v);
         const st = kidState(t);
-        const gateDx = t >= 6.5 && t < 7.6 ? rattle(t) * 0.55 * st.s : 0;
+        const gateDx = t >= 6.5 && t < 7.6 ? rattle(t) * 0.8 * st.s : 0;
         const dogInfo = drawRoom(g, t, { noBattery: t >= T_HAND.pinch, gateDx: -gateDx });
         blockA(g, tw(t));
         drawKid(g, st);
