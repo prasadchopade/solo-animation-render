@@ -325,11 +325,13 @@
       const hip = [G2[0] + 6, G2[1] - 24 * s - lift * 170];
       setCam(g, { s: 1.75, cx: G2[0] + 6, cy: G2[1] - 230 }); drawRoom(g, t, { noBattery: true });
       KD.drawFront(g, { face: 'o', blink: 0, hands: ['open', 'open'], lh: [-60, -10], rh: [60, -10], lookUp: 0.2 }, hip, s);
+      // your hands round her ribs, forearms running off the bottom of the frame (from your shoulders, behind the lens)
       for (const sx of [-1, 1]) {
-        const wr = [hip[0] + sx * 64 * s, hip[1] - 40 * s];
+        const wr = [hip[0] + sx * 58 * s, hip[1] - 30 * s];
+        const from = [wr[0] + sx * 150, wr[1] + 1300];
         g.save();
         if (sx < 0) { g.translate(wr[0], 0); g.scale(-1, 1); g.translate(-wr[0], 0); }
-        CD.yourHand(g, wr, [wr[0] + 70, wr[1] + 420], 'flat', 0.6);
+        CD.yourHand(g, wr, [sx < 0 ? 2 * wr[0] - from[0] : from[0], from[1]], 'flat', 0.62);
         g.restore();
       }
       g.setTransform(1, 0, 0, 1, 0, 0); tint(g);
