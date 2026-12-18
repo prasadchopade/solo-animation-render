@@ -1,0 +1,45 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ "cast": [],
+ "lines": [
+  {
+   "id": "v01",
+   "text": "You're babysitting, and one thing in this room could kill her."
+  },
+  {
+   "id": "v02",
+   "text": "Find it before she does."
+  },
+  {
+   "id": "v03",
+   "text": "It's the battery that fell out of that little remote, the only danger in this room she can reach."
+  },
+  {
+   "id": "v04",
+   "text": "You got there first."
+  },
+  {
+   "id": "v05",
+   "text": "If she'd swallowed it, would you even have known?"
+  },
+  {
+   "id": "v06",
+   "text": "It can stick in her throat and burn it badly within two hours, and she could still seem completely fine."
+  },
+  {
+   "id": "v07",
+   "text": "So if you even think she has, don't wait to see. Take her straight to the hospital."
+  },
+  {
+   "id": "v08",
+   "text": "And if she's over one, doctors say two teaspoons of honey every ten minutes on the way can slow the burn."
+  }
+ ]
+}
