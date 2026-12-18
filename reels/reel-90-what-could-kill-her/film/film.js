@@ -331,7 +331,7 @@
       const lift = ease(seg01(t, TM.adv0 + 0.4, TM.adv0 + 1.15));           // and up she comes
       const settle = Math.sin(Math.PI * seg01(t, TM.adv0 + 1.15, TM.adv0 + 1.5)) * 0.04;
       const s = s0 * (1 + 0.16 * lift - settle * 0.5);                       // nearer the lens as she comes up
-      const hip = [G2[0] + 6, G2[1] - 24 * s0 - lift * 190 + settle * 40];
+      const hip = [G2[0] + 6, G2[1] - 24 * s0 - lift * 172 + settle * 40];
       const v = { s: 1.75, cx: G2[0] + 6, cy: G2[1] - 230 };
       setCam(g, v); drawRoom(g, t, { noBattery: true });
       KD.drawFront(g, { face: 'o', blink: 0, hands: ['open', 'open'], lh: [lerp(-60, -74, reach), lerp(-10, -128, reach)], rh: [lerp(60, 74, reach), lerp(-10, -122, reach)],
@@ -342,7 +342,7 @@
         const pit = toScreen(v, [hip[0] + sx * 40 * s, hip[1] - 52 * s]);
         const wr = [pit[0] + sx * 34 + (1 - reach) * sx * 120, pit[1] + 14 + (1 - reach) * 160];
         const sh = [sx < 0 ? -420 : 1500, 1960];                                   // your shoulders, beyond the frame's sides
-        const el = [sx < 0 ? lerp(70, 110, lift) : lerp(1010, 970, lift), lerp(1700, 1610, lift)];   // elbows bent, out by the corners
+        const el = [sx < 0 ? lerp(120, 170, lift) : lerp(960, 910, lift), lerp(1640, 1530, lift)];   // elbows bent, out by the corners
         CD.yourArm(g, sh, el, wr, sx);
       }
       g.setTransform(1, 0, 0, 1, 0, 0); tint(g);
@@ -355,7 +355,7 @@
     }
     g.setTransform(1, 0, 0, 1, 0, 0);
     CD.header(g, 'IF YOU THINK SHE HAS:', 300);
-    CD.label(g, [{ t: "DON'T WAIT TO SEE.", size: 84, c: '#e8382b' }], 540, 440, { align: 'center', a: seg01(t, TM.wWait - 0.05, TM.wWait + 0.1) });
+    CD.label(g, [{ t: "DON'T WAIT TO SEE.", size: 84, c: '#e8382b' }], 540, 420, { align: 'center', a: seg01(t, TM.wWait - 0.05, TM.wWait + 0.1) });
     CD.label(g, [{ t: 'GO TO THE HOSPITAL, NOW.', size: 76 }], 540, 1400, { align: 'center', a: seg01(t, TM.wHosp, TM.wHosp + 0.12) });
   }
 
@@ -373,7 +373,6 @@
       g.save(); g.globalAlpha *= 1 - slow;
       CD.teaspoon(g, 600, 600 + f * 30, 1.7, 0.5, f);
       CD.stopwatch(g, 800, 900, 66, 0, { fillTo: true, fillCol: '#ffb627', handTurns: ((t - TM.honey0) / 3) % 1 });
-      CD.label(g, [{ t: 'EVERY 10 MIN', size: 46 }], 800, 985, { align: 'center' });
       g.restore();
     }
     if (slow > 0) {
@@ -384,7 +383,7 @@
       CD.label(g, [{ t: 'CAN SLOW THE BURN', size: 52 }], 716, 1035, { align: 'center', a: seg01(t, TM.wSlow + 0.1, TM.wSlow + 0.25) });
     }
     CD.label(g, [{ t: '2 TEASPOONS OF HONEY', size: 80 }, { t: 'EVERY 10 MINUTES, ON THE WAY', size: 56, c: '#9a5a1a' }], 540, 1110, { align: 'center', a: seg01(t, TM.honey0 + 0.25, TM.honey0 + 0.45) });
-    CD.label(g, [{ t: 'NEVER INSTEAD OF THE HOSPITAL', size: 54, c: '#e8382b' }, { t: 'Up to 6 times, within 12 hours of swallowing', size: 38, w: 600, stretch: 'semi-condensed' }, { t: "US Poison Control's guideline", size: 32, w: 600, stretch: 'semi-condensed', c: '#55606c' }], 540, 1300, { align: 'center', a: seg01(t, TM.honey0 + 0.6, TM.honey0 + 0.8) });
+    CD.label(g, [{ t: 'NEVER INSTEAD OF THE HOSPITAL', size: 56, c: '#e8382b' }, { t: 'UP TO 6 TIMES, WITHIN 12 HOURS', size: 48 }, { t: "US POISON CONTROL'S GUIDELINE", size: 40, c: '#55606c' }], 540, 1290, { align: 'center', a: seg01(t, TM.honey0 + 0.6, TM.honey0 + 0.8) });
   }
 
   // ------------------------------------------------------------------ the ending: the tape, the shelf, her grin (no words)
@@ -399,17 +398,17 @@
     } else if (t < tC) {
       setCam(g, { s: 2.6, cx: 300, cy: 650 });
       const put = ease(seg01(t, tB, tB + 0.45));
-      const rp = [lerp(290, 258, put), lerp(760, 642, put)];
+      const rp = [lerp(296, 274, put), lerp(760, 656, put)];
       drawRoom(g, t, { noBattery: true, noRemote: true });
-      R.remote(g, rp[0], rp[1], lerp(0.3, 0, put), { tray: 0, batt: true, tape: 1 });
-      const wr = [rp[0] + 70, rp[1] + 40];
+      g.save(); g.translate(rp[0], rp[1]); g.scale(0.56, 0.56); R.remote(g, 0, 0, lerp(0.3, 0, put), { tray: 0, batt: true, tape: 1 }); g.restore();
+      const wr = [rp[0] + 44, rp[1] + 30];
       const away = ease(seg01(t, tB + 0.45, tB + 0.6));
       if (t < tB + 0.6) CD.yourHand(g, [wr[0] + away * 80, wr[1] + away * 120], [wr[0] + 160, wr[1] + 300], put > 0.95 ? 'open' : 'hold', 0.48);
     } else {
       // she sits on the rug: the shelf (the tea and the taped remote) up on the left, the TV (the little thief waves) on the right
       const push = ease(seg01(t, tC + 1.25, tC + 2.4));            // a slow push in on her grin; the shelf stays in the top-left
       setCam(g, { s: lerp(1.38, 1.7, push), cx: lerp(540, 480, push), cy: lerp(1000, 1150, push) });
-      drawRoom(g, t, { noBattery: true, noRemote: true, tvThief: true, shelfExtra: (gg) => R.remote(gg, 258, 642, 0, { tray: 0, batt: true, tape: 1 }) });
+      drawRoom(g, t, { noBattery: true, noRemote: true, tvThief: true, shelfExtra: (gg) => { gg.save(); gg.translate(274, 656); gg.scale(0.56, 0.56); R.remote(gg, 0, 0, 0, { tray: 0, batt: true, tape: 1 }); gg.restore(); } });
       const s = depthS(1318);
       const hip = [556, 1318 - 24 * s];
       const reach = ease(seg01(t, tC + 0.05, tC + 0.35)), give = ease(seg01(t, tC + 0.95, tC + 1.2)), show = ease(seg01(t, tC + 1.25, tC + 1.6));

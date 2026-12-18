@@ -345,20 +345,20 @@
     // worktop (seen a little from above: its top surface shows)
     poly(g, [[x - 6, top + 4], [1140, top + 4], [1140, top + 22], [x - 10, top + 22]]); fill(g, '#ffffff');
     poly(g, [[x + 10, top - 40], [1140, top - 40], [1140, top + 4], [x - 6, top + 4]]); fill(g, P.top);
-    // chopping board at the back, a big knife on it, its point toward the wall
-    poly(g, [[x + 22, top - 34], [x + 186, top - 34], [x + 192, top - 12], [x + 14, top - 12]]); fill(g, P.board);
-    g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(x + 14, top - 12, 178, 4);
+    // chopping board at the back, a big knife on it (all of it inside the safe line, x <= 950), the veg beyond
+    poly(g, [[x + 6, top - 34], [x + 150, top - 34], [x + 156, top - 12], [x - 2, top - 12]]); fill(g, P.board);
+    g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(x - 2, top - 12, 158, 4);
+    rr(g, x + 10, top - 34, 44, 15, 6); fill(g, '#2f2420');
+    g.fillStyle = '#c9d1d8'; g.beginPath(); g.arc(x + 22, top - 26.5, 2.2, 0, TAU); g.arc(x + 42, top - 26.5, 2.2, 0, TAU); g.fill();
     g.fillStyle = '#e8edf2';
-    g.beginPath(); g.moveTo(x + 24, top - 22); g.lineTo(x + 128, top - 34); g.lineTo(x + 128, top - 16); g.quadraticCurveTo(x + 76, top - 12, x + 24, top - 22); g.fill();
-    g.fillStyle = '#ffffff'; g.fillRect(x + 44, top - 29, 80, 3);
-    rr(g, x + 126, top - 34, 52, 16, 6); fill(g, '#2f2420');
-    g.fillStyle = '#c9d1d8'; g.beginPath(); g.arc(x + 140, top - 26, 2.2, 0, TAU); g.arc(x + 162, top - 26, 2.2, 0, TAU); g.fill();
-    // a carrot and a tomato beside it, so the worktop reads as a kitchen
-    g.fillStyle = '#ff8a2a'; g.beginPath(); g.moveTo(x + 196, top - 30); g.lineTo(x + 240, top - 22); g.lineTo(x + 196, top - 16); g.closePath(); g.fill();
-    g.fillStyle = '#46b05a'; g.beginPath(); g.ellipse(x + 192, top - 26, 6, 4, 0.5, 0, TAU); g.fill();
-    g.fillStyle = '#ff4d4d'; g.beginPath(); g.arc(x + 256, top - 20, 13, 0, TAU); g.fill();
+    g.beginPath(); g.moveTo(x + 52, top - 34); g.lineTo(x + 134, top - 24); g.quadraticCurveTo(x + 96, top - 15, x + 52, top - 18); g.closePath(); g.fill();
+    g.fillStyle = '#ffffff'; g.fillRect(x + 58, top - 31, 62, 3);
+    // a carrot and a tomato beyond it, so the worktop reads as a kitchen
+    g.fillStyle = '#ff8a2a'; g.beginPath(); g.moveTo(x + 168, top - 30); g.lineTo(x + 212, top - 22); g.lineTo(x + 168, top - 16); g.closePath(); g.fill();
+    g.fillStyle = '#46b05a'; g.beginPath(); g.ellipse(x + 164, top - 26, 6, 4, 0.5, 0, TAU); g.fill();
+    g.fillStyle = '#ff4d4d'; g.beginPath(); g.arc(x + 230, top - 20, 13, 0, TAU); g.fill();
   }
-  const knifePos = () => [L.counter.x + 92, L.counter.top - 26];
+  const knifePos = () => [L.counter.x + 100, L.counter.top - 27];
 
   // ------------------------------------------------------------------ the dog: big, golden, curled up asleep in its bed
   function dog(g, t) {
