@@ -1,0 +1,414 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "The Bite",
+  "duration": 51.0,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab",
+    "voice": "k-heart",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": -7,
+    "sfx": -5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
+  },
+  "marks": {
+    "hook": 0,
+    "end": 96.0,
+    "done": 102.0
+  },
+  "sfx": [
+    {
+      "at": 0.0,
+      "type": "birds",
+      "gain": 0.55,
+      "what": "morning birds on the trail (4.5-7.5 kHz)",
+      "len": 16.17
+    },
+    {
+      "at": 0.2,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the snake slipping into the long grass (above 4.5 kHz)",
+      "file": "audio/fx/rustle.wav"
+    },
+    {
+      "at": 2.0,
+      "type": "tick",
+      "gain": 0.22,
+      "what": "the stopwatch ticking",
+      "pitch": 1.7
+    },
+    {
+      "at": 4.0,
+      "type": "tick",
+      "gain": 0.22,
+      "what": "the stopwatch ticking",
+      "pitch": 1.7
+    },
+    {
+      "at": 6.0,
+      "type": "tick",
+      "gain": 0.22,
+      "what": "the stopwatch ticking",
+      "pitch": 1.7
+    },
+    {
+      "at": 8.0,
+      "type": "tick",
+      "gain": 0.22,
+      "what": "the stopwatch ticking",
+      "pitch": 1.7
+    },
+    {
+      "at": 10.0,
+      "type": "tick",
+      "gain": 0.22,
+      "what": "the stopwatch ticking",
+      "pitch": 1.7
+    },
+    {
+      "at": 12.0,
+      "type": "tick",
+      "gain": 0.22,
+      "what": "the stopwatch ticking",
+      "pitch": 1.7
+    },
+    {
+      "at": 14.0,
+      "type": "tick",
+      "gain": 0.22,
+      "what": "the stopwatch ticking",
+      "pitch": 1.7
+    },
+    {
+      "at": 16.0,
+      "type": "tick",
+      "gain": 0.3,
+      "what": "the stopwatch ticking",
+      "pitch": 1.7
+    },
+    {
+      "at": 17.0,
+      "type": "tick",
+      "gain": 0.3,
+      "what": "the stopwatch, faster",
+      "pitch": 1.9
+    },
+    {
+      "at": 18.0,
+      "type": "tick",
+      "gain": 0.3,
+      "what": "the stopwatch ticking",
+      "pitch": 1.7
+    },
+    {
+      "at": 19.0,
+      "type": "tick",
+      "gain": 0.3,
+      "what": "the stopwatch, faster",
+      "pitch": 1.9
+    },
+    {
+      "at": 10.51,
+      "type": "wav",
+      "gain": 0.55,
+      "what": "his hand closing on your sleeve",
+      "file": "audio/fx/grip.wav"
+    },
+    {
+      "at": 13.54,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "a look down the valley",
+      "file": "audio/fx/swish.wav"
+    },
+    {
+      "at": 18.06,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "and back",
+      "file": "audio/fx/swish.wav"
+    },
+    {
+      "at": 19.96,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the stopwatch's stop button: time's up",
+      "file": "audio/fx/stopclick.wav"
+    },
+    {
+      "at": 20.08,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "KEEP HIM STILL ✓ (gone before the word)",
+      "file": "audio/fx/okding.wav"
+    },
+    {
+      "at": 24.13,
+      "type": "wav",
+      "gain": 0.35,
+      "what": "the phone ringing out (0.2 s, inside the gap)",
+      "file": "audio/fx/ringback.wav"
+    },
+    {
+      "at": 31.97,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "into the what-if",
+      "file": "audio/fx/swish.wav"
+    },
+    {
+      "at": 34.276,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the calf squeezing on a step (below 200 Hz)",
+      "file": "audio/fx/pump.wav"
+    },
+    {
+      "at": 36.276,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the calf squeezing on a step (below 200 Hz)",
+      "file": "audio/fx/pump.wav"
+    },
+    {
+      "at": 38.276,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the calf squeezing on a step (below 200 Hz)",
+      "file": "audio/fx/pump.wav"
+    },
+    {
+      "at": 40.276,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the calf squeezing on a step (below 200 Hz)",
+      "file": "audio/fx/pump.wav"
+    },
+    {
+      "at": 42.276,
+      "type": "wav",
+      "gain": 0.75,
+      "what": "the calf squeezing on a step (below 200 Hz)",
+      "file": "audio/fx/pump.wav"
+    },
+    {
+      "at": 43.18,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "into the next what-if",
+      "file": "audio/fx/swish.wav"
+    },
+    {
+      "at": 47.39,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "into the last what-if",
+      "file": "audio/fx/swish.wav"
+    },
+    {
+      "at": 52.88,
+      "type": "wav",
+      "gain": 0.45,
+      "what": "the cord pulled out of its knot (above 4.8 kHz)",
+      "file": "audio/fx/lace.wav"
+    },
+    {
+      "at": 54.63,
+      "type": "wav",
+      "gain": 0.7,
+      "what": "the venom rushing in (low swell and high air only)",
+      "file": "audio/fx/rush.wav"
+    },
+    {
+      "at": 63.58,
+      "type": "hit",
+      "gain": 0.75,
+      "what": "the answer lands: His shoe."
+    },
+    {
+      "at": 63.58,
+      "type": "snap",
+      "gain": 0.5,
+      "what": "its crack, so it reads on a phone speaker"
+    },
+    {
+      "at": 67.26,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "the shoe straining as the foot swells",
+      "file": "audio/fx/squeak.wav"
+    },
+    {
+      "at": 71.284,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "the laces biting in",
+      "file": "audio/fx/squeak.wav"
+    },
+    {
+      "at": 74.86,
+      "type": "birds",
+      "gain": 0.45,
+      "what": "birds again on the trail",
+      "len": 6.96
+    },
+    {
+      "at": 75.6,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the bow pulled",
+      "file": "audio/fx/lace.wav"
+    },
+    {
+      "at": 76.26,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "the laces loosened",
+      "file": "audio/fx/lace.wav"
+    },
+    {
+      "at": 77.34,
+      "type": "wav",
+      "gain": 0.7,
+      "what": "the shoe easing off his heel",
+      "file": "audio/fx/shoeoff.wav"
+    },
+    {
+      "at": 78.79,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel0.wav"
+    },
+    {
+      "at": 79.7424,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel1.wav"
+    },
+    {
+      "at": 80.6948,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel2.wav"
+    },
+    {
+      "at": 81.6471,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel3.wav"
+    },
+    {
+      "at": 82.5995,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel0.wav"
+    },
+    {
+      "at": 83.5519,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel1.wav"
+    },
+    {
+      "at": 84.5043,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel2.wav"
+    },
+    {
+      "at": 85.4567,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel3.wav"
+    },
+    {
+      "at": 86.409,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel0.wav"
+    },
+    {
+      "at": 87.3614,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel1.wav"
+    },
+    {
+      "at": 88.3138,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "boots on the gravel trail",
+      "file": "audio/fx/gravel2.wav"
+    },
+    {
+      "at": 88.83,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "the hospital doors sliding open",
+      "file": "audio/fx/doors.wav"
+    },
+    {
+      "at": 89.35,
+      "type": "wav",
+      "gain": 0.35,
+      "what": "the doors' chime",
+      "file": "audio/fx/chime.wav"
+    },
+    {
+      "at": 89.27,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "his steps on the tiles (a slipper and a shoe)",
+      "file": "audio/fx/tile0.wav"
+    },
+    {
+      "at": 90.42,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "his steps on the tiles (a slipper and a shoe)",
+      "file": "audio/fx/tile1.wav"
+    },
+    {
+      "at": 91.57,
+      "type": "wav",
+      "gain": 0.5,
+      "what": "his steps on the tiles (a slipper and a shoe)",
+      "file": "audio/fx/tile2.wav"
+    },
+    {
+      "at": 92.93,
+      "type": "thunk",
+      "gain": 0.55,
+      "what": "the shoe set down beside his foot"
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 1.0,
+      "what": "end card sound"
+    }
+  ]
+}

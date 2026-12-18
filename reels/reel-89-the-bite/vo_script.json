@@ -1,0 +1,31 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "lines": [
+  { "id": "n01", "text": "Your friend just got bitten by a snake." },
+  { "id": "n02", "text": "Do you suck out the venom, keep him still, or tie it tight?" },
+  { "id": "f01", "text": "Help me up. I'll walk to the car." },
+  { "id": "n03", "text": "That's a half-hour walk." },
+  { "id": "n04", "text": "Keep him still, and call for help." },
+  { "id": "n05", "text": "But one more thing on that leg will make this worse. Can you spot it?" },
+  { "id": "n06", "text": "His muscles pump the venom up his leg, so every step of that walk would push it further in." },
+  { "id": "n07", "text": "Sucking gets almost none of it out." },
+  { "id": "n08", "text": "And a tight band starves the leg of blood, then lets the venom rush in when it comes off." },
+  { "id": "n09", "text": "His shoe." },
+  { "id": "n10", "text": "That foot can swell fast, and those laces will squeeze it like that tight band.",
+    "text_kokoro": "That foot [can](/kən/) swell fast, and those laces will squeeze it like that tight band." },
+  { "id": "n11", "text": "So get it off now, gently." },
+  { "id": "n12", "text": "Then have him carried out, never walked, because only a hospital has the antivenom." }
+ ],
+ "take": { "id": "k-heart", "engine": "kokoro", "voice": "af_heart", "speed": 1.0 },
+ "ref_text": "The morning was clear, and the path wound slowly up the hill toward the ridge.",
+ "cast_lines": ["f01"],
+ "cast": [
+  { "id": "k-lewis", "engine": "kokoro", "voice": "bm_lewis", "speed": 1.0 },
+  { "id": "k-daniel", "engine": "kokoro", "voice": "bm_daniel", "speed": 1.0 },
+  { "id": "k-adam", "engine": "kokoro", "voice": "am_adam", "speed": 1.0 },
+  { "id": "k-puck", "engine": "kokoro", "voice": "am_puck", "speed": 1.0 },
+  { "id": "k-fenrir", "engine": "kokoro", "voice": "am_fenrir", "speed": 1.0 },
+  { "id": "k-michael", "engine": "kokoro", "voice": "am_michael", "speed": 1.0 }
+ ]
+}
