@@ -252,5 +252,40 @@
     g.restore();
   }
 
-  window.CARDS = { safe, font, label, header, stopwatch, diagram, honeyJar, teaspoon, hospital, yourHand, YOU, INK, RED, ease, easeOut };
+  // your whole arm, foreshortened: the shoulder beyond a bottom corner, the elbow bent out to the side, the forearm up to her
+  // side, your hand under her arm (thumb over her chest, fingers round her back). side: -1 your left arm, +1 your right.
+  function yourArm(g, sh, el, wr, side, o = {}) {
+    const w0 = o.w0 ?? 170, w1 = o.w1 ?? 80, w2 = o.w2 ?? 36;
+    const band = (a, b, ra, rb, col) => {
+      const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
+      g.fillStyle = col; g.beginPath();
+      g.moveTo(a[0] + nx * ra, a[1] + ny * ra); g.lineTo(b[0] + nx * rb, b[1] + ny * rb);
+      g.lineTo(b[0] - nx * rb, b[1] - ny * rb); g.lineTo(a[0] - nx * ra, a[1] - ny * ra); g.closePath(); g.fill();
+    };
+    g.save();
+    const fx = wr[0] - el[0], fy = wr[1] - el[1], fd = Math.hypot(fx, fy) || 1, ux = fx / fd, uy = fy / fd;
+    const cuff = [wr[0] - ux * 34, wr[1] - uy * 34];
+    // the forearm first (it rises from behind the elbow's bulk), with a lit top edge for its roundness
+    band(el, cuff, w1 * 0.9, w2 + 6, YOU.sleeve);
+    const nx = -uy, ny = ux, lit = -side;                                   // the edge toward the window is lit
+    g.strokeStyle = 'rgba(120,150,230,0.55)'; g.lineWidth = 8; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(el[0] + nx * lit * w1 * 0.7 + ux * 40, el[1] + ny * lit * w1 * 0.7 + uy * 40); g.lineTo(cuff[0] + nx * lit * (w2 + 1), cuff[1] + ny * lit * (w2 + 1)); g.stroke();
+    // the upper arm, nearest the lens: wide, a shade darker, coming in from beyond the frame's side
+    band(sh, el, w0, w1, '#24357a');
+    g.fillStyle = '#24357a'; g.beginPath(); g.arc(el[0], el[1], w1, 0, TAU); g.fill();
+    // the fold inside the elbow
+    g.strokeStyle = 'rgba(8,14,40,0.45)'; g.lineWidth = 7;
+    g.beginPath(); g.arc(el[0], el[1], w1 * 0.62, Math.atan2(uy, ux) + (side < 0 ? 0.5 : -2.3), Math.atan2(uy, ux) + (side < 0 ? 1.9 : -0.9)); g.stroke();
+    // cuff and wrist
+    band([cuff[0] - ux * 4, cuff[1] - uy * 4], [cuff[0] + ux * 8, cuff[1] + uy * 8], w2 + 8, w2 + 8, YOU.cuff);
+    band(cuff, wr, w2 * 0.78, w2 * 0.74, YOU.skin);
+    // the hand under her arm: the palm on her side, the thumb toward her middle, the fingers round her back
+    g.translate(wr[0], wr[1]); g.rotate(Math.atan2(uy, ux));
+    KD.elli(g, [26, 0], 30, 26, 0, YOU.skin);
+    KD.elli(g, [44, -side * 4], 14, 20, 0, YOU.skinDk);
+    KD.seg(g, [16, side * 20], [38, side * 30], 10, 8.5, YOU.skin);
+    g.restore();
+  }
+
+  window.CARDS = { yourArm, safe, font, label, header, stopwatch, diagram, honeyJar, teaspoon, hospital, yourHand, YOU, INK, RED, ease, easeOut };
 })();

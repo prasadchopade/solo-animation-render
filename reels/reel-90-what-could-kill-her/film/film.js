@@ -72,8 +72,8 @@
     if (t < 7.6) {
       const P = { ...Pz.kneelGrip, blink: blinkAt(t) };
       const r = rattle(t);
-      P.nh = [P.nh[0] + r, P.nh[1]]; P.fh = [P.fh[0] + r, P.fh[1]];
-      P.torsoA += r * 0.004; P.mouth = Math.abs(r) > 3 ? 'open' : 'closed';
+      P.nh = [P.nh[0] - r, P.nh[1]]; P.fh = [P.fh[0] - r, P.fh[1]];   // her hands pull back toward her
+      P.torsoA -= r * 0.006; P.mouth = r > 4 || JOLTS.some((j) => t >= j && t < j + 0.25) ? 'open' : 'closed';
       return profileAt(P, G1, -1);
     }
     // 7.6 – 7.82: she drops back onto her bottom (profile), then on the bump turns to face us
@@ -98,12 +98,16 @@
     return profileAt(P, G2, 1);
   }
   const crawlU = (t, [a, b], fast) => { const x = seg01(t, a, b); return fast ? x * x * (3 - 2 * x) * 0.15 + x * 0.85 : x * x * (3 - 2 * x); };
-  function rattle(t) {
-    const x = t - 6.55;
-    if (x < 0 || x > 1.0) return 0;
-    const env = Math.sin(Math.PI * clamp(x / 1.0));
-    return 14 * Math.sin(TAU * x / 0.5) * env;                    // two pull-push shakes
+  // the rattle: two clear jolts. Each is a hard pull toward her (the gate's panel comes with her hands), then a ringing wobble.
+  const JOLTS = [6.72, 7.22];
+  function jolt(t, t0) {
+    const x = t - t0;
+    if (x < 0 || x > 0.42) return 0;
+    if (x < 0.05) return Math.sin((x / 0.05) * Math.PI / 2);
+    const y = x - 0.05;
+    return Math.cos(y * TAU / 0.12) * Math.exp(-y * 9);
   }
+  const rattle = (t) => 18 * (jolt(t, JOLTS[0]) + jolt(t, JOLTS[1]));      // > 0: pulled toward her
   function profileAt(P, gp, dir) {
     const s = depthS(gp[1]);
     return { mode: 'profile', P, hip: [gp[0], gp[1] + P.hipY * s], dir, s, ground: gp };
@@ -166,7 +170,7 @@
     R.ball(g, 812, 1262, 32);
     if (!o.noRemote) R.remote(g, R.L.remote.x, R.L.remote.y, R.L.remote.rot, { tray: 1 });
     if (!o.noBattery) R.battery(g);
-    R.gate(g, tt, o.gateDx || 0);
+    R.gate(g, tt, o.gateDx || 0, (o.gateDx || 0) * 0.0016);
     return dogInfo;
   }
   function glints(g, t, dogInfo, o = {}) {
@@ -320,19 +324,26 @@
   function advice(g, t) {
     const t2 = TM.wHosp - 0.3;
     if (t < t2) {
-      const s = depthS(G2[1]);
-      const lift = ease(seg01(t, TM.adv0 + 0.3, TM.adv0 + 1.0));
-      const hip = [G2[0] + 6, G2[1] - 24 * s - lift * 170];
-      setCam(g, { s: 1.75, cx: G2[0] + 6, cy: G2[1] - 230 }); drawRoom(g, t, { noBattery: true });
-      KD.drawFront(g, { face: 'o', blink: 0, hands: ['open', 'open'], lh: [-60, -10], rh: [60, -10], lookUp: 0.2 }, hip, s);
-      // your hands round her ribs, forearms running off the bottom of the frame (from your shoulders, behind the lens)
+      // you scoop her up: your arms from the bottom corners, elbows bent out, hands under her arms; she comes up toward you,
+      // her legs dangling, her weight tipping her toward you
+      const s0 = depthS(G2[1]);
+      const reach = easeOut(seg01(t, TM.adv0, TM.adv0 + 0.35));            // your hands come in under her arms
+      const lift = ease(seg01(t, TM.adv0 + 0.4, TM.adv0 + 1.15));           // and up she comes
+      const settle = Math.sin(Math.PI * seg01(t, TM.adv0 + 1.15, TM.adv0 + 1.5)) * 0.04;
+      const s = s0 * (1 + 0.16 * lift - settle * 0.5);                       // nearer the lens as she comes up
+      const hip = [G2[0] + 6, G2[1] - 24 * s0 - lift * 190 + settle * 40];
+      const v = { s: 1.75, cx: G2[0] + 6, cy: G2[1] - 230 };
+      setCam(g, v); drawRoom(g, t, { noBattery: true });
+      KD.drawFront(g, { face: 'o', blink: 0, hands: ['open', 'open'], lh: [lerp(-60, -74, reach), lerp(-10, -128, reach)], rh: [lerp(60, 74, reach), lerp(-10, -122, reach)],
+        lookUp: -0.1 * lift, headTilt: 0.03 * Math.sin(t * 7) * lift, dangle: lift, lean: 0 }, hip, s);
+      // her armpits, on screen
+      g.setTransform(1, 0, 0, 1, 0, 0);
       for (const sx of [-1, 1]) {
-        const wr = [hip[0] + sx * 58 * s, hip[1] - 30 * s];
-        const from = [wr[0] + sx * 150, wr[1] + 1300];
-        g.save();
-        if (sx < 0) { g.translate(wr[0], 0); g.scale(-1, 1); g.translate(-wr[0], 0); }
-        CD.yourHand(g, wr, [sx < 0 ? 2 * wr[0] - from[0] : from[0], from[1]], 'flat', 0.62);
-        g.restore();
+        const pit = toScreen(v, [hip[0] + sx * 40 * s, hip[1] - 52 * s]);
+        const wr = [pit[0] + sx * 34 + (1 - reach) * sx * 120, pit[1] + 14 + (1 - reach) * 160];
+        const sh = [sx < 0 ? -420 : 1500, 1960];                                   // your shoulders, beyond the frame's sides
+        const el = [sx < 0 ? lerp(70, 110, lift) : lerp(1010, 970, lift), lerp(1700, 1610, lift)];   // elbows bent, out by the corners
+        CD.yourArm(g, sh, el, wr, sx);
       }
       g.setTransform(1, 0, 0, 1, 0, 0); tint(g);
     } else {
@@ -428,11 +439,21 @@
         const v = roomView(t);
         setCam(g, v);
         const st = kidState(t);
-        const gateDx = t >= 6.5 && t < 7.6 ? rattle(t) * 0.8 * st.s : 0;
-        const dogInfo = drawRoom(g, t, { noBattery: t >= T_HAND.pinch, gateDx: -gateDx });
+        const gateDx = t >= 6.5 && t < 7.7 ? rattle(t) * 1.25 * st.s : 0;     // the panel comes toward her with her hands
+        const dogInfo = drawRoom(g, t, { noBattery: t >= T_HAND.pinch, gateDx });
         blockA(g, tw(t));
         drawKid(g, st);
-        glints(g, t, dogInfo, { noBattery: t >= T_HAND.pinch, gateDx: -gateDx });
+        glints(g, t, dogInfo, { noBattery: t >= T_HAND.pinch, gateDx });
+        // each jolt rattles the gate: three short shake marks by its top rail for a moment
+        for (const j of JOLTS) {
+          const k = seg01(t, j, j + 0.18);
+          if (t < j || k >= 1) continue;
+          g.save(); g.strokeStyle = `rgba(31,39,51,${0.85 * (1 - k)})`; g.lineWidth = 7; g.lineCap = 'round';
+          const gx = R.L.gate.x1 + 20 + gateDx, gy = R.L.gate.top + 30;
+          for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(gx + 6 + i * 4, gy - 30 + i * 26); g.lineTo(gx + 26 + i * 4, gy - 36 + i * 26); g.stroke(); }
+          for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(R.L.gate.x0 - 30 + gateDx, gy - 30 + i * 26); g.lineTo(R.L.gate.x0 - 10 + gateDx, gy - 36 + i * 26); g.stroke(); }
+          g.restore();
+        }
         handRace(g, t, v);
         g.setTransform(1, 0, 0, 1, 0, 0);
         const outA = 1 - ease(seg01(t, TM.ans, TM.ans + 0.3));

@@ -258,13 +258,14 @@
     // shadow
     g.save(); g.globalAlpha *= 0.22; elli(g, [0, 26], 84, 14, 0, '#7a4a20'); g.restore();
     // legs, sitting with knees apart, feet toward us
+    const dg = F.dangle || 0;                                          // 0 sitting, knees out; 1 lifted, legs hanging
     for (const sx of [-1, 1]) {
-      const hp = [sx * 16, -6], kn = [sx * 46, 10], an = [sx * 34, 30];
+      const hp = [sx * 16, -6], kn = [sx * lerp(46, 22, dg), lerp(10, 40, dg)], an = [sx * lerp(34, 20, dg), lerp(30, 72, dg)];
       seg(g, hp, kn, 17, 14, COL.romper);
-      seg(g, [sx * 36, 6], kn, 12.5, 12, COL.skin);
+      seg(g, [lerp(sx * 36, sx * 20, dg), lerp(6, 28, dg)], kn, 12.5, 12, COL.skin);
       seg(g, kn, an, 11.5, 10, COL.skin);
-      elli(g, [sx * 30, 34], 11, 13, sx * 0.25, COL.skin);          // a foot, sole toward us
-      elli(g, [sx * 30, 36], 7, 9, sx * 0.25, COL.sole);
+      if (dg < 0.5) { elli(g, [sx * 30, 34], 11, 13, sx * 0.25, COL.skin); elli(g, [sx * 30, 36], 7, 9, sx * 0.25, COL.sole); }   // a foot, sole toward us
+      else elli(g, [an[0] + sx * 2, an[1] + 12], 10, 14, sx * 0.15, COL.skin);   // a foot hanging, toes down
     }
     // torso
     const Sy = -66, sx0 = Math.sin(lean) * 66;

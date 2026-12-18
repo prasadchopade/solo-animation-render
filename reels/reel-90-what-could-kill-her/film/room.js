@@ -313,13 +313,13 @@
     rr(g, 300, 886, 42, 22, 5); fill(g, P.wood);
   }
   // the gate: a white panel of bars between two posts; dx shakes the panel (the rattle), latched to the newel
-  function gate(g, t, dx = 0) {
+  function gate(g, t, dx = 0, rot = 0) {
     const { x0, x1, top, bot } = L.gate;
     shadow(g, (x0 + x1) / 2, bot + 6, (x1 - x0) * 0.6, 14, 0.18);
     // the far post at the wall
     rr(g, x0 - 12, top - 14, 22, bot - top + 18, 6); fill(g, P.gate);
-    // the panel
-    g.save(); g.translate(dx, 0);
+    // the panel (it slides and swings on its far hinge when she yanks it)
+    g.save(); g.translate(dx, 0); g.translate(x0, bot); g.rotate(rot); g.translate(-x0, -bot);
     const px0 = x0 + 10, px1 = x1 - 8;
     rr(g, px0, top, px1 - px0, 16, 8); fill(g, P.gate);
     rr(g, px0, bot - 22, px1 - px0, 16, 8); fill(g, P.gate);
