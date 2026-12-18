@@ -146,7 +146,7 @@
     g.fillStyle = '#9fe0ff'; g.fillRect(x, y, w, h);
     g.fillStyle = '#7ad36b'; g.beginPath(); g.ellipse(x + w * 0.5, y + h + 30, w * 0.8, 60, 0, 0, TAU); g.fill();
     // the sun
-    const sx = x + 30, sy = y + 26;
+    const sx = show === 'thief' ? x + w - 30 : x + 30, sy = y + 26;
     g.fillStyle = '#ffd84d'; g.beginPath(); g.arc(sx, sy, 13, 0, TAU); g.fill();
     g.strokeStyle = '#ffd84d'; g.lineWidth = 3;
     for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + t * 0.6; g.beginPath(); g.moveTo(sx + Math.cos(a) * 17, sy + Math.sin(a) * 17); g.lineTo(sx + Math.cos(a) * 23, sy + Math.sin(a) * 23); g.stroke(); }
@@ -169,12 +169,12 @@
   }
   // the season's thief as a TV cartoon (the last shot only): a little round man in a maroon cap with a brim, waving
   function thiefCartoon(g, x, y, w, h, t) {
-    const cx = x + w * 0.62, gy = y + h - 12;
+    const cx = x + w * 0.27, gy = y + h - 12;                       // the TV's left side: inside the safe line in the last shot
     const wave = Math.sin(t * 7) * 0.5;
     g.fillStyle = '#4a5fa8'; rr(g, cx - 9, gy - 26, 18, 20, 5); g.fill();                 // coat
     g.fillStyle = '#2a2f3a'; g.fillRect(cx - 7, gy - 8, 5, 8); g.fillRect(cx + 2, gy - 8, 5, 8); // legs
     g.fillStyle = '#c88d5e'; g.beginPath(); g.arc(cx, gy - 34, 9, 0, TAU); g.fill();       // face
-    g.fillStyle = '#3a1e14'; g.beginPath(); g.arc(cx - 3.2, gy - 31, 1.1, 0, TAU); g.fill(); // the mole (his left cheek)
+    g.fillStyle = '#3a1e14'; g.beginPath(); g.arc(cx + 3.4, gy - 31, 1.3, 0, TAU); g.fill(); // the mole: his left cheek (our right)
     g.fillStyle = '#1f2733'; g.beginPath(); g.arc(cx - 3, gy - 35, 1.2, 0, TAU); g.arc(cx + 3, gy - 35, 1.2, 0, TAU); g.fill();
     g.fillStyle = '#8a1c2b'; g.beginPath(); g.arc(cx, gy - 38, 9.5, Math.PI, TAU); g.fill();   // the maroon cap
     g.fillRect(cx - 2, gy - 39, 15, 3);                                                         // its brim
