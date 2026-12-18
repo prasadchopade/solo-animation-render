@@ -1,7 +1,7 @@
 {
   "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
   "title": "Only One Is Safe",
-  "duration": 47.5,
+  "duration": 48.5,
   "fps": 30,
   "bpm": 120,
   "formats": [
@@ -24,8 +24,8 @@
   },
   "marks": {
     "hook": 0,
-    "end": 89.0,
-    "done": 95.0
+    "end": 91.0,
+    "done": 97.0
   },
   "sfx": [
     {
@@ -174,21 +174,21 @@
       "file": "audio/fx/gulp.wav"
     },
     {
-      "at": 43.986,
+      "at": 45.286,
       "type": "wav",
       "gain": 0.75,
       "what": "she pushes her back door open, just before \"Get in!\"",
       "file": "audio/fx/door_open.wav"
     },
     {
-      "at": 53.576,
+      "at": 54.876,
       "type": "wav",
       "gain": 0.55,
       "what": "the bus on the back road (the cameo rides it)",
       "file": "audio/fx/bus.wav"
     },
     {
-      "at": 54.516,
+      "at": 55.816,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 1: a step",
@@ -196,7 +196,7 @@
       "pan": 0.0
     },
     {
-      "at": 55.116,
+      "at": 56.416,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 1: a step",
@@ -204,127 +204,135 @@
       "pan": 0.0
     },
     {
-      "at": 55.716,
+      "at": 57.016,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 1: a step",
       "file": "audio/fx/step.wav",
       "pan": 0.0
+    },
+    {
+      "at": 57.616,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 1: a step",
+      "file": "audio/fx/step.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 58.216,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 1: a step",
+      "file": "audio/fx/step.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 58.816,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 1: a step",
+      "file": "audio/fx/step.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 59.416,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 1: a step",
+      "file": "audio/fx/step.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 60.016,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 1: a step",
+      "file": "audio/fx/step.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 60.616,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 1: a step",
+      "file": "audio/fx/step.wav",
+      "pan": 0.0
+    },
+    {
+      "at": 56.116,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 2: a step",
+      "file": "audio/fx/step.wav",
+      "pan": -0.4
+    },
+    {
+      "at": 56.776,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 2: a step",
+      "file": "audio/fx/step.wav",
+      "pan": -0.4
+    },
+    {
+      "at": 57.436,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 2: a step",
+      "file": "audio/fx/step.wav",
+      "pan": -0.4
+    },
+    {
+      "at": 58.096,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 2: a step",
+      "file": "audio/fx/step.wav",
+      "pan": -0.4
+    },
+    {
+      "at": 58.756,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 2: a step",
+      "file": "audio/fx/step.wav",
+      "pan": -0.4
+    },
+    {
+      "at": 59.416,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 2: a step",
+      "file": "audio/fx/step.wav",
+      "pan": -0.4
+    },
+    {
+      "at": 60.076,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 2: a step",
+      "file": "audio/fx/step.wav",
+      "pan": -0.4
+    },
+    {
+      "at": 60.736,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 2: a step",
+      "file": "audio/fx/step.wav",
+      "pan": -0.4
     },
     {
       "at": 56.316,
       "type": "wav",
       "gain": 0.3,
-      "what": "runner 1: a step",
+      "what": "runner 3: a step",
       "file": "audio/fx/step.wav",
-      "pan": 0.0
+      "pan": 0.4
     },
     {
-      "at": 56.916,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 1: a step",
-      "file": "audio/fx/step.wav",
-      "pan": 0.0
-    },
-    {
-      "at": 57.516,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 1: a step",
-      "file": "audio/fx/step.wav",
-      "pan": 0.0
-    },
-    {
-      "at": 58.116,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 1: a step",
-      "file": "audio/fx/step.wav",
-      "pan": 0.0
-    },
-    {
-      "at": 58.716,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 1: a step",
-      "file": "audio/fx/step.wav",
-      "pan": 0.0
-    },
-    {
-      "at": 59.316,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 1: a step",
-      "file": "audio/fx/step.wav",
-      "pan": 0.0
-    },
-    {
-      "at": 54.816,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 2: a step",
-      "file": "audio/fx/step.wav",
-      "pan": -0.4
-    },
-    {
-      "at": 55.476,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 2: a step",
-      "file": "audio/fx/step.wav",
-      "pan": -0.4
-    },
-    {
-      "at": 56.136,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 2: a step",
-      "file": "audio/fx/step.wav",
-      "pan": -0.4
-    },
-    {
-      "at": 56.796,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 2: a step",
-      "file": "audio/fx/step.wav",
-      "pan": -0.4
-    },
-    {
-      "at": 57.456,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 2: a step",
-      "file": "audio/fx/step.wav",
-      "pan": -0.4
-    },
-    {
-      "at": 58.116,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 2: a step",
-      "file": "audio/fx/step.wav",
-      "pan": -0.4
-    },
-    {
-      "at": 58.776,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 2: a step",
-      "file": "audio/fx/step.wav",
-      "pan": -0.4
-    },
-    {
-      "at": 59.436,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 2: a step",
-      "file": "audio/fx/step.wav",
-      "pan": -0.4
-    },
-    {
-      "at": 55.016,
+      "at": 57.036,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 3: a step",
@@ -332,7 +340,7 @@
       "pan": 0.4
     },
     {
-      "at": 55.736,
+      "at": 57.756,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 3: a step",
@@ -340,7 +348,7 @@
       "pan": 0.4
     },
     {
-      "at": 56.456,
+      "at": 58.476,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 3: a step",
@@ -348,7 +356,7 @@
       "pan": 0.4
     },
     {
-      "at": 57.176,
+      "at": 59.196,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 3: a step",
@@ -356,7 +364,7 @@
       "pan": 0.4
     },
     {
-      "at": 57.896,
+      "at": 59.916,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 3: a step",
@@ -364,7 +372,7 @@
       "pan": 0.4
     },
     {
-      "at": 58.616,
+      "at": 60.636,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 3: a step",
@@ -372,15 +380,7 @@
       "pan": 0.4
     },
     {
-      "at": 59.336,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 3: a step",
-      "file": "audio/fx/step.wav",
-      "pan": 0.4
-    },
-    {
-      "at": 55.116,
+      "at": 56.416,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 4: a step",
@@ -388,7 +388,7 @@
       "pan": 0.2
     },
     {
-      "at": 55.896,
+      "at": 57.196,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 4: a step",
@@ -396,7 +396,7 @@
       "pan": 0.2
     },
     {
-      "at": 56.676,
+      "at": 57.976,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 4: a step",
@@ -404,47 +404,31 @@
       "pan": 0.2
     },
     {
-      "at": 57.456,
+      "at": 58.756,
       "type": "wav",
       "gain": 0.3,
       "what": "runner 4: a step",
-      "file": "audio/fx/step.wav",
-      "pan": 0.2
-    },
-    {
-      "at": 58.236,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 4: a step",
-      "file": "audio/fx/step.wav",
-      "pan": 0.2
-    },
-    {
-      "at": 59.016,
-      "type": "wav",
-      "gain": 0.3,
-      "what": "runner 4: a step",
-      "file": "audio/fx/step.wav",
-      "pan": 0.2
-    },
-    {
-      "at": 59.176,
-      "type": "wav",
-      "gain": 0.35,
-      "what": "a step up to the doorway",
       "file": "audio/fx/step.wav",
       "pan": 0.2
     },
     {
       "at": 59.536,
       "type": "wav",
-      "gain": 0.35,
-      "what": "a step up to the doorway",
+      "gain": 0.3,
+      "what": "runner 4: a step",
       "file": "audio/fx/step.wav",
       "pan": 0.2
     },
     {
-      "at": 59.896,
+      "at": 60.316,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "runner 4: a step",
+      "file": "audio/fx/step.wav",
+      "pan": 0.2
+    },
+    {
+      "at": 60.476,
       "type": "wav",
       "gain": 0.35,
       "what": "a step up to the doorway",
@@ -452,13 +436,29 @@
       "pan": 0.2
     },
     {
-      "at": 60.096,
+      "at": 60.836,
+      "type": "wav",
+      "gain": 0.35,
+      "what": "a step up to the doorway",
+      "file": "audio/fx/step.wav",
+      "pan": 0.2
+    },
+    {
+      "at": 61.196,
+      "type": "wav",
+      "gain": 0.35,
+      "what": "a step up to the doorway",
+      "file": "audio/fx/step.wav",
+      "pan": 0.2
+    },
+    {
+      "at": 61.396,
       "type": "thud",
       "gain": 0.45,
       "what": "into the back seat"
     },
     {
-      "at": 60.216,
+      "at": 61.516,
       "type": "wav",
       "gain": 0.35,
       "what": "a step up to the doorway",
@@ -466,7 +466,7 @@
       "pan": 0.2
     },
     {
-      "at": 60.576,
+      "at": 61.876,
       "type": "wav",
       "gain": 0.35,
       "what": "a step up to the doorway",
@@ -474,7 +474,7 @@
       "pan": 0.2
     },
     {
-      "at": 60.936,
+      "at": 62.236,
       "type": "wav",
       "gain": 0.35,
       "what": "a step up to the doorway",
@@ -482,13 +482,13 @@
       "pan": 0.2
     },
     {
-      "at": 61.136,
+      "at": 62.436,
       "type": "thud",
       "gain": 0.45,
       "what": "into the back seat"
     },
     {
-      "at": 61.256,
+      "at": 62.556,
       "type": "wav",
       "gain": 0.35,
       "what": "a step up to the doorway",
@@ -496,7 +496,7 @@
       "pan": 0.2
     },
     {
-      "at": 61.616,
+      "at": 62.916,
       "type": "wav",
       "gain": 0.35,
       "what": "a step up to the doorway",
@@ -504,7 +504,7 @@
       "pan": 0.2
     },
     {
-      "at": 61.976,
+      "at": 63.276,
       "type": "wav",
       "gain": 0.35,
       "what": "a step up to the doorway",
@@ -512,13 +512,13 @@
       "pan": 0.2
     },
     {
-      "at": 62.176,
+      "at": 63.476,
       "type": "thud",
       "gain": 0.45,
       "what": "into the back seat"
     },
     {
-      "at": 62.296,
+      "at": 63.596,
       "type": "wav",
       "gain": 0.35,
       "what": "a step up to the doorway",
@@ -526,7 +526,7 @@
       "pan": 0.2
     },
     {
-      "at": 62.656,
+      "at": 63.956,
       "type": "wav",
       "gain": 0.35,
       "what": "a step up to the doorway",
@@ -534,7 +534,7 @@
       "pan": 0.2
     },
     {
-      "at": 63.016,
+      "at": 64.316,
       "type": "wav",
       "gain": 0.35,
       "what": "a step up to the doorway",
@@ -542,98 +542,105 @@
       "pan": 0.2
     },
     {
-      "at": 63.216,
+      "at": 64.516,
       "type": "thud",
       "gain": 0.45,
       "what": "into the back seat"
     },
     {
-      "at": 64.176,
+      "at": 65.476,
       "type": "wav",
       "gain": 0.9,
       "what": "her back door slams shut on the four of them (a gap)",
       "file": "audio/fx/slam.wav"
     },
     {
-      "at": 64.976,
+      "at": 66.276,
       "type": "wav",
       "gain": 1.0,
       "what": "the second bolt, forked onto the tree and the shelter (a gap before \"It could have\")",
       "file": "audio/fx/fork.wav"
     },
     {
-      "at": 65.876,
+      "at": 67.176,
       "type": "wav",
       "gain": 0.55,
       "what": "the side flash off the trunk (above the voice band)",
       "file": "audio/fx/spark.wav"
     },
     {
-      "at": 67.176,
+      "at": 68.476,
       "type": "wav",
       "gain": 0.5,
       "what": "the side flash off the shelter post (above the voice band)",
       "file": "audio/fx/spark.wav"
     },
     {
-      "at": 68.176,
+      "at": 69.476,
       "type": "wav",
       "gain": 0.7,
       "what": "the ground current spreading out (below 220 Hz and above 5 kHz)",
       "file": "audio/fx/ground.wav"
     },
     {
-      "at": 73.786,
+      "at": 70.876,
+      "type": "shimmer",
+      "gain": 0.3,
+      "what": "his car in the what-if: the cage with no lid, his outline red (above the voice band)",
+      "len": 0.9
+    },
+    {
+      "at": 75.086,
       "type": "wav",
       "gain": 0.6,
       "what": "rain on her metal roof, heard from inside",
       "file": "audio/fx/rainroof.wav"
     },
     {
-      "at": 78.286,
+      "at": 79.586,
       "type": "wav",
       "gain": 0.45,
       "what": "a flash out of the window, a far roll (low)",
       "file": "audio/fx/roll_far.wav"
     },
     {
-      "at": 80.536,
+      "at": 81.836,
       "type": "paper",
       "gain": 0.5,
       "what": "HEAR THUNDER? IT CAN REACH YOU. comes in, after her line"
     },
     {
-      "at": 84.736,
+      "at": 86.036,
       "type": "pop",
       "gain": 0.32,
       "what": "tag 1 lands on her roof"
     },
     {
-      "at": 85.236,
+      "at": 86.536,
       "type": "pop",
       "gain": 0.32,
       "what": "tag 2 lands on her roof"
     },
     {
-      "at": 85.736,
+      "at": 87.036,
       "type": "pop",
       "gain": 0.32,
       "what": "tag 3 lands on her roof"
     },
     {
-      "at": 86.236,
+      "at": 87.536,
       "type": "pop",
       "gain": 0.32,
       "what": "tag 4 lands on her roof"
     },
     {
-      "at": 85.596,
+      "at": 86.896,
       "type": "whoosh",
       "gain": 0.32,
       "what": "the strip flips"
     },
     {
-      "at": 86.096,
+      "at": 87.396,
       "type": "stamp",
       "gain": 0.75,
       "what": "ALL FIVE ARE SAFE. lands"

@@ -245,7 +245,7 @@
     const S = T.strike;
     const jolt = win(t, S + 0.02, S + 0.09, S + 0.2, S + 0.55);
     // the bites: hand to mouth, open, close, chew
-    const bites = [2.1, LN.g01.t1 + 0.15, word('n02', 'still') + 0.15, LN.n03.t0 + 1.6];
+    const bites = [2.1, LN.g01.t1 + 0.15, word('n02', 'still') + 0.15];
     let toMouth = 0, chew = 0, bite = 0;
     for (const b0 of bites) { toMouth = Math.max(toMouth, win(t, b0 - 0.35, b0, b0 + 0.25, b0 + 0.6)); bite = Math.max(bite, win(t, b0 - 0.18, b0 - 0.06, b0, b0 + 0.08)); chew = Math.max(chew, win(t, b0 + 0.1, b0 + 0.2, b0 + 1.2, b0 + 1.4)); }
     const neckY = hy - 30 * u;
@@ -253,7 +253,7 @@
     const reachBack = win(t, T.e - 0.05, T.e + 0.3, LN.g02.t1 + 0.6, LN.g02.t1 + 1.0);
     const beckon = t > LN.g02.t0 - 0.1 && t < LN.g02.t1 + 0.7 ? Math.sin((t - LN.g02.t0) * TAU * 2.2) : 0;
     const fly = clamp((t - (S + 0.06)) / 0.52), flying = t > S + 0.06 && t < S + 0.58;
-    const restHand = [hx - 6 * u, hy - 17 * u], mouthHand = [hx - 5 * u, hy - 30.5 * u];
+    const restHand = [hx - 4 * u, hy - 7 * u], mouthHand = [hx - 5 * u, hy - 30.5 * u];
     let hand = [lerp(restHand[0], mouthHand[0], toMouth), lerp(restHand[1], mouthHand[1], toMouth)];
     hand[1] -= jolt * 6;
     const catchUp = win(t, S + 0.3, S + 0.5, S + 0.62, S + 0.9);
@@ -272,7 +272,7 @@
     const doorHand = CARS.toWorld(O4, 34, -128);
     const rArm = reachBack > 0.02
       ? { tx: lerp(hx + 9 * u, doorHand[0] - 6 + beckon * 6, reachBack), ty: lerp(hy - 12 * u, doorHand[1] + beckon * 3, reachBack), bend: 1, pose: reachBack > 0.5 ? 'palm' : 'open', hang: reachBack > 0.5 ? -Math.PI / 2 + 0.3 + beckon * 0.25 : undefined }
-      : { tx: hx + 9 * u, ty: hy - 12 * u, bend: 1, pose: 'open' };
+      : { tx: hx + 4.5 * u, ty: hy - 6 * u, bend: -1, pose: 'open' };
     PPL.front(g, {
       x: hx, y: hy - jolt * 5, u, lean: reachBack * 0.12, breath: breath(t, 2.0), turn: -0.3,
       armL: { tx: hand[0], ty: hand[1], bend: 1, pose: 'grip', held },
@@ -315,9 +315,9 @@
   // ---------------------------------------------------------------- the run: each one's path to her back door
   const DOOR = CARS.toWorld(O4, 70, 6);                     // the ground under her open back door
   const RUN = {
-    1: { pts: [[A1.x, A1.y], [520, 1215], [DOOR[0] - 60, 1520]], t0: T.go + 0.1, v: 205, uA: A1.u, uB: 2.1 },
-    2: { pts: [[A2.x, A2.y + 4], [800, 1004], [870, 1250], [DOOR[0] + 20, 1520]], t0: T.go + 0.2, v: 190, uA: 2.05, uB: 2.1 },
-    3: { pts: [[A3.x, A3.y], [560, 1300], [DOOR[0] - 30, 1520]], t0: T.go - 0.05, v: 215, uA: A3.u, uB: 2.1 },
+    1: { pts: [[A1.x, A1.y], [490, 1150], [505, 1236], [505, 1520], [DOOR[0] - 60, 1524]], t0: T.go + 0.1, v: 225, uA: A1.u, uB: 2.1 },
+    2: { pts: [[A2.x, A2.y + 4], [640, 1020], [512, 1236], [512, 1520], [DOOR[0] + 20, 1524]], t0: T.go + 0.2, v: 225, uA: 2.05, uB: 2.1 },
+    3: { pts: [[A3.x, A3.y], [498, 1236], [498, 1520], [DOOR[0] - 30, 1524]], t0: T.go - 0.05, v: 215, uA: A3.u, uB: 2.1 },
     5: { pts: [[P5H[0] + 10, 1500], [DOOR[0] - 90, 1528]], t0: T.go + 0.25, v: 180, uA: 2.1, uB: 2.1 },
   };
   function along(R, d) {                                     // a point at distance d along the waypoints, and the heading
@@ -341,7 +341,7 @@
 
   // the heads in her car once the door has shut: three squeezed in the back, the driver of the convertible beside her
   function insideHeads(g, t) {
-    if (t < T.slam - 0.05) return;
+    if (t < T.slam + 0.02) return;
     const u = 1.55;
     const B = (lx, ly, n, turn) => { const [x, y] = CARS.toWorld(O4, lx, ly); PPL.head(g, x, y, u, { turn, blink: blink(t, 70 + n), mouth: n === 3 ? 'grin' : 'smile', look: [turn, 0] }, STY['p' + n]); };
     B(44, -142, 1, 0.3); B(70, -138, 3, -0.2); B(96, -143, 2, -0.35);
@@ -360,6 +360,7 @@
     tree: ramp(T_, T.fork + 0.05, T.fork + 0.5), side1: win(T_, T.fork + 0.45, T.fork + 0.6, T.fork + 1.9, T.fork + 2.4),
     post: ramp(T_, T.fork + 0.7, T.fork + 1.15), side2: win(T_, T.fork + 1.1, T.fork + 1.25, T.fork + 2.5, T.fork + 3.0),
     ring: clamp((T_ - (T.fork + 1.6)) / 1.7), ringA: 1 - ramp(T_, T.fork + 3.1, T.fork + 3.6),
+    cv: win(T_, T.fork + 2.3, T.fork + 2.5, T.i - 0.5, T.i - 0.1),
   });
   let T_ = 0;
   function glowPath(g, pts, k, w = 6, a = 1) {
@@ -407,7 +408,7 @@
     table2(g, t);
     // the dotted outlines and their places once they've run (the fork lights some of them)
     const F = FK();
-    const hot = { 1: t > T.fork && t < T.i ? F.side1 : 0, 2: t > T.fork && t < T.i ? F.side2 : 0, 3: 0, 5: 0 };
+    const hot = { 1: t > T.fork && t < T.i ? F.side1 : 0, 2: t > T.fork && t < T.i ? F.side2 : 0, 3: 0, 5: t > T.fork && t < T.i ? F.cv : 0 };
     if (t > T.fork && t < T.i) {                             // the ground current passing under the crouch
       const rx = 60 + F.ring * 860; const dx = A3.x - WD.TREE.x, dy = (A3.y - WD.TREE.y) / 0.36;
       hot[3] = F.ringA * clamp(1 - Math.abs(Math.hypot(dx, dy) - rx) / 140);
@@ -420,13 +421,10 @@
     if (t < T.stand + 0.05) {
       if (t < T.go - 0.05) ball(g, A3.x + 46, A3.y - 14, 15);
       p3crouch(g, t, { lift, turn: turn3, mouthK: talk(t, 'b01') || talk(t, 'b02') || undefined, blink: blink(t, 33), breath: breath(t, 0.9, 0.4) });
-    } else if (t < RUN[3].t0) {                              // up out of the crouch, the ball scooped under his arm
-      const k = ramp(t, T.stand, RUN[3].t0);
-      PPL.front(g, { x: A3.x, y: A3.y - lerp(18, 41.5, k) * A3.u, u: A3.u, lean: 0, turn: 0.4,
-        legL: { tx: A3.x - 4 * A3.u, ty: A3.y, bend: -1, front: true }, legR: { tx: A3.x + 4 * A3.u, ty: A3.y, bend: 1, front: true },
-        armL: { tx: A3.x - 9 * A3.u, ty: A3.y - 20 * A3.u - k * 10 * A3.u, bend: -1, pose: 'fist' },
-        armR: { tx: A3.x + 8 * A3.u, ty: A3.y - 26 * A3.u - k * 12 * A3.u, bend: 1, pose: 'grip', held: (gg, x, y) => ball(gg, x + 10, y + 6, 15) },
-        head: { turn: 0.5, look: [0.6, 0.2], blink: 0, brow: 0.5, mouth: 'flat' } }, STY.p3);
+    } else if (t < RUN[3].t0) {                              // up out of the crouch, side-on, turned to the cars, the ball under his arm
+      const k = ramp(t, T.stand, RUN[3].t0), u3 = A3.u;
+      PPL.side(g, { x: A3.x, y: A3.y - lerp(30, 40.5, k) * u3, u: u3, dir: 1, lean: lerp(0.5, 0.22, k), phase: 0, armSwing: 0.2,
+        carry: (gg, uu, dd) => ball(gg, dd * 8 * uu, -18 * uu, 15 * uu / A3.u), head: { mouth: 'flat', brow: 0.5 } }, STY.p3);
     }
     // the runners on the lawn (behind the cars)
     const ballCarry = (gg, u, d) => ball(gg, d * 8 * u, -18 * u, 15 * u / A3.u);
@@ -436,9 +434,10 @@
     const door5 = ramp(t, T.go - 0.45, T.go - 0.1) * (1 - ramp(t, T.j, T.j + 0.3));
     CARS.cvBack(g, O5);
     p5(g, t);
-    if (t > T.go + 0.2) UI.ghostOutline(g, GH[5][0] + 2, GH[5][1] + 8, 1.55, 'sit', { a: ramp(t, T.go + 0.2, T.go + 0.5) * jA(5), lw: 1.1 });
-    CARS.cvFront(g, { ...O5, flutter: wind(t), xray: t > T.cage5 && t < T.e ? ramp(t, T.cage5, T.cage5 + 0.2) : 0, doorOpen: door5 }, t);
-    if (t > T.cage5 && t < T.e) CARS.cvCage(g, { ...O5, a: ramp(t, T.cage5, T.cage5 + 0.2) }, t);
+    if (t > T.go + 0.2) UI.ghostOutline(g, GH[5][0] + 2, GH[5][1] + 8, 1.55, 'sit', { a: ramp(t, T.go + 0.2, T.go + 0.5) * jA(5), lw: 1.1, hot: hot[5] });
+    const cvx = t > T.cage5 && t < T.e ? ramp(t, T.cage5, T.cage5 + 0.2) : t > T.fork && t < T.i ? F.cv : 0;
+    CARS.cvFront(g, { ...O5, flutter: wind(t), xray: cvx, doorOpen: door5 }, t);
+    if (cvx > 0) CARS.cvCage(g, { ...O5, a: cvx }, t);
     const S = T.strike;
     const flat = ramp(t, S + 0.34, S + 0.46);
     const doorOpen = ramp(t, T.e + 0.15, T.e + 0.45) * (1 - ramp(t, T.slam, T.slam + 0.15));
@@ -495,7 +494,7 @@
   }
 
   // the pile-in at her open back door: the boy, the woman, the convertible's driver, the man; then the door slams
-  const PILE = [[3, 0.06], [2, 0.58], [5, 1.1], [1, 1.62]];       // one, two, three, four into the doorway
+  const PILE = [[3, 0.06], [2, 0.56], [5, 1.06], [1, 1.54]];       // one, two, three, four into the doorway
   function pileIn(g, t, layer) {                             // layer 'front': still running up; 'inside': climbing through the doorway
     for (const [n, dt] of PILE) {
       const t0 = T.g2 + dt, arrive = t0 + 0.26, gone = arrive + 0.34;
@@ -559,13 +558,13 @@
       : [lerp(rest5[0], meet[0] - 30, ramp(t, LN.n06.t0 + 1.15, LN.n06.t0 + 1.45)), lerp(rest5[1], meet[1] + 10, ramp(t, LN.n06.t0 + 1.15, LN.n06.t0 + 1.45))];
     PPL.front(g, { x: 250, y: 1706, u: FU, breath: breath(t, 0.7), turn: 0.2,
       armL: { tx: 190, ty: 1800, bend: 1, pose: 'none' },
-      armR: { tx: his[0], ty: his[1], bend: -1, pose: 'grip', held: took ? (gg, x, y) => sandwich(gg, x + 6, y - 16, -0.2, 6.5, 1) : null },
+      armR: { tx: his[0], ty: his[1], bend: 1, pose: 'grip', held: took ? (gg, x, y) => sandwich(gg, x + 6, y - 16, -0.2, 6.5, 1) : null },
       head: { turn: lerp(0.25, 0.55, atHer), look: [lerp(0.4, 0.8, atHer), 0], blink: blink(t, 84), mouth: took ? 'chew' : 'smile', open: 0.5 + 0.5 * Math.sin(t * 13), brow: 0.2 } }, STY.p5);
     const shrug = win(t, LN.n06.t1 - 0.6, LN.n06.t1 - 0.4, LN.n06.t1 + 0.1, LN.n06.t1 + 0.4);
     const passHand = took ? [lerp(meet[0] + 30, 720, ramp(t, LN.n06.t0 + 1.5, LN.n06.t0 + 2.0)), lerp(meet[1], 1640, ramp(t, LN.n06.t0 + 1.5, LN.n06.t0 + 2.0))]
       : [lerp(720, meet[0] + 30, share), lerp(1640, meet[1], share)];
     PPL.front(g, { x: 830, y: 1706 - shrug * 30, u: FU, breath: breath(t, 1.7), turn: -0.2,
-      armL: { tx: passHand[0], ty: passHand[1], bend: 1, pose: 'grip', held: !took ? (gg, x, y) => sandwich(gg, x - 6, y - 18, 0.3, 6.5, 0) : null },
+      armL: { tx: passHand[0], ty: passHand[1], bend: -1, pose: 'grip', held: !took ? (gg, x, y) => sandwich(gg, x - 6, y - 18, 0.3, 6.5, 0) : null },
       armR: { tx: 890, ty: 1800, bend: -1, pose: 'none' },
       head: { turn: lerp(-0.3, 0.05, shrug), look: [lerp(-0.5, 0.0, shrug), 0], blink: blink(t, 85), mouth: shrug > 0.3 ? 'grin' : 'smile', brow: 0.3 + shrug * 0.5 } }, STY.p4);
   }
@@ -594,8 +593,8 @@
       UI.bubble(g, text, cx, cy, mx, my, { k, size: o.size || 46, maxW: o.maxW || 420 });
     };
     if (t < T.ring1 + 0.6) {
-      bub('b01', 'GET AWAY FROM THE TREE!', 592, 988, A3.x - 22, A3.y - 98, { maxW: 360, stop: 22 });
-      bub('c01', 'RUBBER TYRES. I’M SAFE.', 206, 1166, P5H[0] - 16, P5H[1] - 86, { maxW: 290, stop: 6 });
+      bub('b01', 'GET AWAY FROM THE TREE!', 604, 1034, A3.x - 22, A3.y - 98, { maxW: 360, stop: 22 });
+      bub('c01', 'RUBBER TYRES. I’M SAFE.', 262, 1494, P5H[0] - 6, P5H[1] - 76, { maxW: 600, size: 42, stop: 8 });
       bub('g01', 'OH, IT’S MILES AWAY.', 596, 1166, P4H[0] - 16, P4H[1] - 92, { maxW: 290, stop: 6 });
     }
     // her tag in the medium, with its tick; the diagram's label
@@ -604,7 +603,7 @@
       const [sx, sy] = toScreen(cam, ...anchor);
       UI.tag(g, sx, sy, 4, { tick: ramp(t, T.tick, T.tick + 0.3), r: t < T.xray0 ? 52 : 44 });
     }
-    if (t > T.xray0 && t < T.xray1) {
+    if (t > T.xray0 && t < Math.min(T.xray1, T.d1)) {
       const [lx, ly] = toScreen(cam, ...CARS.toWorld(O4, 40, -182));
       UI.label(g, 'METAL ALL ROUND', 540, 640, { k: ramp(t, T.xray0, T.xray0 + 0.15), align: 'center', size: 58, lx, ly });
     }
@@ -616,7 +615,7 @@
     // his car: "Same tyres…", then the cloth roof
     if (t >= T.d3 && t < T.e) {
       bub('c02', 'SAME TYRES…', 758, 846, ...toScreen(cam, P5H[0] + 13, P5H[1] - 78), { screen: true, maxW: 400, size: 58, stop: 8, out: T.cage5 - 0.2 });
-      if (t > T.cage5) { const [lx, ly] = toScreen(cam, ...CARS.toWorld(O5, 50, -160)); UI.label(g, 'CLOTH ROOF', 540, 560, { k: ramp(t, T.cage5, T.cage5 + 0.15), align: 'center', size: 64, lx, ly }); }
+      if (t > T.cage5) { const [lx, ly] = toScreen(cam, ...CARS.toWorld(O5, 50, -160)); UI.label(g, 'CLOTH ROOF', 640, 744, { k: ramp(t, T.cage5, T.cage5 + 0.15), align: 'center', size: 64, lx, ly }); }
     }
     // "Get in!" and the boy's answer
     if (t >= T.e && t < T.f) bub('g02', 'GET IN!', 250, 720, ...toScreen(cam, P4H[0] - 15, P4H[1] - 84), { screen: true, size: 58, stop: 8 });

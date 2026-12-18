@@ -337,6 +337,11 @@
     g.fillStyle = sty.shirt;
     g.save(); g.translate(R.x, R.y); g.rotate(d * lean);
     rr(g, -7.5 * u, -tl - 1 * u, 15 * u, tl + (sty.coat === 'rain' ? 12 * u : 3 * u), 6 * u); g.fill();
+    if (sty.coat === 'stripes') {                     // his shirt keeps its stripes side-on
+      g.save(); rr(g, -7.5 * u, -tl - 1 * u, 15 * u, tl + 3 * u, 6 * u); g.clip();
+      g.fillStyle = sty.stripe || '#ffffff'; for (let i = -2; i <= 2; i++) g.fillRect(i * 3.6 * u - 0.8 * u, -tl - 2 * u, 1.6 * u, tl + 6 * u);
+      g.restore();
+    }
     if (R.carry) R.carry(g, u, d);
     g.restore();
     leg(g, { hx: R.x, hy: R.y, ...near, foot: near.foot }, u, sty);
