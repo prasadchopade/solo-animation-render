@@ -28,7 +28,7 @@
       crack, in1: crack + 0.16, in2: crack + 0.60, a0: crack + 1.02, stop: clink + 0.07, go, a1: go + 0.72, b0: go + 0.83, b1: bang - 0.32, bang,
       up: clink, walk0: bang - 1.62, walk1: bang - 0.58,                                           // the old man sets his cup on its saucer (the clink), then goes to the door
       in3: bang + 0.10, in4: bang + 0.46, slip0: bang + 0.37, db0: bang + 0.70, db1: bang + 1.54, da0: bang + 1.62, da1: bang + 2.46, hall1: bang + 2.70, out1: bang + 3.30,
-      car0: bang + 2.06, car1: bang + 3.00, cop1: bang + 3.64,
+      car0: bang + 1.15, car1: bang + 2.05, cop1: bang + 3.64,
     };
     return T;
   }
@@ -57,7 +57,6 @@
     g.save(); g.translate(G.hip[0], G.hip[1]); g.scale(S * (G.s ?? 1) * G.dir, S * (G.s ?? 1));
     P.manSide(g, LK, { hip: [0, 0], near: G.near, far: G.far, ...p }); g.restore();
   }
-  const stand = (x, y, dir, o = {}) => ({ hip: [x, y - (o.h ?? 108.5)], dir, near: { foot: [o.n ?? -34, (o.h ?? 108.5) / S - 44], rot: 0 }, far: { foot: [o.f ?? 40, (o.h ?? 108.5) / S - 44], rot: 0 }, s: o.s });
 
   // ------------------------------------------------------------------ the burglar, by world time
   const seqUp = [-1, 2, 5, 8, 11, 14], seqDn = [14, 12, 10, 8, 6, 4, 2, -1];
@@ -105,9 +104,10 @@
       const k = key(tw, [[X.b1, 0], [X.bang - 0.14, 0.5], [X.bang, 1], [X.bang + 0.045, 1], [X.in3, 0.15]]);
       const ft = k < 0.5 ? [lerp(44, 120, k * 2), lerp(382, 214, k * 2)] : [lerp(120, 262, k * 2 - 1), lerp(214, 96, k * 2 - 1)];
       const ln = lerp(0.06, -0.24, k);
-      side(g, LK, { hip: [584 - 4 * k, L.F2 - 107], dir: -1, near: { foot: [-6, 107 / S - 44], rot: 0 }, far: { foot: ft, rot: -1.32 * k } }, { lean: ln, hN: { at: reach(-0.75 * k + 0.1, 0.9, ln), pose: 'grip' }, hF: { at: reach(0.95 * k + 0.35, 1.0, ln), pose: 'grip', prop: bar(-1.2 - 0.3 * k) }, head: { rot: 0.16 * k, brow: -0.5, op: 0.2 * k } });
+      const hx = 584 - 4 * k - 25 * sstep(X.bang + 0.045, X.in3, tw);
+      side(g, LK, { hip: [hx, L.F2 - 107], dir: -1, near: { foot: [(hx - 585.5) / S, 107 / S - 44], rot: 0 }, far: { foot: ft, rot: -1.32 * k } }, { lean: ln, hN: { at: reach(-0.75 * k + 0.1, 0.9, ln), pose: 'grip' }, hF: { at: reach(0.95 * k + 0.35, 1.0, ln), pose: 'grip', prop: bar(-1.2 - 0.3 * k) }, head: { rot: 0.16 * k, brow: -0.5, op: 0.2 * k } });
     } else if (tw < X.in4 + 0.5) {                                  // he strides in past the open door, and stops in the middle of the room
-      const G = gait(flat(612, 330, L.F2, L.F2, 5), X.in3, X.in4, Math.min(tw, X.in4), { dir: -1, h: 102, bob: 4, lift: 9, par: 0 });
+      const G = gait(flat(580, 330, L.F2, L.F2, 5), X.in3, X.in4, Math.min(tw, X.in4), { dir: -1, h: 102, bob: 4, lift: 9, par: 0 });
       side(g, LK, G, { lean: 0.08, hN: { at: reach(-0.4 * G.c + 0.05, 0.7, 0.08), pose: 'loose' }, hF: { at: reach(0.4 * G.c + 0.05, 0.7, 0.08), pose: 'grip', prop: bar(-0.4) }, head: { look: 0 } });
     } else atWindow(g, LK, tw, {});
   }
@@ -134,19 +134,20 @@
     if (tw < X.bang - 0.10) {                                       // to the door of his room, to see
       if (!inside) return;
       const G = gait(flat(232, 486, L.F2, L.F2, 6), X.walk0, X.walk1, Math.min(tw, X.walk1), { dir: 1, h: 103, bob: 3, lift: 6, par: 1 });
-      side(g, LK, G, { lean: 0.10, hN: { at: reach(-0.35 * G.c + 0.1, 0.6, 0.10), pose: 'loose' }, hF: { at: reach(0.35 * G.c + 0.1, 0.6, 0.10), pose: 'loose' }, head: { rot: 0.06, brow: 0.5 } });
+      const kn = sstep(0.55, 1, (tw - X.walk0) / (X.walk1 - X.walk0)), h0 = reach(-0.35 * G.c + 0.1, 0.6, 0.10), sw = 1 - kn;                       // his hand ends up on the knob
+      side(g, LK, G, { lean: 0.10, hN: { at: [lerp(h0[0], (494 - G.hip[0]) / S, kn), lerp(h0[1], (774 - G.hip[1]) / S, kn)], pose: kn > 0.7 ? 'grip' : 'loose' }, hF: { at: reach((0.35 * G.c + 0.1) * sw - 0.1 * kn, 0.6 * sw + 0.2, 0.10), pose: 'loose' }, head: { rot: 0.06, brow: 0.5 } });
       return;
     }
     if (tw < X.slip0) {                                             // flat behind the door as it flies open
       if (!inside) return;
       const j = 1 + 0.4 * jolt(tw, X.bang, 9, 9), by = key(tw, [[X.in3 + 0.02, 0], [X.in4 - 0.12, 1]]);
-      g.save(); g.translate(446, L.F2 - 716 * S); g.scale(S, S);
-      P.manFront(g, LK, { legs: true, stance: 40, aL: { at: [-150, 262], pose: 'open', rot: 1.35, side: 1, fl: 1 }, aR: { at: [146, 262], pose: 'open', rot: 1.8, side: -1, fl: -1 }, head: { brow: 0.9 * j, look: [lerp(8, -8, by), 1], turn: lerp(0.55, -0.55, by), y: 2 } }); g.restore();
+      g.save(); g.translate(441, L.F2 - 716 * S); g.scale(S, S);
+      P.manFront(g, LK, { legs: true, stance: 40, aL: { at: [-148, -62], pose: 'open', rot: -1.74, side: -1, fl: 1 }, aR: { at: [146, -62], pose: 'open', rot: -1.40, side: 1, fl: -1 }, head: { brow: 0.95 * j, sad: 0.7, op: 0.30, look: [lerp(8, -8, by), 1], turn: lerp(0.55, -0.55, by), y: 2 } }); g.restore();
       return;
     }
     if (tw < X.db0) {                                               // out behind the burglar's back
       if (!inside) return;
-      const G = gait(flat(420, 580, L.F2, L.F2, 4), X.slip0, X.db0, tw, { dir: 1, h: 100, bob: 3, lift: 15, par: 0 });
+      const G = gait(flat(420, 582, L.F2, L.F2, 4), X.slip0, X.db0, tw, { dir: 1, h: 100, bob: 3, lift: 15, par: 0 });
       side(g, LK, G, { lean: 0.14, hN: { at: reach(-0.3 * G.c - 0.1, 0.9, 0.14), pose: 'open' }, hF: hush, head: { rot: 0.02, brow: 0.9, look: 0 } });
     } else if (tw < X.da0) {                                        // down the second flight, head down, one hand on the rail
       if (!inside) return;
@@ -171,37 +172,44 @@
     }
   }
   const chat = (t) => 0.12 + 0.5 * Math.max(0, Math.sin(t * 12.3)) * (0.55 + 0.45 * Math.sin(t * 3.1));                    // a mouth going without words
-  // behind the car, facing us, out of breath and never still: he jabs a finger up at the window he came from, looking up at it, then
-  // turns back to her with the other hand open. The film never mentions it; it runs for the whole of the pick
+  // behind the car: he pulls up, swings round to the officer with his hands up, and tells her, in profile, out of breath and never still:
+  // a finger jabbing up at his window, then an open hand to her, then his own chest. You see blue, and grey on top. The film never mentions
+  // the finger; it runs for the whole of the pick. His face is at the car's window, when it's too late
   function pleading(g, tw) {
-    const u = tw - E.out1, up = mj(clamp(u / 0.30)), P0 = 2.25, v = Math.max(0, u - 0.42), p = (v % P0) / P0, n = Math.floor(v / P0) % 2;
-    const pt = u < 0.42 ? 0 : key(p, [[0, 0], [0.16, 1], [0.50, 1], [0.64, 0], [1, 0]]);                                  // pointing (1) or back with her (0)
-    const jab = pt * Math.max(0, Math.sin((p - 0.10) * P0 * TAU * 1.9)) * 24;                                              // short thrusts of the finger
-    const op = u < 0.42 ? 0 : key(p, [[0, 0], [0.58, 0], [0.74, 1], [0.84, 0.7], [0.92, 1], [1, 0]]);                      // the open hand comes down toward her
-    const br = Math.sin(tw * 8.2) * 3.2, sh = Math.sin(tw * 5.3) * 5;                                                       // out of breath
-    const L1 = [lerp(-172, -208, pt) - jab * 0.35, lerp(-96, -168, pt) - jab + sh * (1 - pt)], R1 = [lerp(170, n ? 60 : 108, op), lerp(-98, n ? 96 : 60, op) + sh * 0.8];
-    g.save(); g.translate(628 - 1.6 * (1 - pt), 1592 - 712 * S * 1.06 + br * 0.35); g.scale(S * 1.06, S * 1.06);
-    P.manFront(g, P.LOOK.old, {
-      legs: true, aL: { at: [lerp(-150, L1[0], up), lerp(-20, L1[1], up)], pose: up > 0.4 ? 'point' : 'open', rot: lerp(-1.5, lerp(-1.78, -1.98, pt), up), side: -1, fl: 1, over: true },
-      aR: { at: [lerp(150, R1[0], up), lerp(-20, R1[1], up)], pose: 'open', rot: lerp(-1.6, lerp(-1.38, -2.5, op), up), side: 1, fl: -1, over: true },
-      head: { op: chat(tw) * 0.85, brow: lerp(0.35, 0.95, pt) + 0.15 * Math.sin(tw * 3.7), look: [-8, lerp(7, -8, pt)], turn: lerp(-1.15, -0.85, pt), rot: lerp(-0.11, -0.24, pt) + 0.02 * Math.sin(tw * 4.4), x: -10, y: lerp(18, 2, pt) + br, heavy: 0.1 },
-    }); g.restore();
+    const u = tw - E.out1, br = Math.sin(tw * 8.2) * 2.6, x0 = 627, y0 = 1592;
+    const sq = (k, f) => { g.save(); g.translate(x0, 0); g.scale(k, 1); g.translate(-x0, 0); f(); g.restore(); };
+    if (u < 0.16) {                                                                // the turn: a few frames through the front
+      const up = mj(clamp(u / 0.16));
+      sq(0.72 + 0.28 * Math.sin(Math.PI * clamp((u + 0.02) / 0.20)), () => { g.save(); g.translate(x0 - 4, y0 - 712 * S * 1.06); g.scale(S * 1.06, S * 1.06); P.manFront(g, P.LOOK.old, { legs: true, aL: { at: [-168, lerp(-20, -70, up)], pose: 'open', rot: -1.75, side: -1, fl: 1, over: true }, aR: { at: [150, lerp(-20, -60, up)], pose: 'open', rot: -1.45, side: 1, fl: -1, over: true }, head: { op: 0.3, brow: 0.7, sad: 0.6, look: [-8, 2], turn: lerp(-0.4, -1.2, up), rot: -0.06, y: 6 } }); g.restore(); });
+      return;
+    }
+    const v = Math.max(0, u - 0.62), P0 = 2.3, p = (v % P0) / P0, n = Math.floor(v / P0) % 2, on = sstep(0.55, 0.80, u);   // hands up first, then he starts telling her
+    const pt = u < 0.62 ? 0 : key(p, [[0, 0], [0.13, 1], [0.47, 1], [0.60, 0], [1, 0]]), jab = pt * Math.max(0, Math.sin((p - 0.10) * P0 * TAU * 1.9)) * 22;
+    const chest = n ? key(p, [[0, 0], [0.60, 0], [0.72, 1], [0.90, 1], [1, 0]]) : 0, wave = Math.sin(tw * 7.3) * 14 * (1 - pt) * on, ln = lerp(-0.07, 0.14 + 0.05 * Math.sin(tw * 2.3) - 0.10 * pt, on);       // he leans back with his hands up, then in as he talks
+    const F = [lerp(lerp(146, 168, on), 104 + jab * 0.42, pt), lerp(lerp(-428, -262, on) + wave * 0.8, -462 - jab * 0.9, pt)], fr = lerp(lerp(-1.45, -0.55, on), -1.15, pt);
+    const N0 = [lerp(lerp(184, 196, on), 172, pt), lerp(-376, -214, on) + wave * 1.3 - 10 * pt], Nh = [lerp(N0[0], 74, chest), lerp(N0[1], -196, chest)];
+    sq(lerp(0.6, 1, mj(clamp((u - 0.16) / 0.10))), () => {
+      side(g, P.LOOK.old, { hip: [x0, y0 - 103 * 1.05 + br * 0.3], dir: -1, s: 1.05, near: { foot: [-30, 103 / S - 44], rot: 0 }, far: { foot: [44, 103 / S - 44], rot: 0 } }, {
+        lean: ln, hF: { at: F, pose: pt > 0.5 ? 'point' : 'open', rot: fr, side: 1, fl: 1 }, hN: { at: Nh, pose: chest > 0.5 ? 'loose' : 'open', rot: lerp(lerp(-1.25, -0.25, on), 2.7, chest), side: 1, fl: -1 },
+        head: { op: chat(tw) * 0.9, brow: 0.5 + 0.4 * pt, rot: lerp(0.02 + 0.05 * Math.sin(tw * 4.4), -0.34, pt), look: 3 * (1 - pt) } });
+    });
   }
 
   // ------------------------------------------------------------------ the officer, on our side of the car
   function mouthFor(t, pid) { for (const w of words(pid)) if (t >= w.t0 && t < w.t1) { const u = (t - w.t0) / (w.t1 - w.t0); return 0.15 + 0.5 * Math.sin(u * Math.PI) * (0.7 + 0.3 * Math.sin(w.t0 * 13)); } return 0; }
   function officer(g, tw, t, o = {}) {
-    if (tw < E.car1 + 0.05) return;                                              // she got out while the camera was on him
-    const x = 372, y = 1846, s = 0.41, br = Math.sin(tw * 1.7) * 1.2;
+    const c0 = E.out1 - 0.66, c1 = E.out1 + 0.04; if (tw < c0) return;            // she hurries in from the left as he comes out of the door
+    const w = clamp((tw - c0) / (c1 - c0)), go = 1 - Math.pow(1 - w, 1.6), st = Math.sin(w * Math.PI * 3.5), mv = 1 - sstep(0.7, 1, w), x = lerp(40, 372, go), y = 1846 - Math.abs(st) * 8 * mv, s = 0.41, br = Math.sin(tw * 1.7) * 1.2;
     const turnUp = mj(clamp((tw - (T.ask - 0.30)) / 0.42));                     // she looks from him up to you
     const gl = key(tw, [[T.pick + 1.75, 0], [T.pick + 2.05, 1], [T.pick + 2.55, 1], [T.pick + 2.85, 0]]);      // and once back at him while you think
-    g.save(); g.translate(x, y - 712 * s); g.scale(s, s);
+    g.save(); g.translate(x, y); g.rotate(0.07 * mv); g.translate(0, -712 * s); g.scale(s, s);
     P.manFront(g, P.LOOK.cop, {
-      legs: true, aL: { at: [-126, 288], pose: 'loose', rot: 1.55 }, aR: { at: [lerp(236, 262, turnUp), lerp(64, 92, turnUp)], pose: 'open', rot: lerp(-0.5, -0.12, turnUp), side: 1, fl: -1 },
+      legs: true, lift: [Math.max(0, st) * 46 * mv, Math.max(0, -st) * 46 * mv], aL: { at: [-126, 288], pose: 'loose', rot: 1.55 }, aR: { at: [lerp(236, 262, turnUp), lerp(64, 92, turnUp)], pose: 'open', rot: lerp(-0.5, -0.12, turnUp), side: 1, fl: -1 },
       head: { op: o.op ?? 0, look: [lerp(8, 0, turnUp) + 9 * gl, lerp(2, -6, turnUp) + 6 * gl], turn: lerp(0.8, 0, turnUp) + 0.75 * gl, brow: 0.35 * turnUp + (o.brow ?? 0), y: -3 * turnUp + br, close: o.close ?? 0 },
     }); g.restore();
   }
 
+  const driver = (g) => { g.save(); g.translate(-44, -128); g.scale(0.205, 0.205); P.manFront(g, P.LOOK.cop, { head: { turn: -1.15, look: [-9, 1], brow: 0 } }); g.restore(); };      // the same officer, at the wheel as she takes him away
   // breath in the cold: a puff that leaves the mouth, swells and thins. times = when each one starts (world clock), dir = the way he faces
   function breath(g, x, y, tw, times0, dir, s = 1) {
     for (const t0 of times0) { const a = (tw - t0) / 1.05; if (a <= 0 || a >= 1) continue; const k = 1 - Math.pow(1 - a, 2);
@@ -221,15 +229,17 @@
     L.rooms(g);
     if (!o.noMen) burglar(g, tw, true);
     L.innerDoor(g, kick);
+    if (o.mid) o.mid(g);
     if (!o.noMen) oldMan(g, tw, true);
     L.rail(g, false); L.rail(g, true);
     if (o.men) o.men(g);
+    L.bench(g);
     { const fa = 1 - clamp((o.glass ?? 0) * 1.4); if (fa > 0.01) { g.save(); g.globalAlpha *= fa; L.curtain(g, o.curtain ?? 0); if (o.fingers) for (let i = 0; i < 4; i++) { R(g, o.fingers - 5, 707 + i * 5.6, 15.5, 5.4, 2.7); ink(g, i % 2 ? '#2f323d' : '#383c49', { ts: 0.4 }); } g.restore(); } }
     saucer(g, tw >= X.up);
     // the cat, on the sill in the other pane. It startles at the crack, then watches whoever is in the room
     const boo = jolt(tw, X.crack + 0.05, 3, 5), inR = key(tw, [[X.walk0, 0], [X.walk0 + 0.4, 1]]);
     const ct = o.catT ?? tw;
-    g.save(); g.translate(336, L.WT.y + L.WT.h + 1); g.scale(0.27, 0.27); P.cat(g, { look: o.catLook ?? lerp(-0.25, 0.9, inR), tail: Math.sin(ct * 1.6) * 0.7, ear: Math.max(0, boo) + inR * 0.3, blink: o.catBlink ?? (Math.abs((ct % 3.7) - 3.4) < 0.07 ? 1 : 0), pup: o.catPup }); g.restore();
+    g.save(); g.translate(336, L.WT.y + L.WT.h + 1); g.scale(0.27, 0.27); P.cat(g, { look: o.catLook ?? lerp(-0.25, 0.9, inR), tail: Math.sin(ct * 1.6) * 0.7, ear: o.catEar ?? Math.max(0, boo) + inR * 0.3, blink: o.catBlink ?? (Math.abs((ct % 3.7) - 3.4) < 0.07 ? 1 : 0), pup: o.catPup }); g.restore();
     g.restore();
     const glass = o.glass ?? 0;
     if (glass > 0 && glass < 1) {
@@ -242,10 +252,12 @@
     for (let i = 0; i < 12; i++) { const t0 = (i < 5 ? 0.56 : E.crack - 0.22) + (i % 5) * 0.035, f = tw - t0; if (f > 0 && f < 0.7) { ell(g, 226 + (i * 47) % 206, 1190 + 620 * f * f, 5.5, 4.6); g.fillStyle = `rgba(255,255,255,${1 - sstep(0.5, 0.7, f)})`; g.fill(); } }
     // the porch's snow falling
     const fall = tw - X.crack - 0.02; if (fall > 0 && fall < 0.62) { for (let i = 0; i < 9; i++) { const x = 212 + i * 29, y = 1184 + 1400 * fall * fall * (0.8 + (i * 37 % 10) / 26), r = 16 + (i * 53) % 14; if (y < 1520) { ell(g, x + (i % 3 - 1) * 14 * fall, y, r, r * 0.8); ink(g, '#ffffff', { tx: 0 }); } } }
+    // the kick shakes the house: snow comes off the ledges and the roof's edge
+    const kf = tw - X.bang - 0.03; if (!(o.glass > 0) && kf > 0 && kf < 0.75) for (let i = 0; i < 18; i++) { const [x0, w, y0] = i < 7 ? [580, 290, 1070] : i < 12 ? [170, 280, 828] : [470, 440, 596], y = y0 + 760 * Math.pow(Math.max(0, kf - (i * 37 % 10) * 0.012), 2), q = 5 + (i * 53) % 7; ell(g, x0 + (i * 97 % 100) / 100 * w, y, q, q * 0.85); g.fillStyle = `rgba(255,255,255,${1 - sstep(0.5, 0.75, kf)})`; g.fill(); }
     const n = PRINTS.length, seen = clamp((tw - X.hall1) / (X.out1 - X.hall1)) * n;
     L.ground(g, tw, { prints: PRINTS.slice(0, Math.floor(seen)) });
     if (fall > 0.35) { for (let i = 0; i < 5; i++) { ell(g, 226 + i * 52, 1522 + (i % 2) * 6, 34, 9); g.fillStyle = '#ffffff'; g.fill(); } }
-    if (o.slipper) L.slipper(g, 592, 1590, 0.62);
+    if (o.slipper) L.slipper(g, 592, 1592, 0.72);
     if (!o.noMen) burglar(g, tw, false);
     if (!o.noMen && tw < X.crack + 1.2) breath(g, 454, 1336, tw, [0.05 - 0.4, 0.92, X.crack + 0.02], -1, 0.9);
     if (!o.noMen) oldMan(g, tw, false);
@@ -254,9 +266,9 @@
     // the police car
     if (tw > X.car0 && o.car !== false) {
       const u = clamp((tw - X.car0) / (X.car1 - X.car0)), cx = o.carX ?? lerp(1640, 706, 1 - Math.pow(1 - u, 3));
-      L.car(g, cx, 1722, 1, { t: tw, roll: -cx / 50, bob: o.carX != null ? Math.sin(tw * 21) * 1.2 : jolt(tw, X.car1 - 0.12, 4, 6) * 4, seat: o.seat });
+      L.car(g, cx, 1722, 1, { driver: o.carX != null ? driver : null, t: tw, roll: -cx / 50, bob: o.carX != null ? Math.sin(tw * 21) * 1.2 : jolt(tw, X.car1 - 0.12, 4, 6) * 4, seat: o.seat });
     }
-    if (!o.noCop) { officer(g, tw, o.t ?? tw, o.cop); if (tw > X.car1 + 0.05) breath(g, 372, 1536, tw, every(X.car1 + 0.9, tw, 2.6), 1, 1.35); }
+    if (!o.noCop) { officer(g, tw, o.t ?? tw, o.cop); }
   }
 
   // a soft background: drawn sharp at half size on a canvas of its own, then laid down blurred once (a filter on every stroke cost seconds a frame)
@@ -294,21 +306,23 @@
   }
   const chip = (g, s, x, y, o = {}) => { g.save(); g.font = D.font(o.size ?? 46, 'semi'); const w = g.measureText(s).width + 44; g.globalAlpha *= o.a ?? 1; const x0 = o.align === 'right' ? x - w : o.align === 'center' ? x - w / 2 : x; R(g, x0, y, w, (o.size ?? 46) * 1.42, 14); g.fillStyle = o.col || NAVY; g.fill(); txt(g, s, x0 + w / 2, y + (o.size ?? 46) * 1.06, o.size ?? 46, o.ink || CREAM, { align: 'center', kind: 'semi' }); g.restore(); return w; };
 
+  const tagYes = (g, a = 1) => { if (a > 0) chip(g, 'IF YOU SAID YES', 940, 279, { align: 'right', size: 57, a }); };       // the branch we're in, for whoever said NO
+
   // your right hand and your phone, already on the call (screen px)
   function phoneHand(g, t, dy) {
-    g.save(); g.translate(842, 1676 + dy); g.rotate(-0.10); const sk = '#bd8259', skD = '#955f3d', sl = '#7b4f9e', slD = '#5c3879';
-    tube(g, [[150, 420], [150, 300], [118, 176]], 210, 190, 160); ink(g, sl, { ts: 1.4 }); g.save(); g.translate(120, 182); g.rotate(-0.25); R(g, -92, -34, 178, 62, 20); ink(g, slD, { ts: 1.2 }); g.restore();
+    g.save(); g.translate(836, 1574 + dy); g.rotate(-0.10); const sk = '#bd8259', skD = '#955f3d', sl = '#7b4f9e', slD = '#5c3879';
+    tube(g, [[190, 560], [160, 330], [118, 176]], 220, 196, 160); ink(g, sl, { ts: 1.4 }); g.save(); g.translate(120, 182); g.rotate(-0.25); R(g, -92, -34, 178, 62, 20); ink(g, slD, { ts: 1.2 }); g.restore();
     blob(g, [[-20, 170], [60, 190], [150, 130], [150, 10], [110, -60], [60, -20], [-10, 60]], 0.7); ink(g, sk, { ts: 1.2 });                                    // the palm behind it
     R(g, -124, -226, 224, 402, 34); ink(g, '#20242e', { ts: 1.2 }); R(g, -110, -210, 196, 370, 22); g.fillStyle = lg(g, 0, -210, 0, 160, [0, '#1c6f66'], [1, '#123c4a']); g.fill();
-    txt(g, 'POLICE', -12, -118, 50, '#ffffff', { align: 'center', kind: 'semi', bg: true }); const s = 134 + Math.floor(t); txt(g, `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`, -12, -66, 36, 'rgba(255,255,255,0.85)', { align: 'center', kind: 'semi', bg: true });
+    txt(g, 'POLICE', -12, -118, 50, '#ffffff', { align: 'center', kind: 'semi' }); const s = 134 + Math.floor(t); txt(g, `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`, -12, -66, 36, 'rgba(255,255,255,0.85)', { align: 'center', kind: 'semi', bg: true });
     ell(g, -12, 96, 36, 36); ink(g, '#e2352b', { tx: 0 }); g.save(); g.translate(-12, 98); g.rotate(0); pen(g, '#ffffff', 11); g.beginPath(); g.arc(0, 16, 24, Math.PI * 1.22, Math.PI * 1.78); g.stroke(); g.restore();
     for (let i = 0; i < 4; i++) { R(g, -146, -96 + i * 58, 52, 46, 22); ink(g, i % 2 ? sk : '#c88d63', { ts: 0.8 }); }                                              // fingertips round the far edge
     tube(g, [[146, 96], [132, 10], [92, -74]], 74, 60, 46); ink(g, '#c88d63', { ts: 1 }); ell(g, 90, -76, 15, 20, -0.4); g.fillStyle = 'rgba(255,226,205,0.75)'; g.fill();   // the thumb along the near edge
     g.restore();
   }
   function title(g, t) {
-    const out = sstep(times().crack + 0.42, times().crack + 0.78, t); if (out >= 1) return;
-    g.save(); g.translate(0, -out * 24); g.globalAlpha *= 1 - out;
+    const out = sstep(times().crack + 0.12, times().crack + 0.36, t); if (out >= 1) return;
+    g.save(); g.translate(0, -out * 40); g.globalAlpha *= 1 - out;
     txt(g, 'YOU’RE THE', 82, 384, 92, '#ffffff', OUTS); txt(g, 'ONLY WITNESS', 76, 520, 150, SUN, OUT); g.restore();
   }
 
@@ -317,7 +331,7 @@
   function camFirst(t) {
     const TT = times(), b = TT.bang;
     return spline(t, [[0, 540, 960, 1], [1.0, 531, 966, 1.02], [TT.crack + 0.15, 505, 1010, 1.09], [TT.crack + 0.80, 600, 1160, 1.60], [TT.clink - 0.45, 694, 1216, 2.16], [TT.clink + 0.1, 716, 1212, 2.24], [TT.go, 724, 1208, 2.36], [TT.go + 0.75, 706, 1100, 2.12], [b - 1.10, 622, 940, 1.80], [b - 0.2, 600, 912, 1.72], [b + 0.45, 634, 918, 1.86],
-      [b + 1.1, 706, 960, 2.2], [b + 1.60, 716, 1090, 2.25], [b + 2.1, 690, 1220, 2.15], [b + 2.64, 500, 1360, 1.74], [b + 3.18, 610, 1432, 2.0], [TT.ask + 0.05, 560, 1470, 2.2], [TT.ask + 0.75, 474, 1492, 2.62], [TT.pick - 0.05, 474, 1494, 2.7], [TT.pick + 0.6, 508, 1452, 2.06], [TT.ringEnd + 0.4, 510, 1450, 2.14]]);
+      [b + 1.1, 706, 960, 2.2], [b + 1.60, 716, 1090, 2.25], [b + 2.1, 690, 1220, 2.15], [b + 2.64, 500, 1360, 1.74], [b + 3.18, 610, 1432, 2.0], [TT.ask + 0.05, 548, 1462, 2.2], [TT.ask + 0.75, 514, 1478, 2.46], [TT.pick - 0.05, 514, 1478, 2.52], [TT.pick + 0.6, 508, 1452, 2.06], [TT.ringEnd + 0.4, 510, 1450, 2.14]]);
   }
   function shotFirst(g, t) {
     const TT = times(), a = shake(t, TT.crack, 13), c = shake(t, TT.bang, 9);
@@ -327,6 +341,8 @@
     flatT(g);
     const dn = sstep(TT.crack + 0.35, TT.crack + 1.0, t); if (dn < 1) { L.sill(g, dn * 520); phoneHand(g, t, dn * 700); }
     title(g, t);
+    // the kick is behind the wall, so it's written on it, for whoever has the sound off
+    const bg = t - TT.bang; if (bg >= -0.01 && bg < 0.60) { const j = shake(t, TT.bang, 10), a = 1 - sstep(0.42, 0.60, bg), z = 1 + 0.30 * Math.exp(-Math.max(0, bg) * 16); g.save(); g.translate(394 + j[0], 742 + j[1]); g.rotate(-0.12); g.scale(z, z); txt(g, 'BANG!', 0, 0, 178, NAVY, { align: 'center', stroke: NAVY, sw: 0.27, a }); txt(g, 'BANG!', 0, 0, 178, RED, { align: 'center', stroke: CREAM, sw: 0.13, a }); g.restore(); }
     // the officer's question, word by word as she asks it, then YES and NO and a ring that runs out
     if (t > TT.ask) {
       const q0 = wi('o01', 3) - 0.04, push = mj(clamp((t - TT.pick + 0.1) / 0.35)), ex = sstep(TT.cuffs - 0.12, TT.cuffs, t);
@@ -343,7 +359,7 @@
   // the handcuffs, close on the wrists: blue sleeves, bare hands, her glove shutting the second one
   function shotCuffs(g, t) {
     D.brush(0.5, 0.75); const TT = times(), u = t - TT.cuffs, click = TT.cuffs + 0.66, k = mj(clamp((t - click + 0.14) / 0.14)), kick = jolt(t, click, 7, 9) * 10;
-    soft(g, 15, (q) => { cam(q, [560, 1500, 4.2]); L.front(q, { wall: 1, door: 1, porch: 1 }); L.ground(q, 0); flatT(q); blob(q, [[190, 170], [540, 110], [890, 170], [1010, 520], [960, 1420, 1], [120, 1420, 1], [70, 520]], 0.6); ink(q, '#2a61c8', { ts: 3 }); q.beginPath(); q.rect(100, 1410, 880, 700); ink(q, '#373d4d', { ts: 3 }); });
+    soft(g, 15, (q) => { cam(q, [560, 1500, 4.2]); L.front(q, { wall: 1, door: 1, porch: 1 }); L.ground(q, 0); flatT(q); blob(q, [[60, -260, 1], [1020, -260, 1], [1030, 520], [960, 1420, 1], [120, 1420, 1], [50, 520]], 0.6); ink(q, '#2a61c8', { ts: 3 }); q.beginPath(); q.rect(100, 1410, 880, 700); ink(q, '#373d4d', { ts: 3 }); });
     flatT(g); const z = 1 + 0.05 * clamp(u / 1.5); g.translate(540, 960); g.scale(z, z); g.translate(-540, -960 + kick);
     const LK = P.LOOK.old, BL = P.COL.BLUE, BD = P.COL.BLUED;
     // m: +1 the arm on our left, -1 its mirror. Its forearm comes down from the elbow at his side to the wrist at (540 -/+ 128, 1010)
@@ -371,49 +387,62 @@
     for (const [x, y, r] of [[506, 906, 0.35], [540, 918, 1.57], [574, 906, -0.35]]) { g.save(); g.translate(x, y); g.rotate(r); pen(g, '#5b6474', 20); ell(g, 0, 0, 30, 15); g.stroke(); pen(g, '#c4ccd8', 11); ell(g, 0, 0, 30, 15); g.stroke(); g.restore(); }
     // her glove shutting the second one, gone after the click
     const gx = sstep(click + 0.12, click + 0.42, t); if (gx < 1) { g.save(); g.translate(-gx * 520, gx * 260); tube(g, [[-110, 640], [70, 720], [220, 800]], 250, 220, 180); ink(g, '#25395f', { ts: 3 }); g.save(); g.translate(268, 836); g.rotate(0.59); g.scale(4.0, 4.0); P.hand(g, P.LOOK.cop, 0, 0, 0, 'grip', { fl: 1 }); g.restore(); g.restore(); }
-    flatT(g); chip(g, 'IF YOU SAID YES', 940, 292, { align: 'right', size: 44 });
+    flatT(g); tagYes(g);
   }
   // the car pulls away with him in the back, shouting and pointing at the house; then the slipper, and the line
-  const seatMan = (tw) => (g) => { const b = Math.max(0, Math.sin(tw * 10)) * 9; g.save(); g.translate(106, -141); g.scale(0.215, 0.215); P.manFront(g, P.LOOK.old, { aL: { at: [-146, -92 + b], pose: 'open', rot: -1.62, side: -1, fl: 1 }, aR: { at: [150, -98 - b], pose: 'open', rot: -1.50, side: 1, fl: -1 }, head: { op: 0.45 + 0.5 * Math.max(0, Math.sin(tw * 13)), brow: 0.9, look: [3, -3], turn: 0.1 } }); g.restore(); };
+  // he's cuffed behind his back, so it's only his face at the glass, shouting at you, and his breath on the pane
+  const seatMan = (tw) => (g) => { const sh = Math.max(0, Math.sin(tw * 13)); g.save(); g.translate(114 + Math.sin(tw * 6.5) * 2.2, -132); g.rotate(0.04 * Math.sin(tw * 4.1)); g.scale(0.245, 0.245); P.manFront(g, P.LOOK.old, { head: { op: 0.55 + 0.65 * sh, brow: 0.55, sad: 1, look: [-1, 1], turn: -0.05, rot: -0.03, y: 4 } }); g.restore(); for (const [dx, dy, r, a] of [[-19, -1, 9, 0.22], [20, 0, 9, 0.22], [0, 9, 13, 0.14]]) { ell(g, 113 + dx, -143 + dy, r * (0.8 + 0.35 * sh), r * 0.6 * (0.8 + 0.35 * sh)); g.fillStyle = `rgba(255,255,255,${a})`; g.fill(); } };
   function shotAway(g, t) {
     const TT = times(), u = t - TT.drive, tw = E.cop1 + 9 + u;
     const go = clamp((t - TT.drive - 0.12) / 1.75), cx = lerp(706, -520, go * go * (1.7 - 0.7 * go));
-    const c = spline(t, [[TT.drive, 560, 1440, 1.86], [TT.still - 0.2, 440, 1424, 1.86], [TT.still + 1.0, 462, 1404, 2.12], [TT.glass, 470, 1402, 2.24]]);
+    const c = spline(t, [[TT.drive, 652, 1446, 2.05], [TT.drive + 0.45, 640, 1442, 2.03], [TT.still - 0.2, 440, 1424, 1.86], [TT.still + 1.0, 462, 1404, 2.12], [TT.glass, 470, 1402, 2.24]]);
     cam(g, c); world(g, tw, { cuffed: 0, slipper: true, carX: cx, seat: seatMan(tw), noCop: true, car: cx > -500 });
     flatT(g);
-    chip(g, 'IF YOU SAID YES', 940, 292, { align: 'right', size: 44, a: 1 - sstep(TT.still - 0.25, TT.still, t) });
+    tagYes(g, 1 - sstep(TT.still - 0.25, TT.still, t));
     const ex = 1 - sstep(en('n05') + 0.30, en('n05') + 0.52, t), eg = 1 - sstep(TT.glass - 0.02, TT.glass + 0.1, t);
     wordsLine(g, t, [['THE', wi('n05', 1) - 0.05], ['BURGLAR’S', wi('n05', 2) - 0.05]], 540, 440, 141, '#ffffff', { ...OUT, a: ex }); wordsLine(g, t, [['STILL', wi('n05', 3) - 0.05], ['INSIDE.', wi('n05', 4) - 0.05]], 540, 596, 168, SUN, { ...OUT, a: ex });
-    const w0 = en('n05') + 0.58, wp = mj(clamp((t - w0) / 0.26)); if (wp > 0) { g.save(); g.globalAlpha *= eg; card(g, 548, 876, 392, 204, { s: wp, rot: 0.03, draw: (q, w) => { txt(q, 'SAID NO?', w / 2, 80, 66, '#d23a2c', { align: 'center' }); txt(q, 'YOU WERE RIGHT.', w / 2, 164, 68, '#1f8a5b', { align: 'center', fit: 344 }); } }); g.restore(); }
+    const w0 = en('n05') + 0.58, wp = mj(clamp((t - w0) / 0.26)); if (wp > 0) { g.save(); g.globalAlpha *= eg; card(g, 456, 836, 480, 250, { s: wp, rot: 0.03, draw: (q, w) => { txt(q, 'SAID NO?', w / 2, 100, 84, '#d23a2c', { align: 'center' }); txt(q, 'YOU WERE RIGHT.', w / 2, 202, 84, '#1f8a5b', { align: 'center', fit: 424 }); } }); g.restore(); }
   }
   // the glass replay: rewind, the wall turns to glass, the kick, the freeze, the tiptoe, the run
   function twReplay(t) {
-    const TT = times(), b = E.bang, g0 = TT.glass, r1 = g0 + 0.90, w0 = E.up - 0.42;               // from just before he sets his cup down
+    // it runs on at its own pace so that the cup comes down just after "...behind that wall": the clink is the line's answer. He listens, then both of them go to the door
+    const TT = times(), b = E.bang, g0 = TT.glass, r1 = g0 + 0.90, tc = Math.max(r1 + 0.3, en('n06') + 0.14), w0 = E.up - (tc - r1), hold = tc + 0.38;
     if (t < r1) return lerp(b + 7.5, w0, mj((t - g0) / (r1 - g0)));
-    if (t < TT.freeze) return lerp(w0, b + 0.02, (t - r1) / (TT.freeze - r1));
-    if (t < TT.thaw) return b + 0.02 + 0.02 * clamp((t - TT.freeze) / 0.2);
-    if (t < TT.run) return lerp(b + 0.04, E.db0, Math.pow((t - TT.thaw) / (TT.run - TT.thaw), 1.15));
+    if (t < tc) return w0 + (t - r1);
+    if (t < hold) return lerp(E.up, E.go - 0.10, (t - tc) / (hold - tc));
+    if (t < TT.freeze) return lerp(E.go - 0.10, b - 0.014, (t - hold) / (TT.freeze - hold));
+    if (t < TT.thaw) return lerp(b - 0.014, b + 0.045, 1 - Math.pow(1 - (t - TT.freeze) / (TT.thaw - TT.freeze), 3));       // the kick, all but stopped: the door goes on swinging behind him
+    if (t < TT.run) return lerp(b + 0.045, E.db0, Math.pow((t - TT.thaw) / (TT.run - TT.thaw), 1.15));
     if (t < TT.there) return lerp(E.db0, E.out1, (t - TT.run) / (TT.there - TT.run));
     return E.out1 + (t - TT.there);
   }
   function chalk(g, x, y, rx, ry, k, col) { if (k <= 0) return; pen(g, 'rgba(19,33,58,0.45)', 9); g.beginPath(); g.ellipse(x, y + 1.5, rx, ry, -0.06, -1.9, -1.9 + (TAU + 0.35) * k); g.stroke(); pen(g, col, 5.2); g.beginPath(); g.ellipse(x, y, rx, ry, -0.06, -1.9, -1.9 + (TAU + 0.35) * k); g.stroke(); }
+  // what the kick throws: splinters off the latch, out fast and then hanging in the air, and the strokes of the blow
+  const SPLINTERS = (() => { const r = C.mulberry32(924), a = []; for (let i = 0; i < 17; i++) a.push([Math.PI * (i % 5 === 4 ? 0 : 1) + (r() - 0.5) * 2.5, 30 + r() * 78, 4 + r() * 7, r() * TAU, (r() - 0.5) * 6, i % 2 ? '#c98a4c' : '#7b4526']); return a; })();
+  function burst(g, u, k) {
+    const out = 1 - Math.exp(-Math.max(0, u) / 0.15); g.save(); g.globalAlpha *= k;
+    for (const [an, d, l, r0, w, col] of SPLINTERS) { const q = d * (0.12 + 0.88 * out) + u * 2.6 * d / 60; g.save(); g.translate(503 + Math.cos(an) * q, 778 + Math.sin(an) * q * 0.9 + 1.5 * u * u); g.rotate(r0 + w * out + 0.25 * u * Math.sign(w)); poly(g, [[-l, -1.9], [l, 0], [-l * 0.8, 2.3]]); g.fillStyle = col; g.fill(); g.restore(); }
+    const f = 1 - sstep(0.30, 0.75, u); if (f > 0) { pen(g, `rgba(255,255,255,${f})`, 4.6); for (const an of [-1.9, -1.25, -0.55, 0.55, 1.25, 1.9]) { const a0 = 15 + 9 * out, a1 = 22 + 24 * out; g.beginPath(); g.moveTo(507 + Math.cos(an) * a0, 797 + Math.sin(an) * a0); g.lineTo(507 + Math.cos(an) * a1, 797 + Math.sin(an) * a1); g.stroke(); } }
+    g.restore();
+  }
   function shotGlass(g, t) {
     const TT = times(), tw = twReplay(t), gl = sstep(TT.glass + 0.30, TT.glass + 0.95, t), a = shake(t, TT.freeze, 12);
-    const c = spline(t, [[TT.glass, 470, 1402, 2.24], [TT.glass + 0.55, 530, 1100, 1.30], [TT.glass + 1.15, 541, 1020, 1.22], [TT.freeze - 1.05, 541, 985, 1.27], [TT.freeze - 0.18, 512, 762, 2.2], [TT.freeze + 0.3, 512, 748, 2.62], [TT.thaw, 512, 746, 2.8], [TT.run, 560, 800, 2.3], [lerp(TT.run, TT.there, 0.45), 690, 1080, 1.75], [TT.there, 560, 1420, 1.86], [TT.there + 0.8, 506, 1446, 2.16], [TT.yes, 496, 1440, 2.36]]);
+    const c = spline(t, [[TT.glass, 470, 1402, 2.24], [TT.glass + 0.55, 530, 1100, 1.30], [TT.glass + 1.15, 541, 1020, 1.22], [TT.freeze - 1.05, 541, 985, 1.27], [TT.freeze - 0.18, 512, 762, 2.2], [TT.freeze + 0.3, 514, 748, 2.60], [wi('n07', 7), 508, 752, 2.74], [TT.thaw - 0.25, 494, 768, 3.05], [TT.thaw + 0.35, 497, 764, 2.92], [TT.run, 560, 800, 2.3], [lerp(TT.run, TT.there, 0.45), 690, 1080, 1.75], [TT.there, 560, 1420, 1.86], [TT.there + 0.8, 506, 1446, 2.16], [TT.yes, 496, 1440, 2.36]]);
     cam(g, c, a[0], a[1]);
     const late = t > TT.there, bl = Math.abs(((t + 0.9) % 3.1) - 1.5) < 0.06 ? 1 : 0;
     const frz = t > TT.freeze && t < TT.thaw, cl = frz ? key(t, [[TT.freeze, 0.9], [TT.freeze + 0.9, 0.9], [TT.freeze + 1.2, 0.35], [TT.freeze + 2.0, 0.35], [TT.freeze + 2.3, 1], [TT.thaw - 0.4, 1], [TT.thaw, 0.9]]) : undefined;
-    world(g, tw, { glass: late ? 1 - 0 : gl, t: 0, catT: t > TT.freeze ? t : undefined, catLook: cl, cop: { op: 0, close: late ? bl : 0, brow: 0.1 } });
+    const back = sstep(TT.there - 0.20, TT.there + 0.14, t);                                                               // out in the street again, the wall comes back: it's the same moment you saw
+    world(g, tw, { mid: t > TT.freeze && t < TT.run ? (q) => burst(q, t - TT.freeze, 1 - sstep(TT.thaw + 0.05, TT.thaw + 0.4, t)) : null, glass: Math.min(gl, 1 - back), t: 0, catT: t > TT.freeze ? t : undefined, catLook: cl, catEar: frz ? 1 : undefined, cop: { op: 0, close: late ? bl : 0, brow: 0.1 } });
     // the clink, seen this time: three strokes off the cup as it meets its saucer
     const ck = tw - E.up; if (t > TT.glass + 0.9 && ck > -0.02 && ck < 0.36) { const k = sstep(-0.02, 0.10, ck), f = 1 - sstep(0.2, 0.36, ck); pen(g, `rgba(255,255,255,${f})`, 5); for (const q of [-2.35, -1.57, -0.79]) { g.beginPath(); g.moveTo(222 + Math.cos(q) * (17 + 8 * k), 788 + Math.sin(q) * (17 + 8 * k)); g.lineTo(222 + Math.cos(q) * (20 + 22 * k), 788 + Math.sin(q) * (20 + 22 * k)); g.stroke(); } }
     // two labels, two rings
     const lab = sstep(TT.freeze + 0.16, TT.freeze + 0.32, t) * (1 - sstep(TT.thaw - 0.05, TT.thaw + 0.12, t));
-    if (lab > 0) { g.save(); g.globalAlpha *= lab; const z = c[2]; chalk(g, 446, 756, 40, 46, sstep(wi('n07', 11) - 0.16, wi('n07', 11) + 0.10, t), SUN); chalk(g, 446, 872, 34, 16, sstep(wi('n07', 13) - 0.16, wi('n07', 13) + 0.10, t), SUN); g.restore(); void z; }
+    if (lab > 0) { g.save(); g.globalAlpha *= lab; chalk(g, 441, 756, 40, 46, sstep(wi('n07', 11) - 0.16, wi('n07', 11) + 0.10, t), SUN); chalk(g, 441, 872, 34, 16, sstep(wi('n07', 13) - 0.16, wi('n07', 13) + 0.10, t), SUN); g.restore(); }
     flatT(g);
-    if (t < TT.glass + 0.9) txt(g, '◀◀', 928, 356, 74, '#ffffff', { align: 'right', kind: 'semi', stroke: NAVY, sw: 0.15 });
-    if (lab > 0) { g.save(); g.globalAlpha *= lab; chip(g, 'LIVES HERE', 356, 452, { align: 'center', size: 62, col: '#1f8a5b' }); chip(g, 'BURGLAR', 748, 452, { align: 'center', size: 62, col: RED }); g.restore(); }
+    if (t < TT.glass + 0.9) { R(g, 772, 279, 168, 104, 18); g.fillStyle = NAVY; g.fill(); for (const x of [798, 854]) { poly(g, [[x, 331], [x + 54, 299], [x + 54, 363]]); g.fillStyle = CREAM; g.fill(); } }
+    if (lab > 0) { g.save(); g.globalAlpha *= lab; const lx = (wx) => 540 + c[2] * (wx - c[0]), ly = 960 + c[2] * (608 - c[1]) - 92; chip(g, 'LIVES HERE', lx(440), ly, { align: 'center', size: 62, col: '#1f8a5b' }); chip(g, 'BURGLAR', Math.min(lx(578), 812), ly, { align: 'center', size: 62, col: RED }); g.restore(); }
     if (late) {
-      chip(g, 'IF YOU SAID YES', 940, 292, { align: 'right', size: 44, a: sstep(TT.there, TT.there + 0.2, t) });
+      tagYes(g, sstep(TT.there, TT.there + 0.2, t) * (1 - sstep(wi('n08', 6) - 0.34, wi('n08', 6) - 0.14, t)));
       wordsLine(g, t, [['BUT', wi('n08', 6) - 0.05], ['THEY', wi('n08', 7) - 0.05]], 540, 452, 104, '#ffffff', OUTS); wordsLine(g, t, [['BELIEVED', wi('n08', 8) - 0.05], ['YOU.', wi('n08', 9) - 0.05, SUN]], 540, 584, 138, '#ffffff', OUT);
     }
   }
@@ -427,10 +456,24 @@
     cam(g, c);
     world(g, tw, {
       cuffed: 0, noMen: true, noCop: true, car: false, slipper: true, catLook: lerp(-0.4, 0, turn), catBlink: t > TT.curtain + 1.62 && t < TT.curtain + 1.76 ? 1 : 0, curtain: cur, fingers: edge < 346 ? edge : null,
-      men: (q) => atWindow(q, P.LOOK.burglar, tw, { x: 266, aR: grab > 0 ? { at: [lerp(118, (hx - 266) / S, grab), lerp(292, 66, Math.pow(grab, 0.8))], pose: grab > 0.5 ? 'grip' : 'loose', rot: lerp(1.6, -0.15, grab), side: 1, over: true } : undefined, head: { look: eyes, turn: lerp(-0.7, 0, turn), rot: lerp(-0.05, 0, turn), brow: lerp(-0.4, -1, turn), heavy: lerp(0.3, 0.2, turn) } }),
+      men: (q) => atWindow(q, P.LOOK.burglar, tw, { x: 266, aR: grab > 0 ? { at: [lerp(118, (hx - 266) / S, grab), lerp(292, 66, Math.pow(grab, 0.8))], pose: grab > 0.5 ? 'grip' : 'loose', rot: lerp(1.6, -0.15, grab), side: 1, over: true, k: 0.26 } : undefined, head: { look: eyes, turn: lerp(-0.7, 0, turn), rot: lerp(-0.05, 0, turn), brow: lerp(-0.4, -1, turn), heavy: lerp(0.3, 0.2, turn) } }),
     });
-    flatT(g); chip(g, 'IF YOU SAID YES', 940, 292, { align: 'right', size: 44, a: 1 - sstep(TT.yes + 0.75, TT.yes + 1.0, t) });
+    flatT(g); tagYes(g, sstep(at('n10') - 0.06, at('n10') + 0.10, t) * (1 - sstep(en('n10') + 0.10, en('n10') + 0.34, t)));
   }
+
+  // ------------------------------------------------------------------ for the sound (tools/clock.mjs): the marks, every footfall on the world
+  // clock, and where the replay puts them, so a step and its sound can't drift apart
+  window.CLOCK = () => {
+    times(); const X = E, feet = [];
+    const walk = (who, on, F, t0, t1, till = 1e9) => { const n = F.length - 2; for (let j = 1; j <= n; j++) { const w = t0 + (t1 - t0) * j / n; if (w <= till + 1e-6) feet.push({ who, on, w, x: F[j + 1][0] }); } };
+    walk('burglar', 'wood', flat(520, 326, 1516, 1510, 5), X.in1 - 0.08, X.in2); walk('burglar', 'wood', flat(300, 580, L.F0, L.F0, 5), X.in2, X.a0);
+    const us = 3.42 / 6; for (let j = 1; j <= 6; j++) { const u = j / 6, w = u <= us ? X.a0 + (X.stop - X.a0) * (1 - Math.pow(1 - u / us, 1 / 1.25)) : X.go + (X.a1 - X.go) * Math.pow((u - us) / (1 - us), 1 / 1.35); feet.push({ who: 'burglar', on: u <= us ? 'stair' : 'creep', w, x: UPA[j + 1][0] }); }
+    walk('burglar', 'creep', UPB, X.b0, X.b1); walk('burglar', 'wood', flat(580, 330, L.F2, L.F2, 5), X.in3, X.in4);
+    walk('old', 'floor', flat(232, 486, L.F2, L.F2, 6), X.walk0, X.walk1); walk('old', 'tiptoe', flat(420, 582, L.F2, L.F2, 4), X.slip0, X.db0);
+    walk('old', 'stair', DNB, X.db0, X.db1); walk('old', 'stair', DNA, X.da0, X.da1); walk('old', 'floor', flat(585, 300, L.F0, L.F0, 6), X.da1, X.hall1); walk('old', 'snow', flat(296, 672, 1506, 1588, 7), X.hall1, X.out1);
+    const replay = []; for (let t = T.glass; t < T.yes; t += 1 / 120) replay.push([+t.toFixed(4), +twReplay(t).toFixed(4)]);
+    return { T, E, feet: feet.sort((a, b) => a.w - b.w), replay };
+  };
 
   // ------------------------------------------------------------------ the film: one canvas, one shot at a time
   C.scene({

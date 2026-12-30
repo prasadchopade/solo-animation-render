@@ -76,12 +76,14 @@
   }
   const TEX = { k: 1, a: 1 };        // a shot's stroke size and strength: 1 as drawn; a close-up asks for less, for its whole length
   const brush = (k = 1, a = 1) => { TEX.k = k; TEX.a = a; };
+  const DK = new Map();                // how much light chalk a colour takes: all of it on a light or mid colour, less on a dark one, where it reads as scratches
+  const chalkOn = (col) => { if (!DK.has(col)) { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(col); DK.set(col, m ? lerp(0.45, 1, clamp(((0.3 * parseInt(m[1], 16) + 0.59 * parseInt(m[2], 16) + 0.11 * parseInt(m[3], 16)) / 255 - 0.16) / 0.20)) : 1); } return DK.get(col); };
   // fill the current path with a colour, then the brush texture over it (fixed to the shape's own space)
   function ink(g, col, o = {}) {
     const rule = o.rule || 'nonzero'; g.fillStyle = col; g.fill(rule);
     if (o.tx === 0) return;
     const T = textures(g), sc = (o.ts ?? 1.4) * TEX.k;
-    for (const [k, a] of [['dark', o.td ?? 0.8], ['light', o.tl ?? 0.7]]) {
+    for (const [k, a] of [['dark', o.td ?? 0.8], ['light', (o.tl ?? 0.7) * chalkOn(col)]]) {
       if (!a) continue;
       T[k].setTransform(new DOMMatrix([sc, 0, 0, sc, o.tox ?? 0, o.toy ?? 0])); g.save(); g.globalAlpha *= a * TEX.a; g.fillStyle = T[k]; g.fill(rule); g.restore();
     }

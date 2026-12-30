@@ -71,14 +71,13 @@
     R(g, 170, 1118, 250, 58, 12); ink(g, '#e9785f', { ts: 1 }); R(g, 158, 1070, 20, 120, 5); ink(g, '#8d5230', { ts: 0.8 }); R(g, 186, 1092, 74, 36, 14); ink(g, '#ffffff', { ts: 0.8 }); R(g, 250, 948, 104, 74, 4); ink(g, '#f6cf6a', { ts: 0.8 }); g.beginPath(); g.rect(260, 958, 84, 54); ink(g, '#5fa9c9', { ts: 0.8 });
     // his room: a shelf of books, a lamp, an armchair, a rug
     R(g, 382, 640, 92, 8, 2); ink(g, '#8d5230', { ts: 0.7 }); const bk = ['#e2574a', '#2f6bdc', '#f6cf6a', '#7b4f9e', '#2fae9f', '#e9785f', '#fffaf0']; for (let i = 0; i < 7; i++) { const h = 30 + (i * 13) % 14; g.beginPath(); g.rect(388 + i * 12, 640 - h, 10, h); ink(g, bk[i], { ts: 0.5 }); }
-    g.beginPath(); g.rect(178, WT.y + WT.h + 2, 268, F2 - WT.y - WT.h - 2); ink(g, '#a5653c', { ts: 0.9 }); pen(g, 'rgba(70,36,20,0.40)', 3); for (const x of [190, 276, 362]) g.strokeRect(x, WT.y + WT.h + 18, 74, 46); R(g, 170, WT.y + WT.h - 4, 284, 12, 4); ink(g, '#d79a5f', { ts: 0.8 });      // the window seat the cat sits on
     R(g, 146, F2 - 8, 300, 9, 4); ink(g, '#c9503f', { ts: 0.8 });
     // floors
     for (const y of [F1, F2]) { g.beginPath(); g.rect(X0, y, y === F2 ? 460 : 430, 16); ink(g, '#8d5230', { ts: 0.9 }); }
     g.beginPath(); g.rect(888, F1, X1 - 888, 16); ink(g, '#8d5230', { ts: 0.9 });
     g.beginPath(); g.rect(X0, F0 - 1, X1 - X0, 18); ink(g, '#8d5230', { ts: 0.9 });
-    // the wall between his room and the landing, with its doorway
-    g.beginPath(); g.rect(499, TOP, 12, 62); ink(g, '#f4d7a4', { ts: 0.8 });
+    // the wall between his room and the landing, cut through, with its doorway
+    g.beginPath(); g.rect(498, TOP, 14, 62); ink(g, '#fffaf0', { ts: 0.8 }); pen(g, 'rgba(110,90,120,0.35)', 2.4); g.stroke(); R(g, 494, 648, 22, 7, 2); ink(g, '#8d5230', { ts: 0.6 });
     flight(g, true); flight(g, false);
   }
 
@@ -93,9 +92,14 @@
     cloth(L0, L0 + 26, -1); cloth(lerp(R0 - 26, L0 + 20, k), R0, 1);
     g.fillStyle = '#8d5230'; g.fillRect(L0 - 6, y0 - 3, R0 - L0 + 12, 6);
   }
-  // the inner door of his room, hung on the wall by the landing: a 0 = shut (edge on), 1 = thrown open into the room
+  // the window seat the cat sits on: under the window, so it stands between us and whoever is in the room
+  function bench(g) {
+    const y = WT.y + WT.h; g.beginPath(); g.rect(178, y + 2, 218, F2 - y - 2); ink(g, '#a5653c', { ts: 0.9 }); pen(g, 'rgba(70,36,20,0.40)', 3); for (const x of [192, 294]) g.strokeRect(x, y + 18, 88, 46); R(g, 170, y - 4, 234, 12, 4); ink(g, '#d79a5f', { ts: 0.8 });
+  }
+  // the inner door of his room, hung on the wall by the landing: a 0 = shut (a slab, edge on, a knob on each side), 1 = thrown open into the room
   function innerDoor(g, a) {
-    const w = 82 * Math.max(0.07, a), x = 505 - w; poly(g, [[505, 652], [x, 652 + a * 9], [x, F2 + a * 5], [505, F2]]); ink(g, '#d8894a', { ts: 0.9 }); pen(g, 'rgba(110,56,20,0.55)', 2.6); g.stroke();
+    if (a < 0.13) { for (const k of [-1, 1]) { ell(g, 505 + k * 9, 774, 4, 4.4); g.fillStyle = '#f0c64f'; g.fill(); } g.beginPath(); g.rect(499.5, 655, 11, F2 - 655); ink(g, '#c67a3e', { ts: 0.7 }); pen(g, 'rgba(90,44,16,0.65)', 2.4); g.stroke(); return; }
+    const w = 94 * a, x = 505 - w; poly(g, [[505, 652], [x, 652 + a * 9], [x, F2 + a * 5], [505, F2]]); ink(g, '#d8894a', { ts: 0.9 }); pen(g, 'rgba(110,56,20,0.55)', 2.6); g.stroke();
     if (a > 0.4) { for (const y of [676, 782]) { poly(g, [[505 - w * 0.16, y], [505 - w * 0.84, y + a * 6], [505 - w * 0.84, y + 78 + a * 2], [505 - w * 0.16, y + 78]]); g.stroke(); } ell(g, 505 - w * 0.90, 774, 3.6, 4.4); g.fillStyle = '#f0c64f'; g.fill(); }
   }
 
@@ -127,7 +131,6 @@
     // the roof with its snow, the chimney
     R(g, 792, 470, 82, 110, 4); ink(g, '#c9503f', { ts: 1.1 }); snowCap(g, 782, 474, 102, 26, 3);
     poly(g, [[X0 - 34, TOP + 6], [X1 + 34, TOP + 6], [X1 - 30, TOP - 62], [X0 + 30, TOP - 62]]); ink(g, '#51608a', { ts: 1.5 }); snowCap(g, X0 - 44, TOP - 22, X1 - X0 + 88, 66, 8, { drip: 0.7 });
-    pen(g, 'rgba(225,243,255,0.95)', 7); const ri = mulberry32(9); for (let i = 0; i < 17; i++) { const ix = X0 - 20 + i * 52 + ri() * 22, il = 10 + ri() * 24; g.beginPath(); g.moveTo(ix, TOP + 4); g.lineTo(ix + 1, TOP + 4 + il); g.stroke(); }
     // window frames, bars, a sheen on the panes, snow on the sills
     const pane = (w, vs, hs, seed) => {
       g.save(); g.beginPath(); g.rect(w.x, w.y, w.w, w.h); g.clip(); g.fillStyle = 'rgba(214,240,255,0.10)'; g.fillRect(w.x, w.y, w.w, w.h); g.fillStyle = 'rgba(255,255,255,0.14)'; poly(g, [[w.x + w.w * 0.62, w.y], [w.x + w.w * 0.76, w.y], [w.x + w.w * 0.40, w.y + w.h], [w.x + w.w * 0.26, w.y + w.h]]); g.fill(); g.restore();
@@ -138,6 +141,8 @@
       R(g, w.x - 30, w.y + w.h + 14, w.w + 60, 17, 4); ink(g, '#fffaf0', { ts: 1 }); snowCap(g, w.x - 32, w.y + w.h + 16, w.w + 64, 24, seed);
     };
     if (wall > 0.01) { g.save(); g.globalAlpha *= wall; pane(W1, [0.30, 0.80], [0.5], 41); pane(W2, [0.34, 0.67], [0.5], 42); if (!o.noTop) pane(WT, [0.745], [], 43); g.restore(); }
+    // the icicles hang from the roof's edge, in front of the window's frame
+    pen(g, 'rgba(225,243,255,0.95)', 7); const ri = mulberry32(9); for (let i = 0; i < 17; i++) { const ix = X0 - 20 + i * 52 + ri() * 22, il = 10 + ri() * 24; g.beginPath(); g.moveTo(ix, TOP + 4); g.lineTo(ix + 1, TOP + 4 + il); g.stroke(); }
     if (wall < 0.99) { g.save(); g.globalAlpha *= 1 - wall; pen(g, 'rgba(255,255,255,0.55)', 3.5); g.setLineDash([12, 9]); for (const w of [W1, W2]) g.strokeRect(w.x, w.y, w.w, w.h); g.setLineDash([]); g.restore(); }
     // the front door: closed, or hanging open on the dark hall with its jamb split
     const dk = o.door ?? 0, D0 = DOOR;
@@ -169,13 +174,15 @@
     g.beginPath(); g.rect(-900, 1626, 2900, 20); ink(g, '#c9d5ec', { ts: 1.2 }); g.beginPath(); g.rect(-900, 1644, 2900, 240); ink(g, '#8f97b4', { ts: 2 }); g.beginPath(); g.rect(-900, 1876, 2900, 900); ink(g, '#eef4ff', { ts: 2, td: 0.16, tl: 0 });
     g.save(); g.beginPath(); g.rect(-900, 1644, 2900, 240); g.clip(); for (const [y, h, a] of [[1652, 16, 0.75], [1704, 26, 0.55], [1770, 18, 0.5], [1822, 40, 0.8]]) { blob(g, [[-900, y], [-300, y + 6], [300, y - 2], [900, y + 5], [2000, y], [2000, y + h], [900, y + h - 5], [300, y + h + 3], [-900, y + h]], 0.6); g.fillStyle = `rgba(244,248,255,${a})`; g.fill(); } g.restore();
   }
-  // a slipper lying in the snow
+  // a slipper lying in the snow: a checked cover over the toes, the heel end open on its fluffy inside
   function slipper(g, x, y, s) {
-    g.save(); g.translate(x, y); g.scale(s, s); g.rotate(-0.22);
-    g.fillStyle = 'rgba(96,126,192,0.40)'; ell(g, 4, 16, 62, 15); g.fill();
-    blob(g, [[-50, 2], [-34, -20], [2, -24], [38, -14], [60, 4], [52, 18], [0, 22], [-44, 18]], 0.7); ink(g, '#6d3d3a', { ts: 0.6 });
-    pen(g, 'rgba(236,190,150,0.5)', 3); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(2 + i * 14, -20 + i * 5); g.lineTo(-4 + i * 14, 18); g.stroke(); } g.beginPath(); g.moveTo(-2, 0); g.lineTo(58, 8); g.stroke();
-    blob(g, [[-52, 0], [-38, -22], [-4, -25], [8, -12], [-8, 2], [-40, 8]], 0.7); ink(g, '#d9ccb6', { ts: 0.6 }); blob(g, [[-42, -2], [-32, -15], [-8, -17], [-2, -9], [-14, -1], [-34, 3]], 0.7); g.fillStyle = '#3a2024'; g.fill();
+    g.save(); g.translate(x, y); g.scale(s, s); g.rotate(-0.18);
+    g.fillStyle = 'rgba(96,126,192,0.42)'; ell(g, 6, 21, 80, 17); g.fill();
+    blob(g, [[-72, 4], [-56, -19], [0, -25], [50, -22], [74, 0], [56, 22], [0, 27], [-54, 23]], 0.7); ink(g, '#b98a62', { ts: 0.6 });                                    // the sole
+    blob(g, [[-64, 2], [-50, -14], [-8, -19], [16, -18], [18, 17], [-8, 20], [-48, 17]], 0.7); ink(g, '#fff1da', { ts: 0.6 }); g.fillStyle = 'rgba(120,70,40,0.22)'; ell(g, -20, 5, 34, 9); g.fill();
+    const top = [[-2, -20], [16, -44], [50, -38], [76, -8], [68, 14], [34, 24], [4, 22], [10, 2]]; blob(g, top, 0.7); ink(g, '#8a4640', { ts: 0.6 });                    // the cover
+    g.save(); blob(g, top, 0.7); g.clip(); pen(g, 'rgba(244,206,168,0.60)', 3.4); for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(14 + i * 15, -48); g.lineTo(6 + i * 15, 28); g.stroke(); } for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-6, -30 + i * 16); g.quadraticCurveTo(40, -34 + i * 17, 84, -14 + i * 14); g.stroke(); } g.restore();
+    for (let i = 0; i < 7; i++) { const u = i / 6; ell(g, lerp(0, 6, Math.sin(u * Math.PI)) + (u < 0.5 ? lerp(3, 9, u * 2) : lerp(9, 2, u * 2 - 1)), lerp(-26, 21, u), 9, 7.5); ink(g, '#fff1da', { tx: 0 }); }                   // its woolly edge
     g.restore();
   }
   // the police car, side on, facing left. (x, y): its middle on the road. o: { t, seat(g) draws who's in the back, brake, bob }
@@ -185,7 +192,7 @@
     const cabin = [[-150, -128], [-96, -214, 0], [-40, -226], [96, -226], [150, -212], [214, -128, 1], [-150, -128, 1]];
     blob(g, cabin, 0.5); ink(g, '#f3f6fb', { ts: 1.2 });
     const glassR = () => { g.beginPath(); g.moveTo(44, -208); g.lineTo(100, -208); g.quadraticCurveTo(132, -206, 146, -190); g.lineTo(184, -134); g.lineTo(44, -134); g.closePath(); }, glassL = () => { g.beginPath(); g.moveTo(-122, -134); g.lineTo(-82, -198); g.quadraticCurveTo(-74, -208, -58, -208); g.lineTo(26, -208); g.lineTo(26, -134); g.closePath(); };
-    for (const [G, back] of [[glassL, 0], [glassR, 1]]) { G(); g.fillStyle = '#3c4c66'; g.fill(); g.save(); G(); g.clip(); if (back && o.seat) o.seat(g); g.fillStyle = 'rgba(190,226,250,0.20)'; g.fillRect(-160, -220, 380, 100); g.fillStyle = 'rgba(255,255,255,0.20)'; poly(g, back ? [[70, -215], [92, -215], [56, -130], [34, -130]] : [[-70, -215], [-40, -215], [-86, -130], [-116, -130]]); g.fill(); g.restore(); }
+    for (const [G, back] of [[glassL, 0], [glassR, 1]]) { G(); g.fillStyle = '#3c4c66'; g.fill(); g.save(); G(); g.clip(); if (back && o.seat) o.seat(g); if (!back && o.driver) o.driver(g); g.fillStyle = 'rgba(190,226,250,0.20)'; g.fillRect(-160, -220, 380, 100); g.fillStyle = 'rgba(255,255,255,0.20)'; poly(g, back ? [[70, -215], [92, -215], [56, -130], [34, -130]] : [[-70, -215], [-40, -215], [-86, -130], [-116, -130]]); g.fill(); g.restore(); }
     blob(g, [[-320, -34, 1], [-322, -84], [-300, -112], [-150, -132], [214, -132], [312, -116], [324, -70], [320, -34, 1]], 0.45); ink(g, '#f8fafe', { ts: 1.2 });
     g.save(); blob(g, [[-320, -34, 1], [-322, -84], [-300, -112], [-150, -132], [214, -132], [312, -116], [324, -70], [320, -34, 1]], 0.45); g.clip();
     for (let i = 0; i < 22; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#2b57b8' : '#ffd23f'; g.fillRect(-330 + i * 30, -104 + j * 19, 30, 19); }
@@ -206,5 +213,5 @@
     g.restore();
   }
 
-  window.L = { curtain, innerDoor, F0, F1, F2, TOP, X0, X1, DOOR, WT, W1, W2, N, RUN, RISE, stepA, stepB, sky, neighbours, rooms, front, flight, rail, ground, print, slipper, car, sill, snowCap, paper };
+  window.L = { curtain, innerDoor, bench, F0, F1, F2, TOP, X0, X1, DOOR, WT, W1, W2, N, RUN, RISE, stepA, stepB, sky, neighbours, rooms, front, flight, rail, ground, print, slipper, car, sill, snowCap, paper };
 })();

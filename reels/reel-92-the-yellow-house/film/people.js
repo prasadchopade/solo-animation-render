@@ -1,12 +1,12 @@
 // Reel 92 · The Yellow House — the people: the burglar and the old man, who match only at a glance (a grey woolly hat / grey hair,
-// a blue zip jacket / a blue cardigan, dark jeans / dark cords, boots / slippers, gloves / bare hands, stubble / a moustache), the
-// officer, and the cat. Each is drawn in his own units (a man is about 1000 tall, y down, the ground at 0). Limbs are one shape
+// a blue zip jacket / a blue cardigan, dark jeans / dark cords, boots / slippers, gloves / bare hands, a short dark moustache over
+// stubble / a full grey one), the officer, and the cat. Each is drawn in his own units (a man is about 1000 tall, y down, the ground at 0). Limbs are one shape
 // (draw.js limb); hands are whole poses, swapped and never morphed; hair, hat and moustache are drawn in the head's own frame.
 (() => {
   const { clamp, lerp } = C;
   const { TAU, sstep, mj, R, ell, lg, rg, blob, line, ink, pen, limb, tube, bend, joint } = window.D;
   const SK = '#e6aa80', SKD = '#c98a61', SKH = '#f3c29c';
-  const BLUE = '#2f6bdc', BLUED = '#2150b0', BLUEDD = '#1a3f8d', GREY = '#8e98a5', GREYD = '#707a88', GREYH = '#aeb7c2';
+  const BLUE = '#2f6bdc', BLUED = '#2150b0', BLUEDD = '#1a3f8d', GREY = '#8e98a5', GREYD = '#707a88', GREYH = '#aeb7c2', TASH = '#69717e';
   const TRO = '#3b4152', TROD = '#2d3242';
   const LOOK = {
     burglar: { id: 'burglar', hat: true, jacket: true, boots: true, skin: SK, skinD: SKD, glove: '#2f323d', gloveD: '#20232c' },
@@ -24,7 +24,7 @@
       pen(g, '#c9a24a', 4); for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(8, -26 + i * 12); g.lineTo(28, -22 + i * 12); g.stroke(); }
     } else {
       blob(g, [[-25, -40, 1], [23, -40, 1], [27, 12, 1], [-29, 12, 1]], 0.4); ink(g, far ? '#4a4152' : '#5a5064', { ts: 0.6 });                     // a dark sock
-      blob(g, [[-36, 6], [4, 0], [38, 6], [74, 18], [80, 38, 1], [-35, 42, 1]], 0.6); ink(g, far ? '#54302f' : '#6d3d3a', { ts: 0.6 });              // a soft slipper, no heel
+      blob(g, [[-36, 6], [4, 0], [38, 6], [74, 18], [80, 38, 1], [-35, 42, 1]], 0.6); ink(g, far ? '#6c3834' : '#8a4640', { ts: 0.6 });              // a soft slipper, no heel
       pen(g, 'rgba(236,190,150,0.42)', 3); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-14 + i * 22, 10 + i * 3); g.lineTo(-20 + i * 22, 38); g.stroke(); } g.beginPath(); g.moveTo(-30, 25); g.lineTo(74, 29); g.stroke();
       blob(g, [[-39, -4], [-10, -9], [24, -6], [32, 6], [6, 11], [-36, 13]], 0.7); ink(g, far ? '#b9ab97' : '#d9ccb6', { ts: 0.6 });                  // its woolly rim
     }
@@ -69,14 +69,16 @@
   // ------------------------------------------------------------------ heads. Radius about 100; origin at the skull's centre
   const HATS = [[84, -56], [70, -114], [16, -148], [-52, -138], [-104, -86], [-114, -20], [-60, -10], [20, -34]];
   const HAIR = [[82, -54], [74, -110], [20, -146], [-52, -138], [-106, -84], [-116, -10], [-100, 38], [-62, 42], [-46, 0], [-28, -26], [10, -40], [46, -62]];
+  const seen = (g, L, x0, y0, x1, y1) => { if (!window.FACES) return; const M = g.getTransform(), q = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([a, b]) => M.transformPoint(new DOMPoint(a, b))), X = q.map((p) => p.x), Y = q.map((p) => p.y); window.FACES.push({ id: L.id, x0: Math.round(Math.min(...X)), x1: Math.round(Math.max(...X)), y0: Math.round(Math.min(...Y)), y1: Math.round(Math.max(...Y)) }); };
   function headSide(g, L, o = {}) {                      // facing +x
+    seen(g, L, -112, -146, 124, 118);
     const op = o.op ?? 0, lk = o.look ?? 0, close = o.close ?? 0;
     const face = [[-20, -112], [48, -92], [78, -46], [80, -18], [124, 14], [114, 35], [90, 38], [96, 54], [88, 66 + op * 8], [92, 80 + op * 14], [72, 106 + op * 14], [16, 116 + op * 8], [-48, 84], [-98, 20], [-92, -60]];
     blob(g, face, 0.62); ink(g, SK, { ts: 0.9 });
     g.save(); blob(g, face, 0.62); g.clip();
     ell(g, -40, 96, 130, 46, -0.25); g.fillStyle = 'rgba(160,84,48,0.20)'; g.fill();
     ell(g, 58, 40, 26, 18); g.fillStyle = 'rgba(224,96,72,0.26)'; g.fill();                                          // a cold cheek
-    if (L.hat) { blob(g, [[106, 38], [98, 58], [102, 84], [70, 128], [0, 130], [-44, 66], [2, 56], [40, 52], [74, 38]], 0.6); g.fillStyle = 'rgba(46,38,46,0.42)'; g.fill(); }   // stubble, lip and jaw
+    if (L.hat) { blob(g, [[106, 38], [98, 58], [102, 84], [70, 128], [0, 130], [-44, 66], [2, 56], [40, 52], [74, 38]], 0.6); g.fillStyle = 'rgba(46,38,46,0.27)'; g.fill(); }   // stubble, lip and jaw
     g.restore();
     if (!L.hat) { ell(g, -22, 14, 21, 30, 0.12); ink(g, SK, { ts: 0.9 }); ell(g, -20, 16, 10, 17, 0.12); ink(g, SKD, { tx: 0 }); }
     else { blob(g, [[-40, 16], [-6, 12], [-2, 34], [-20, 46], [-38, 36]], 0.7); ink(g, SK, { ts: 0.9 }); ell(g, -20, 28, 9, 11, 0.1); ink(g, SKD, { tx: 0 }); }
@@ -84,7 +86,7 @@
     else { pen(g, '#3a2430', 5); g.beginPath(); g.moveTo(42, -12); g.lineTo(68, -11); g.stroke(); }
     pen(g, L.hat ? '#2c2430' : GREYD, 13); g.beginPath(); g.moveTo(36, -31 - (o.brow ?? 0) * 8); g.quadraticCurveTo(58, -38 - (o.brow ?? 0) * 10, 77, -26 - (o.brow ?? 0) * 6); g.stroke();
     if (op > 0.05) { blob(g, [[64, 68], [93, 64], [89, 76 + op * 12], [68, 76 + op * 8]], 0.6); g.fillStyle = '#4a141c'; g.fill(); }
-    if (L.hat) { pen(g, '#6d3230', 5); g.beginPath(); g.moveTo(66, 66); g.lineTo(91, 64); g.stroke(); }
+    if (L.hat) { pen(g, '#6d3230', 5); g.beginPath(); g.moveTo(68, 75); g.lineTo(91, 73); g.stroke(); blob(g, [[98, 36], [107, 49], [100, 62], [76, 65], [54, 69], [45, 62], [60, 53], [76, 42]], 0.65); ink(g, TASH, { ts: 0.6 }); pen(g, 'rgba(40,44,56,0.35)', 3); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(92 - i * 11, 44 + i * 4); g.lineTo(94 - i * 13, 60 + i); g.stroke(); } }
     else { blob(g, [[98, 34], [109, 48], [101, 64], [74, 68], [48, 72], [36, 65], [55, 54], [74, 40]], 0.65); ink(g, '#77808c', { ts: 0.6 }); pen(g, 'rgba(226,232,240,0.38)', 3); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(92 - i * 12, 43 + i * 4); g.lineTo(94 - i * 14, 62 + i); g.stroke(); } }
     if (L.hat) {
       blob(g, HATS, 0.62); ink(g, GREY, { ts: 0.7 });
@@ -113,7 +115,7 @@
   }
   function headFront(g, L, o = {}) {                     // facing us; o: op, close, look [x, y], brow (-1 frown .. 1 raised), turn (-1..1: the features slide)
     const op = o.op ?? 0, tn = (o.turn ?? 0) * 20, sk = L.skin, skD = L.skinD, br = o.brow ?? 0;
-    const cop = L.id === 'cop', chin = 116 + op * 16;
+    const cop = L.id === 'cop', chin = 116 + op * 16; seen(g, L, -112, cop ? -186 : -156, 112, 122);
     if (cop) { blob(g, [[-96, -30], [-108, 30], [-88, 84], [-40, 96], [40, 96], [88, 84], [108, 30], [96, -30]], 0.7); ink(g, '#2a1a16', { ts: 0.8 }); }          // her hair, gathered low behind
     for (const k of [-1, 1]) { ell(g, k * 97 + tn * 0.2, 10, 19, 27, k * 0.1); ink(g, sk, { ts: 0.9 }); ell(g, k * 98 + tn * 0.2, 12, 9, 15, k * 0.1); ink(g, skD, { tx: 0 }); }
     const face = [[-94, -30], [-84, -100], [0, -128], [84, -100], [94, -30], [87, 40], [56, 96 + op * 8], [0, chin], [-56, 96 + op * 8], [-87, 40]];
@@ -121,24 +123,28 @@
     g.save(); blob(g, face, 0.62); g.clip();
     ell(g, 0, 128, 120, 44); g.fillStyle = cop ? 'rgba(70,30,20,0.20)' : 'rgba(160,84,48,0.20)'; g.fill();
     for (const k of [-1, 1]) { ell(g, k * 58 + tn, 40, 24, 16); g.fillStyle = cop ? 'rgba(200,80,60,0.20)' : 'rgba(224,96,72,0.26)'; g.fill(); }
-    if (L.hat) { blob(g, [[-96, 34], [-52, 42], [-30, 40], [0, 34], [30, 40], [52, 42], [96, 34], [84, 100], [0, 140], [-84, 100]], 0.6); g.fillStyle = 'rgba(46,38,46,0.42)'; g.fill(); }
+    if (L.hat) { blob(g, [[-96, 34], [-52, 42], [-30, 40], [0, 34], [30, 40], [52, 42], [96, 34], [84, 100], [0, 140], [-84, 100]], 0.6); g.fillStyle = 'rgba(46,38,46,0.27)'; g.fill(); }
     g.restore();
     // the mouth
     const mx = tn * 0.9;
     if (op > 0.05) { blob(g, [[mx - 26, 66], [mx, 62], [mx + 26, 66], [mx + 20, 72 + op * 24], [mx, 76 + op * 30], [mx - 20, 72 + op * 24]], 0.7); g.fillStyle = '#4a141c'; g.fill(); if (op > 0.3) { R(g, mx - 16, 65, 32, 7, 3); g.fillStyle = '#fbf4e6'; g.fill(); } }
-    else if (L.id !== 'old') { pen(g, cop ? '#6b3128' : '#5d2c2c', 6); g.beginPath(); const sm = o.smile ?? 0; g.moveTo(mx - 25, 70 - sm * 6); g.quadraticCurveTo(mx, 70 + sm * 9, mx + 25, 70 - sm * 6); g.stroke(); }
+    else if (L.id !== 'old') { pen(g, cop ? '#6b3128' : '#5d2c2c', 6); g.beginPath(); const sm = o.smile ?? 0, my = L.hat ? 81 : 70; g.moveTo(mx - 25, my - sm * 6); g.quadraticCurveTo(mx, my + sm * 9, mx + 25, my - sm * 6); g.stroke(); }
     // the eyes and brows
     for (const k of [-1, 1]) {
       eyeF(g, k, k * 39 + tn, L.hat ? -5 : -10, { close: o.close, look: o.look, heavy: o.heavy, lidC: skD });
       pen(g, L.id === 'old' ? GREYD : cop ? '#2a1a16' : '#2c2430', L.id === 'old' ? 15 : 13); g.beginPath();
       const by = L.hat ? 9 : 0;                                      // under the hat's brim his brows sit lower
-      g.moveTo(k * 14 + tn, -36 + by - br * 10 + (br < 0 ? -br * 9 : 0)); g.quadraticCurveTo(k * 38 + tn, -46 + by - br * 10, k * 64 + tn, -37 + by - br * 6); g.stroke();
+      const sd = o.sad ?? 0; g.moveTo(k * 14 + tn, -36 + by - br * 10 + (br < 0 ? -br * 9 : 0) - sd * 10); g.quadraticCurveTo(k * 38 + tn, -46 + by - br * 10 - sd * 1, k * 64 + tn, -37 + by - br * 6 + sd * 10); g.stroke();       // sad: the inner ends up, the outer ends down
     }
     // the nose
     blob(g, [[tn - 9, -16], [tn - 20, 24], [tn - 15, 41], [tn, 46], [tn + 15, 41], [tn + 20, 24], [tn + 9, -16]], 0.7); ink(g, cop ? '#9a6341' : '#dd9c70', { ts: 0.8 });
     if (L.id === 'old') {
       blob(g, [[mx, 44], [mx + 26, 46], [mx + 56, 62], [mx + 60, 74], [mx + 30, 72], [mx, 64], [mx - 30, 72], [mx - 60, 74], [mx - 56, 62], [mx - 26, 46]], 0.65); ink(g, '#77808c', { ts: 0.6 });
       pen(g, 'rgba(226,232,240,0.38)', 3); for (const k of [-1, 1]) for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(mx + k * (8 + i * 11), 50 + i * 2); g.lineTo(mx + k * (12 + i * 13), 64 + i * 2); g.stroke(); }
+    }
+    if (L.hat) {                                          // the burglar's: shorter and darker, over stubble. At a glance, the same man
+      blob(g, [[mx, 45], [mx + 27, 46], [mx + 51, 57], [mx + 52, 68], [mx + 27, 69], [mx, 65], [mx - 27, 69], [mx - 52, 68], [mx - 51, 57], [mx - 27, 46]], 0.6); ink(g, TASH, { ts: 0.6 });
+      pen(g, 'rgba(40,44,56,0.35)', 3); for (const k of [-1, 1]) for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(mx + k * (7 + i * 10), 52 + i * 2); g.lineTo(mx + k * (10 + i * 11), 63 + i * 2); g.stroke(); }
     }
     // on top
     if (L.hat) {
@@ -228,22 +234,23 @@
   }
 
   // ------------------------------------------------------------------ a man (or the officer) from the front, to the knees
-  // origin: between the shoulders at the neck's foot; the hem is 330 below. o: { aL, aR: { at: [x, y], pose, rot, side, over }, head: {...}, legs, sit }
+  // origin: between the shoulders at the neck's foot; the hem is 330 below. o: { aL, aR: { at: [x, y], pose, rot, side, over }, head: {...}, legs, lift: [left, right] }
   function manFront(g, L, o = {}) {
     const cop = L.id === 'cop', col = cop ? '#25395f' : BLUE, colD = cop ? '#1a2747' : BLUED;
     const arm = (h, k) => {                             // k: -1 the arm on our left, +1 on our right
       const S = [k * 92, 34], q = joint(S, h.at, BONE.upper * 0.98, BONE.fore * 0.98, h.side ?? -k);
-      tube(g, bend(S, q.E, q.W, 0.6), 80, 64, 52); ink(g, k < 0 ? col : (cop ? '#213357' : '#2b62cb'), { ts: 0.9 });
+      tube(g, bend(S, q.E, q.W, h.k ?? 0.6), 80, 66, 52); ink(g, k < 0 ? col : (cop ? '#213357' : '#2b62cb'), { ts: 0.9 });
+      if (h.k) { const a0 = Math.atan2(S[1] - q.E[1], S[0] - q.E[0]), a1 = Math.atan2(q.W[1] - q.E[1], q.W[0] - q.E[0]), m = Math.atan2(Math.sin(a0) + Math.sin(a1), Math.cos(a0) + Math.cos(a1)); pen(g, 'rgba(18,40,110,0.45)', 4); for (const r of [-0.5, 0, 0.5]) { g.beginPath(); g.moveTo(q.E[0] + Math.cos(m) * 24, q.E[1] + Math.sin(m) * 24); g.lineTo(q.E[0] + Math.cos(m + r) * 4, q.E[1] + Math.sin(m + r) * 4); g.stroke(); } }          // the sleeve creased at the elbow
       const an = Math.atan2(q.W[1] - q.E[1], q.W[0] - q.E[0]);
       if (h.pose !== 'none') hand(g, L, q.W[0], q.W[1], h.rot ?? an, h.pose, { fl: h.fl ?? k, s: h.s });
       cuff(g, L, q.W, an, 52, false);
       return q;
     };
     if (o.legs) for (const k of [-1, 1]) {                                    // standing legs and shoes seen from the front (the ground at +712)
-      const fx = k * (o.stance ?? 52);
-      if (L.id === 'old') { R(g, fx - 25, 640, 50, 40, 8); ink(g, '#5a5064', { ts: 0.6 }); blob(g, [[fx - 34, 672], [fx, 662], [fx + 34, 672], [fx + 38, 704], [fx, 714], [fx - 38, 704]], 0.7); ink(g, '#6d3d3a', { ts: 0.6 }); pen(g, 'rgba(236,190,150,0.42)', 3); for (const u of [-14, 6]) { g.beginPath(); g.moveTo(fx + u, 672); g.lineTo(fx + u, 710); g.stroke(); } g.beginPath(); g.moveTo(fx - 34, 692); g.lineTo(fx + 34, 692); g.stroke(); blob(g, [[fx - 36, 662], [fx, 654], [fx + 36, 662], [fx + 32, 676], [fx, 680], [fx - 32, 676]], 0.7); ink(g, '#d9ccb6', { ts: 0.6 }); }
+      const fx = k * (o.stance ?? 52), lf = o.lift ? o.lift[k < 0 ? 0 : 1] : 0; g.save(); if (lf) g.translate(0, -lf);        // lift: a foot off the ground, walking toward us
+      if (L.id === 'old') { R(g, fx - 25, 640, 50, 40, 8); ink(g, '#5a5064', { ts: 0.6 }); blob(g, [[fx - 34, 672], [fx, 662], [fx + 34, 672], [fx + 38, 704], [fx, 714], [fx - 38, 704]], 0.7); ink(g, '#8a4640', { ts: 0.6 }); pen(g, 'rgba(236,190,150,0.42)', 3); for (const u of [-14, 6]) { g.beginPath(); g.moveTo(fx + u, 672); g.lineTo(fx + u, 710); g.stroke(); } g.beginPath(); g.moveTo(fx - 34, 692); g.lineTo(fx + 34, 692); g.stroke(); blob(g, [[fx - 36, 662], [fx, 654], [fx + 36, 662], [fx + 32, 676], [fx, 680], [fx - 32, 676]], 0.7); ink(g, '#d9ccb6', { ts: 0.6 }); }
       else { blob(g, [[fx - 32, 646], [fx + 32, 646], [fx + 40, 700], [fx, 714], [fx - 40, 700]], 0.6); ink(g, '#26272f', { ts: 0.6 }); }
-      tube(g, [[k * 48, 300], [k * 50, 480], [fx, 656]], 112, 86, 68); ink(g, cop ? '#1b2540' : TRO, { ts: 0.9 });
+      tube(g, [[k * 48, 300 + lf], [k * 50, 480], [fx, 656]], 112, 86, 68); ink(g, cop ? '#1b2540' : TRO, { ts: 0.9 }); g.restore();
     }
     for (const [h, k] of [[o.aL, -1], [o.aR, 1]]) if (h && h.under) arm(h, k);
     R(g, -40, -46, 80, 90, 20); ink(g, L.skinD, { ts: 0.9 });

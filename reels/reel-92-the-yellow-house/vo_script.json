@@ -1,11 +1,12 @@
 {
  "voice": "af_heart",
  "speed": 1.0,
- "note": "n.. = the narrator (af_heart at 1.0, the takes task); o01 = the officer (a woman), placed from her cast read; m01 = the old man behind the car, never placed as a line: under the pick it's a murmur (low-passed), so on a rewatch it's really what he said. Draft 4, HQ's yes on 31 Dec. n02 and n2b are one thought cut by the clink upstairs, n10 and n11 one sentence cut by a pause. n10 is read with a comma (an ellipsis gets clipped); the last word of n08 and n11 is planned with stress.",
+ "note": "n.. = the narrator (af_heart at 1.0, the takes task); o01 = the officer (a woman), placed from her cast read; m01 = the old man behind the car, never placed as a line: under the pick it's a murmur (low-passed), so on a rewatch it's really what he said. Draft 4, HQ's yes on 31 Dec. n02 and n2b are one thought cut by the clink upstairs; n2b got shorter on 31 Dec so the stairs could (HQ's viewers: they drag), and n2x is the old line, voiced as a fallback and not placed; n10 and n11 one sentence cut by a pause. n10 is read with a comma (an ellipsis gets clipped); the last word of n08 and n11 is planned with stress.",
  "lines": [
   {"id": "n01", "text": "You're the only witness."},
   {"id": "n02", "text": "The police are coming."},
-  {"id": "n2b", "text": "So don't take your eyes off him."},
+  {"id": "n2b", "text": "Don't lose him."},
+  {"id": "n2x", "text": "So don't take your eyes off him."},
   {"id": "o01", "text": "You, up there! Is that him?"},
   {"id": "n03", "text": "If you say no, they have to let him go."},
   {"id": "n04", "text": "If you said yes, he leaves in handcuffs."},
