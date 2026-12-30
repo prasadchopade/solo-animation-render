@@ -137,7 +137,7 @@
       pen(g, 'rgba(110,90,120,0.28)', 3); g.strokeRect(w.x, w.y, w.w, w.h);
       R(g, w.x - 30, w.y + w.h + 14, w.w + 60, 17, 4); ink(g, '#fffaf0', { ts: 1 }); snowCap(g, w.x - 32, w.y + w.h + 16, w.w + 64, 24, seed);
     };
-    if (wall > 0.01) { g.save(); g.globalAlpha *= wall; pane(W1, [0.30, 0.80], [0.5], 41); pane(W2, [0.34, 0.67], [0.5], 42); if (!o.noTop) pane(WT, [0.62], [], 43); g.restore(); }
+    if (wall > 0.01) { g.save(); g.globalAlpha *= wall; pane(W1, [0.30, 0.80], [0.5], 41); pane(W2, [0.34, 0.67], [0.5], 42); if (!o.noTop) pane(WT, [0.745], [], 43); g.restore(); }
     if (wall < 0.99) { g.save(); g.globalAlpha *= 1 - wall; pen(g, 'rgba(255,255,255,0.55)', 3.5); g.setLineDash([12, 9]); for (const w of [W1, W2]) g.strokeRect(w.x, w.y, w.w, w.h); g.setLineDash([]); g.restore(); }
     // the front door: closed, or hanging open on the dark hall with its jamb split
     const dk = o.door ?? 0, D0 = DOOR;

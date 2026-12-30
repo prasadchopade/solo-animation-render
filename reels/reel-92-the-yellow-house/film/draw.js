@@ -69,14 +69,16 @@
     TX.light = g.createPattern(streaks((a) => `rgba(255,255,255,${a.toFixed(3)})`, 420, 0.26), 'repeat');
     return TX;
   }
+  const TEX = { k: 1, a: 1 };        // a shot's stroke size and strength: 1 as drawn; a close-up asks for less, for its whole length
+  const brush = (k = 1, a = 1) => { TEX.k = k; TEX.a = a; };
   // fill the current path with a colour, then the brush texture over it (fixed to the shape's own space)
   function ink(g, col, o = {}) {
     const rule = o.rule || 'nonzero'; g.fillStyle = col; g.fill(rule);
     if (o.tx === 0) return;
-    const T = textures(g), sc = o.ts ?? 1.4;
+    const T = textures(g), sc = (o.ts ?? 1.4) * TEX.k;
     for (const [k, a] of [['dark', o.td ?? 0.8], ['light', o.tl ?? 0.7]]) {
       if (!a) continue;
-      T[k].setTransform(new DOMMatrix([sc, 0, 0, sc, o.tox ?? 0, o.toy ?? 0])); g.save(); g.globalAlpha *= a; g.fillStyle = T[k]; g.fill(rule); g.restore();
+      T[k].setTransform(new DOMMatrix([sc, 0, 0, sc, o.tox ?? 0, o.toy ?? 0])); g.save(); g.globalAlpha *= a * TEX.a; g.fillStyle = T[k]; g.fill(rule); g.restore();
     }
   }
   const pen = (g, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; };
@@ -119,5 +121,5 @@
     return { E, W, an: Math.atan2(W[1] - E[1], W[0] - E[0]) };
   }
 
-  window.D = { TAU, sstep, mj, key, jolt, R, ell, lg, rg, poly, blob, line, font, txt, ink, pen, textures, joint, bend, tube, limb };
+  window.D = { TAU, sstep, mj, key, jolt, R, ell, lg, rg, poly, blob, line, font, txt, ink, brush, pen, textures, joint, bend, tube, limb };
 })();

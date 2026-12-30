@@ -58,12 +58,12 @@
 
   // the back of a hand, close up: the wrist at the origin, the fingers along +x and a little curled, the thumb on the -y side
   function handBack(g, L, s) {
-    const c = L.skin, d = L.skinD; g.save(); g.scale(s, s);
+    const c = L.skin; g.save(); g.scale(s, s);
     for (let i = 3; i >= 0; i--) { g.save(); g.translate(40, -20 + i * 13.4); g.rotate(0.04 + i * 0.05); const w = 13.6, l = [38, 43, 40, 32][i]; R(g, -4, -w / 2, l, w, w / 2); ink(g, i % 2 ? '#dc9f76' : c, { ts: 0.6 }); pen(g, 'rgba(150,84,54,0.55)', 1.5); g.stroke(); g.beginPath(); g.moveTo(l * 0.46, -3.4); g.quadraticCurveTo(l * 0.52, 0, l * 0.46, 3.4); g.stroke(); g.restore(); }
     blob(g, [[-14, -21], [18, -27], [42, -24], [49, 0], [44, 27], [16, 28], [-14, 21]], 0.7); ink(g, c, { ts: 0.6 });
     pen(g, 'rgba(150,84,54,0.35)', 1.5); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(40, -17 + i * 12.6); g.quadraticCurveTo(28, -14 + i * 10, 14, -9 + i * 7); g.stroke(); }
-    g.save(); g.translate(8, -20); g.rotate(-0.42); R(g, 0, -7.5, 42, 15, 7.5); ink(g, c, { ts: 0.6 }); pen(g, 'rgba(150,84,54,0.45)', 1.5); g.beginPath(); g.moveTo(8, 7.4); g.lineTo(38, 7.4); g.stroke(); ell(g, 36, -1, 5, 4.2); g.fillStyle = 'rgba(255,232,214,0.8)'; g.fill(); g.restore();
-    void d; g.restore();
+    g.save(); g.translate(8, -20); g.rotate(-0.42); R(g, 0, -7.5, 42, 15, 7.5); ink(g, c, { ts: 0.6 }); pen(g, 'rgba(150,84,54,0.45)', 1.5); g.beginPath(); g.moveTo(8, 7.4); g.lineTo(38, 7.4); g.stroke(); g.beginPath(); g.moveTo(24, -3.6); g.quadraticCurveTo(26.4, 0, 24, 3.6); g.stroke(); g.restore();
+    g.restore();
   }
 
   // ------------------------------------------------------------------ heads. Radius about 100; origin at the skull's centre
