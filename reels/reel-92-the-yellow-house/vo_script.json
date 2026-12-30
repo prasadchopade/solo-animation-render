@@ -18,19 +18,22 @@
   {"id": "n11", "text": "He's just seen you.", "text_kokoro": "He's just seen [you](/jˈu/)."},
   {"id": "m01", "text": "I live here! He's still up there! He broke down my door!"},
   {"id": "o02", "text": "You, up there! Is that him?", "text_kokoro": "[You](/jˈu/), up there! Is that [him](/hˈɪm/)?"},
-  {"id": "o03", "text": "You, up there! Is that him?", "text_kokoro": "[You](/jˈu/)! Up there! Is that [him](/hˈɪm/)?"}
+  {"id": "o03", "text": "You, up there! Is that him?", "text_kokoro": "[You](/jˈu/)! Up there! Is that [him](/hˈɪm/)?"},
+  {"id": "n08a", "text": "He told them he lives there, but they believed you.", "text_kokoro": "He told them he lives there, but they [believed](/bəlˌivd/) [you](/jˈu/)."},
+  {"id": "n08b", "text": "He told them he lives there, but they believed you.", "text_kokoro": "He told them he lives there, but they [believed](/bəlivd/) [you](/jˈu/)."},
+  {"id": "n08c", "text": "He told them he lives there, but they believed you.", "text_kokoro": "He told them he lives there. But they [believed](/bəlˌivd/) [you](/jˈu/)."},
+  {"id": "n10a", "text": "If you said yes…", "text_kokoro": "If you said [yes](/jˈɛs/)…"},
+  {"id": "n10b", "text": "If you said yes…", "text_kokoro": "If you [said](/sˌɛd/) [yes](/jˈɛs/),"},
+  {"id": "n11a", "text": "He's just seen you.", "text_kokoro": "He's just [seen](/sˌin/) [you](/jˈu/)."},
+  {"id": "n11b", "text": "He's just seen you.", "text_kokoro": "He's [just](/ʤˌʌst/) [seen](/sˌin/) [you](/jˈu/)."},
+  {"id": "n11c", "text": "He's just seen you.", "text_kokoro": "He's [just](/ʤʌst/) [seen](/sin/) [you](/jˈu/)."}
  ],
  "ref_text": "The bakery on the corner opens at seven, and by eight the whole street smells of bread and coffee.",
- "cast_note": "the first cast run (o01, m01) read alloy, kore, aoede, bella, emma, isabella, michael, lewis and adam: no woman's question lifts at the end of o01, so o02 and o03 plan the stress on 'him' (and on the shouted 'You')",
- "cast_lines": ["o02", "o03"],
+ "cast_note": "three auditions: (1) o01 and m01 read by alloy, kore, aoede, bella, emma, isabella, michael, lewis and adam; (2) o02 and o03, the stress on 'him' and on the shouted 'You', read by alloy, kore, aoede, sarah, nova, emma and isabella; (3) this one, the narrator's last three lines with the stress moved onto 'you'",
+ "cast_lines": ["n08a", "n08b", "n08c", "n10a", "n10b", "n11a", "n11b", "n11c"],
  "cast": [
-  {"id": "k-alloy", "engine": "kokoro", "voice": "af_alloy"},
-  {"id": "k-kore", "engine": "kokoro", "voice": "af_kore"},
-  {"id": "k-aoede", "engine": "kokoro", "voice": "af_aoede"},
-  {"id": "k-sarah", "engine": "kokoro", "voice": "af_sarah"},
-  {"id": "k-nova", "engine": "kokoro", "voice": "af_nova"},
-  {"id": "k-emma", "engine": "kokoro", "voice": "bf_emma"},
-  {"id": "k-isabella", "engine": "kokoro", "voice": "bf_isabella"}
+  {"id": "k-heart", "engine": "kokoro", "voice": "af_heart"},
+  {"id": "k-heart96", "engine": "kokoro", "voice": "af_heart", "speed": 0.96}
  ],
  "take": {"id": "k-heart", "engine": "kokoro", "voice": "af_heart", "speed": 1.0}
 }
