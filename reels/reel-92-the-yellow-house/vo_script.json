@@ -1,0 +1,36 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "note": "n.. = the narrator (af_heart at 1.0, the takes task); o01 = the officer (a woman), placed from her cast read; m01 = the old man behind the car, never placed as a line: under the pick it's a murmur (low-passed), so on a rewatch it's really what he said. Draft 4, HQ's yes on 31 Dec. n02 and n2b are one thought cut by the clink upstairs; n2b got shorter on 31 Dec so the stairs could (HQ's viewers: they drag), and n2x is the old line, voiced as a fallback and not placed; n10 and n11 one sentence cut by a pause. n10 is read with a comma (an ellipsis gets clipped); the last word of n08 and n11 is planned with stress.",
+ "lines": [
+  {"id": "n01", "text": "You're the only witness."},
+  {"id": "n02", "text": "The police are coming."},
+  {"id": "n2b", "text": "Don't lose him."},
+  {"id": "n2x", "text": "So don't take your eyes off him."},
+  {"id": "o01", "text": "You, up there! Is that him?"},
+  {"id": "n03", "text": "If you say no, they have to let him go."},
+  {"id": "n04", "text": "If you said yes, he leaves in handcuffs."},
+  {"id": "n05", "text": "And the burglar's still inside."},
+  {"id": "n06", "text": "Here's what was behind that wall."},
+  {"id": "n07", "text": "The man who ran out was the old man, in his cardigan and slippers."},
+  {"id": "n08", "text": "He told them he lives there, but they believed you.", "text_kokoro": "He told them he lives there, but they believed [you](/jˈu/)."},
+  {"id": "n10", "text": "If you said yes…", "text_kokoro": "If you said yes,"},
+  {"id": "n11", "text": "He's just seen you.", "text_kokoro": "He's just seen [you](/jˈu/)."},
+  {"id": "m01", "text": "I live here! He's still up there! He broke down my door!"},
+  {"id": "o02", "text": "You, up there! Is that him?", "text_kokoro": "[You](/jˈu/), up there! Is that [him](/hˈɪm/)?"},
+  {"id": "o03", "text": "You, up there! Is that him?", "text_kokoro": "[You](/jˈu/)! Up there! Is that [him](/hˈɪm/)?"}
+ ],
+ "ref_text": "The bakery on the corner opens at seven, and by eight the whole street smells of bread and coffee.",
+ "cast_note": "the first cast run (o01, m01) read alloy, kore, aoede, bella, emma, isabella, michael, lewis and adam: no woman's question lifts at the end of o01, so o02 and o03 plan the stress on 'him' (and on the shouted 'You')",
+ "cast_lines": ["o02", "o03"],
+ "cast": [
+  {"id": "k-alloy", "engine": "kokoro", "voice": "af_alloy"},
+  {"id": "k-kore", "engine": "kokoro", "voice": "af_kore"},
+  {"id": "k-aoede", "engine": "kokoro", "voice": "af_aoede"},
+  {"id": "k-sarah", "engine": "kokoro", "voice": "af_sarah"},
+  {"id": "k-nova", "engine": "kokoro", "voice": "af_nova"},
+  {"id": "k-emma", "engine": "kokoro", "voice": "bf_emma"},
+  {"id": "k-isabella", "engine": "kokoro", "voice": "bf_isabella"}
+ ],
+ "take": {"id": "k-heart", "engine": "kokoro", "voice": "af_heart", "speed": 1.0}
+}
