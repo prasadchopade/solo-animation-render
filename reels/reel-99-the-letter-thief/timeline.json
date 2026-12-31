@@ -1,0 +1,588 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "The Letter Thief",
+  "duration": 45,
+  "gl": true,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab: Kokoro, made in the render repo",
+    "voice": "af_heart",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": -5.0,
+    "sfx": 0.0,
+    "vo": 0,
+    "duck": false
+  },
+  "marks": {
+    "salmon": 0.0,
+    "clack1": 1.1,
+    "dry": 1.32,
+    "down": 2.04,
+    "tick1": 3.24,
+    "beards": 5.5,
+    "thunk2": 6.4,
+    "clack2": 7.24,
+    "stop": 8.36,
+    "tick2": 9.0,
+    "bread": 10.1,
+    "thunk3": 10.9,
+    "clack3": 11.72,
+    "sees": 13.0,
+    "queue": 14.0,
+    "wave": 14.7,
+    "tick3": 15.8,
+    "flights": 16.9,
+    "thunk4": 17.44,
+    "clack4": 18.08,
+    "bell": 18.84,
+    "tick4": 19.16,
+    "stare": 19.4,
+    "pants": 20.1,
+    "thunk5": 20.64,
+    "clack5": 21.24,
+    "walk": 21.6,
+    "tick5": 22.84,
+    "bins": 23.7,
+    "halt": 25.5,
+    "look": 26.04,
+    "rise": 26.36,
+    "run": 27.24,
+    "chase": 27.24,
+    "wall": 33.1,
+    "pin": 34.1,
+    "hat": 35.1,
+    "hatdown": 35.84,
+    "child": 36.8,
+    "page": 39.1,
+    "pan": 40.2,
+    "dead": 42.5,
+    "lookup": 45.1,
+    "hands": 47.2,
+    "h1": 47.7,
+    "h2": 48.3,
+    "h3": 48.9,
+    "h4": 49.7,
+    "climb": 48.6,
+    "offe": 51.4,
+    "reach": 52.1,
+    "thunk6": 52.9,
+    "clack6": 53.76,
+    "quiet": 54.8,
+    "k1": 56.1,
+    "k2": 56.72,
+    "k3": 57.34,
+    "turn": 58.5,
+    "fall": 60.7,
+    "catch": 62.64,
+    "e1": 63.4,
+    "e2": 63.94,
+    "e3": 64.52,
+    "e4": 65.4,
+    "door": 65.96,
+    "radio": 66.24,
+    "crack": 66.64,
+    "latch": 67.4,
+    "open": 67.56,
+    "bwave": 69.24,
+    "dwave": 70.24,
+    "looks": 71.56,
+    "knows": 72.44,
+    "hatshot": 74.0,
+    "puton": 74.7,
+    "on": 75.6,
+    "table": 77.4,
+    "put": 78.2,
+    "plate": 79.5,
+    "tick6": 80.4,
+    "warm": 81.4,
+    "end": 84.0,
+    "done": 90.0
+  },
+  "sfx": [
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/air.wav",
+      "gain": 1.0,
+      "what": "the street, breathing"
+    },
+    {
+      "at": 0,
+      "type": "wav",
+      "file": "audio/fx/thunk-tail.wav",
+      "gain": 0.55,
+      "what": "the ring of the M, dying away"
+    },
+    {
+      "at": 0.62,
+      "type": "wav",
+      "file": "audio/fx/clack1.wav",
+      "gain": 0.68,
+      "what": "SALON shuts"
+    },
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/down.wav",
+      "gain": 0.8,
+      "what": "down the ladder, onto the pavement, the page"
+    },
+    {
+      "at": 1.32,
+      "type": "wav",
+      "file": "audio/fx/dryers.wav",
+      "gain": 0.42,
+      "what": "four hairdryers"
+    },
+    {
+      "at": 2.44,
+      "type": "wav",
+      "file": "audio/fx/book.wav",
+      "gain": 0.7,
+      "what": "an exercise book out of the coat"
+    },
+    {
+      "at": 3.24,
+      "type": "wav",
+      "file": "audio/fx/pencil.wav",
+      "gain": 0.75,
+      "what": "tick"
+    },
+    {
+      "at": 6.4,
+      "type": "wav",
+      "file": "audio/fx/thunk.wav",
+      "gain": 0.74,
+      "what": "beards: the letter comes off"
+    },
+    {
+      "at": 6.56,
+      "type": "wav",
+      "file": "audio/fx/slide.wav",
+      "gain": 0.45,
+      "what": "down the sides of the ladder"
+    },
+    {
+      "at": 6.76,
+      "type": "wav",
+      "file": "audio/fx/clack2.wav",
+      "gain": 0.68,
+      "what": "the gap shuts"
+    },
+    {
+      "at": 7.24,
+      "type": "wav",
+      "file": "audio/fx/brush2.wav",
+      "gain": 0.66,
+      "what": "the shop is brushed over"
+    },
+    {
+      "at": 9.0,
+      "type": "wav",
+      "file": "audio/fx/pencil.wav",
+      "gain": 0.75,
+      "what": "tick"
+    },
+    {
+      "at": 10.9,
+      "type": "wav",
+      "file": "audio/fx/thunk.wav",
+      "gain": 0.74,
+      "what": "bread: the letter comes off"
+    },
+    {
+      "at": 11.06,
+      "type": "wav",
+      "file": "audio/fx/slide.wav",
+      "gain": 0.45,
+      "what": "down the sides of the ladder"
+    },
+    {
+      "at": 11.24,
+      "type": "wav",
+      "file": "audio/fx/clack3.wav",
+      "gain": 0.68,
+      "what": "the gap shuts"
+    },
+    {
+      "at": 11.72,
+      "type": "wav",
+      "file": "audio/fx/brush3.wav",
+      "gain": 0.66,
+      "what": "the shop is brushed over"
+    },
+    {
+      "at": 15.8,
+      "type": "wav",
+      "file": "audio/fx/pencil.wav",
+      "gain": 0.75,
+      "what": "tick"
+    },
+    {
+      "at": 17.44,
+      "type": "wav",
+      "file": "audio/fx/thunk.wav",
+      "gain": 0.74,
+      "what": "flights: the letter comes off"
+    },
+    {
+      "at": 17.6,
+      "type": "wav",
+      "file": "audio/fx/slide.wav",
+      "gain": 0.45,
+      "what": "down the sides of the ladder"
+    },
+    {
+      "at": 17.6,
+      "type": "wav",
+      "file": "audio/fx/clack4.wav",
+      "gain": 0.68,
+      "what": "the gap shuts"
+    },
+    {
+      "at": 18.08,
+      "type": "wav",
+      "file": "audio/fx/brush4.wav",
+      "gain": 0.66,
+      "what": "the shop is brushed over"
+    },
+    {
+      "at": 19.16,
+      "type": "wav",
+      "file": "audio/fx/pencil.wav",
+      "gain": 0.75,
+      "what": "tick"
+    },
+    {
+      "at": 20.64,
+      "type": "wav",
+      "file": "audio/fx/thunk.wav",
+      "gain": 0.74,
+      "what": "pants: the letter comes off"
+    },
+    {
+      "at": 20.8,
+      "type": "wav",
+      "file": "audio/fx/slide.wav",
+      "gain": 0.45,
+      "what": "down the sides of the ladder"
+    },
+    {
+      "at": 20.76,
+      "type": "wav",
+      "file": "audio/fx/clack5.wav",
+      "gain": 0.68,
+      "what": "the gap shuts"
+    },
+    {
+      "at": 21.24,
+      "type": "wav",
+      "file": "audio/fx/brush5.wav",
+      "gain": 0.66,
+      "what": "the shop is brushed over"
+    },
+    {
+      "at": 22.84,
+      "type": "wav",
+      "file": "audio/fx/pencil.wav",
+      "gain": 0.75,
+      "what": "tick"
+    },
+    {
+      "at": 5.66,
+      "type": "wav",
+      "file": "audio/fx/snips.wav",
+      "gain": 0.75,
+      "what": "scissors"
+    },
+    {
+      "at": 8.36,
+      "type": "wav",
+      "file": "audio/fx/bears.wav",
+      "gain": 0.85,
+      "what": "three bears turn and look"
+    },
+    {
+      "at": 13.0,
+      "type": "wav",
+      "file": "audio/fx/stand.wav",
+      "gain": 0.9,
+      "what": "the cake stand creaks as he looks up"
+    },
+    {
+      "at": 18.84,
+      "type": "wav",
+      "file": "audio/fx/bell.wav",
+      "gain": 0.46,
+      "what": "ding ding"
+    },
+    {
+      "at": 18.84,
+      "type": "wav",
+      "file": "audio/fx/gloves.wav",
+      "gain": 0.7,
+      "what": "gloves"
+    },
+    {
+      "at": 21.6,
+      "type": "wav",
+      "file": "audio/fx/ants.wav",
+      "gain": 0.85,
+      "what": "trousers walking off on ants"
+    },
+    {
+      "at": 23.7,
+      "type": "wav",
+      "file": "audio/fx/walk.wav",
+      "gain": 0.9,
+      "what": "small shoes, and they stop"
+    },
+    {
+      "at": 26.44,
+      "type": "wav",
+      "file": "audio/fx/lid.wav",
+      "gain": 0.75,
+      "what": "one lid"
+    },
+    {
+      "at": 27.24,
+      "type": "wav",
+      "file": "audio/fx/chase.wav",
+      "gain": 0.8,
+      "what": "everybody runs"
+    },
+    {
+      "at": 33.1,
+      "type": "wav",
+      "file": "audio/fx/skid.wav",
+      "gain": 0.8,
+      "what": "the street runs out"
+    },
+    {
+      "at": 33.78,
+      "type": "wav",
+      "file": "audio/fx/swish.wav",
+      "gain": 0.8,
+      "what": "the rolling pin goes up"
+    },
+    {
+      "at": 35.84,
+      "type": "wav",
+      "file": "audio/fx/hat.wav",
+      "gain": 0.85,
+      "what": "one hat lands"
+    },
+    {
+      "at": 33.1,
+      "type": "wav",
+      "file": "audio/fx/sign-a.wav",
+      "gain": 1.0,
+      "what": "the cold sign"
+    },
+    {
+      "at": 39.1,
+      "type": "wav",
+      "file": "audio/fx/paper.wav",
+      "gain": 0.55,
+      "what": "a page"
+    },
+    {
+      "at": 45.26,
+      "type": "wav",
+      "file": "audio/fx/coats.wav",
+      "gain": 0.8,
+      "what": "everybody looks up"
+    },
+    {
+      "at": 45.1,
+      "type": "wav",
+      "file": "audio/fx/sign-b.wav",
+      "gain": 1.0,
+      "what": "the cold sign"
+    },
+    {
+      "at": 47.7,
+      "type": "wav",
+      "file": "audio/fx/hand1.wav",
+      "gain": 0.66,
+      "what": "a hand on the ladder"
+    },
+    {
+      "at": 48.3,
+      "type": "wav",
+      "file": "audio/fx/hand2.wav",
+      "gain": 0.66,
+      "what": "a hand on the ladder"
+    },
+    {
+      "at": 48.9,
+      "type": "wav",
+      "file": "audio/fx/hand3.wav",
+      "gain": 0.66,
+      "what": "a hand on the ladder"
+    },
+    {
+      "at": 49.7,
+      "type": "wav",
+      "file": "audio/fx/paw.wav",
+      "gain": 0.66,
+      "what": "a hand on the ladder"
+    },
+    {
+      "at": 48.6,
+      "type": "wav",
+      "file": "audio/fx/climb.wav",
+      "gain": 0.6,
+      "what": "up"
+    },
+    {
+      "at": 52.9,
+      "type": "wav",
+      "file": "audio/fx/thunk.wav",
+      "gain": 0.74,
+      "what": "the E comes off"
+    },
+    {
+      "at": 53.28,
+      "type": "wav",
+      "file": "audio/fx/clack6.wav",
+      "gain": 0.68,
+      "what": "DAD END"
+    },
+    {
+      "at": 56.1,
+      "type": "wav",
+      "file": "audio/fx/knocks.wav",
+      "gain": 0.82,
+      "what": "three knocks"
+    },
+    {
+      "at": 58.5,
+      "type": "wav",
+      "file": "audio/fx/shuffle.wav",
+      "gain": 0.7,
+      "what": "turning round"
+    },
+    {
+      "at": 60.8,
+      "type": "wav",
+      "file": "audio/fx/scrape.wav",
+      "gain": 0.8,
+      "what": "the ladder comes down, very carefully"
+    },
+    {
+      "at": 62.64,
+      "type": "wav",
+      "file": "audio/fx/rail.wav",
+      "gain": 0.85,
+      "what": "it finds the sign"
+    },
+    {
+      "at": 62.32,
+      "type": "wav",
+      "file": "audio/fx/clank1.wav",
+      "gain": 1.0,
+      "what": "D, N, E on the pavement"
+    },
+    {
+      "at": 62.86,
+      "type": "wav",
+      "file": "audio/fx/clank2.wav",
+      "gain": 1.0,
+      "what": "D, N, E on the pavement"
+    },
+    {
+      "at": 63.44,
+      "type": "wav",
+      "file": "audio/fx/clank3.wav",
+      "gain": 1.0,
+      "what": "D, N, E on the pavement"
+    },
+    {
+      "at": 65.4,
+      "type": "wav",
+      "file": "audio/fx/rail-drop.wav",
+      "gain": 0.62,
+      "what": "and the rail"
+    },
+    {
+      "at": 67.4,
+      "type": "wav",
+      "file": "audio/fx/latch.wav",
+      "gain": 0.8,
+      "what": "a latch"
+    },
+    {
+      "at": 67.64,
+      "type": "wav",
+      "file": "audio/fx/hinge.wav",
+      "gain": 0.7,
+      "what": "a hinge"
+    },
+    {
+      "at": 66.96,
+      "type": "wav",
+      "file": "audio/fx/two-steps.wav",
+      "gain": 0.7,
+      "what": "the child steps back"
+    },
+    {
+      "at": 67.84,
+      "type": "wav",
+      "file": "audio/fx/slippers.wav",
+      "gain": 0.8,
+      "what": "slippers"
+    },
+    {
+      "at": 68.16,
+      "type": "wav",
+      "file": "audio/fx/squeaks.wav",
+      "gain": 0.8,
+      "what": "a cloth on a plate"
+    },
+    {
+      "at": 75.6,
+      "type": "wav",
+      "file": "audio/fx/felt.wav",
+      "gain": 0.85,
+      "what": "the hat goes on"
+    },
+    {
+      "at": 79.5,
+      "type": "wav",
+      "file": "audio/fx/plate.wav",
+      "gain": 0.85,
+      "what": "a second plate"
+    },
+    {
+      "at": 80.4,
+      "type": "wav",
+      "file": "audio/fx/pencil-small.wav",
+      "gain": 0.62,
+      "what": "the last tick"
+    },
+    {
+      "at": 77.4,
+      "type": "wav",
+      "file": "audio/fx/sign-c.wav",
+      "gain": 1.0,
+      "what": "the cold sign burns warm"
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 0.5,
+      "what": "end card sound (its chord; the dot rings at +0.82 s)"
+    }
+  ]
+}
