@@ -187,7 +187,7 @@
   };
   /** the near forearm (his left), on top. sl, up: how far the cuff has slid towards the dog, and dropped */
   const over = (g, x, D, sl, up, C) => {
-    const e = sl * 0.62, cut = cutter(g, C), A = [[x + 212 + e, D + 8], [x + 216 + e, D - 22], [x + 182 + e, D - 47], [x + 90 + e, D - 51 + up * 0.2], [x - 10 + sl * 0.85, D - 48 + up * 0.8], [x - 66 + sl, D - 46 + up], [x - 72 + sl, D - 22 + up], [x - 66 + sl, D + 3 + up], [x - 10 + sl * 0.85, D + 9 + up * 0.8], [x + 90 + e, D + 13], [x + 180 + e, D + 15]], P = cloth(g, A, C, 1.1);
+    const e = sl * (sl > 0 ? 0.05 : 0.62), cut = cutter(g, C), A = [[x + 212 + e, D + 8], [x + 216 + e, D - 22], [x + 182 + e, D - 47], [x + 90 + e, D - 51 + up * 0.2], [x - 10 + sl * 0.85, D - 48 + up * 0.8], [x - 66 + sl, D - 46 + up], [x - 72 + sl, D - 22 + up], [x - 66 + sl, D + 3 + up], [x - 10 + sl * 0.85, D + 9 + up * 0.8], [x + 90 + e, D + 13], [x + 180 + e, D + 15]], P = cloth(g, A, C, 1.1);
     within(g, P, () => {
       fill(g, [[x + 240 + e, D - 14], [x + 140 + e, D - 14], [x + 30 + e, D - 14 + up * 0.4], [x - 80 + sl, D - 14 + up], [x - 80 + sl, D + 40], [x + 240 + e, D + 40]], C.jacketDeep); fill(g, [[x - 50 + sl * 0.9, D - 60], [x + 72, D - 60], [x + 50, D - 22], [x - 30 + sl * 0.9, D - 20]], C.jacketDeep);   // his head's shadow
       const cx = x - 46 + sl; fill(g, [[cx - 32, D - 56 + up, 1], [cx, D - 56 + up, 1], [cx + 2, D + 18 + up, 1], [cx - 32, D + 18 + up, 1]], C.jacketDeep); for (let i = 0; i < 7; i++) cut([[cx - 24, D - 40 + i * 7 + up], [cx - 2, D - 41 + i * 7.4 + up]], 1.7, 0.6); cut([[cx, D - 52 + up], [cx + 3, D - 22 + up], [cx + 1, D + 8 + up]], 2.2, 0.6);

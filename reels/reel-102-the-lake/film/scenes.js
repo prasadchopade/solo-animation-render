@@ -77,7 +77,7 @@
       // he holds it there: he shivers, twice, and the coat with him; then his head starts down towards the dog, and the cut finishes the move
       const cold = bump(t, K + 1.55, 0.12, 0.45), lean = move(t, K + 1.95, X + 0.25);
       o.roll = lerp(-6, 11, b) + 5 * lean; o.dy = sink * 0.6 + lerp(-8, 0, b) + 24 * lean; o.dx = -20 * lean + 1.3 * Math.sin(t * 44) * cold; o.brow = 1.5; o.mouth = -0.5; o.part = 0.22; o.x = 792; o.breath = Math.sin(t * 2.4) * 1.6;
-      o.share = { e: [lerp(604, 455, k), lerp(792, 592, k)], w: [lerp(688, 215, k) + 2.6 * Math.sin(t * 44) * cold, lerp(806, 522, k) - 46 * Math.sin(Math.PI * k) + 2.0 * Math.sin(t * 39 + 1) * cold + 7 * lean], lift: move(t, K, K + 0.62), hang: move(t, K + 0.75, K + 1.25), drop: move(t, K + 0.52, K + 1.18), bare: move(t, SWAP, K + 0.46), left: [78 * (1 - move(t, SWAP, K + 0.40)), -20 * (1 - move(t, SWAP, K + 0.40))], t }; o.eyes = { open: Math.min(move(t, SWAP, K + 0.24), blink(t, [K + 1.7])), down: 0.56, gx: -0.32, gy: 0.30, wet: 0.7 };
+      o.share = { e: [lerp(604, 455, k), lerp(800, 592, k)], w: [lerp(748, 215, k) + 2.6 * Math.sin(t * 44) * cold, lerp(797, 522, k) - 46 * Math.sin(Math.PI * k) + 2.0 * Math.sin(t * 39 + 1) * cold + 7 * lean], lift: move(t, K, K + 0.62), hang: move(t, K + 0.75, K + 1.25), drop: move(t, K + 0.52, K + 1.18), bare: move(t, SWAP, K + 0.46), left: [78 * (1 - move(t, SWAP, K + 0.40)), -20 * (1 - move(t, SWAP, K + 0.40))], t }; o.eyes = { open: Math.min(move(t, SWAP, K + 0.24), blink(t, [K + 1.7])), down: 0.56, gx: -0.32, gy: 0.30, wet: 0.7 };
     }
     return o;
   };
