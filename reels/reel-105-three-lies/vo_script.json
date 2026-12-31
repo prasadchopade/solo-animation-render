@@ -1,0 +1,63 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "ref_text": "It had been raining since the afternoon. Nobody in the house had slept. The clock in the hall was four minutes slow, and everybody knew it.",
+ "lines": [
+  {
+   "id": "no1",
+   "text": "No.",
+   "text_kokoro": "[No](/nˈoʊ/)."
+  },
+  {
+   "id": "no2",
+   "text": "No.",
+   "text_kokoro": "[No](/nˈQ/)."
+  },
+  {
+   "id": "no3",
+   "text": "No.",
+   "text_kokoro": "[No](/nˈɔʊ/)."
+  },
+  {
+   "id": "no4",
+   "text": "No.",
+   "text_kokoro": "[No](/nˈo/)."
+  },
+  {
+   "id": "no5",
+   "text": "No.",
+   "text_kokoro": "... No."
+  },
+  {
+   "id": "no6",
+   "text": "No.",
+   "text_kokoro": "No..."
+  },
+  {
+   "id": "no7",
+   "text": "No.",
+   "text_kokoro": "[No](/nˈoːʊ/)."
+  },
+  {
+   "id": "no8",
+   "text": "No, ma'am."
+  },
+  {
+   "id": "no9",
+   "text": "Oh, no."
+  },
+  {
+   "id": "no0",
+   "text": "No.",
+   "text_kokoro": "[No](/nˌO/)."
+  }
+ ],
+ "cast_lines": [],
+ "cast": [],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ }
+}
