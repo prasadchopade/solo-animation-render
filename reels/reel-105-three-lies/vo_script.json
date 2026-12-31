@@ -4,66 +4,88 @@
  "ref_text": "It had been raining since the afternoon. Nobody in the house had slept. The clock in the hall was four minutes slow, and everybody knew it.",
  "lines": [
   {
-   "id": "m01",
-   "text": "It wasn't me!"
+   "id": "n01",
+   "text": "You're born with three. That was my first."
   },
   {
-   "id": "m02",
-   "text": "I'm sorry about the stairs. I always wash them at six."
+   "id": "n02",
+   "text": "That was my second."
+  },
+  {
+   "id": "n03",
+   "text": "You're supposed to keep the last one."
+  },
+  {
+   "id": "n04",
+   "text": "Detectives aren't supposed to have any."
+  },
+  {
+   "id": "n05",
+   "text": "A murder takes me about a minute."
+  },
+  {
+   "id": "n06",
+   "text": "None left."
+  },
+  {
+   "id": "n07",
+   "text": "You want that in a doctor."
+  },
+  {
+   "id": "n08",
+   "text": "He fell at nine."
+  },
+  {
+   "id": "n09",
+   "text": "So who told her they were still wet?"
+  },
+  {
+   "id": "n10",
+   "text": "The old man had left him the house."
+  },
+  {
+   "id": "n11",
+   "text": "That was my third."
+  },
+  {
+   "id": "q01",
+   "text": "Sleeves up."
+  },
+  {
+   "id": "q02",
+   "text": "Did you kill him?"
+  },
+  {
+   "id": "q03",
+   "text": "Fifty-one seconds."
+  },
+  {
+   "id": "q04",
+   "text": "Yes or no, Doctor. Did you kill him?"
+  },
+  {
+   "id": "q05",
+   "text": "He wants his drops!"
+  },
+  {
+   "id": "q06",
+   "text": "No."
+  },
+  {
+   "id": "q07",
+   "text": "I'm fine."
+  },
+  {
+   "id": "q08",
+   "text": "It wasn't me."
   }
  ],
- "cast_lines": [
-  "m01",
-  "m02"
- ],
- "cast": [
-  {
-   "id": "k-emma",
-   "engine": "kokoro",
-   "voice": "bf_emma",
-   "speed": 1.0
-  },
-  {
-   "id": "k-alice",
-   "engine": "kokoro",
-   "voice": "bf_alice",
-   "speed": 1.0
-  },
-  {
-   "id": "k-lily",
-   "engine": "kokoro",
-   "voice": "bf_lily",
-   "speed": 1.0
-  },
-  {
-   "id": "k-isabella",
-   "engine": "kokoro",
-   "voice": "bf_isabella",
-   "speed": 1.0
-  },
-  {
-   "id": "k-sarah",
-   "engine": "kokoro",
-   "voice": "af_sarah",
-   "speed": 1.0
-  },
-  {
-   "id": "k-kore",
-   "engine": "kokoro",
-   "voice": "af_kore",
-   "speed": 1.0
-  },
-  {
-   "id": "k-nova",
-   "engine": "kokoro",
-   "voice": "af_nova",
-   "speed": 1.0
-  },
-  {
-   "id": "k-alloy",
-   "engine": "kokoro",
-   "voice": "af_alloy",
-   "speed": 1.0
-  }
- ]
+ "cast_lines": [],
+ "cast": [],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ }
 }
