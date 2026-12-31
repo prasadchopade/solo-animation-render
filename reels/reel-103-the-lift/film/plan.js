@@ -9,8 +9,8 @@ const SHOTS = [
 ];
 // line -> [shot, seconds into it]. The takes are placed by place_vo.py
 export const LINES = {
-  n01: ['first', 0.1], n02: ['shake', 0.84], n03: ['yard', 0.2], n04: ['date', 0.12], n05: ['foot', 0.1], n06: ['back', 0.3], h01: ['back', 2.44],
-  n07: ['old', 0.08], n08: ['suit', 0.14], n09: ['cour', 0.12], n10: ['girl', 0.1], n11: ['him', 0.16], s01: ['out1', 0.12], n12a: ['palm', 0.16], n12b: ['palm', 1.98], s02: ['out2', 0.12], n14: ['show', 0.17],
+  n01: ['first', 0.1], n02: ['shake', 0.84], n03: ['yard', 0.2], n04: ['date', 0.12], n05: ['foot', 0.1], n06: ['back', 0.3], h01: ['back', 2.56],
+  n07: ['old', 0.08], n08: ['suit', 0.14], n09: ['cour', 0.12], n10: ['girl', 0.1], n11: ['him', 0.16], s01: ['out1', 0.17], n12a: ['palm', 0.16], n12b: ['palm', 1.98], s02: ['out2', 0.12], n14: ['show', 0.17],
   n15: ['strong', 0.55], n16: ['eleven', 0.12], g01: ['ask', 0.8], c02: ['open', 0.55], n17: ['up', 0.42], n18: ['again', 0.2],
 };
 const fr = (x) => Math.round(x * 30) / 30;
