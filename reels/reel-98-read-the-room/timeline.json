@@ -1,0 +1,246 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json. No voice. The reel ends with the Root Cause end card: 'end' -> 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "Read the Room",
+  "duration": 44.9,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab: Kokoro, made in the render repo",
+    "voice": "af_heart",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": -10,
+    "sfx": -6,
+    "vo": 0,
+    "duck": true
+  },
+  "marks": {
+    "hook": 0,
+    "close": 5.2,
+    "steam": 11.4,
+    "glass": 20.8,
+    "cup": 23.8,
+    "switch": 27.8,
+    "side": 29.0,
+    "dark": 31.4,
+    "slam": 57.5,
+    "landing": 60.2,
+    "doorway": 66.9,
+    "neighbor": 71.3,
+    "laugh": 76.5,
+    "end": 83.8,
+    "done": 89.8
+  },
+  "sfx": [
+    {
+      "at": 0.0,
+      "type": "wav",
+      "file": "audio/fx/world.wav",
+      "gain": 1.0,
+      "what": "half a second of the room, and then she has it: nothing"
+    },
+    {
+      "at": 0.84,
+      "type": "wav",
+      "file": "audio/fx/purr_1.wav",
+      "gain": 1.4125,
+      "what": "the cat, felt"
+    },
+    {
+      "at": 14.38,
+      "type": "wav",
+      "file": "audio/fx/step.wav",
+      "gain": 1.0,
+      "what": "a step, through the floor"
+    },
+    {
+      "at": 15.8,
+      "type": "wav",
+      "file": "audio/fx/heart_1.wav",
+      "gain": 0.4467,
+      "what": "hers, felt"
+    },
+    {
+      "at": 26.52,
+      "type": "wav",
+      "file": "audio/fx/mug.wav",
+      "gain": 1.0,
+      "what": "the cup, down"
+    },
+    {
+      "at": 27.76,
+      "type": "wav",
+      "file": "audio/fx/heart_2.wav",
+      "gain": 0.2818,
+      "what": "hers, felt, closer to the switch"
+    },
+    {
+      "at": 31.4,
+      "type": "wav",
+      "file": "audio/fx/click.wav",
+      "gain": 1.0,
+      "what": "the switch: the light goes, and the sound comes on"
+    },
+    {
+      "at": 31.46,
+      "type": "wav",
+      "file": "audio/fx/rain.wav",
+      "gain": 0.4732,
+      "what": "the rain, on her left"
+    },
+    {
+      "at": 31.46,
+      "type": "wav",
+      "file": "audio/fx/singing.wav",
+      "gain": 0.3981,
+      "what": "the neighbor, behind the wall on the right"
+    },
+    {
+      "at": 31.52,
+      "type": "wav",
+      "file": "audio/fx/ticks.wav",
+      "gain": 0.7079,
+      "what": "the kettle, cooling"
+    },
+    {
+      "at": 31.6,
+      "type": "wav",
+      "file": "audio/fx/breath.wav",
+      "gain": 0.5957,
+      "what": "him: from her right ear, across her face, to her left; and then nothing"
+    },
+    {
+      "at": 34.92,
+      "type": "wav",
+      "file": "audio/fx/steps.wav",
+      "gain": 0.4467,
+      "what": "his boots"
+    },
+    {
+      "at": 35.8,
+      "type": "wav",
+      "file": "audio/fx/knee.wav",
+      "gain": 0.7943,
+      "what": "his knee, the table, everything on the table"
+    },
+    {
+      "at": 36.76,
+      "type": "wav",
+      "file": "audio/fx/swearing.wav",
+      "gain": 0.8913,
+      "what": "him, through his teeth"
+    },
+    {
+      "at": 38.98,
+      "type": "wav",
+      "file": "audio/fx/heart_3.wav",
+      "gain": 0.3548,
+      "what": "hers, under all of it, and alone when he holds his breath"
+    },
+    {
+      "at": 49.1,
+      "type": "wav",
+      "file": "audio/fx/yowl.wav",
+      "gain": 0.5012,
+      "what": "the cat, furious"
+    },
+    {
+      "at": 50.46,
+      "type": "wav",
+      "file": "audio/fx/crash.wav",
+      "gain": 1.4125,
+      "what": "him, over the sofa"
+    },
+    {
+      "at": 53.1,
+      "type": "wav",
+      "file": "audio/fx/run.wav",
+      "gain": 0.8913,
+      "what": "her socks, the cat"
+    },
+    {
+      "at": 53.34,
+      "type": "wav",
+      "file": "audio/fx/groan.wav",
+      "gain": 0.631,
+      "what": "him, behind the sofa"
+    },
+    {
+      "at": 56.2,
+      "type": "wav",
+      "file": "audio/fx/lock.wav",
+      "gain": 0.8913,
+      "what": "the key, the handle, the hinge"
+    },
+    {
+      "at": 57.5,
+      "type": "wav",
+      "file": "audio/fx/slam.wav",
+      "gain": 0.8913,
+      "what": "the door: the last thing we hear, and then what she hears"
+    },
+    {
+      "at": 58.94,
+      "type": "wav",
+      "file": "audio/fx/key.wav",
+      "gain": 0.8913,
+      "what": "the key turning, felt"
+    },
+    {
+      "at": 60.3,
+      "type": "wav",
+      "file": "audio/fx/purr_2.wav",
+      "gain": 1.4125,
+      "what": "the cat, felt"
+    },
+    {
+      "at": 60.76,
+      "type": "wav",
+      "file": "audio/fx/jolts.wav",
+      "gain": 0.7079,
+      "what": "the handle, and then the knocking, through the step"
+    },
+    {
+      "at": 68.8,
+      "type": "wav",
+      "file": "audio/fx/heart_4.wav",
+      "gain": 0.3981,
+      "what": "hers: one step away"
+    },
+    {
+      "at": 71.3,
+      "type": "wav",
+      "file": "audio/fx/slippers.wav",
+      "gain": 0.7943,
+      "what": "somebody big, in slippers"
+    },
+    {
+      "at": 74.8,
+      "type": "wav",
+      "file": "audio/fx/purr_3.wav",
+      "gain": 1.122,
+      "what": "the cat: everything is all right"
+    },
+    {
+      "at": 78.14,
+      "type": "wav",
+      "file": "audio/fx/laugh.wav",
+      "gain": 1.0,
+      "what": "hers, out loud: the only time the sound comes on in the light"
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 1.0,
+      "what": "end card sound"
+    }
+  ]
+}
