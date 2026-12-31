@@ -1,0 +1,78 @@
+{
+  "note": "Written by tools/build.py, for version B. bpm 60, so a beat is a second and every mark is a time in seconds. film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json. Ends with the Root Cause end card: 'end' to 'done' = 3.0 s.",
+  "title": "The Lake",
+  "duration": 26.4,
+  "fps": 30,
+  "bpm": 60,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "none: the film has no spoken words"
+  },
+  "mix": {
+    "music": 0,
+    "sfx": 0,
+    "vo": 0,
+    "duck": false
+  },
+  "marks": {
+    "hook": 0,
+    "w2": 2.1,
+    "w3": 3.6,
+    "paw": 3.96,
+    "open": 4.26,
+    "reach": 4.7,
+    "touch": 5.6,
+    "roll": 7.9,
+    "lit": 9.4,
+    "mend": 9.6,
+    "stay": 10.15,
+    "settle": 10.95,
+    "ear": 11.15,
+    "rule": 12.75,
+    "rain": 13.05,
+    "up": 15.15,
+    "coat": 16.3,
+    "close": 18.7,
+    "still": 19.45,
+    "nose": 20.3,
+    "thump": 22.75,
+    "end": 23.4,
+    "done": 26.4
+  },
+  "sfx": [
+    {
+      "at": 0,
+      "type": "wav",
+      "file": "audio/fx/world.wav",
+      "gain": 1.0,
+      "what": "the night, the dog, the boy, the rain (fx.py)"
+    },
+    {
+      "at": 0,
+      "type": "wav",
+      "file": "audio/fx/water.wav",
+      "gain": 1.0,
+      "what": "the touch, the drops, the strips sliding home; the last touch and its scare (fx.py)"
+    },
+    {
+      "at": 0,
+      "type": "wav",
+      "file": "audio/fx/last.wav",
+      "gain": 1.0,
+      "what": "out of the water: his nose, the boy breathing out, his tail once on the cut (fx.py)"
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 1.0,
+      "what": "end card sound (its chord; the dot rings at +0.82 s)"
+    }
+  ],
+  "version": "B"
+}
