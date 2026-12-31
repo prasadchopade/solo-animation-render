@@ -52,11 +52,11 @@ export function gripHand(g, c, fn) {
 }
 // flat against a cheek: a long open hand seen from the back. m: -1 for the other one
 export function cheekHand(g, c, o = {}) {
-  const s = c.skin, sp = o.spread ?? 1, lit = o.lit ?? 1, W = 25;
-  const palm = [[-34, 20, 1], [-44, -30], [-52, -76], [-48, -112], [46, -116], [50, -78], [40, -30], [32, 20, 1]];
-  const th = [[36, -30], [58, -58], [72, -88], [78, -112], [70, -122], [58, -112], [46, -92], [34, -74]]; shape(g, th, s.b);
+  const s = c.skin, sp = o.spread ?? 1, lit = o.lit ?? 1, W = 25, m = o.m ?? 1, X = (P) => P.map(([x, y, z]) => [x * m, y, ...(z ? [1] : [])]);                // m -1: the thumb on the other side, the light where it was
+  const palm = X([[-34, 20, 1], [-44, -30], [-52, -76], [-48, -112], [46, -116], [50, -78], [40, -30], [32, 20, 1]]);
+  const th = [[36, -30], [58, -58], [72, -88], [78, -112], [70, -122], [58, -112], [46, -92], [34, -74]]; shape(g, X(th), s.b);
   const fing = [[-38, -100, -0.20 * sp, 78, 0], [-14, -110, -0.07 * sp, 98, 1], [11, -112, 0.03 * sp, 104, 2], [35, -106, 0.14 * sp, 92, 3]];
-  for (const [x, y, a, h, i] of fing) at(g, [x, y], a, 1, () => { const P = [[-W / 2, 20, 1], [-W / 2 - 1, -h * 0.5], [-W / 2 + 2, -h * 0.9], [0, -h - 4], [W / 2 - 2, -h * 0.9], [W / 2 + 1, -h * 0.5], [W / 2, 20, 1]]; shape(g, P, lit ? s.a : s.b); inside(g, P, () => { if (lit) shape(g, [[W * 0.16, -h - 20, 1], [W * 0.2, -h * 0.4], [W * 0.1, 30, 1], [W, 30, 1], [W, -h - 20, 1]], s.b); }); shape(g, [[-6, -h + 16], [-5, -h + 5], [0, -h + 1], [5, -h + 5], [6, -h + 16], [0, -h + 19]], lit ? s.h : s.a); void i; });
+  for (const [x, y, a, h, i] of fing) at(g, [x * m, y], a * m, 1, () => { const P = [[-W / 2, 20, 1], [-W / 2 - 1, -h * 0.5], [-W / 2 + 2, -h * 0.9], [0, -h - 4], [W / 2 - 2, -h * 0.9], [W / 2 + 1, -h * 0.5], [W / 2, 20, 1]]; shape(g, P, lit ? s.a : s.b); inside(g, P, () => { if (lit) shape(g, [[W * 0.16, -h - 20, 1], [W * 0.2, -h * 0.4], [W * 0.1, 30, 1], [W, 30, 1], [W, -h - 20, 1]], s.b); }); shape(g, [[-6, -h + 16], [-5, -h + 5], [0, -h + 1], [5, -h + 5], [6, -h + 16], [0, -h + 19]], lit ? s.h : s.a); void i; });
   shape(g, palm, lit ? s.a : s.b); inside(g, palm, () => { if (lit) shape(g, [[14, -130, 1], [22, -80], [10, -30], [6, 30, 1], [70, 30, 1], [70, -130, 1]], s.b); for (const [x, y] of [[-25, -106], [-1, -111], [24, -110]]) cut(g, [[x, y - 6], [x + 0.5, y + 14], [x + 1, y + 32]], 4, s.c, { a: 0.8, b: 0 }); });
 }
 
