@@ -1,0 +1,523 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "No Face",
+  "duration": 73.5,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab",
+    "voice": "af_heart and seven others",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": -7,
+    "sfx": -5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
+  },
+  "marks": {
+    "hook": 0.0,
+    "stop": 6.8,
+    "tram1": 16.0,
+    "mirror2": 29.0,
+    "corr1": 35.0,
+    "gag": 37.0,
+    "corr1b": 42.0,
+    "door1": 50.0,
+    "opens": 58.0,
+    "shuts": 67.0,
+    "row": 68.0,
+    "tram2": 76.0,
+    "man": 80.0,
+    "answer": 88.5,
+    "her": 92.5,
+    "corr2": 95.5,
+    "alarm": 106.0,
+    "night": 108.5,
+    "face": 113.5,
+    "out": 121.0,
+    "back": 126.5,
+    "note": 129.0,
+    "up": 134.0,
+    "end": 141.0,
+    "done": 147.0
+  },
+  "sfx": [
+    {
+      "at": 0.0,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "a toothbrush, on something that is not teeth",
+      "file": "audio/fx/brush.wav"
+    },
+    {
+      "at": 6.86,
+      "type": "drip",
+      "gain": 0.2,
+      "what": "the tap"
+    },
+    {
+      "at": 8.04,
+      "type": "clink",
+      "gain": 0.34,
+      "what": "the brush dropped in its cup"
+    },
+    {
+      "at": 14.76,
+      "type": "drip",
+      "gain": 0.2,
+      "what": "the tap"
+    },
+    {
+      "at": 16.0,
+      "type": "wav",
+      "gain": 0.34,
+      "what": "the tram, from inside",
+      "file": "audio/fx/tram_a.wav"
+    },
+    {
+      "at": 28.26,
+      "type": "wav",
+      "gain": 0.46,
+      "what": "he shakes the page straight and everybody jumps",
+      "file": "audio/fx/fold.wav"
+    },
+    {
+      "at": 32.04,
+      "type": "drip",
+      "gain": 0.2,
+      "what": "the tap"
+    },
+    {
+      "at": 35.4,
+      "type": "lock",
+      "gain": 0.32,
+      "what": "her door shuts"
+    },
+    {
+      "at": 35.72,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "her boots",
+      "file": "audio/fx/step0.wav"
+    },
+    {
+      "at": 36.28,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "her boots",
+      "file": "audio/fx/step1.wav"
+    },
+    {
+      "at": 36.84,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "her boots",
+      "file": "audio/fx/step2.wav"
+    },
+    {
+      "at": 37.68,
+      "type": "wav",
+      "gain": 0.1,
+      "what": "the sunglasses go on",
+      "file": "audio/fx/pickup.wav"
+    },
+    {
+      "at": 40.96,
+      "type": "clack",
+      "gain": 0.42,
+      "what": "the sunglasses hit the chair"
+    },
+    {
+      "at": 41.28,
+      "type": "tick",
+      "gain": 0.22,
+      "what": "and bounce"
+    },
+    {
+      "at": 41.84,
+      "type": "wav",
+      "gain": 0.16,
+      "what": "she picks them up off the paper",
+      "file": "audio/fx/pickup.wav"
+    },
+    {
+      "at": 42.48,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "round the chair and the bicycle",
+      "file": "audio/fx/step3.wav"
+    },
+    {
+      "at": 43.04,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "round the chair and the bicycle",
+      "file": "audio/fx/step4.wav"
+    },
+    {
+      "at": 43.64,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "round the chair and the bicycle",
+      "file": "audio/fx/step5.wav"
+    },
+    {
+      "at": 44.32,
+      "type": "wav",
+      "gain": 0.32,
+      "what": "round the chair and the bicycle",
+      "file": "audio/fx/step0.wav"
+    },
+    {
+      "at": 45.0,
+      "type": "sniff",
+      "gain": 0.34,
+      "what": "she can smell something"
+    },
+    {
+      "at": 45.48,
+      "type": "sniff",
+      "gain": 0.3,
+      "what": "yes, she can"
+    },
+    {
+      "at": 47.36,
+      "type": "wav",
+      "gain": 0.36,
+      "what": "and out past us",
+      "file": "audio/fx/step1.wav"
+    },
+    {
+      "at": 47.92,
+      "type": "wav",
+      "gain": 0.41,
+      "what": "and out past us",
+      "file": "audio/fx/step2.wav"
+    },
+    {
+      "at": 48.44,
+      "type": "wav",
+      "gain": 0.45999999999999996,
+      "what": "and out past us",
+      "file": "audio/fx/step3.wav"
+    },
+    {
+      "at": 48.88,
+      "type": "wav",
+      "gain": 0.51,
+      "what": "and out past us",
+      "file": "audio/fx/step4.wav"
+    },
+    {
+      "at": 49.26,
+      "type": "wav",
+      "gain": 0.56,
+      "what": "and out past us",
+      "file": "audio/fx/step5.wav"
+    },
+    {
+      "at": 50.16,
+      "type": "wav",
+      "gain": 0.46,
+      "what": "the knocker",
+      "file": "audio/fx/knock.wav"
+    },
+    {
+      "at": 50.6,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "twice",
+      "file": "audio/fx/knock.wav"
+    },
+    {
+      "at": 58.14,
+      "type": "lock",
+      "gain": 0.3,
+      "what": "the latch"
+    },
+    {
+      "at": 67.2,
+      "type": "thud",
+      "gain": 0.46,
+      "what": "the door, shut in our face"
+    },
+    {
+      "at": 68.376,
+      "type": "tick",
+      "gain": 0.14,
+      "what": "a latch"
+    },
+    {
+      "at": 69.156,
+      "type": "thud",
+      "gain": 0.26,
+      "what": "a door"
+    },
+    {
+      "at": 69.5888,
+      "type": "tick",
+      "gain": 0.14,
+      "what": "a latch"
+    },
+    {
+      "at": 70.2224,
+      "type": "thud",
+      "gain": 0.29000000000000004,
+      "what": "a door"
+    },
+    {
+      "at": 70.5584,
+      "type": "tick",
+      "gain": 0.14,
+      "what": "a latch"
+    },
+    {
+      "at": 71.0732,
+      "type": "thud",
+      "gain": 0.1,
+      "what": "a door"
+    },
+    {
+      "at": 71.408,
+      "type": "tick",
+      "gain": 0.14,
+      "what": "a latch"
+    },
+    {
+      "at": 71.804,
+      "type": "thud",
+      "gain": 0.1,
+      "what": "a door"
+    },
+    {
+      "at": 72.04,
+      "type": "tick",
+      "gain": 0.14,
+      "what": "a latch"
+    },
+    {
+      "at": 72.37,
+      "type": "thud",
+      "gain": 0.38,
+      "what": "a door"
+    },
+    {
+      "at": 72.552,
+      "type": "tick",
+      "gain": 0.14,
+      "what": "a latch"
+    },
+    {
+      "at": 72.816,
+      "type": "thud",
+      "gain": 0.41000000000000003,
+      "what": "a door"
+    },
+    {
+      "at": 73.0152,
+      "type": "tick",
+      "gain": 0.14,
+      "what": "a latch"
+    },
+    {
+      "at": 73.2396,
+      "type": "thud",
+      "gain": 0.44,
+      "what": "a door"
+    },
+    {
+      "at": 73.384,
+      "type": "tick",
+      "gain": 0.14,
+      "what": "a latch"
+    },
+    {
+      "at": 73.582,
+      "type": "thud",
+      "gain": 0.47,
+      "what": "a door"
+    },
+    {
+      "at": 73.7296,
+      "type": "tick",
+      "gain": 0.14,
+      "what": "a latch"
+    },
+    {
+      "at": 73.9408,
+      "type": "thud",
+      "gain": 0.5,
+      "what": "a door"
+    },
+    {
+      "at": 76.0,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "the tram home",
+      "file": "audio/fx/tram_b.wav"
+    },
+    {
+      "at": 80.08,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "her phone, ringing",
+      "file": "audio/fx/ring.wav"
+    },
+    {
+      "at": 85.68,
+      "type": "wav",
+      "gain": 0.34,
+      "what": "still ringing",
+      "file": "audio/fx/ring.wav"
+    },
+    {
+      "at": 88.36,
+      "type": "wav",
+      "gain": 0.46,
+      "what": "somebody picks up",
+      "file": "audio/fx/pickup.wav"
+    },
+    {
+      "at": 92.5,
+      "type": "wav",
+      "gain": 0.28,
+      "what": "the tram home",
+      "file": "audio/fx/tram_c.wav"
+    },
+    {
+      "at": 95.86,
+      "type": "wav",
+      "gain": 0.34,
+      "what": "the men, and what they are carrying",
+      "file": "audio/fx/step0.wav"
+    },
+    {
+      "at": 96.42,
+      "type": "wav",
+      "gain": 0.34,
+      "what": "the men, and what they are carrying",
+      "file": "audio/fx/step2.wav"
+    },
+    {
+      "at": 96.98,
+      "type": "wav",
+      "gain": 0.34,
+      "what": "the men, and what they are carrying",
+      "file": "audio/fx/step4.wav"
+    },
+    {
+      "at": 113.62,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "she turns the cover",
+      "file": "audio/fx/twist.wav"
+    },
+    {
+      "at": 114.1,
+      "type": "wav",
+      "gain": 0.34,
+      "what": "again",
+      "file": "audio/fx/twist.wav"
+    },
+    {
+      "at": 114.7,
+      "type": "wav",
+      "gain": 0.42,
+      "what": "and it comes away",
+      "file": "audio/fx/popoff.wav"
+    },
+    {
+      "at": 120.9,
+      "type": "wav",
+      "gain": 0.62,
+      "what": "the battery. The music stops",
+      "file": "audio/fx/battery.wav"
+    },
+    {
+      "at": 127.62,
+      "type": "wav",
+      "gain": 0.26,
+      "what": "a bit of paper off a chair",
+      "file": "audio/fx/fold.wav"
+    },
+    {
+      "at": 129.16,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "she opens it",
+      "file": "audio/fx/fold.wav"
+    },
+    {
+      "at": 135.0,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "from the floor above",
+      "file": "audio/fx/chirp_up.wav"
+    },
+    {
+      "at": 137.0,
+      "type": "wav",
+      "gain": 0.3,
+      "what": "again",
+      "file": "audio/fx/chirp_up.wav"
+    },
+    {
+      "at": 137.44,
+      "type": "wav",
+      "gain": 0.62,
+      "what": "somebody up there moves a chair",
+      "file": "audio/fx/drag.wav"
+    },
+    {
+      "at": 138.6,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "she runs",
+      "file": "audio/fx/step2.wav"
+    },
+    {
+      "at": 139.1,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "she runs",
+      "file": "audio/fx/step3.wav"
+    },
+    {
+      "at": 139.56,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "she runs",
+      "file": "audio/fx/step4.wav"
+    },
+    {
+      "at": 139.98,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "she runs",
+      "file": "audio/fx/step5.wav"
+    },
+    {
+      "at": 140.36,
+      "type": "wav",
+      "gain": 0.4,
+      "what": "she runs",
+      "file": "audio/fx/step0.wav"
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 1.0,
+      "what": "end card sound"
+    }
+  ],
+  "gl": true
+}
