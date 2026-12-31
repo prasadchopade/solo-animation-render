@@ -1,0 +1,106 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' \u2192 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "Three Lies",
+  "duration": 0.266667,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py \u2192 scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab",
+    "voice": "see place_vo.py",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": -6,
+    "sfx": -2.5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
+  },
+  "marks": {
+    "hook": 0,
+    "end": 0.5333333333333333,
+    "done": 0.5333333333333333
+  },
+  "sfx": [],
+  "q": 0.7,
+  "proof": [
+    {
+      "test": "arm",
+      "v": {}
+    },
+    {
+      "test": "arm",
+      "v": {
+        "thumb": [
+          0.5,
+          0.1,
+          0.35,
+          0.35
+        ],
+        "bo": [
+          -0.26,
+          0.3,
+          -0.2
+        ]
+      }
+    },
+    {
+      "test": "arm",
+      "v": {
+        "ba": -0.75,
+        "bo": [
+          -0.34,
+          0.26,
+          -0.2
+        ]
+      }
+    },
+    {
+      "test": "arm",
+      "v": {
+        "yaw": -0.35
+      }
+    },
+    {
+      "test": "arm",
+      "v": {
+        "yaw": -0.6,
+        "thumb": [
+          0.6,
+          0.25,
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "test": "arm",
+      "shot": "last",
+      "t": 70.45,
+      "v": {}
+    },
+    {
+      "test": "arm",
+      "shot": "last",
+      "t": 70.45,
+      "v": {
+        "yaw": -0.35
+      }
+    },
+    {
+      "test": "arm",
+      "shot": "last",
+      "t": 70.45,
+      "v": {
+        "yaw": -0.1,
+        "p": "loose"
+      }
+    }
+  ]
+}
