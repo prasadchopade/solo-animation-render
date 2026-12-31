@@ -46,7 +46,10 @@ export function buildStreet(N) {
   const two = [walker(N, { coat: tones('#46525e', '#2d363f', '#14191e'), hair: '#3a332d' }), walker(N, { coat: tones('#a89e8c', '#7a7263', '#35302a'), hair: '#8a7a62' })]; G.add(...two);
   const bike = bicycle(N), rider = walker(N, { coat: tones('#7e929b', '#55656d', '#232c31'), hair: '#4a4038' }); G.add(bike, rider);
   const cups = [0, 1, 2, 3].map(() => { const q = K.grp(K.lathe([[0, 0], [3, 0], [4.2, 11], [0, 11]], 'paper', {}, 14)); G.add(q); return q; });
-  return { G, P, thief, caseB, two, bike, rider, cups, ground };
+  // the far side of the square: plain fronts with rows of windows, in the sun
+  const town = new THREE.Group(); G.add(town); { const wc = document.createElement('canvas'); wc.width = 512; wc.height = 1024; const w = wc.getContext('2d'); w.fillStyle = '#000'; w.fillRect(0, 0, 512, 1024); w.fillStyle = '#3a0000'; for (let i = 0; i < 5; i++) for (let j = 0; j < 9; j++) { w.fillRect(38 + i * 92, 60 + j * 104, 52, 72); } w.fillStyle = '#1e0000'; for (let j = 0; j < 10; j++) w.fillRect(0, 44 + j * 104, 512, 6); const T = new THREE.CanvasTexture(wc); T.colorSpace = THREE.NoColorSpace; T.anisotropy = 8;
+    [[-1500, 620, 900, '#cdbfa9'], [-880, 600, 1240, '#d8ceba'], [-270, 600, 1010, '#c6b9a6'], [350, 620, 1330, '#d3c8b5'], [960, 580, 960, '#cbbda8'], [1540, 560, 1180, '#d6cbb8']].forEach(([x, wd, h, c]) => { const b = K.box(wd, h, 200, 'paper', { lit: c, mid: '#b3aa9a', dark: '#8b8f99', rim: '#8b8f99', t1: 0.05, t2: 2, map: T, box: [-wd / 2, -h / 2, wd / 2, h / 2], zmin: 99, line: 0.4, rough: 0 }); at(b, x + wd / 2 - 300, h / 2, -2300); town.add(b); }); }
+  return { G, P, thief, caseB, two, bike, rider, cups, ground, town };
 }
 
 // ---- a bell, any size: the same curve the founders used
