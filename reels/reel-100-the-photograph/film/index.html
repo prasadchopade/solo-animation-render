@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>On Monday It Grew Teeth</title>
+<title>The Photograph</title>
 <style>
   /* Display + UI: Barlow (SIL OFL) — Condensed Bold for display, Semi Condensed for UI/captions. Data: Inconsolata (SIL OFL).
      Free licences, so the film renders identically on any machine (cloud runners included). 'Bahn' / 'Mono' are aliases. */
@@ -43,10 +43,6 @@
 </head>
 <body>
 <div id="stage"></div>
-<script>
-// every 2D canvas is drawn on the CPU: the same pixels whatever was painted before, and quicker to hand to the paper shader
-{ const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (type, o) { return get.call(this, type, type === '2d' ? { willReadFrequently: true, ...(o || {}) } : o); }; }
-</script>
 <script src="../../../engine/lib/motion.js"></script>
 <script src="data.js"></script>
 <script src="words.js"></script>
@@ -55,31 +51,6 @@
 <script src="../../../engine/kit.js"></script>
 <script src="../../../engine/ui.js"></script>
 <script src="../../../engine/endcard/endcard.js"></script>
-<script src="paper.js"></script>
-<script src="crayon.js"></script>
-<script src="moves.js"></script>
-<script src="shadow.js"></script>
-<script src="hand.js"></script>
-<script src="drawing.js"></script>
-<script src="kid.js"></script>
-<script src="man.js"></script>
-<script src="stairs.js"></script>
-<script src="dad.js"></script>
-<script src="props.js"></script>
-<script src="girl.js"></script>
-<script src="kitchen.js"></script>
-<script src="dragon.js"></script>
-<script src="morning.js"></script>
-<script src="stage.js"></script>
-<script src="closeup.js"></script>
-<script src="search.js"></script>
-<script src="climb.js"></script>
-<script src="finale.js"></script>
-<script src="frontrow.js"></script>
-<script src="nights.js"></script>
-<script src="days.js"></script>
-<script src="house.js"></script>
-<script src="friday.js"></script>
 <script src="film.js"></script>
 </body>
 </html>
