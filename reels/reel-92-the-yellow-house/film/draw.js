@@ -39,7 +39,16 @@
     }
   };
   const font = (size, kind = 'cond') => (kind === 'cond' ? `700 condensed ${size}px Bahn` : kind === 'semi' ? `700 semi-condensed ${size}px Bahn` : `600 ${size}px Bahn`);
+  // whatever `draw` paints, laid down as one sheet at alpha a, so that nothing in it shows through anything else while it fades
+  let LAY = null;
+  function fade(g, a, draw) {
+    if (a <= 0.002) return; if (a >= 0.995) return draw(g);
+    const cv = g.canvas; LAY = LAY || document.createElement('canvas').getContext('2d'); if (LAY.canvas.width !== cv.width || LAY.canvas.height !== cv.height) { LAY.canvas.width = cv.width; LAY.canvas.height = cv.height; }
+    const q = LAY; q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, cv.width, cv.height); q.setTransform(g.getTransform()); draw(q); q.restore();
+    g.save(); g.globalAlpha *= a; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(q.canvas, 0, 0); g.restore();
+  }
   function txt(g, s, x, y, size, color = '#13213a', o = {}) {
+    if (o.stroke && (o.a ?? 1) < 0.995) return fade(g, o.a, (q) => txt(q, s, x, y, size, color, { ...o, a: 1 }));
     g.save();
     g.font = font(size, o.kind || 'cond'); g.fillStyle = color; g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic';
     g.globalAlpha *= o.a ?? 1;
@@ -140,5 +149,5 @@
     return { E, W, an: Math.atan2(W[1] - E[1], W[0] - E[0]) };
   }
 
-  window.D = { TAU, sstep, mj, key, jolt, R, ell, lg, rg, poly, blob, line, font, txt, ink, TEX, brush, brushZoom, tone, mkTone, tc, pen, textures, joint, bend, tube, limb };
+  window.D = { TAU, sstep, mj, key, jolt, R, ell, lg, rg, poly, blob, line, font, txt, fade, ink, TEX, brush, brushZoom, tone, mkTone, tc, pen, textures, joint, bend, tube, limb };
 })();

@@ -161,7 +161,8 @@
     }
     // the roof with its snow, the chimney
     R(g, 792, 470, 82, 110, 4); ink(g, '#c9503f', { ts: 1.1 }); snowCap(g, 782, 474, 102, 26, 3, { sun: 1 });
-    poly(g, [[X0 - 34, TOP + 6], [X1 + 34, TOP + 6], [X1 - 30, TOP - 62], [X0 + 30, TOP - 62]]); ink(g, '#51608a', { ts: 1.5 }); snowCap(g, X0 - 44, TOP - 22, X1 - X0 + 88, 66, 8, { drip: 0.7, sun: 1 });
+    poly(g, [[X0 - 34, TOP + 6], [X1 + 34, TOP + 6], [X1 - 30, TOP - 62], [X0 + 30, TOP - 62]]); ink(g, '#51608a', { ts: 1.5 });
+    g.save(); g.beginPath(); g.rect(-900, -900, 2900, 3400); g.rect(WT.x - 17, WT.y - 17, WT.w + 34, WT.h + 34); g.clip('evenodd'); snowCap(g, X0 - 44, TOP - 22, X1 - X0 + 88, 66, 8, { drip: 0.7, sun: 1 }); g.restore();             // not inside his window
     // window frames, bars, a sheen on the panes, snow on the sills
     const pane = (w, vs, hs, seed) => {
       g.save(); g.beginPath(); g.rect(w.x, w.y, w.w, w.h); g.clip(); g.fillStyle = LOW() ? 'rgba(255,220,140,0.06)' : 'rgba(214,240,255,0.10)'; g.fillRect(w.x, w.y, w.w, w.h); g.fillStyle = LOW() ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.14)'; poly(g, [[w.x + w.w * 0.62, w.y], [w.x + w.w * 0.76, w.y], [w.x + w.w * 0.40, w.y + w.h], [w.x + w.w * 0.26, w.y + w.h]]); g.fill(); g.restore();
@@ -189,9 +190,9 @@
     if (LOW()) { poly(g, [[320, 1210], [342, 1210], [346, 1232], [316, 1232]]); g.fillStyle = '#fff0b4'; g.fill(); g.strokeStyle = '#4a3a52'; g.lineWidth = 3; g.stroke(); }                              // the porch lamp
   }
   // the long blue shadow of somebody standing on the snow at (x, y): it falls toward us, away from the lit house, to the left (the sun's low on the right)
-  function longShadow(g, x, y, w, len) { if (!LOW()) return; g.fillStyle = lg(g, x, y, x - len * 0.62, y + len, [0, 'rgba(58,78,164,0.50)'], [1, 'rgba(58,78,164,0.10)']); blob(g, [[x - w, y - 3], [x + w, y - 3], [x + w * 0.9 - len * 0.55, y + len * 0.86], [x - w * 0.2 - len * 0.62, y + len], [x - w * 1.3 - len * 0.58, y + len * 0.90]], 0.5); g.fill(); }
+  function longShadow(g, x, y, w, len, a = 1) { if (!LOW() || a <= 0) return; if (a < 1) { g.save(); g.globalAlpha *= a; longShadow(g, x, y, w, len); g.restore(); return; } g.fillStyle = lg(g, x, y, x - len * 0.62, y + len, [0, 'rgba(58,78,164,0.50)'], [1, 'rgba(58,78,164,0.10)']); blob(g, [[x - w, y - 3], [x + w, y - 3], [x + w * 0.9 - len * 0.55, y + len * 0.86], [x - w * 0.2 - len * 0.62, y + len], [x - w * 1.3 - len * 0.58, y + len * 0.90]], 0.5); g.fill(); }
   // the porch lamp's light on whoever is at the door
-  function porchLight(g) { if (!LOW()) return; g.save(); g.globalCompositeOperation = 'soft-light'; g.translate(360, 1290); g.fillStyle = rg(g, 0, 0, 0, 290, [0, 'rgba(255,214,140,0.85)'], [0.5, 'rgba(255,206,130,0.45)'], [1, 'rgba(255,200,120,0)']); g.fillRect(-290, -290, 580, 580); g.restore(); }
+  function porchLight(g, a = 1) { if (!LOW() || a <= 0) return; g.save(); g.globalAlpha *= a; g.globalCompositeOperation = 'soft-light'; g.translate(360, 1290); g.fillStyle = rg(g, 0, 0, 0, 290, [0, 'rgba(255,214,140,0.85)'], [0.5, 'rgba(255,206,130,0.45)'], [1, 'rgba(255,200,120,0)']); g.fillRect(-290, -290, 580, 580); g.restore(); }
 
   // ------------------------------------------------------------------ the street
   function print(g, x, y, rot, boot, a = 1) {                    // one footprint in snow, seen from above at a slant
@@ -212,7 +213,7 @@
       g.restore();
     }
     // the burglar's boot prints: along the pavement and up to the door (there on frame 0)
-    for (let i = 0; i < 15; i++) print(g, 1080 - i * 44, 1568 - i * 2.1 + (i % 2) * 15, Math.PI, true);
+    for (let i = 0; i < 15; i++) print(g, 1080 - i * 44, 1568 - i * 2.1 + (i % 2) * 15, 0, true);                // toes to the door: that's the way he went
     if (o.prints) for (const [x, y, rot, boot] of o.prints) print(g, x, y, rot, boot);
     // the kerb, the road with its tyre tracks, the near bank
     g.beginPath(); g.rect(-900, 1626, 2900, 20); ink(g, '#c9d5ec', { ts: 1.2 }); g.beginPath(); g.rect(-900, 1644, 2900, 240); ink(g, '#8f97b4', { ts: 2 }); g.beginPath(); g.rect(-900, 1876, 2900, 900); ink(g, '#eef4ff', { ts: 2, td: 0.16, tl: 0 });
@@ -244,7 +245,8 @@
     g.save(); blob(g, [[-320, -34, 1], [-322, -84], [-300, -112], [-150, -132], [214, -132], [312, -116], [324, -70], [320, -34, 1]], 0.45); g.clip();
     for (let i = 0; i < 22; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#2b57b8' : '#ffd23f'; g.fillRect(-330 + i * 30, -104 + j * 19, 30, 19); }
     g.fillStyle = 'rgba(60,70,120,0.18)'; g.fillRect(-340, -50, 680, 30); g.restore();
-    R(g, -72, -66, 150, 34, 5); g.fillStyle = '#f8fafe'; g.fill(); txt(g, 'POLICE', 3, -38, 40, '#22386e', { align: 'center', kind: 'semi', bg: true });
+    if (o.name !== false) { R(g, -72, -66, 150, 34, 5); g.fillStyle = '#f8fafe'; g.fill(); }             // name: false where the frame would cut the word (its last three letters are a word of their own)
+    if (o.name !== false) txt(g, 'POLICE', 3, -38, 40, '#22386e', { align: 'center', kind: 'semi', bg: true });
     pen(g, 'rgba(60,70,110,0.45)', 3); g.beginPath(); g.moveTo(35, -208); g.lineTo(35, -36); g.moveTo(-132, -130); g.lineTo(-128, -40); g.moveTo(196, -130); g.lineTo(176, -40); g.stroke();
     ell(g, -306, -92, 13, 17); ink(g, '#fff3c4', { tx: 0 }); R(g, 306, -106, 14, 30, 4); ink(g, '#e2352b', { tx: 0 });
     for (const wx of [-206, 204]) { ell(g, wx, -30, 50, 50); ink(g, '#23252e', { ts: 0.8 }); ell(g, wx, -30, 27, 27); ink(g, '#c5ccd8', { ts: 0.7 }); pen(g, '#7f8896', 5); for (let i = 0; i < 5; i++) { const a = (o.roll ?? 0) + i * TAU / 5; g.beginPath(); g.moveTo(wx, -30); g.lineTo(wx + Math.cos(a) * 24, -30 + Math.sin(a) * 24); g.stroke(); } }

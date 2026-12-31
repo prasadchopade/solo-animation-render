@@ -79,46 +79,53 @@
       "file": "audio/fx/boot2.wav"
     },
     {
-      "at": 4.97,
+      "at": 4.902,
       "type": "wav",
       "gain": 0.62,
       "what": "his boots on the stairs, three steps at a time (under a word: low only)",
       "file": "audio/fx/bootlow1.wav"
     },
     {
-      "at": 5.31,
+      "at": 5.174,
       "type": "wav",
       "gain": 0.62,
       "what": "his boots on the stairs, three steps at a time (under a word: low only)",
       "file": "audio/fx/bootlow2.wav"
     },
     {
-      "at": 5.65,
+      "at": 5.446,
       "type": "wav",
       "gain": 0.62,
       "what": "his boots on the stairs, three steps at a time (under a word: low only)",
       "file": "audio/fx/bootlow3.wav"
     },
     {
-      "at": 5.99,
+      "at": 5.718,
       "type": "wav",
       "gain": 0.62,
       "what": "his boots on the stairs, three steps at a time (under a word: low only)",
       "file": "audio/fx/bootlow4.wav"
     },
     {
-      "at": 6.3878,
+      "at": 5.99,
       "type": "wav",
       "gain": 0.62,
       "what": "his boots on the stairs, three steps at a time (under a word: low only)",
       "file": "audio/fx/bootlow1.wav"
     },
     {
-      "at": 6.7129,
+      "at": 6.3634,
       "type": "wav",
-      "gain": 0.75,
-      "what": "his boots on the stairs, three steps at a time",
-      "file": "audio/fx/boot3.wav"
+      "gain": 0.62,
+      "what": "his boots on the stairs, three steps at a time (under a word: low only)",
+      "file": "audio/fx/bootlow2.wav"
+    },
+    {
+      "at": 6.6525,
+      "type": "wav",
+      "gain": 0.62,
+      "what": "his boots on the stairs, three steps at a time (under a word: low only)",
+      "file": "audio/fx/bootlow3.wav"
     },
     {
       "at": 6.79,
@@ -128,18 +135,18 @@
       "file": "audio/fx/clink.wav"
     },
     {
-      "at": 8.5291,
+      "at": 8.3462,
       "type": "wav",
       "gain": 0.16,
       "what": "careful now",
-      "file": "audio/fx/bootlow2.wav"
+      "file": "audio/fx/bootlow4.wav"
     },
     {
-      "at": 9.4177,
+      "at": 9.339,
       "type": "wav",
       "gain": 0.16,
       "what": "careful now",
-      "file": "audio/fx/bootlow3.wav"
+      "file": "audio/fx/bootlow1.wav"
     },
     {
       "at": 10.23,
@@ -379,14 +386,14 @@
       "file": "audio/fx/glass.wav"
     },
     {
-      "at": 41.703,
+      "at": 41.57,
       "type": "wav",
       "gain": 0.42,
       "what": "him, creeping up",
       "file": "audio/fx/creep2.wav"
     },
     {
-      "at": 42.3492,
+      "at": 42.292,
       "type": "wav",
       "gain": 0.42,
       "what": "him, creeping up",
@@ -432,28 +439,28 @@
       "type": "wav",
       "gain": 0.42,
       "what": "the burglar, in and up to the window",
-      "file": "audio/fx/boot4.wav"
+      "file": "audio/fx/boot3.wav"
     },
     {
       "at": 44.7919,
       "type": "wav",
       "gain": 0.42,
       "what": "the burglar, in and up to the window",
-      "file": "audio/fx/boot5.wav"
+      "file": "audio/fx/boot4.wav"
     },
     {
       "at": 45.616,
       "type": "wav",
       "gain": 0.42,
       "what": "the burglar, in and up to the window",
-      "file": "audio/fx/boot6.wav"
+      "file": "audio/fx/boot5.wav"
     },
     {
       "at": 45.916,
       "type": "wav",
       "gain": 0.42,
       "what": "the burglar, in and up to the window",
-      "file": "audio/fx/boot1.wav"
+      "file": "audio/fx/boot6.wav"
     },
     {
       "at": 44.9721,
@@ -475,6 +482,13 @@
       "gain": 0.42,
       "what": "the old man, out behind his back",
       "file": "audio/fx/tip3.wav"
+    },
+    {
+      "at": 46.056,
+      "type": "clack",
+      "gain": 0.17,
+      "what": "he lays his crowbar on the window seat",
+      "pitch": 0.62
     },
     {
       "at": 46.376,

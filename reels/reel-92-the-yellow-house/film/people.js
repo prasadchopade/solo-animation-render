@@ -157,7 +157,7 @@
     g.save(); blob(g, face, 0.52); g.clip();
     ell(g, 0, 140, 124, 44); g.fillStyle = 'rgba(160,84,48,0.20)'; g.fill();
     blob(g, [[-98, 16], [-70, 40], [-36, 47], [0, 38], [36, 47], [70, 40], [98, 16], [96, 104], [0, 156], [-96, 104]], 0.6); g.fillStyle = 'rgba(44,50,78,0.36)'; g.fill();                                   // stubble
-    for (const k of [-1, 1]) { blob(g, [[k * 98, -48], [k * 80, -46], [k * 78, -6], [k * 85, 30], [k * 98, 36]], 0.5); ink(g, DARK, { ts: 0.5 }); }                                                               // sideburns
+    for (const k of [-1, 1]) { blob(g, [[k * 98, -50], [k * 85, -48], [k * 84, -24], [k * 90, -12], [k * 98, -10]], 0.5); ink(g, DARK, { ts: 0.5 }); }                                                               // sideburns
     for (const k of [-1, 1]) { pen(g, 'rgba(120,62,44,0.40)', 4.5); g.beginPath(); g.moveTo(k * 24 + tn, 17); g.quadraticCurveTo(k * 42 + tn, 26, k * 60 + tn, 14); g.stroke(); }                                   // tired under the eyes
     g.restore();
     pen(g, 'rgba(110,54,40,0.45)', 4.5); g.beginPath(); g.moveTo(mx, 108 + op * 13); g.lineTo(mx + 1, 119 + op * 13); g.stroke();                                                                                 // a cleft in the chin
