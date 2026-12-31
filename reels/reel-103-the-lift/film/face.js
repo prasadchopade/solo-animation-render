@@ -77,9 +77,9 @@ export function drawFace(g, F0, s = {}) {
   if (m.lipU) { const u = m.lipU; poly(g, [[-w, my + co * 0.8], [-w * 0.6, my + u * 0.55], [-0.62, my + u], [-0.18, my + u * 0.92], [0, my + u * 0.78], [0.18, my + u * 0.92], [0.62, my + u], [w * 0.6, my + u * 0.55], [w, my + co * 0.8], [w * 0.4, my - 0.02], [-w * 0.4, my - 0.02]], lc); }
   if (m.lipL) { const l = m.lipL; brush(g, [[-w * 0.8, my - l * 0.32 - op * 0.55 + co * 0.4, 0.05], [-w * 0.42, my - l * 0.5 - op, l * 0.8], [0, my - l * 0.52 - op, l * 0.98], [w * 0.42, my - l * 0.5 - op, l * 0.8], [w * 0.8, my - l * 0.32 - op * 0.55 + co * 0.4, 0.05]], lc); }
   if (op > 0.12) {
-    const N = 24, A = [], Z = []; for (let i = 0; i <= N; i++) { const t = i / N * 2 - 1, f = sqrt(max(0, 1 - t * t)); A.push([t * w * 0.88, my + 0.08 * f + co * t * t]); Z.push([t * w * 0.88, my - op * f * 1.02 + co * t * t]); }
+    const N = 24, A = [], Z = [], gp = s.gape ?? 0, wo = w * (0.88 + 0.34 * gp); for (let i = 0; i <= N; i++) { const t = i / N * 2 - 1, f = gp ? max(0, 1 - abs(t) ** 2.8) ** 0.62 : sqrt(max(0, 1 - t * t)); A.push([t * wo, my + (0.08 + 0.42 * gp) * f + co * t * t]); Z.push([t * wo * (1 - 0.16 * gp), my - op * f * 1.02 + co * t * t]); }     // gape: not an O but a mouth pulled wide
     const all = [...A, ...Z.slice().reverse()]; poly(g, all, INK);
-    if (s.teeth !== 0 && op > 0.3) { g.save(); g.beginPath(); all.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.clip(); g.fillStyle = GREY; g.fillRect(-w * 0.6, my - 0.26, w * 1.2, 0.5); g.restore(); }
+    if (s.teeth !== 0 && op > 0.3) { g.save(); g.beginPath(); all.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.clip(); g.fillStyle = GREY; if (gp) { g.fillStyle = WHITE; g.beginPath(); g.moveTo(-wo * 0.72, my + 0.6); g.lineTo(wo * 0.72, my + 0.6); g.lineTo(wo * 0.6, my - 0.02); g.quadraticCurveTo(0, my - 0.18, -wo * 0.6, my - 0.02); g.fill(); } else g.fillRect(-w * 0.6, my - 0.26, w * 1.2, 0.5); g.restore(); }
   } else {
     brush(g, [[-w - 0.1, my + co - 0.04, 0.03], [-w * 0.72, my + co * 0.55, m.line], [-w * 0.3, my + m.dip * 0.6, m.line * 0.9], [0, my - m.dip * 0.3, m.line * 1.25], [w * 0.3, my + m.dip * 0.6, m.line * 0.9], [w * 0.72, my + co * 0.55, m.line], [w + 0.1, my + co - 0.04, 0.03]]);
   }
