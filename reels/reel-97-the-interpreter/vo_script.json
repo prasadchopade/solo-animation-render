@@ -1,0 +1,27 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "ref_text": "It was late, and the room was cold. Nobody had said a word since supper. Somewhere outside, a goat was eating something it shouldn't.",
+ "lines": [
+  { "id": "h1", "text": "He says your mother is..." },
+  { "id": "h1b", "text": "He says, your mother is," },
+  { "id": "h2", "text": "Unforgettable." },
+  { "id": "h12", "text": "He says your mother is... unforgettable." },
+  { "id": "h3", "text": "He'd love to see your villages... all lit up." },
+  { "id": "h3b", "text": "He'd love to see your villages," },
+  { "id": "h3c", "text": "All lit up." },
+  { "id": "h4", "text": "Yes." },
+  { "id": "h5", "text": "I'm so dead." },
+  { "id": "h56", "text": "Unforgettable. I'm so dead." }
+ ],
+ "cast_lines": ["h1", "h1b", "h2", "h12", "h3", "h3b", "h3c", "h4", "h5", "h56"],
+ "cast": [
+  { "id": "heart", "engine": "kokoro", "voice": "af_heart" },
+  { "id": "heart-q", "engine": "kokoro", "voice": "af_heart", "speed": 1.04 },
+  { "id": "bella", "engine": "kokoro", "voice": "af_bella" },
+  { "id": "sarah", "engine": "kokoro", "voice": "af_sarah" },
+  { "id": "kore", "engine": "kokoro", "voice": "af_kore" },
+  { "id": "emma", "engine": "kokoro", "voice": "bf_emma" },
+  { "id": "isabella", "engine": "kokoro", "voice": "bf_isabella" }
+ ]
+}
