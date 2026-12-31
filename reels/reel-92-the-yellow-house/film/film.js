@@ -80,6 +80,7 @@
   // two heaves on the bar: one that only rattles the door, then the one that breaks it
   const heaveAt = (tw) => key(tw, [[0, 0.12], [0.22, 0], [0.40, 0], [0.66, 0.78], [0.78, 0.70], [0.98, 0], [1.10, 0], [E.crack - 0.08, 1], [E.crack + 0.02, 1], [E.crack + 0.13, 0.15]]);
   const bar = (rot) => (q) => crowbar(q, 20 * Math.cos(rot), 20 * Math.sin(rot), rot);
+  const PROP = [207, 764, -1.36];                                    // where he props the crowbar: his hand on it there, and its lean
   function climb(tw) {                                              // the second flight: the run, the stop on the clink, the creep
     const X = E, u = tw < X.stop ? lerp(0, US, 1 - Math.pow(1 - clamp((tw - X.b0) / (X.stop - X.b0)), 1.25)) : tw < X.go ? US : lerp(US, 1, Math.pow(clamp((tw - X.go) / (X.b1 - X.go)), 1.15));
     const hush = key(tw, [[X.stop - 0.05, 0], [X.stop + 0.10, 1], [X.go, 1], [X.go + 0.28, 0]]), sly = sstep(X.go, X.go + 0.28, tw);       // hush: dead still. sly: creeping
@@ -103,8 +104,10 @@
     if (tw < X.in2) {                                               // in through the doorway
       if (inside) return;
       const G = gait(flat(520, 326, 1516, 1510, 5), X.in1 - 0.08, X.in2, tw, { dir: -1, h: 100, bob: 5, lift: 12, par: 0 });
-      const p = { lean: 0.22, hN: { at: reach(0.7 * G.c + 0.2, 1.2, 0.22), pose: 'grip' }, hF: { at: reach(-0.7 * G.c + 0.3, 1.2, 0.22), pose: 'grip', prop: bar(-0.7) }, head: { rot: 0 } }, e = mj((tw - X.in1) / 0.13);
-      const [H0, p0] = e < 1 ? heave(X.in1) : [G, p]; thin(g, G.hip[0], slim(tw, X.in2 - 0.06, X.in2, X.in2 + 0.06), () => side(g, LK, e < 1 ? mixO(H0, { hip: G.hip, dir: G.dir, near: G.near, far: G.far }, e) : G, e < 1 ? mixO(p0, p, e) : p));
+      const p = { lean: 0.22, hN: { at: reach(0.7 * G.c + 0.2, 1.2, 0.22), pose: 'grip' }, hF: { at: reach(-0.7 * G.c + 0.3, 1.2, 0.22), pose: 'grip', prop: bar(-0.7) }, head: { rot: 0 } }, e = clamp((tw - X.in1) / 0.17);
+      const [H0, p0] = e < 1 ? heave(X.in1) : [G, p], q = e < 1 ? mixO(p0, p, e) : p;
+      if (e < 1) { const a = p0.hN.at, b = p.hF.at, r0 = p0.hN.rot, r1 = r0 + Math.atan2(Math.sin(-0.7 - r0), Math.cos(-0.7 - r0)), r = lerp(r0, r1, e), c = [lerp(a[0], b[0] + 15, e), lerp(a[1], b[1] - 13, e)]; q.front = (z) => crowbar(z, c[0], c[1], r); q.hF = { ...q.hF, prop: undefined }; }
+      thin(g, G.hip[0], slim(tw, X.in2 - 0.06, X.in2, X.in2 + 0.06), () => side(g, LK, e < 1 ? mixO(H0, { hip: G.hip, dir: G.dir, near: G.near, far: G.far }, e) : G, q));
       return;
     }
     if (!inside) return;
@@ -130,11 +133,12 @@
     } else if (tw < X.in5) {                                        // two steps more, to the window, and round to it
       const G = gait([[380, L.F2], [330, L.F2], [290, L.F2], [250, L.F2]], X.in4, X.in5, tw, { dir: -1, h: 102, bob: 4, lift: 9, par: 0 }), k = lerp(1, 0.58, sstep(X.in5 - 0.08, X.in5, tw));
       g.save(); g.translate(270, 0); g.scale(k, 1); g.translate(-270, 0);
-      side(g, LK, G, { lean: 0.08, hN: { at: reach(-0.4 * G.c + 0.05, 0.7, 0.08), pose: 'loose' }, hF: { at: reach(0.4 * G.c + 0.05, 0.7, 0.08), pose: 'grip', prop: bar(-0.4) }, head: { look: 0 } }); g.restore();
+      const e = mj((tw - X.in5 + 0.17) / 0.17), h = reach(0.4 * G.c + 0.05, 0.7, 0.08), to = [(G.hip[0] - PROP[0]) / S, (PROP[1] - G.hip[1]) / S];
+      side(g, LK, G, { lean: 0.08, hN: { at: reach(-0.4 * G.c + 0.05, 0.7, 0.08), pose: 'loose' }, hF: { at: [lerp(h[0], to[0], e), lerp(h[1], to[1], e)], pose: 'grip', prop: bar(lerp(-0.4, PROP[2], e)) }, head: { look: 0 } }); g.restore();
     } else {                                                        // and helps himself to the old man's mug
-      const k = lerp(0.58, 1, mj(clamp((tw - X.in5) / (X.in6 - X.in5)))), r = mj(clamp((tw - X.in6) / (X.cup - X.in6))), up = mj(clamp((tw - X.cup) / (X.cup1 - X.cup)));
+      const k = lerp(0.58, 1, mj(clamp((tw - X.in5) / (X.in6 - X.in5)))), r = mj(clamp((tw - X.in6 + 0.02) / (X.cup - X.in6 + 0.02))), up = mj(clamp((tw - X.cup) / (X.cup1 - X.cup)));
       g.save(); g.translate(270, 0); g.scale(k, 1); g.translate(-270, 0);
-      atWindow(g, LK, tw, { ...(tw < X.cup ? { aL: { at: [lerp(-118, -174, r), lerp(292, 346, r)], pose: r > 0.5 ? 'grip' : 'loose', rot: lerp(1.55, 0.85, r), over: true, side: 1 } } : cupArm(0, 1 - up, true)), head: { iris: 1, look: [lerp(-14, -8, up), lerp(10, 6, up)], turn: lerp(-0.9, -0.7, up), rot: lerp(-0.09, -0.05, up), brow: -0.4, heavy: 0.26 } }); g.restore();
+      atWindow(g, LK, tw, { ...(tw < X.cup ? { aL: { at: [lerp((PROP[0] - 270) / S, -174, r), lerp((PROP[1] - L.F2 + 712 * S) / S, 346, r)], pose: 'grip', rot: lerp(2.6, 0.85, r), over: true, side: 1 } } : cupArm(0, 1 - up, true)), head: { iris: 1, look: [lerp(-14, -8, up), lerp(10, 6, up)], turn: lerp(-0.9, -0.7, up), rot: lerp(-0.09, -0.05, up), brow: -0.4, heavy: 0.26 } }); g.restore();
     }
   }
   // a mug in the hand on our left. sip: 0 at his chest, 1 at his mouth. dn: 1 = the cup is down on its saucer
@@ -271,7 +275,7 @@
     L.bench(g);
     { const fa = 1 - clamp((o.glass ?? 0) * 1.4); if (fa > 0.01) { g.save(); g.globalAlpha *= fa; L.curtain(g, o.curtain ?? 0); if (o.fingers) for (let i = 0; i < 4; i++) { R(g, o.fingers - 5, 707 + i * 5.6, 15.5 * (o.grip ?? 1), 5.4, 2.7 * Math.min(1, (o.grip ?? 1) * 2)); ink(g, i % 2 ? '#2f323d' : '#383c49', { ts: 0.4 }); } g.restore(); } }
     saucer(g, tw >= X.up && tw < X.cup);
-    if (tw >= X.in5) { const d = mj(clamp((tw - X.in5) / 0.09)); g.save(); g.translate(lerp(238, 277, d), lerp(768, 797.5, d)); g.scale(-S, S); g.rotate(lerp(-0.42, 0, d)); crowbar(g, 0, 0, 0); g.restore(); }        // the burglar lays his crowbar on the window seat, and there it stays
+    if (tw >= X.in5) { const d = clamp((tw - X.in5 - 0.05) / 0.05); g.save(); g.translate(PROP[0], PROP[1] + 22 * d * d); g.scale(-S, S); bar(PROP[2])(g); g.restore(); }        // the burglar's crowbar, propped against the window's side: it slips the last inch as he lets go, and there it stays
     // the cat, on the sill in the other pane. It startles at the crack, then watches whoever is in the room
     const boo = jolt(tw, X.crack + 0.05, 3, 5), inR = key(tw, [[X.walk0, 0], [X.walk0 + 0.4, 1]]);
     const ct = o.catT ?? tw;
@@ -295,7 +299,7 @@
     L.ground(g, tw, { door, prints: PRINTS.slice(0, Math.floor(seen)) });
     if (fall > 0.35) { for (let i = 0; i < 5; i++) { ell(g, 226 + i * 52, 1522 + (i % 2) * 6, 34, 9); g.fillStyle = '#ffffff'; g.fill(); } }
     if (L.LOW() && !o.noMen) { if (tw < X.in2) L.longShadow(g, lerp(486, 372, clamp((tw - X.in1) / (X.in2 - X.in1))), 1516, 24, 108, 1 - sstep(X.in1 + 0.10, X.in2, tw)); else if (tw > X.hall1 + 0.10 && tw < X.cuffed) { const w = clamp((tw - X.hall1) / (X.out1 - X.hall1)); L.longShadow(g, lerp(318, 627, w), lerp(1512, 1590, w), 24, 118); } }
-    L.light('out'); if (o.slipper) L.slipper(g, 566, 1598, 0.78);
+    L.light('out'); if (o.slipper) L.slipper(g, 562, 1600, 0.62);
     if (!o.noMen && L.LOW() && tw < X.in2) { const a = D.TEX.a; D.TEX.a = 0; L.light('rim'); g.save(); g.translate(-3.4, -2.6); burglar(g, tw, false); g.restore(); L.light('out'); D.TEX.a = a; }              // the porch lamp on his edges
     if (!o.noMen) burglar(g, tw, false);
     if (!(glass > 0)) L.porchLight(g, 1 - sstep(X.in2 - 0.14, X.in2 + 0.16, tw));
