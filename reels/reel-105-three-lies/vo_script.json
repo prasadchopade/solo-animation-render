@@ -19,5 +19,11 @@
    "id": "d04",
    "text": "He's had the whole bottle."
   }
- ]
+ ],
+ "take": {
+  "id": "lewdan",
+  "engine": "kokoro",
+  "voice": "bm_lewis,bm_daniel",
+  "speed": 1.0
+ }
 }
