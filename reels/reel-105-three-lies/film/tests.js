@@ -18,7 +18,7 @@
   // the first and last pictures with other hands: { shot: 'girl' | 'last', t, v: overrides }
   T.arm = (g, it) => { STAGE.reset(); window.GV = window.LV = { ...it.v, ...(it.v && it.v.p ? { pose: RIG.POSE[it.v.p] } : {}) }; const S = SHOT[it.shot || 'girl'], st = S.pose(it.t ?? .32, 3), { O, OC, clearO } = PAGE3; STAGE.shoot(S.def, st, null); clearO(); const pr = S.print(it.t ?? .32, st, O, 3); STAGE.pull(g, { over: OC, seed: 1.37, ...pr }); window.GV = window.LV = null; };
   // the cover: the film's own first picture, framed for a page of covers (the words clear the 3:4 crop, top and bottom)
-  T.cover = (g, it) => { STAGE.reset(); const t = it.t ?? .32, S = SHOT.girl, st = S.pose(t, 3), { O, OC, clearO } = PAGE3; const dy = .34; st.cam.ro[1] += dy; st.cam.ta[1] += dy; st.cam.fov = .170; STAGE.shoot('girl', st, null); clearO();
+  T.cover = (g, it) => { STAGE.reset(); const t = it.t ?? .10, S = SHOT.girl, st = S.pose(t, 3), { O, OC, clearO } = PAGE3; const dy = .34; st.cam.ro[1] += dy; st.cam.ta[1] += dy; st.cam.fov = .170; STAGE.shoot('girl', st, null); clearO();
     const h = st.hands[0], L = { on: 1, i: 0, f: .50, dir: -1, k: 1 }; const q = FIRE.wrist(O, st.cam, h, 0, L.f, -1, t + 2.3, 1, 2.5, 1.5); FIRE.sparks(O, [q[0], q[1]], 1.0, .1, 1.0, 40, 220, 3);
     LETTERS.block(O, ['IN THIS WORLD YOU GET'], 540, 318, 53, { align: 'c', seed: 3, halo: 16 }); LETTERS.block(O, ['THREE LIES'], 540, 408, 135, { align: 'c', seed: 5, halo: 20 }); STAGE.pull(g, { over: OC, seed: 1.37, burn: [[1, L.f, -1, 7]], hot: 1.15 }); };
 })();
