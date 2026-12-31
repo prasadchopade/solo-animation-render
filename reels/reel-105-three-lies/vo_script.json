@@ -4,33 +4,29 @@
  "ref_text": "It had been raining since the afternoon. Nobody in the house had slept. The clock in the hall was four minutes slow, and everybody knew it.",
  "lines": [
   {
-   "id": "p01",
-   "text": "He's awake, Doctor! He wants his drops!"
+   "id": "p02a",
+   "text": "Ma'am? You all right?"
   },
   {
-   "id": "p02",
+   "id": "p02b",
    "text": "You all right, ma'am?",
-   "text_kokoro": "You all right, [ma'am](/mˈæm/)?"
+   "text_kokoro": "You all right, [ma'am](/mˈɑːm/)?"
   },
   {
-   "id": "h01",
-   "text": "No."
+   "id": "p02c",
+   "text": "You all right, ma'am?",
+   "text_kokoro": "You all right [ma'am](/mˌæm/)?"
   },
   {
-   "id": "h02",
-   "text": "Inspector?"
-  },
-  {
-   "id": "v01",
-   "text": "Is there anyone else?"
+   "id": "p02d",
+   "text": "You all right, Inspector?"
   }
  ],
  "cast_lines": [
-  "p01",
-  "p02",
-  "h01",
-  "h02",
-  "v01"
+  "p02a",
+  "p02b",
+  "p02c",
+  "p02d"
  ],
  "cast": [
   {
@@ -40,52 +36,16 @@
    "speed": 1.0
   },
   {
-   "id": "k-liam108",
+   "id": "k-liam106",
    "engine": "kokoro",
    "voice": "am_liam",
-   "speed": 1.08
+   "speed": 1.06
   },
   {
-   "id": "k-liam115",
+   "id": "k-liam94",
    "engine": "kokoro",
    "voice": "am_liam",
-   "speed": 1.15
-  },
-  {
-   "id": "k-eric",
-   "engine": "kokoro",
-   "voice": "am_eric",
-   "speed": 1.0
-  },
-  {
-   "id": "k-eric92",
-   "engine": "kokoro",
-   "voice": "am_eric",
-   "speed": 0.92
-  },
-  {
-   "id": "k-fenrir",
-   "engine": "kokoro",
-   "voice": "am_fenrir",
-   "speed": 1.0
-  },
-  {
-   "id": "k-fenrir94",
-   "engine": "kokoro",
-   "voice": "am_fenrir",
    "speed": 0.94
-  },
-  {
-   "id": "k-daniel96",
-   "engine": "kokoro",
-   "voice": "bm_daniel",
-   "speed": 0.96
-  },
-  {
-   "id": "k-daniel104",
-   "engine": "kokoro",
-   "voice": "bm_daniel",
-   "speed": 1.04
   }
  ]
 }
