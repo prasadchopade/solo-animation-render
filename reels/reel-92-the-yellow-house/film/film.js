@@ -362,13 +362,13 @@
     const bg = t - TT.bang; if (bg >= -0.01 && bg < 0.60) { const j = shake(t, TT.bang, 10), a = 1 - sstep(0.42, 0.60, bg), z = 1 + 0.30 * Math.exp(-Math.max(0, bg) * 16); const bc = camFirst(TT.bang + 0.05); g.save(); g.translate(540 + bc[2] * (514 - bc[0]) + j[0], 960 + bc[2] * (752 - bc[1]) + j[1]); g.rotate(-0.12); g.scale(z, z); txt(g, 'BANG!', 0, 0, 178, NAVY, { align: 'center', stroke: NAVY, sw: 0.27, a }); txt(g, 'BANG!', 0, 0, 178, RED, { align: 'center', stroke: CREAM, sw: 0.13, a }); g.restore(); }
     // the officer's question, word by word as she asks it, then YES and NO and a ring that runs out
     if (t > TT.ask) {
-      const q0 = wi('o01', 3) - 0.04, push = mj(clamp((t - TT.pick + 0.1) / 0.35)), ex = sstep(TT.cuffs - 0.12, TT.cuffs, t);
-      g.save(); g.globalAlpha *= 1 - ex;
+      const q0 = wi('o01', 3) - 0.04, push = mj(clamp((t - TT.pick + 0.1) / 0.35));                                // it holds, lit, until the cut
+      g.save();
       wordsLine(g, t, [['IS', q0], ['THAT', wi('o01', 4) - 0.04], ['HIM?', wi('o01', 5) - 0.04, SUN]], lerp(540, 414, push), 440, lerp(168, 142, push), '#ffffff', OUT);
       if (t > TT.pick) {
         const k = 1 - clamp((t - TT.pick) / (TT.ringEnd - TT.pick)), pop = mj(clamp((t - TT.pick) / 0.26));
         g.save(); g.translate(866, 390); g.scale(pop, pop); ring(g, 0, 0, 58, k, k < 0.24 ? RED : SUN, 17); g.restore();
-        for (const [i, s, col] of [[0, 'YES', '#1f8a5b'], [1, 'NO', '#d23a2c']]) { const p2 = mj(clamp((t - TT.pick - 0.05 - i * 0.09) / 0.28)), lit = sstep(TT.ringEnd + 0.02, TT.ringEnd + 0.16, t); g.save(); if (i) g.globalAlpha *= 1 - 0.7 * lit; card(g, i ? 546 : 104, 1292, 392, 232, { s: p2 * (i ? 1 - 0.04 * lit : 1 + 0.07 * lit), rot: i ? 0.012 : -0.012, col: i ? CREAM : (lit > 0.5 ? '#fff3b8' : CREAM), draw: (q, w) => txt(q, s, w / 2, 170, 176, col, { align: 'center' }) }); g.restore(); }
+        for (const [i, s, col] of [[0, 'YES', '#1f8a5b'], [1, 'NO', '#d23a2c']]) { const p2 = mj(clamp((t - TT.pick - 0.05 - i * 0.09) / 0.28)), lit = sstep(TT.ringEnd, TT.ringEnd + 0.10, t), hit = i ? 0 : Math.exp(-Math.max(0, t - TT.ringEnd - 0.04) * 9) * lit; g.save(); if (i) g.globalAlpha *= 1 - 0.75 * lit; card(g, i ? 546 : 104, 1292, 392, 232, { s: p2 * (i ? 1 - 0.04 * lit : 1 + 0.07 * lit + 0.09 * hit), rot: i ? 0.012 : -0.012, col: i ? CREAM : (lit > 0.5 ? '#ffe27a' : CREAM), draw: (q, w) => txt(q, s, w / 2, 170, 176, col, { align: 'center' }) }); g.restore(); }
       }
       g.restore();
     }

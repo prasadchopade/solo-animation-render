@@ -330,189 +330,189 @@
       "file": "audio/fx/plea.wav"
     },
     {
-      "at": 35.62,
+      "at": 36.04,
       "type": "wav",
       "gain": 0.42,
       "what": "He's still up there! through the car's glass, as it goes",
       "file": "audio/fx/plea_car.wav"
     },
     {
-      "at": 31.73,
+      "at": 32.19,
       "type": "wav",
       "gain": 0.42,
       "what": "the second cuff shuts (above the voice's band)",
       "file": "audio/fx/cuff.wav"
     },
     {
-      "at": 33.43,
+      "at": 33.89,
       "type": "wav",
       "gain": 0.62,
       "what": "the car pulls away (low)",
       "file": "audio/fx/carout.wav"
     },
     {
-      "at": 40.38,
+      "at": 40.8,
       "type": "wav",
       "gain": 1.15,
       "what": "after \"inside\": the floor drops",
       "file": "audio/fx/inside.wav"
     },
     {
-      "at": 43.95,
+      "at": 44.37,
       "type": "wav",
       "gain": 0.5,
       "what": "it all runs back (only air above the voice once she's speaking)",
       "file": "audio/fx/back.wav"
     },
     {
-      "at": 44.87,
+      "at": 45.29,
       "type": "wav",
       "gain": 0.42,
       "what": "the front wall turns to glass, top to bottom",
       "file": "audio/fx/glass.wav"
     },
     {
-      "at": 48.3294,
+      "at": 48.7494,
       "type": "wav",
       "gain": 0.88,
       "what": "the clink again: this time you see whose cup",
       "file": "audio/fx/clink.wav"
     },
     {
-      "at": 49.9882,
+      "at": 50.4082,
       "type": "wav",
       "gain": 0.36,
       "what": "him, creeping up",
       "file": "audio/fx/creep2.wav"
     },
     {
-      "at": 50.9394,
+      "at": 51.3594,
       "type": "wav",
       "gain": 0.36,
       "what": "him, creeping up",
       "file": "audio/fx/creep3.wav"
     },
     {
-      "at": 51.809,
+      "at": 52.229,
       "type": "wav",
       "gain": 0.36,
       "what": "him, creeping up",
       "file": "audio/fx/creep4.wav"
     },
     {
-      "at": 49.4624,
+      "at": 49.8824,
       "type": "wav",
       "gain": 0.4,
       "what": "him, in his slippers, to the other side of the same door",
       "file": "audio/fx/tip1.wav"
     },
     {
-      "at": 50.336,
+      "at": 50.756,
       "type": "wav",
       "gain": 0.4,
       "what": "him, in his slippers, to the other side of the same door",
       "file": "audio/fx/tip2.wav"
     },
     {
-      "at": 51.2094,
+      "at": 51.6294,
       "type": "wav",
       "gain": 0.4,
       "what": "him, in his slippers, to the other side of the same door",
       "file": "audio/fx/tip3.wav"
     },
     {
-      "at": 52.25,
+      "at": 52.67,
       "type": "wav",
       "gain": 1.2,
       "what": "the same BANG, cut dead as the picture all but stops",
       "file": "audio/fx/bangcut.wav"
     },
     {
-      "at": 52.49,
+      "at": 52.91,
       "type": "slowmo",
       "gain": 0.3,
       "what": "the kick, as slow as it goes (low, under the line)",
-      "len": 4.06
+      "len": 4.05
     },
     {
-      "at": 57.48,
+      "at": 57.9,
       "type": "wav",
       "gain": 0.3,
       "what": "a ring drawn round the cardigan",
       "file": "audio/fx/chalk.wav"
     },
     {
-      "at": 58.856,
+      "at": 59.276,
       "type": "wav",
       "gain": 0.3,
       "what": "a ring drawn round the slippers",
       "file": "audio/fx/chalk.wav"
     },
     {
-      "at": 61.591,
+      "at": 62.011,
       "type": "wav",
       "gain": 0.42,
       "what": "the burglar strides in past the door",
       "file": "audio/fx/boot4.wav"
     },
     {
-      "at": 62.4192,
+      "at": 62.8392,
       "type": "wav",
       "gain": 0.42,
       "what": "the burglar strides in past the door",
       "file": "audio/fx/boot5.wav"
     },
     {
-      "at": 62.627,
+      "at": 63.047,
       "type": "wav",
       "gain": 0.42,
       "what": "the old man, out behind his back",
       "file": "audio/fx/tip1.wav"
     },
     {
-      "at": 62.9878,
+      "at": 63.4078,
       "type": "wav",
       "gain": 0.42,
       "what": "the old man, out behind his back",
       "file": "audio/fx/tip2.wav"
     },
     {
-      "at": 63.3,
+      "at": 63.76,
       "type": "wav",
       "gain": 0.42,
       "what": "the old man, out behind his back",
       "file": "audio/fx/tip3.wav"
     },
     {
-      "at": 63.38,
+      "at": 63.8,
       "type": "wav",
       "gain": 0.4,
       "what": "and down the stairs",
       "file": "audio/fx/slip8.wav"
     },
     {
-      "at": 63.58,
+      "at": 64.0,
       "type": "wav",
       "gain": 0.4,
       "what": "and down the stairs",
       "file": "audio/fx/slip1.wav"
     },
     {
-      "at": 63.78,
+      "at": 64.2,
       "type": "wav",
       "gain": 0.4,
       "what": "and down the stairs",
       "file": "audio/fx/slip2.wav"
     },
     {
-      "at": 64.804,
+      "at": 65.224,
       "type": "birds",
       "gain": 0.2,
       "what": "out in the street: the birds are back",
       "len": 4.28
     },
     {
-      "at": 78.96,
+      "at": 79.38,
       "type": "wav",
       "gain": 0.72,
       "what": "the curtain's rings along their rail",
