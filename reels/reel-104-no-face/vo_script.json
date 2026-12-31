@@ -1,0 +1,158 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "note": "A few lines voiced again. The whole plan is docs/vo_script_full.json.",
+ "ref_text": "The road runs along the river for about a mile, and then it turns back towards the town. Most mornings there's nobody on it.",
+ "lines": [
+  {
+   "id": "n08c",
+   "text": "And somebody'd burned the toast again.",
+   "text_kokoro": "And [somebody'd](/sˈʌmbədid/) burned the toast again."
+  },
+  {
+   "id": "n13b",
+   "text": "So I gave up, and went home."
+  },
+  {
+   "id": "n13c",
+   "text": "So I gave up and went home."
+  },
+  {
+   "id": "n13d",
+   "text": "So I just went home."
+  },
+  {
+   "id": "n13e",
+   "text": "So I went home.",
+   "text_kokoro": "So I [went](/wˈɛnt/) [home](/hˈOm/),"
+  },
+  {
+   "id": "n13f",
+   "text": "So I went home.",
+   "text_kokoro": "So [I](/ˈI/) went [home](/hˌOm/)."
+  },
+  {
+   "id": "n14c",
+   "text": "Three nights, it'd been doing that.",
+   "text_kokoro": "[Three](/θɹˈi/) [nights](/nˈIts/), it'd been [doing](/dˈuɪŋ/) [that](/ðˌæt/)."
+  },
+  {
+   "id": "n14d",
+   "text": "Three nights it'd been doing that."
+  },
+  {
+   "id": "n16c",
+   "text": "Everybody'd complained.",
+   "text_kokoro": "[Everybody'd](/ˈɛvɹibˌʌdid/) complained."
+  },
+  {
+   "id": "n16d",
+   "text": "Everybody'd complained about it."
+  }
+ ],
+ "cast_lines": [],
+ "cast": [
+  {
+   "id": "bella",
+   "engine": "kokoro",
+   "voice": "af_bella",
+   "speed": 1.0
+  },
+  {
+   "id": "sarah",
+   "engine": "kokoro",
+   "voice": "af_sarah",
+   "speed": 1.0
+  },
+  {
+   "id": "nova",
+   "engine": "kokoro",
+   "voice": "af_nova",
+   "speed": 1.0
+  },
+  {
+   "id": "alloy",
+   "engine": "kokoro",
+   "voice": "af_alloy",
+   "speed": 1.0
+  },
+  {
+   "id": "kore",
+   "engine": "kokoro",
+   "voice": "af_kore",
+   "speed": 1.0
+  },
+  {
+   "id": "aoede",
+   "engine": "kokoro",
+   "voice": "af_aoede",
+   "speed": 1.0
+  },
+  {
+   "id": "emma",
+   "engine": "kokoro",
+   "voice": "bf_emma",
+   "speed": 1.0
+  },
+  {
+   "id": "isabella",
+   "engine": "kokoro",
+   "voice": "bf_isabella",
+   "speed": 1.0
+  },
+  {
+   "id": "adam",
+   "engine": "kokoro",
+   "voice": "am_adam",
+   "speed": 1.0
+  },
+  {
+   "id": "michael",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 1.0
+  },
+  {
+   "id": "onyx",
+   "engine": "kokoro",
+   "voice": "am_onyx",
+   "speed": 1.0
+  },
+  {
+   "id": "fenrir",
+   "engine": "kokoro",
+   "voice": "am_fenrir",
+   "speed": 1.0
+  },
+  {
+   "id": "puck",
+   "engine": "kokoro",
+   "voice": "am_puck",
+   "speed": 1.0
+  },
+  {
+   "id": "liam",
+   "engine": "kokoro",
+   "voice": "am_liam",
+   "speed": 1.0
+  },
+  {
+   "id": "lewis",
+   "engine": "kokoro",
+   "voice": "bm_lewis",
+   "speed": 1.0
+  },
+  {
+   "id": "daniel",
+   "engine": "kokoro",
+   "voice": "bm_daniel",
+   "speed": 1.0
+  }
+ ],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ }
+}
