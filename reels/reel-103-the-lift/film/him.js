@@ -29,8 +29,7 @@ export function himFace(g, a = {}) {
   // nose: broad, lit from the left
   cut(g, [[X(-28), -26], [X(-32), 22], [X(-54), 58]], 9, K, { a: 0, b: 0.4 }); cut(g, [[X(-52), 54], [X(-66), 84], [X(-42), 106]], 12, K, { a: 0.2, b: 0.5 }); cut(g, [[X(-38), 100], [X(-12), 92], [X(14), 106]], 15, K, { a: 0.3, b: 0.3 });
   cut(g, [[X(-84), 74], [X(-110), 92], [X(-130), 96]], 8, K, { a: 0, b: 0 });
-  if (a.sweat) { drip(g, -144, -128, 14, 62, -14); drip(g, -72, -252, 11); drip(g, 26, -262, 8); drip(g, -118, -226, 8); drip(g, X(-150), 74, 10, 34, 5);
-    if (a.sweat > 1) { drip(g, X(-30), -140, 11, 44, 6); drip(g, -94, -176, 7); drip(g, 62, -226, 9, 22, -4); } }
+  if (a.sweat) { drip(g, -146, -122, 14, 92, -16); drip(g, -66, -226, 9, 34, -5); drip(g, X(-150), 78, 10, 40, 5); if (a.sweat > 1) { drip(g, X(-30), -138, 11, 66, 6); drip(g, 52, -222, 8, 30, 3); } }
 }
 // ---- the same head bent right down: the bald top, the brow, the tip of a nose, and black. [0, 0] is the middle of the brow
 // a: { o mouth 0..1 (he's trying to say something), lift 0..1 }
@@ -45,7 +44,7 @@ export function himBowed(g, a = {}) {
   // what's left in the light: a cheekbone, the tip of his nose, and his mouth when he tries
   cut(g, [[-128, 92], [-92, 82], [-56, 100]], 12, P2, { a: 0, b: 0 }); flat(g, [[-26, 66], [-42, 104 + dy * 0.5], [-26, 126 + dy * 0.6], [2, 130 + dy * 0.6], [18, 112 + dy * 0.5], [10, 66]], W, 0, () => shape(g, [[-4, 50, 1], [0, 100], [-6, 150, 1], [40, 150, 1], [40, 50, 1]], K));
   if (o > 0.08) { const y = 176 + dy * 0.8, M = [[-40, y + 10], [-24, y - 6], [0, y - 12], [24, y - 6], [40, y + 10], [28, y + 18 + o * 34], [0, y + 28 + o * 44], [-28, y + 18 + o * 34]]; shape(g, M, P2); shape(g, M.map(([x, q]) => [x * 0.76, y + 10 + (q - y - 10) * 0.76]), K); shape(g, [[-22, y + 2], [0, y - 3], [22, y + 2], [18, y + 13], [-18, y + 13]], W); }
-  if (a.sweat) { drip(g, -122, -92, 15, 74, -12); drip(g, -36, -222, 12, 40, -6); drip(g, -88, -190, 8); drip(g, -140, -162, 7); drip(g, 12, -276, 8); }
+  if (a.sweat) { drip(g, -126, -84, 15, 112, -14); drip(g, -40, -186, 11, 66, -5); drip(g, -98, -212, 7, 26, -5); }
 }
 // ---- his quilted coat from the front, open over a shirt and the badge. [0, 0] is his throat; his shoulders are 940 across
 // a: { br 0..1 breath, arm: 'dig' his right hand inside the coat, 'down', or null; dig: how it moves; shirt: its colour }
