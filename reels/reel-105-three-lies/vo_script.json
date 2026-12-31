@@ -4,81 +4,65 @@
  "ref_text": "It had been raining since the afternoon. Nobody in the house had slept. The clock in the hall was four minutes slow, and everybody knew it.",
  "lines": [
   {
-   "id": "p01",
-   "text": "He's awake, Doctor! He wants his drops!"
+   "id": "m01",
+   "text": "It wasn't me!"
   },
   {
-   "id": "p02",
-   "text": "You all right, ma'am?"
-  },
-  {
-   "id": "h01",
-   "text": "No."
-  },
-  {
-   "id": "h02",
-   "text": "Inspector?"
+   "id": "m02",
+   "text": "I'm sorry about the stairs. I always wash them at six."
   }
  ],
  "cast_lines": [
-  "p01",
-  "p02",
-  "h01",
-  "h02"
+  "m01",
+  "m02"
  ],
  "cast": [
   {
-   "id": "k-liam",
+   "id": "k-emma",
    "engine": "kokoro",
-   "voice": "am_liam",
+   "voice": "bf_emma",
    "speed": 1.0
   },
   {
-   "id": "k-echo",
+   "id": "k-alice",
    "engine": "kokoro",
-   "voice": "am_echo",
+   "voice": "bf_alice",
    "speed": 1.0
   },
   {
-   "id": "k-eric",
+   "id": "k-lily",
    "engine": "kokoro",
-   "voice": "am_eric",
+   "voice": "bf_lily",
    "speed": 1.0
   },
   {
-   "id": "k-fenrir",
+   "id": "k-isabella",
    "engine": "kokoro",
-   "voice": "am_fenrir",
+   "voice": "bf_isabella",
    "speed": 1.0
   },
   {
-   "id": "k-puck",
+   "id": "k-sarah",
    "engine": "kokoro",
-   "voice": "am_puck",
+   "voice": "af_sarah",
    "speed": 1.0
   },
   {
-   "id": "k-fable",
+   "id": "k-kore",
    "engine": "kokoro",
-   "voice": "bm_fable",
+   "voice": "af_kore",
    "speed": 1.0
   },
   {
-   "id": "k-daniel",
+   "id": "k-nova",
    "engine": "kokoro",
-   "voice": "bm_daniel",
+   "voice": "af_nova",
    "speed": 1.0
   },
   {
-   "id": "k-lewis",
+   "id": "k-alloy",
    "engine": "kokoro",
-   "voice": "bm_lewis",
-   "speed": 1.0
-  },
-  {
-   "id": "k-michael",
-   "engine": "kokoro",
-   "voice": "am_michael",
+   "voice": "af_alloy",
    "speed": 1.0
   }
  ]
