@@ -1,7 +1,7 @@
 {
-  "note": "Written by tools/build.py, for version B. bpm 60, so a beat is a second and every mark is a time in seconds. film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json. Ends with the Root Cause end card: 'end' to 'done' = 3.0 s.",
+  "note": "Written by tools/build.py, for version A. bpm 60, so a beat is a second and every mark is a time in seconds. film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json. No end card: it loops ('end' = 'done').",
   "title": "The Lake",
-  "duration": 24.9,
+  "duration": 23.1,
   "fps": 30,
   "bpm": 60,
   "formats": [
@@ -17,7 +17,8 @@
     "music": 0,
     "sfx": 0,
     "vo": 0,
-    "duck": false
+    "duck": false,
+    "loop": true
   },
   "marks": {
     "hook": 0,
@@ -26,22 +27,23 @@
     "open": 2.76,
     "reach": 3.2,
     "touch": 4.1,
-    "roll": 6.4,
-    "lit": 7.9,
-    "mend": 8.1,
-    "stay": 8.65,
-    "settle": 9.45,
-    "ear": 9.65,
-    "rule": 11.25,
-    "rain": 11.55,
-    "up": 13.65,
-    "coat": 14.8,
-    "close": 17.2,
-    "still": 17.95,
-    "nose": 18.8,
-    "thump": 21.25,
-    "end": 21.9,
-    "done": 24.9
+    "turn": 6.3,
+    "mend": 7.3,
+    "over": 8.85,
+    "line": 9.15,
+    "stay": 9.6,
+    "settle": 10.6,
+    "ear": 10.8,
+    "rule": 12.4,
+    "rain": 12.7,
+    "up": 14.8,
+    "coat": 15.95,
+    "close": 18.35,
+    "still": 19.1,
+    "nose": 19.95,
+    "thump": 22.4,
+    "end": 23.1,
+    "done": 23.1
   },
   "sfx": [
     {
@@ -64,14 +66,7 @@
       "file": "audio/fx/last.wav",
       "gain": 1.0,
       "what": "out of the water: his nose, the boy breathing out, his tail once on the cut (fx.py)"
-    },
-    {
-      "at": "end",
-      "type": "wav",
-      "file": "../../engine/endcard/endcard.wav",
-      "gain": 1.0,
-      "what": "end card sound (its chord; the dot rings at +0.82 s)"
     }
   ],
-  "version": "B"
+  "version": "A"
 }
