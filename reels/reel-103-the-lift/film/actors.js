@@ -46,6 +46,7 @@ export class Actor {
   // where they stand (cm), which way they face (radians), how they lean, where the head points
   stand(o) { this.root.position.set(o.x ?? 0, o.y ?? 0, o.z ?? 0); this.root.rotation.y = o.ry ?? 0; this.lean.rotation.set(o.lean?.[0] ?? 0, o.lean?.[1] ?? 0, o.lean?.[2] ?? 0);
     const b = o.breath ?? 0; this.body.position.set(0, this.C.sh - this.hip + b * 0.9, 0); this.body.scale.set(1 + b * 0.012, 1 + b * 0.008, 1 + b * 0.022);
+    { const G = this.parts.legs, y = this.hip - this.C.sh; if (G) { G.rotation.set(-(o.lean?.[0] ?? 0), 0, -(o.lean?.[2] ?? 0)); G.position.set(0, y, 0).sub(new THREE.Vector3(0, y, 0).applyEuler(G.rotation)); } }   // whoever bends, bends at the hip: the legs stay under them
     const [yw = 0, pt = 0, rl = 0] = o.head || []; this.neck.rotation.set(pt * 0.4, yw * 0.45, rl * 0.4, 'YXZ'); this.head.rotation.set(pt * 0.6, yw * 0.55, rl * 0.6, 'YXZ'); return this; }
   face(s) { const k = JSON.stringify(s); if (k !== this.sig) { drawFace(this.g, LOOKS[this.who], s); this.tex.needsUpdate = true; this.sig = k; } const h = this.parts.head.material.uniforms; if (h.uJaw) h.uJaw.value = s.open ?? 0; return this; }
   // only what this list names: parts, 'arms', 'head'

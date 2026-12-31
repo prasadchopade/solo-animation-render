@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Noir } from './noir.js';
 import { buildWorld } from './world.js';
 import { S } from './shots.js';
-import { CUTS, END, MARK, SAY } from './plan.js';
+import { CUTS, END, MARK, SAY, push } from './plan.js';
 import { SAID } from './said.js';
 import { drawText } from './type.js';
 export async function makeFilm(o) {
@@ -15,11 +15,11 @@ export async function makeFilm(o) {
   function letter(f, T) {
     const D = f.ding >= 0 && f.ding < 1.5 ? f.ding : -1, k = JSON.stringify([f.text ?? 0, D]); N.P.uText.value = f.text || D >= 0 ? 1 : 0; if (k === sig) return; sig = k; g.clearRect(0, 0, W, H);
     if (f.text) for (const q of Array.isArray(f.text) ? f.text : [f.text]) q.lines.forEach((l, i) => { g.globalAlpha = q.o ?? 1; drawText(g, l, q.x ?? 540, q.y + i * (q.lead ?? q.size * 1.18), { size: q.size, align: q.align ?? 'center', col: q.col ?? '#f7f9fa', track: q.track, weight: q.weight, edge: q.col ? null : '#0b0f13' }); });
-    if (D >= 0) { const p = speaker.clone().project(w.cam), x = (p.x * 0.5 + 0.5) * W, y = (0.5 - p.y * 0.5) * H, a = Math.exp(-D * 2.1); g.lineCap = 'round'; g.strokeStyle = '#ffffff'; for (let i = 0; i < 3; i++) { const r = 74 + i * 46 + D * 90, wob = Math.sin(D * 75 + i) * 4 * a; g.globalAlpha = a * (1 - i * 0.22); g.lineWidth = 13 - i * 2.5; for (const s of [0, Math.PI]) { g.beginPath(); g.arc(x + wob, y, r, s - 0.62, s + 0.62); g.stroke(); } } g.globalAlpha = 1; }
+    if (D >= 0) { w.cam.updateMatrixWorld(true); const p = speaker.clone().project(w.cam), x = (p.x * 0.5 + 0.5) * W, y = (0.5 - p.y * 0.5) * H, a = Math.exp(-D * 2.1); g.lineCap = 'round'; g.strokeStyle = '#ffffff'; for (let i = 0; i < 3; i++) { const r = 74 + i * 46 + D * 90, wob = Math.sin(D * 75 + i) * 4 * a; g.globalAlpha = a * (1 - i * 0.22); g.lineWidth = 13 - i * 2.5; for (const s of [0, Math.PI]) { g.beginPath(); g.arc(x + wob, y, r, s - 0.62, s + 0.62); g.stroke(); } } g.globalAlpha = 1; }
     tx.needsUpdate = true;
   }
   function draw(T) {
-    let i = 0; while (i < CUTS.length - 1 && T >= CUTS[i + 1][1] - 1e-6) i++; const [name, t0] = CUTS[i], t = T - t0, m = { voice: (id, a) => voice(id, t0 + a), sinceBell: t0 - MARK.bell }; for (const k in MARK) m[k] = MARK[k] - t0; for (const k in SAY) m[k] = SAY[k] - t0;
+    let i = 0; while (i < CUTS.length - 1 && T >= CUTS[i + 1][1] - 1e-6) i++; const [name, t0] = CUTS[i], t = T - t0, m = { voice: (id, a) => voice(id, t0 + a), push: (a) => push(t0 + a), sinceBell: t0 - MARK.bell }; for (const k in MARK) m[k] = MARK[k] - t0; for (const k in SAY) m[k] = SAY[k] - t0;
     const f = S[name](w, t, m), sh = f.shiver > 0.02 ? f.shiver : 0; N.P.uShiver.value = sh ? Math.sin(T * 81) * sh * 13 : 0; N.P.uGhost.value = sh ? 1 : 0; letter(f, T); N.render({ scene: w.scene, camera: w.cam, bg: '#0a0d10', ...f }); return name;
   }
   return { N, w, draw, CUTS, END };

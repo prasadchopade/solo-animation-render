@@ -3,60 +3,135 @@
  "speed": 1.0,
  "lines": [
   {
-   "id": "k01",
-   "text": "One,"
+   "id": "n01",
+   "text": "In this world, a bell rings when you meet the person who's going to kill you."
   },
   {
-   "id": "k02",
-   "text": "Two,"
+   "id": "n02",
+   "text": "Just once. Everybody hears it, and it doesn't say who."
   },
   {
-   "id": "k03",
-   "text": "Three,"
+   "id": "n03",
+   "text": "So we took down all the other bells."
   },
   {
-   "id": "k04",
-   "text": "Four,"
+   "id": "n04",
+   "text": "First dates are mostly listening."
   },
   {
-   "id": "k05",
-   "text": "Five,"
+   "id": "n05",
+   "text": "And nobody gets into an elevator with strangers."
   },
   {
-   "id": "k06",
-   "text": "Six,"
+   "id": "n06",
+   "text": "But I was late, and the new one's quicker."
   },
   {
-   "id": "k07",
-   "text": "Seven,"
+   "id": "n07",
+   "text": "There was an old lady with her knitting."
   },
   {
-   "id": "k08",
-   "text": "Eight,"
+   "id": "n08",
+   "text": "A man in a suit."
   },
   {
-   "id": "k09",
-   "text": "Nine,"
+   "id": "n09",
+   "text": "A courier with a box."
   },
   {
-   "id": "k10",
-   "text": "Ten,"
+   "id": "n10",
+   "text": "A girl who hadn't even heard it."
   },
   {
-   "id": "k11",
-   "text": "Eleven,"
+   "id": "n11",
+   "text": "And the man who'd said sorry."
   },
   {
-   "id": "k12",
-   "text": "Twelve,"
+   "id": "n12",
+   "text": "He kept trying to say something. We told him to be quiet."
   },
   {
-   "id": "k13",
-   "text": "Thirteen,"
+   "id": "n14",
+   "text": "So he did."
   },
   {
-   "id": "k14",
-   "text": "Fourteen,"
+   "id": "n15",
+   "text": "He was so strong."
+  },
+  {
+   "id": "n16",
+   "text": "It took us eight floors."
+  },
+  {
+   "id": "n17",
+   "text": "We'd all thought it was for us."
+  },
+  {
+   "id": "n18",
+   "text": "Only he was right."
+  },
+  {
+   "id": "n06b",
+   "text": "But I was late, and the new one doesn't stop."
+  },
+  {
+   "id": "n12a",
+   "text": "He kept trying to say something."
+  },
+  {
+   "id": "n12b",
+   "text": "We told him to be quiet."
+  },
+  {
+   "id": "n17b",
+   "text": "We'd all thought it was for us.",
+   "text_kokoro": "We'd [all](/ˈɔl/) thought it was for [us](/ˈʌs/)."
+  },
+  {
+   "id": "n17c",
+   "text": "We all thought it was for us."
+  },
+  {
+   "id": "n18b",
+   "text": "Only he was right.",
+   "text_kokoro": "[Only](/ˈOnli/) [he](/hˈi/) was [right](/ɹˌIt/)."
+  },
+  {
+   "id": "n18c",
+   "text": "Only he was right.",
+   "text_kokoro": "Only [he](/hˈi/) was right."
+  },
+  {
+   "id": "n07b",
+   "text": "There was an old lady with her knitting. A man in a suit. A courier with a box. A girl who hadn't even heard it. And the man who'd said sorry."
+  },
+  {
+   "id": "s01",
+   "text": "Take your hand out."
+  },
+  {
+   "id": "s02",
+   "text": "Show us your hand!"
+  },
+  {
+   "id": "h01",
+   "text": "Sorry."
+  },
+  {
+   "id": "h02",
+   "text": "Oh, sorry."
+  },
+  {
+   "id": "g01",
+   "text": "What's wrong with him?"
+  },
+  {
+   "id": "c01",
+   "text": "One, two, three, four, five, six, seven, eight."
+  },
+  {
+   "id": "c02",
+   "text": "Nine, ten, eleven, twelve, thirteen, fourteen."
   }
  ],
  "ref_text": "The new elevator goes straight down. It doesn't stop.",
@@ -191,12 +266,10 @@
    "speed": 1.0
   }
  ],
- "take": [
-  {
-   "id": "g-aoede",
-   "engine": "kokoro",
-   "voice": "af_aoede",
-   "speed": 1.0
-  }
- ]
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ }
 }

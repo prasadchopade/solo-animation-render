@@ -40,7 +40,7 @@ function bowed(w, t, o = {}) {
   const b = w.A.big, br = gasp(t, o.per ?? 0.95), up = o.up ?? 0, d = o.dig ?? 1, j = sin(t * 13) * 0.8 * d + sin(t * 21 + 1) * 0.5 * d; b.root.visible = true;
   b.stand({ x: o.x ?? 4, z: o.z ?? 17, ry: o.ry ?? 0.06, lean: [mix(0.5, 0.08, up), 0, 0.03 + j * 0.004], breath: br * 2.2, head: [mix(-0.12, 0, up), mix(0.84, -0.22, up) + br * 0.08, mix(0.1, 0.02, up)] });
   b.face({ keep: 0, look: up > 0.5 ? (o.look ?? [0, 0.25]) : [0.1, -0.7], lid: mix(0.5, 1.12, up), worry: 1, raise: mix(0.1, 0.55, up), open: 0.3 + 0.24 * twos(br), stretch: 1, corner: -0.15, sweat: 1, teeth: 0 });
-  if (!o.free) { b.arm('r', { to: [-4.5 + j * 0.5, -19 + j, 21], pole: [-1, -0.5, 0.25], pose: 'rest', back: [-0.1, 0.45, 1], dir: [1, -0.1, -0.24], off: 0.5 }); b.arm('l', { to: [44, 96, 9], world: true, pole: [1, 0.4, -0.2], pose: 'grip', back: [0.1, 1, 0.1], dir: [0.1, -0.25, -1], off: 0.6 }); }
+  if (!o.free) { b.arm('r', { to: [-6.6 + j * 0.5, -19 + j, 23], pole: [-1, -0.5, 0.25], pose: 'rest', back: [-0.1, 0.45, 1], dir: [1, -0.1, -0.6], off: 0.5 }); b.arm('l', { to: [44, 96, 9], world: true, pole: [1, 0.4, -0.2], pose: 'grip', back: [0.1, 1, 0.1], dir: [0.1, -0.25, -1], off: 0.6 }); }
   return br;
 }
 
@@ -127,13 +127,13 @@ export const S = {
   // ------------------------------------------------ 12.3 · getting in, last
   foot(w, t, m) {                                                          // the doors are nearly shut; a hand goes in between them
     const { A, L, P } = w, a = twos(t), kick = m.kick; w.hide(); L.show('30', 0); L.lampOff(0); const o = t < kick ? mix(0.8, 0.085, ss(-0.4, kick, t)) : t < kick + 0.2 ? 0.085 - 0.015 * jolt(t, kick, 9, 7) : mix(0.085, 1, ss(kick + 0.2, 1.42, t)); L.open(o);
-    eyes(w, { at: [2, 153, K(t, [0, 336], [0.6, 262, 'o'], [1.0, 258], [1.65, 226, 's'])], to: [0, K(t, [0, 146], [0.55, 139], [1.0, 139], [1.4, 143]), 190], fov: 58, t, shake: 1.1, roll: jolt(t, kick, 7, 6) * 0.01, far: 1500 });
+    eyes(w, { at: [2, 153, K(t, [0, 336], [0.6, 262, 'o'], [1.0, 258], [1.65, 226, 's'])], to: [0, K(t, [0, 146], [0.55, 150], [1.0, 150], [1.4, 146]), 190], fov: 56, t, shake: 1.1, roll: jolt(t, kick, 7, 6) * 0.01, far: 1500 });
     const { old, suit, cour, girl, red } = A; show(w, 'old', 'suit', 'cour', 'girl', 'big'); const see = a > 1.0; old.stand({ x: -35, z: 142, ry: 0.12, head: [0.1, -0.05, 0] }).face({ look: see ? [0.2, 0.3] : [0, -0.5], lid: 0.95 }); knitting(w, old, a, { go: 1 }); suit.stand({ x: 40, z: 122, ry: -0.15, head: [-0.1, 0, 0] }).face({ look: see ? [-0.2, 0] : [0, 0.6], frown: 0.3, lid: 0.95 }); cuffed(suit);
     cour.stand({ x: 66, z: 160, ry: -0.35 }).face({ look: see ? [-0.4, 0] : [0.3, 0.2] }); boxed(w, cour); girl.stand({ x: -62, z: 168, ry: 0.75, head: [0, 0.4, 0] }).face({ look: [0, -0.8], lid: 0.55 }); phoning(w, girl, { glow: 20 });
-    bowed(w, a, { x: 4, z: 30, ry: 0, dig: 0, free: 1, per: 1.6, up: 0.45 }); down(A.big);
+    bowed(w, a, { x: 4, z: 30, ry: 0, dig: 0, free: 1, per: 1.6, up: 0.12 }); down(A.big);
     // our own right hand: flat, thumb up, straight into the gap; it's gone again as the doors give way
-    const hx = K(a, [0.36, 16], [kick, 0.6, 'o'], [1.05, 0.6], [1.3, 20, 'i']), hy = K(a, [0.36, 104], [kick, 131, 'o'], [1.05, 131], [1.3, 96, 'i']), hz = K(a, [0.36, 238], [kick, 201, 'o'], [1.05, 201], [1.3, 236, 'i']); red.only('arms'); for (const k of ['up', 'lo', 'hand']) red.arms.l[k].visible = false; red.arms.r.up.visible = red.arms.r.lo.visible = false; red.root.visible = a > 0.36 && a < 1.3;
-    red.stand({ x: 0, z: 262, ry: F }); red.arm('r', { to: [hx, hy, hz], world: true, pole: [1, -1, 0], pose: 'hold', dir: [-0.06, 0.34, -1], back: [1, 0.12, 0], off: 0.4 });
+    const hx = K(a, [0.36, 9], [kick, 1.2, 'o'], [1.02, 1.2], [1.24, 12, 'i']), hy = K(a, [0.36, 100], [kick, 124, 'o'], [1.02, 124], [1.24, 92, 'i']), hz = K(a, [0.36, 232], [kick, 206, 'o'], [1.02, 206], [1.24, 232, 'i']); red.only('arms'); for (const k of ['up', 'lo', 'hand']) red.arms.l[k].visible = false; red.arms.r.up.visible = red.arms.r.lo.visible = false; red.root.visible = a > 0.36 && a < 1.24;
+    red.stand({ x: 0, z: 262, ry: F }); red.arm('r', { to: [hx, hy, hz], world: true, pole: [1, -1, 0], pose: 'open', dir: [-0.08, 1, -0.32], back: [0.12, 0.3, 1], off: 0.4 });
     return { a: lamp(0, 128), fill: [-0.4, 0.3, 0.9], rim: [0.6, 0.2, 0.7], bg: '#0c1014' };
   },
   press(w, t, m) {
@@ -158,7 +158,7 @@ export const S = {
   // ------------------------------------------------ 20.2 · we turn round, and he's right there. The first picture, from the other side
   turn(w, t, m) {
     const { A, L } = w, a = twos(t), since = m.sinceBell + a; w.hide(); L.show('30', 1); L.open(0); const q = eo(0, 0.3, t), an = mix(PI, 0, q); eyes(w, { at: [4, 155, 130], to: [4 + sin(an + 0.0001) * 90, mix(170, 136, q), 130 - cos(an) * 90], fov: 62, t, shake: 1.2 });
-    const inn = ss(-1.15, 1.6, since - 0.9); bowed(w, a, { x: 2, z: 20, ry: 0.04, dig: inn > 0.98 ? 0.7 : 0, free: 1, per: 1.2 }); const b = A.big; b.arm('r', { to: mixv([-15, -4, 33], [-4.5, -19, 21], inn), pole: [-1, -0.6, 0.3], pose: 'rest', back: [-0.1, 0.6, 0.9], dir: [1, mix(0.2, -0.1, inn), -0.24], off: 0.5 }).arm('l', { to: [27, -54, 6], pole: [1, -0.2, -0.6], pose: 'rest', back: [1, 0, 0.3] });
+    const inn = ss(-1.15, 1.6, since - 0.9); bowed(w, a, { x: 2, z: 20, ry: 0.04, dig: inn > 0.98 ? 0.7 : 0, free: 1, per: 1.2 }); const b = A.big; b.arm('r', { to: mixv([-15, -4, 33], [-6.6, -19, 23], inn), pole: [-1, -0.6, 0.3], pose: 'rest', back: [-0.1, 0.6, 0.9], dir: [1, mix(0.2, -0.1, inn), mix(-0.24, -0.6, inn)], off: 0.5 }).arm('l', { to: [27, -54, 6], pole: [1, -0.2, -0.6], pose: 'rest', back: [1, 0, 0.3] });
     show(w, 'old', 'suit'); A.old.stand({ x: 40, z: 72, ry: toward(40, 72, 2, 42), head: [0, -0.15, 0] }).face({ look: [0, 0.5], lid: 1.15, raise: 0.3 }); knitting(w, A.old, a); A.suit.stand({ x: -42, z: 68, ry: toward(-42, 68, 2, 42), head: [0, 0, 0] }).face({ look: [0, 0.2], frown: 0.5, lid: 1.05 }); cuffed(A.suit);
     return { a: lamp(-26, 100), fill: HER, blur: t < 0.24 ? 1 : 0 };
   },
@@ -197,7 +197,7 @@ export const S = {
   },
   palm(w, t, m) {
     const { A, L, P } = w, a = twos(t), g = m.grab; w.hide(); L.show('22', 1); L.open(0); const q = eo(-0.05, 0.2, t), kn = jolt(t, g, 6, 6); eyes(w, { at: [6, 157, 142], to: [mix(-30, 5, q) + kn, K(t, [0, 134], [0.8, 139], [g, 139], [g + 0.5, 135]), 50], fov: 60, t, shake: 1.2, roll: kn * 0.012 });
-    bowed(w, a, { x: -2, z: 16, ry: 0.05, dig: 1, per: 0.85, free: 1 }); const b = A.big, j = sin(a * 13) * 0.8, out = K(a, [0.3, 0], [0.62, 1, 'o']), dn = K(a, [g, 0], [g + 0.35, 1, 'o']); b.arm('r', { to: [-4.5 + j * 0.5, -19 + j, 21], pole: [-1, -0.5, 0.25], pose: 'rest', back: [-0.1, 0.45, 1], dir: [1, -0.1, -0.24], off: 0.5 });
+    bowed(w, a, { x: -2, z: 16, ry: 0.05, dig: 1, per: 0.85, free: 1 }); const b = A.big, j = sin(a * 13) * 0.8, out = K(a, [0.3, 0], [0.62, 1, 'o']), dn = K(a, [g, 0], [g + 0.35, 1, 'o']); b.arm('r', { to: [-6.6 + j * 0.5, -19 + j, 23], pole: [-1, -0.5, 0.25], pose: 'rest', back: [-0.1, 0.45, 1], dir: [1, -0.1, -0.6], off: 0.5 });
     const hw = mixv(mixv([42, 96, 14], [17, 141 + sin(a * 9) * 1.2, 84], out), [10, 128, 80], dn); b.arm('l', { to: hw, world: true, pole: [1, -0.5, 0.2], pose: 'open', back: [0.08, -0.12, -1], dir: mixv([0.1, 0, -1], [-0.05, 1, 0.1], out), off: 0.8 });
     show(w, 'cour', 'suit'); A.cour.stand({ x: mix(84, 58, ss(g - 0.4, g, a)), z: 92, ry: toward(58, 92, 16, 62), lean: [0.12, 0, 0], head: [0, 0.05, 0] }).face({ frown: 0.7, lid: 1.2, open: a > g - 0.2 ? 0.3 : 0, look: [0, 0] });
     if (a < g - 0.24) boxed(w, A.cour); else { const W = new THREE.Vector3(...hw), E = b.elbow('l'), ax = W.clone().sub(E).normalize(), p = (k) => W.clone().addScaledVector(ax, k).toArray(); if (a >= g - 0.02) A.cour.grasp('r', { at: p(-5), axis: ax.toArray(), back: [0.55, 0.2, 0.8], r: 5.0, pose: 'wrap', pole: [0.6, -1, 0.3] }).grasp('l', { at: p(-15), axis: ax.toArray(), back: [0.8, 0.1, 0.55], r: 5.6, pose: 'wrap', pole: [0.6, -1, 0.3] }); else A.cour.arm('r', { to: [34, 128, 88], world: true, pose: 'claw', dir: [-0.8, 0.4, -0.3], back: [0, 0.6, 0.8] }).arm('l', { to: [42, 118, 84], world: true, pose: 'claw', dir: [-0.8, 0.4, -0.3], back: [0, 0.6, 0.8] });
@@ -215,7 +215,7 @@ export const S = {
   show(w, t, m) {
     const { A, L, P } = w, a = twos(t), u0 = m.up, o0 = m.out; w.hide(); L.show('19', 1); L.open(0); const up = K(a, [u0, 0], [u0 + 0.34, 1, 's']), out = K(a, [o0, 0], [o0 + 0.2, 1, 'i']); eyes(w, { at: [6, 155, K(t, [0, 128], [o0, 124], [o0 + 0.2, 138, 'o'])], to: [K(t, [0, 4], [o0 + 0.05, 5], [o0 + 0.25, -2, 'o']), K(t, [0, 140], [u0, 142], [u0 + 0.4, 160, 's']), 44], fov: 50, t, shake: 1.3 });
     const b = A.big; bowed(w, a, { x: 3, z: mix(17, 30, up), ry: 0.06, dig: out > 0 ? 0 : 1.6, up, per: 0.8, free: 1, look: [0, 0.05] }); const j = sin(a * 17) * 1.2 * (1 - out);
-    b.arm('l', { to: [38, -28, 22], pole: [1, -0.6, 0], pose: 'claw', back: [0.6, 0.2, 0.8], dir: [-0.1, 0.8, 0.5] }).arm('r', { to: mixv([-4.5 + j * 0.6, -19 + j, 21], [-9, 3, 46], out), pole: [-1, -0.6, 0.25], pose: out > 0.25 ? 'show' : 'rest', back: out > 0.25 ? [0.2, 0.0, -1] : [-0.1, 0.45, 1], dir: mixv([1, -0.1, -0.24], [0.12, 1, 0.1], out), off: 0.5 }); if (out > 0.25) thing(w);
+    b.arm('l', { to: [38, -28, 22], pole: [1, -0.6, 0], pose: 'claw', back: [0.6, 0.2, 0.8], dir: [-0.1, 0.8, 0.5] }).arm('r', { to: mixv([-6.6 + j * 0.6, -19 + j, 23], [-9, 3, 46], out), pole: [-1, -0.6, 0.25], pose: out > 0.25 ? 'show' : 'rest', back: out > 0.25 ? [0.2, 0.0, -1] : [-0.1, 0.45, 1], dir: mixv([1, -0.1, -0.6], [0.12, 1, 0.1], out), off: 0.5 }); if (out > 0.25) thing(w);
     return { a: lamp(-52, 116), fill: [-0.5, 0.05, 0.85] };
   },
   // ------------------------------------------------ 38.7 · all of them at once
@@ -298,14 +298,14 @@ export const S = {
   },
   // ------------------------------------------------ 59.1 · the ground floor
   open(w, t, m) {
-    const { A, L, P } = w, a = twos(t), o = ss(0.25, 1.25, t), push = max(0, sin(a * 11.4)) ** 1.4; w.hide(); L.show('G', 0); L.open(o); L.lampOff(1); L.far.forEach((q) => (q.visible = false)); eyes(w, { at: [6, 158, 188], to: [0, 72, 40], fov: 82, t, shake: 0.6 }); show(w, 'old', 'suit', 'cour', 'girl', 'big', 'red'); crowd(w, a, 0); lying(w, a, push); arms2(kneeling(w, a, push), push); mess(w);
+    const { A, L, P } = w, a = twos(t), o = ss(0.25, 1.25, t), push = m.push(a); w.hide(); L.show('G', 0); L.open(o); L.lampOff(1); L.far.forEach((q) => (q.visible = false)); eyes(w, { at: [6, 158, 188], to: [0, 72, 40], fov: 82, t, shake: 0.6 }); show(w, 'old', 'suit', 'cour', 'girl', 'big', 'red'); crowd(w, a, 0); lying(w, a, push); arms2(kneeling(w, a, push), push); mess(w);
     A.red.only('coat', 'head', 'hair', 'arms', 'legs'); A.red.stand({ x: 14, z: 232, ry: F }); down(A.red);                                     // behind our own eyes: only her shadow comes in with the daylight
     return { a: lamp(-6, 92), b: { dir: [0.1, 0.17, 1], at: [0, 70, 90], size: 190, dist: 700 }, fill: [-0.5, 0.3, 0.8], rim: [0.2, 0.1, 0.9], bg: '#e9eef0', soft: 4 };
   },
   shut(w, t) { return doors(w, t, 'G', 2); },
   // ------------------------------------------------ 65.1 · four of them look up. She doesn't
-  up(w, t) {
-    const { A, L, P } = w, a = twos(t), push = max(0, sin((a + 1.7) * 11.4)) ** 1.4; w.hide(); L.show('G', 2); L.open(0); L.lampOff(1); eyes(w, { at: [6, 158, 188], to: [0, 72, 40], fov: 82, t, shake: 0.5 }); show(w, 'old', 'suit', 'cour', 'girl', 'big'); crowd(w, a, 1); lying(w, a, push); arms2(kneeling(w, a, push), push); mess(w);
+  up(w, t, m) {
+    const { A, L, P } = w, a = twos(t), push = m.push(a); w.hide(); L.show('G', 2); L.open(0); L.lampOff(1); eyes(w, { at: [6, 158, 188], to: [0, 72, 40], fov: 82, t, shake: 0.5 }); show(w, 'old', 'suit', 'cour', 'girl', 'big'); crowd(w, a, 1); lying(w, a, push); arms2(kneeling(w, a, push), push); mess(w);
     return { a: lamp(-6, 104), fill: [-0.5, 0.2, 0.85], text: { lines: ["WE'D ALL THOUGHT", 'IT WAS FOR US.'], y: 1318, size: 90, lead: 108 } };
   },
   again(w, t) { const r = S.first(w, t); r.text = { ...r.text, o: ss(1.75, 1.85, t) }; if (t < 1.75) r.text = null; return r; },
