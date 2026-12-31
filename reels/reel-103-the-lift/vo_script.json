@@ -3,44 +3,60 @@
  "speed": 1.0,
  "lines": [
   {
-   "id": "s01",
-   "text": "Take your hand out."
+   "id": "k01",
+   "text": "One,"
   },
   {
-   "id": "s02",
-   "text": "Show us your hand!"
+   "id": "k02",
+   "text": "Two,"
   },
   {
-   "id": "h01",
-   "text": "Sorry."
+   "id": "k03",
+   "text": "Three,"
   },
   {
-   "id": "h02",
-   "text": "Oh, sorry."
+   "id": "k04",
+   "text": "Four,"
   },
   {
-   "id": "g01",
-   "text": "What's wrong with him?"
+   "id": "k05",
+   "text": "Five,"
   },
   {
-   "id": "c03",
-   "text": "One... two... three... four... five... six... seven... eight..."
+   "id": "k06",
+   "text": "Six,"
   },
   {
-   "id": "c04",
-   "text": "Nine... ten... eleven... twelve... thirteen... fourteen... fifteen... sixteen..."
+   "id": "k07",
+   "text": "Seven,"
   },
   {
-   "id": "c05",
-   "text": "One. Two. Three. Four. Five. Six. Seven. Eight."
+   "id": "k08",
+   "text": "Eight,"
   },
   {
-   "id": "c06",
-   "text": "Nine. Ten. Eleven. Twelve. Thirteen. Fourteen. Fifteen. Sixteen."
+   "id": "k09",
+   "text": "Nine,"
   },
   {
-   "id": "c07",
-   "text": "Seventeen, eighteen, nineteen, twenty."
+   "id": "k10",
+   "text": "Ten,"
+  },
+  {
+   "id": "k11",
+   "text": "Eleven,"
+  },
+  {
+   "id": "k12",
+   "text": "Twelve,"
+  },
+  {
+   "id": "k13",
+   "text": "Thirteen,"
+  },
+  {
+   "id": "k14",
+   "text": "Fourteen,"
   }
  ],
  "ref_text": "The new elevator goes straight down. It doesn't stop.",
@@ -180,18 +196,6 @@
    "id": "g-aoede",
    "engine": "kokoro",
    "voice": "af_aoede",
-   "speed": 1.0
-  },
-  {
-   "id": "s-echo",
-   "engine": "kokoro",
-   "voice": "am_echo",
-   "speed": 1.0
-  },
-  {
-   "id": "h-onyx",
-   "engine": "kokoro",
-   "voice": "am_onyx",
    "speed": 1.0
   }
  ]

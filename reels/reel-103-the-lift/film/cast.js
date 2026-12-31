@@ -401,6 +401,10 @@ export const CAST = {
    "lapel": {
     "m": "navy",
     "src": "suit.lapel"
+   },
+   "legs": {
+    "m": "navy",
+    "src": "suit.legs"
    }
   },
   "arms": {

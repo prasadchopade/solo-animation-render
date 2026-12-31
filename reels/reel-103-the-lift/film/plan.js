@@ -1,5 +1,20 @@
-// Where every shot starts (seconds), when every line is said, and the moments the picture and the sound share.
-export const CUTS = [['first', 0], ['shake', 4.3], ['scatter', 5.55], ['yard', 7.9], ['date', 10.0], ['foot', 12.3], ['press', 14.05], ['back', 15.7], ['number', 18.5], ['turn', 20.2], ['old', 21.3], ['suit', 23.4], ['cour', 24.95], ['girl', 26.5], ['him', 28.5], ['out1', 30.9], ['palm', 32.2], ['out2', 35.7], ['show', 37.2], ['fist', 38.75], ['n17', 40.15], ['wall', 40.6], ['small', 41.9], ['shoes', 42.6], ['shove', 43.4], ['n14', 44.0], ['strong', 44.45], ['slack', 46.5], ['eleven', 48.9], ['floor', 50.4], ['ask', 52.5], ['puff', 54.8], ['ours', 57.6], ['open', 59.0], ['shut', 63.3], ['up', 65.0], ['again', 67.5]];
-export const END = 71.0;
-export const SAY = {};   // filled from film/said.js (tools/place): id -> { t0, t1, env }
-export const MARK = { streetBell: 4.86, words2: 6.75, spoon: 12.02, press: 14.75, bump: 17.95, bell: 19.12, grab: 33.75, up: 37.45, out: 38.2, slam: 41.0, drop: 51.0, slide: 51.12, stop: 52.1, p1: 55.95, p2: 56.85, bell2: 63.92 };
+// Every shot and how long it runs (seconds), the moments the picture and the sound share (offsets inside a shot), and when each line is said.
+const SHOTS = [
+  ['first', 4.1], ['shake', 1.2, { streetBell: 0.56 }], ['scatter', 2.4, { words2: 1.3 }], ['yard', 2.0, { nest: 1.62 }], ['date', 2.25, { spoon: 1.75 }],
+  ['foot', 1.65, { kick: 0.72 }], ['press', 1.5, { press: 0.7 }], ['back', 2.75, { bump: 1.88 }], ['number', 1.6, { bell: 0.62 }], ['turn', 1.1],
+  ['old', 2.0], ['suit', 1.35], ['cour', 1.45], ['girl', 1.85], ['him', 2.3],
+  ['out1', 1.5], ['palm', 3.35, { grab: 1.72 }], ['out2', 1.4], ['show', 1.55, { up: 0.25, out: 1.0 }],
+  ['fist', 1.4], ['n17', 0.45], ['wall', 1.3, { slam: 0.4 }], ['small', 0.7], ['shoes', 0.8], ['shove', 0.6, { shove: 0.14 }], ['n14', 0.45], ['strong', 2.05], ['slack', 2.4, { limp: 0.55 }], ['eleven', 1.5],
+  ['floor', 2.1, { drop: 0.6, slide: 0.72, stop: 1.7 }], ['ask', 2.3], ['puff', 2.8, { p1: 1.2, p2: 2.05 }], ['ours', 1.4], ['open', 4.15, { doors: 0.25 }], ['shut', 1.7, { bell2: 0.62 }], ['up', 2.5], ['again', 3.1, { words3: 1.75 }],
+];
+// line -> [shot, seconds into it]. The takes are placed by place_vo.py; the counting goes with her hands (film/said.js)
+export const LINES = {
+  n01: ['first', 0.1], n02: ['shake', 0.84], n03: ['yard', 0.2], n04: ['date', 0.12], n05: ['foot', 0.1], n06: ['press', 1.36], h01: ['back', 2.05],
+  n07: ['old', 0.08], n08: ['suit', 0.14], n09: ['cour', 0.12], n10: ['girl', 0.1], n11: ['him', 0.16], s01: ['out1', 0.12], n12a: ['palm', 0.14], n12b: ['palm', 1.98], s02: ['out2', 0.12], n14: ['show', 0.1],
+  n15: ['strong', 0.55], n16: ['eleven', 0.12], g01: ['ask', 0.8], n17: ['up', 0.42], n18: ['again', 0.2],
+};
+const fr = (x) => Math.round(x * 30) / 30;
+export const CUTS = [], MARK = {}, SAY = {};
+let T = 0; for (const [n, d, m] of SHOTS) { CUTS.push([n, fr(T)]); for (const k in m || {}) MARK[k] = +(fr(T) + m[k]).toFixed(4); T += d; }
+export const END = fr(T);
+for (const k in LINES) SAY[k] = +(CUTS.find((c) => c[0] === LINES[k][0])[1] + LINES[k][1]).toFixed(4);

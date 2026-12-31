@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Noir } from './noir.js';
 import { buildWorld } from './world.js';
 import { S } from './shots.js';
-import { CUTS, END, MARK } from './plan.js';
+import { CUTS, END, MARK, SAY } from './plan.js';
 import { SAID } from './said.js';
 import { drawText } from './type.js';
 export async function makeFilm(o) {
@@ -19,7 +19,7 @@ export async function makeFilm(o) {
     tx.needsUpdate = true;
   }
   function draw(T) {
-    let i = 0; while (i < CUTS.length - 1 && T >= CUTS[i + 1][1] - 1e-6) i++; const [name, t0] = CUTS[i], t = T - t0, m = { voice: (id, a) => voice(id, t0 + a), sinceBell: t0 - MARK.bell }; for (const k in MARK) m[k] = MARK[k] - t0; for (const k in SAID) m[k] = SAID[k].t0 - t0;
+    let i = 0; while (i < CUTS.length - 1 && T >= CUTS[i + 1][1] - 1e-6) i++; const [name, t0] = CUTS[i], t = T - t0, m = { voice: (id, a) => voice(id, t0 + a), sinceBell: t0 - MARK.bell }; for (const k in MARK) m[k] = MARK[k] - t0; for (const k in SAY) m[k] = SAY[k] - t0;
     const f = S[name](w, t, m), sh = f.shiver > 0.02 ? f.shiver : 0; N.P.uShiver.value = sh ? Math.sin(T * 81) * sh * 13 : 0; N.P.uGhost.value = sh ? 1 : 0; letter(f, T); N.render({ scene: w.scene, camera: w.cam, bg: '#0a0d10', ...f }); return name;
   }
   return { N, w, draw, CUTS, END };
