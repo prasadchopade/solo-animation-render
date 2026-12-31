@@ -1,7 +1,7 @@
 // Every shot and how long it runs (seconds), the moments the picture and the sound share (offsets inside a shot), and when each line is said.
 const SHOTS = [
   ['first', 4.05], ['shake', 1.2, { streetBell: 0.56 }], ['scatter', 2.65, { words2: 1.36 }], ['yard', 2.0, { nest: 1.62 }], ['date', 2.2, { spoon: 1.73 }],
-  ['foot', 1.65, { kick: 0.72 }], ['press', 1.5, { press: 0.7 }], ['back', 2.85, { bump: 1.98 }], ['number', 1.5, { bell: 0.62 }], ['turn', 1.1],
+  ['foot', 1.65, { kick: 0.72 }], ['press', 1.2, { press: 0.55 }], ['back', 3.15, { bump: 2.28 }], ['number', 1.5, { bell: 0.62 }], ['turn', 1.1],
   ['old', 2.0], ['suit', 1.35], ['cour', 1.45], ['girl', 1.85], ['him', 2.2],
   ['out1', 1.6], ['palm', 3.35, { grab: 1.72 }], ['out2', 1.55], ['show', 1.55, { up: 0.25, out: 1.0 }],
   ['fist', 1.4], ['n17', 0.45], ['wall', 1.3, { slam: 0.4 }], ['small', 0.7], ['shoes', 0.8], ['shove', 0.6, { shove: 0.14 }], ['n14', 0.45], ['strong', 2.05], ['slack', 2.4, { limp: 0.55 }], ['eleven', 1.45],
@@ -9,7 +9,7 @@ const SHOTS = [
 ];
 // line -> [shot, seconds into it]. The takes are placed by place_vo.py
 export const LINES = {
-  n01: ['first', 0.1], n02: ['shake', 0.84], n03: ['yard', 0.2], n04: ['date', 0.12], n05: ['foot', 0.1], n06: ['press', 1.5], h01: ['back', 2.14],
+  n01: ['first', 0.1], n02: ['shake', 0.84], n03: ['yard', 0.2], n04: ['date', 0.12], n05: ['foot', 0.1], n06: ['back', 0.3], h01: ['back', 2.44],
   n07: ['old', 0.08], n08: ['suit', 0.14], n09: ['cour', 0.12], n10: ['girl', 0.1], n11: ['him', 0.16], s01: ['out1', 0.12], n12a: ['palm', 0.16], n12b: ['palm', 1.98], s02: ['out2', 0.12], n14: ['show', 0.17],
   n15: ['strong', 0.55], n16: ['eleven', 0.12], g01: ['ask', 0.8], c02: ['open', 0.55], n17: ['up', 0.42], n18: ['again', 0.2],
 };

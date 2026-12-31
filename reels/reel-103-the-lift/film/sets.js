@@ -63,6 +63,7 @@ export function buildYard(N) {
   const H = (x, z) => 190 * max(0, 1 - (x * x / (330 * 330) + (z + 120) ** 2 / (250 * 250))) ** 0.8;
   for (let i = 0; i < 120; i++) { const a = R() * 6.283, q = sqrt(R()), x = cos(a) * q * 330, z = -120 + sin(a) * q * 240, big = R(), r = big > 0.86 ? 44 + R() * 22 : big > 0.45 ? 20 + R() * 14 : 7 + R() * 9; put(r, x, max(0, H(x, z) - r * 0.9 - 6 + R() * 12), z, 0.5 + R() * 2.4, R() > 0.72 ? 'iron' : 'brass'); }
   for (let i = 0; i < 26; i++) { const a = R() * 6.283, d = 280 + R() * 190, r = 5 + R() * 15; put(r, cos(a) * d, 0, -110 + sin(a) * d * 0.78, 1.2 + R() * 0.8, R() > 0.7 ? 'iron' : 'brass'); }
+  { const b = bellOf(N, 46, 'iron'); b.position.set(44, 34, -92); b.rotation.set(0.35, 0.6, -0.5); G.add(b); const c = bellOf(N, 24, 'brass'); c.position.set(12, 74, -84); c.rotation.set(-0.5, 0, 0.7); G.add(c); }
   const last = bellOf(N, 27, 'brass'); G.add(last); return { G, B, last, ground, wall };
 }
 

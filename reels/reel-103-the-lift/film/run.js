@@ -8,6 +8,8 @@ import { SAID } from './said.js';
 import { drawText } from './type.js';
 export async function makeFilm(o) {
   const { W, H } = o, N = new Noir({ canvas: o.canvas, W, H, ss: o.ss ?? 2, sm: o.sm ?? 4096 }), w = await buildWorld(N, { base: o.base });
+  // the renderer's encoder turns a strong red orange and a strong blue green (greys don't move). For the film, the picture leans the other way first
+  if (o.enc) N.P.uEnc.value.set(0.91360, 0.07848, 0.00792, -0.10504, 1.17217, -0.06713, 0.00958, 0.03222, 0.95820);
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }), tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.NoColorSpace; tx.premultiplyAlpha = true; tx.generateMipmaps = false; tx.minFilter = THREE.LinearFilter; N.P.tText.value = tx; let sig = null;
   // how open a mouth is while a line is being said: the loudness of the line, a word at a time
   const voice = (id, T) => { const s = SAID[id]; if (!s || T < s.t0 || T > s.t1) return { o: 0 }; const x = (T - s.t0) * s.rate, i = Math.floor(x), f = x - i, e = s.env; return { o: Math.min(1, (e[i] ?? 0) * (1 - f) + (e[i + 1] ?? 0) * f) }; };

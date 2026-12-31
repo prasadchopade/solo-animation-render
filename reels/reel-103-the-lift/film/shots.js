@@ -51,7 +51,7 @@ const reachIn = (b, k, j = 0) => b.arm('r', { to: mixv([-15, -4, 33], [2.4 + j *
 function doors(w, t, txt, arrow) {
   const { L } = w; w.hide(); w.L.lampOff(1); if (txt === 'G') w.L.far.forEach((q) => (q.visible = false)); const lit = t > 0.62; L.show(txt, lit ? arrow : arrow === 2 ? -2 : 0); L.open(0.62 * (1 - ss(-0.15, 0.5, t)) + 0.0);
   const r = t > 0.62 ? exp(-(t - 0.62) * 2.2) : 0; eyes(w, { at: [0, 150, 58], to: [0, 199, 190], fov: 60, t: t * 0.6, shake: 0.5 });
-  return { a: lamp(0, 100), fill: HIS, rim: [-0.9, -0.2, 0.3], b: txt === 'G' ? { dir: [0.1, 0.5, 1], at: [0, 100, 200], size: 260, dist: 700 } : null, shiver: r, ding: t > 0.62 ? t - 0.62 : -1, bg: txt === 'G' ? '#e9eef0' : '#0a0d10' };
+  return { a: lamp(0, 100), fill: HIS, rim: [-0.9, -0.2, 0.3], b: txt === 'G' ? { dir: [0.1, 0.5, 1], at: [0, 100, 200], size: 260, dist: 700 } : null, shiver: r, ding: txt === 'G' && t > 0.62 ? t - 0.62 : -1, text: t > 0.62 ? { lines: ['(A BELL RINGS)'], y: 1330, size: 78, o: 1 } : null, bg: txt === 'G' ? '#e9eef0' : '#0a0d10' };
 }
 // her two hands closed on his sleeve, close. k: how hard, q: the shake of it
 function grip(w, W, E, o = {}) {
@@ -68,7 +68,7 @@ export const S = {
     eyes(w, { at: [0, 177 - t * 0.25, 40 + t * 1.15], to: [0, 160, 190], fov: 84, t, breath: w.air(t) * 1.6, shake: 1.1 });
     const { red, old, suit, cour, girl, big } = A; show(w, 'red', 'old', 'suit', 'cour', 'girl');
     const flick = K(a, [0, 0], [1.55, 0], [1.63, -0.5, 'h'], [2.1, -0.5], [2.17, 0, 'h']), blink = K(a, [0, 1], [2.9, 1], [2.97, 0.1, 'h'], [3.04, 1, 'h']);          // her eyes go to your hand, and come back
-    red.stand({ x: 2, z: 110, ry: F + 0.02, breath: gasp(a, 1.7) * 0.6, head: [0, -0.1 + flick * -0.12, 0.03] }).face({ look: [0, 0.6 + flick * 1.5], lid: 1.16 * blink, raise: 0.35, worry: 0.8, corner: -0.14, open: 0.3, teeth: 0 });
+    red.stand({ x: 2, z: 110, ry: F + 0.02, breath: gasp(a, 1.7) * 0.6, head: [0, -0.1 + flick * -0.12, 0.03] }).face({ look: [0, 0.6 + flick * 1.5], lid: 1.16 * blink, raise: 0.35, worry: 0.8, corner: -0.24, open: 0, stretch: 0.15, teeth: 0 });
     const reach = K(a, [0, 0], [3.0, 0], [3.7, 1, 's']); red.arm('l', { to: [20, -47, 5], pole: [1, -0.2, -0.6], pose: 'rest', back: [1, 0, 0.3] }).arm('r', { to: mixv([-20, -47, 5], [-14, -30, 22], reach), pole: [-1, -0.2, -0.6], pose: 'rest', back: [-1, 0, 0.3] });
     old.stand({ x: 34, z: 124, ry: F + 0.36, head: [K(a, [0, 0], [1.3, 0], [1.6, -0.1]), -0.12, -0.05 - K(a, [0, 0], [1.3, 0], [1.6, 0.07])] }).face({ look: [0, 0.68], lid: K(a, [0, 1.08], [1.1, 1.08], [1.17, 0.1, 'h'], [1.24, 1.08, 'h']), raise: 0.25 }); knitting(w, old, a);
     const lean = K(a, [0, 0], [2.05, 0], [2.4, 1, 's']); suit.stand({ x: -36 + lean * 4 + ss(0, 2, t) * 1.5, z: 128 - lean * 2, ry: F - 0.34, lean: [lean * 0.045, 0, 0], head: [0.02, -0.02 + lean * 0.05, 0.03 + lean * 0.05] }).face({ look: [0.05, 0.42], lid: 1.0, frown: K(a, [0, 0.5], [2.2, 0.5], [2.4, 0.9, 'o']) }); cuffed(suit);
@@ -111,7 +111,7 @@ export const S = {
   yard(w, t) {
     const y = w.yard, a = twos(t), { port } = w.A; w.hide(); w.L.group.visible = false; y.G.visible = true; const dn = K(a, [0, 1], [1.35, 0.07, 's'], [1.62, 0, 'l']), done = a > 1.66;
     eyes(w, { at: [mix(-54, -40, t / 2.1), 176, 330 - t * 9], to: [8, 172 - t * 3, -90], fov: 48, t, shake: 0.6, far: 5000 });
-    show(w, 'port'); const P0 = [22, 146, -76]; port.stand({ x: 44, y: 98, z: -122, ry: -0.5, lean: [mix(0.42, 0.62, 1 - dn) - (done ? 0.14 : 0), 0, 0.05], head: [0.55, -0.2 + (done ? 0.2 : 0), 0.18] }).face({ lid: done ? 1.0 : 0.05, frown: done ? 0 : 0.7, raise: done ? 0.5 : 0, corner: done ? 0.05 : -0.1, open: done ? 0.36 : 0, stretch: done ? 0 : 1, teeth: 0, look: [-0.4, -0.6] });
+    show(w, 'port'); port.parts.legs.visible = false; const P0 = [22, 146, -76]; port.stand({ x: 44, y: 98, z: -122, ry: -0.5, lean: [mix(0.42, 0.62, 1 - dn) - (done ? 0.14 : 0), 0, 0.05], head: [0.55, -0.2 + (done ? 0.2 : 0), 0.18] }).face({ lid: done ? 1.0 : 0.05, frown: done ? 0 : 0.7, raise: done ? 0.5 : 0, corner: done ? 0.05 : -0.1, open: done ? 0.36 : 0, stretch: done ? 0 : 1, teeth: 0, look: [-0.4, -0.6] });
     const by = P0[1] + dn * 30 + (dn > 0 && dn < 1 ? sin(a * 21) * 0.5 : 0); y.last.position.set(P0[0], by, P0[2]); y.last.rotation.set(0.06, 0.4, -0.05); const let_ = done ? K(a, [1.66, 0], [1.85, 1, 'o']) : 0;
     port.arm('l', { to: [P0[0] + 34 + let_ * 7, by + 20, P0[2] + 7 + let_ * 5], world: true, pole: [1, -0.4, 0.3], pose: 'open', dir: [-0.35, -0.75, 0.3], back: [0.9, 0.1, 0.4], off: 0 }).arm('r', { to: [P0[0] - 34 - let_ * 7, by + 20, P0[2] + 7 + let_ * 5], world: true, pole: [-1, 0.2, 0.3], pose: 'open', dir: [0.35, -0.75, 0.3], back: [-0.9, 0.1, 0.4], off: 0 });
     return { a: { dir: [-0.55, 0.9, 0.55], at: [0, 90, -60], size: 520, dist: 1500 }, fill: [0.75, 0.1, 0.65], rim: [0.8, 0.1, -0.6], bg: '#a8b0b2', soft: 3 };
@@ -137,7 +137,7 @@ export const S = {
     bowed(w, a, { x: 4, z: 30, ry: 0, dig: 0, free: 1, per: 1.6, up: 0.12 }); down(A.big);
     // our own right hand: flat, thumb up, straight into the gap; it's gone again as the doors give way
     const hx = K(a, [0.36, 9], [kick, 1.2, 'o'], [1.02, 1.2], [1.24, 12, 'i']), hy = K(a, [0.36, 100], [kick, 124, 'o'], [1.02, 124], [1.24, 92, 'i']), hz = K(a, [0.36, 232], [kick, 206, 'o'], [1.02, 206], [1.24, 232, 'i']); red.only('arms'); for (const k of ['up', 'lo', 'hand']) red.arms.l[k].visible = false; red.arms.r.up.visible = red.arms.r.lo.visible = false; red.root.visible = a > 0.36 && a < 1.24;
-    red.stand({ x: 0, z: 262, ry: F }); red.arm('r', { to: [hx, hy, hz], world: true, pole: [1, -1, 0], pose: 'open', dir: [-0.08, 1, -0.32], back: [0.12, 0.3, 1], off: 0.4 });
+    red.stand({ x: 0, z: 262, ry: F }); red.arm('r', { to: [hx, hy, hz], world: true, pole: [1, -1, 0], pose: 'open', dir: [-0.08, 1, -0.32], back: [0.12, 0.3, 1], off: 0.4 }); if (red.root.visible) red.arms.r.hand.traverse((q) => { if (q.isMesh) w.tone(q, ['#eef1f3', '#dfe5e9', '#77858f']); });
     return { a: lamp(0, 128), fill: [-0.4, 0.3, 0.9], rim: [0.6, 0.2, 0.7], bg: '#0c1014' };
   },
   press(w, t, m) {
@@ -156,7 +156,7 @@ export const S = {
       old.stand({ x: 33, z: 164, ry: 0.0 }).face({}); knitting(w, old, a, { go: 1 }); girl.stand({ x: -23, z: 166, ry: 0.1, head: [0, 0.3 + 0.03 * max(0, sin(a * 7.5)), 0.03] }).face({}); phoning(w, girl, { glow: 14 });
       for (const q of [dan.parts.coat, dan.parts.lapel, dan.parts.legs, dan.arms.l.up, dan.arms.l.lo, dan.arms.r.up, dan.arms.r.lo]) w.tone(q, ['#7d8a96', '#4d5964', '#1b232b']); for (const q of [port.parts.coat, port.parts.collar, port.parts.legs, port.arms.l.up, port.arms.l.lo, port.arms.r.up, port.arms.r.lo]) w.tone(q, ['#b3bec7', '#77858f', '#2a343d']); }
     const br = bowed(w, a, { x: -6, z: 22, ry: 0.1, dig: 0, free: 1, per: 1.4, up: 0.1 }), up = K(a, [hit + 0.02, 0], [hit + 0.26, 1, 'o'], [hit + 0.5, 0.94]); A.big.arm('r', { to: mixv([-34, 92, 40], [-7, 124 + br * 0.6, 60], up), world: true, pole: [-1, -0.6, 0.1], pose: 'open', dir: mixv([0, -1, 0.3], [0.06, 1, -0.06], up), back: [0.1, 0.05, -1] }).arm('l', { to: [30, -54, 6] });
-    return { a: lamp(-22, 112), fill: tn > 0.5 ? HER : HIS, rim: [-0.9, -0.2, 0.3], bg: '#0c1014', text: t > m.h01 - 0.05 ? { lines: ['“SORRY.”'], y: 1330, size: 110 } : null };
+    return { a: lamp(-14, tn > 0.5 ? 124 : 112), fill: tn > 0.5 ? HER : HIS, rim: [-0.9, -0.2, 0.3], bg: '#0c1014', text: t > hit + 0.27 ? { lines: ['“SORRY.”'], y: 1330, size: 110 } : null };
   },
   number(w, t) { return doors(w, t, '30', 1); },
   // ------------------------------------------------ 20.2 · we turn round, and he's right there. The first picture, from the other side
@@ -183,7 +183,7 @@ export const S = {
     return { a: lamp(-14, 104), fill: [-0.4, 0.05, -0.9] };
   },
   girl(w, t) {
-    const { A, L } = w, a = twos(t); w.hide(); L.show('24', 1); L.open(0); const q = eo(-0.05, 0.2, t); eyes(w, { at: [2, 153, 100], to: [mix(30, -46, q), 146 - t * 1.5, mix(160, 168, q)], fov: 46, t, shake: 1 }); show(w, 'girl'); const nod = max(0, sin(a * 8.4)) * 0.07;
+    const { A, L } = w, a = twos(t); w.hide(); L.show('24', 1); L.open(0); const q = eo(-0.05, 0.2, t); eyes(w, { at: [2, 153, 100], to: [mix(-8, -46, q), 146 - t * 1.5, mix(160, 168, q)], fov: 46, t, shake: 1 }); show(w, 'girl'); const nod = max(0, sin(a * 8.4)) * 0.07;
     A.girl.stand({ x: -50, z: 166, ry: toward(-50, 166, 2, 100) + 0.55, head: [-0.05, 0.4 + nod, 0.02] }).face({ look: [K(a, [0, 0.1], [1.0, 0.1], [1.07, -0.2, 'h']), -0.85], lid: K(a, [0, 0.55], [0.8, 0.55], [0.87, 0.05, 'h'], [0.94, 0.55, 'h']), corner: 0.05 }); phoning(w, A.girl, { glow: 34 });
     return { a: lamp(-30, 70), fill: [0.6, 0.05, -0.8] };
   },
@@ -193,19 +193,19 @@ export const S = {
   },
   // ------------------------------------------------ 30.9 · the suit starts it
   out1(w, t, m) {
-    const { A, L } = w, a = twos(t), v = m.voice('s01', a); w.hide(); L.show('24', 1); L.open(0); const q = eo(-0.05, 0.2, t); eyes(w, { at: [6, 148, 100], to: [mix(40, -12, q), mix(140, 164, q), 158], fov: 60, t, shake: 1.2 }); show(w, 'suit', 'cour');
+    const { A, L } = w, a = twos(t), v = m.voice('s01', a); w.hide(); L.show('24', 1); L.open(0); const q = eo(-0.05, 0.2, t); eyes(w, { at: [6, 148, 100 + ss(0.2, 1.6, t) * 7], to: [mix(40, -12, q), mix(140, 164, q), 158], fov: 60, t, shake: 1.2 }); show(w, 'suit', 'cour');
     A.suit.stand({ x: -13, z: 158, ry: toward(-13, 158, 6, 60), lean: [0.05, 0, 0], head: [0, 0.03, 0.02] }).face({ look: [0.05, 0.1], frown: 0.85, lid: 1.05, open: v.o * 0.8, corner: -0.2 }); const pt = K(a, [0.05, 0], [0.3, 1, 'b']); A.suit.arm('r', { to: mixv([-14, -36, 14], [-12, -13, 40], pt), pole: [-1, -0.6, 0], pose: 'point', dir: [0.18, 0.12, 1], back: [-0.5, 0.9, 0], off: 0.5 }).arm('l', { to: [18, -44, 8], pose: 'hold' });
     A.cour.stand({ x: 38, z: 172, ry: toward(38, 172, 6, 60), head: [0, 0, 0] }).face({ look: [0, 0.1], lid: 1.2, raise: 0.3 }); boxed(w, A.cour);
     return { a: lamp(10, 74), fill: [0.7, 0.05, -0.7], rim: [-0.9, -0.2, 0.3], text: t > m.s01 - 0.05 ? { lines: ['“TAKE YOUR', 'HAND OUT.”'], y: 1312, size: 98, lead: 116 } : null };
   },
   palm(w, t, m) {
     const { A, L, P } = w, a = twos(t), g = m.grab; w.hide(); L.show('22', 1); L.open(0); const q = eo(-0.05, 0.2, t), kn = jolt(t, g, 6, 6); eyes(w, { at: [6, 157, 142], to: [mix(-30, 5, q) + kn, K(t, [0, 134], [0.8, 139], [g, 139], [g + 0.5, 135]), 50], fov: 60, t, shake: 1.2, roll: kn * 0.012 });
-    bowed(w, a, { x: -2, z: 16, ry: 0.05, dig: 1, per: 0.85, free: 1, bow: K(a, [0.55, 0.86], [0.85, 0.7], [1.6, 0.7], [1.86, 0.92, 'o']) }); const b = A.big, j = sin(a * 13) * 0.8, out = K(a, [0.3, 0], [0.62, 1, 'o']), dn = K(a, [g, 0], [g + 0.35, 1, 'o']); reachIn(b, 1, j);
-    const pat = (h) => (a > h && a < h + 0.3 ? sin((a - h) / 0.3 * PI) : 0), pp = pat(0.86) + pat(1.24), hw = mixv(mixv([42, 96, 14], [17, 141 - pp * 1.5, 82 + pp * 6], out), [10, 128 + sin(a * 15) * 0.7, 80 + sin(a * 11) * 1.2], dn);     /* wait, wait */ b.arm('l', { to: hw, world: true, pole: [1, -0.5, 0.2], pose: 'open', back: [0.08, -0.12, -1], dir: mixv([0.1, 0, -1], [-0.05, 1, 0.1], out), off: 0.8 });
+    bowed(w, a, { x: -2, z: 16, ry: 0.05, dig: 1, per: 0.85, free: 1, bow: K(a, [0.55, 0.86], [0.85, 0.7], [1.6, 0.7], [1.86, 0.92, 'o']) }); const b = A.big, j = sin(a * 13) * 0.8, out = K(a, [0.3, 0], [0.62, 1, 'o']), dn = K(a, [g, 0], [g + 0.35, 1, 'o']); reachIn(b, 1, j); for (const k of ['up', 'lo']) w.tone(b.arms.l[k], ['#aab5be', '#66737e', '#39444e']);
+    const pat = (h) => (a > h && a < h + 0.3 ? sin((a - h) / 0.3 * PI) : 0), pp = pat(0.86) + pat(1.24), hw = mixv(mixv([42, 96, 14], [19, 141 - pp * 1.5, 80 + pp * 6], out), [12, 128 + sin(a * 15) * 0.7, 78 + sin(a * 11) * 1.2], dn);     /* wait, wait */ b.arm('l', { to: hw, world: true, pole: [1, -0.9, 0.1], pose: 'open', back: [0.08, -0.05, -1], dir: mixv([0.1, 0, -1], [-0.16, 1, -0.05], out), off: 0.8 });
     show(w, 'cour', 'suit'); A.cour.stand({ x: mix(84, 58, ss(g - 0.4, g, a)), z: 92, ry: toward(58, 92, 16, 62), lean: [0.12, 0, 0], head: [0, 0.05, 0] }).face({ frown: 0.7, lid: 1.2, open: a > g - 0.2 ? 0.3 : 0, look: [0, 0] });
     if (a < g - 0.24) boxed(w, A.cour); else { const W = new THREE.Vector3(...hw), E = b.elbow('l'), ax = W.clone().sub(E).normalize(), p = (k) => W.clone().addScaledVector(ax, k).toArray(); if (a >= g - 0.02) A.cour.grasp('r', { at: p(-5), axis: ax.toArray(), back: [0.55, 0.2, 0.8], r: 5.0, pose: 'wrap', pole: [0.6, -1, 0.3] }).grasp('l', { at: p(-15), axis: ax.toArray(), back: [0.8, 0.1, 0.55], r: 5.6, pose: 'wrap', pole: [0.6, -1, 0.3] }); else A.cour.arm('r', { to: [34, 128, 88], world: true, pose: 'claw', dir: [-0.8, 0.4, -0.3], back: [0, 0.6, 0.8] }).arm('l', { to: [42, 118, 84], world: true, pose: 'claw', dir: [-0.8, 0.4, -0.3], back: [0, 0.6, 0.8] });
       const u = a - g + 0.24; w.put(P.box, 46 + u * 8, max(9, 118 - 490 * u * u), 116, u * 0.9, 0.3, max(0, min(0.5, u * 1.6))); }
-    A.suit.stand({ x: -52, z: 90, ry: toward(-52, 90, 4, 40), head: [0, 0, 0] }).face({ frown: 0.8, look: [0, 0] }); down(A.suit); const fg = K(a, [1.94, 0], [2.14, 1, 'b'], [2.86, 1], [3.1, 0.55]); if (fg > 0) A.suit.arm('r', { to: mixv([-52, 132, 96], [-13, 154, 84], fg), world: true, pole: [-0.4, -1, 0.3], pose: 'point', dir: [0.86, 0.12, -0.5], back: [-0.1, 0.95, 0.3], off: 0.5 });     /* and somebody's finger: quiet */
+    A.suit.stand({ x: -52, z: 90, ry: toward(-52, 90, 4, 40), head: [0, 0, 0] }).face({ frown: 0.8, look: [0, 0] }); down(A.suit); const fg = K(a, [1.94, 0], [2.14, 1, 'b'], [2.86, 1], [3.1, 0.55]); if (fg > 0) A.suit.arm('r', { to: mixv([-52, 132, 96], [-15, 156, 78], fg), world: true, pole: [-0.4, -1, 0.3], pose: 'point', dir: [0.93, 0.1, -0.3], back: [0.12, 0.3, 0.95], off: 0.5 });     /* and somebody's finger: quiet */
     return { a: lamp(-32, 82), fill: [-0.9, -0.3, 0.42] };
   },
   out2(w, t, m) {
@@ -238,16 +238,17 @@ export const S = {
     A.cour.stand({ x: mix(58, 42, k), z: mix(122, 90, k), ry: F - 0.42, lean: [0.24, 0, 0], head: [0, 0.1, 0] }).face({}); A.cour.arm('l', { to: [14 + j * 0.3, 134, 48], world: true, pole: [-0.2, -1, 0.5], pose: 'claw', dir: [-0.2, 0.7, -0.7], back: [0, 0.3, 1] }).arm('r', { to: [35 + j * 0.3, 148, 46], world: true, pole: [1, -0.5, 0.4], pose: 'wrap', dir: [-0.4, 0.6, -0.6], back: [0.2, 0.2, 1] });
     return { a: lamp(-26, 100), fill: [-0.5, 0.05, 0.85] };
   },
-  small(w, t) {                                                            // even her
-    const { A, L } = w, a = twos(t), j = sin(a * 21) * 0.6, on = K(a, [0, 0], [0.14, 1, 'o']); w.hide(); L.show('16', 1); L.open(0); eyes(w, { at: [0, 151, 128], to: [27, 138 + j * 0.6, 56], fov: 57, t: t * 2, shake: 1.6, roll: 0.07 }); show(w, 'big', 'old');
-    A.big.stand({ x: -18, z: 20, ry: 0.1, lean: [0, 0, 0.05], breath: w.air(a), head: [0.4, 0.1, 0.1] }).face({ lid: 0.2, worry: 1, open: 0.5, keep: 0, teeth: 0 }); A.big.arm('l', { to: [15 + j, 146 + j, 68], world: true, pinch: 1, pole: [0.9, -1, -0.2], pose: 'claw', dir: [-0.12, 0.98, 0.2], back: [0.2, 0.15, -1] }).arm('r', { to: [-34, -30, 10] }); const W = A.big.wrist('l'), E = A.big.elbow('l'), ax = W.clone().sub(E).normalize();
-    A.old.stand({ x: 52, z: 50, ry: toward(52, 50, 6, 96), lean: [0.1, 0, 0], head: [0, 0.0, 0.05] }).face({ frown: 0.8, lid: 1.15, look: [-0.2, 0.25], corner: -0.25, open: 0.16, stretch: 0.6, teeth: 0 }); A.old.grasp('r', { at: W.clone().addScaledVector(ax, -7 - (1 - on) * 6).toArray(), axis: ax.toArray(), back: [0.15, 0.1, 1], r: 3.9, pose: 'grip', from: [1, 0, 0.2], pole: [0.5, -1, -0.5] }).grasp('l', { at: W.clone().addScaledVector(ax, -15.5).toArray(), axis: ax.toArray(), back: [0.3, 0.1, 0.95], r: 4.3, pose: 'grip', from: [1, 0, 0.2], pole: [1, -1, -0.4] });
-    return { a: lamp(-10, 96), fill: [-0.2, 0.1, 0.97] };
+  small(w, t) {                                                            // even her: two small old hands on a big dark sleeve
+    const { A, L } = w, a = twos(t), j = sin(a * 21) * 0.8, on = K(a, [0, 0], [0.14, 1, 'o']); w.hide(); L.show('16', 1); L.open(0); eyes(w, { at: [6, 150, 134], to: [25, 137 + j * 0.6, 62], fov: 52, t: t * 2, shake: 1.6, roll: 0.07 }); show(w, 'big', 'old');
+    A.big.stand({ x: -24, z: 24, ry: 0.1, lean: [0, 0, 0.05], breath: w.air(a), head: [0.4, 0.1, 0.1] }).face({ lid: 0.2, worry: 1, open: 0.5, keep: 0, teeth: 0 }); A.big.arm('l', { to: [12 + j, 152 + j, 72], world: true, pinch: 1, pole: [0.3, -1, 0.5], pose: 'claw', dir: [-0.1, 0.98, 0.1], back: [0.2, 0.15, -1] }).arm('r', { to: [-34, -30, 10] }); const W = A.big.wrist('l'), E = A.big.elbow('l'), ax = W.clone().sub(E).normalize(), p = (k) => W.clone().addScaledVector(ax, k).toArray();
+    A.old.stand({ x: 47, z: 52, ry: toward(47, 52, 2, 84), lean: [0.1, 0, 0], head: [0.1, 0.0, 0.05] }).face({ frown: 0.8, lid: 1.15, look: [-0.2, 0.25], corner: -0.25, open: 0.1, stretch: 0.6, teeth: 0 });
+    A.old.grasp('r', { at: p(-7 - (1 - on) * 6), axis: ax.toArray(), back: [0.1, 0.1, 1], r: 5.0, pose: 'grip', from: [1, -0.2, 0], pole: [0.5, -1, -0.6] }).grasp('l', { at: p(-16), axis: ax.toArray(), back: [0.15, 0.1, 1], r: 5.8, pose: 'grip', from: [1, -0.2, 0], pole: [0.8, -1, -0.5] });
+    return { a: lamp(-4, 112), fill: [-0.2, 0.1, 0.97] };
   },
   shoes(w, t) {
     const { P, L, A } = w, a = twos(t), s = (x) => sin(a * x), kick = K(a, [0.12, 0], [0.3, 1, 'o']); w.hide(); L.show('16', 1); L.open(0); eyes(w, { at: [6, 46, 138], to: [0, 9, 58], fov: 56, t: t * 2, shake: 1.4, roll: -0.08 }); show(w, 'big', 'suit', 'cour'); for (const k of ['big', 'suit', 'cour']) { A[k].only('legs'); w.tone(A[k].parts.legs, k === 'big' ? ['#5a6773', '#323c46', '#11161b'] : k === 'suit' ? ['#8794a0', '#56636e', '#1b232b'] : ['#a9b5be', '#6b7985', '#29333c']); }
     A.big.stand({ x: 0 + s(9) * 2, z: 32, ry: 0.15 }); A.suit.stand({ x: -22 + s(11) * 2, z: 78 - K(a, [0, 0], [0.3, 12, 'o']), ry: F + 0.35 }); A.cour.stand({ x: 28 + s(10) * 2, z: 84 - K(a, [0.3, 0], [0.46, 8, 'o']), ry: F - 0.3 });
-    w.put(P.lunch, mix(4, -10, kick), abs(sin(kick * PI)) * 7, mix(78, 98, kick), 0, 0.4 + kick * 2.2, kick * 1.5, 0.8); const cr = K(a, [0.36, 1], [0.46, 0.42, 'i']); w.put(P.box, 22, 8.5 * cr, 98, 0.04, 0.35, 0, 0.9); P.box.scale.set(0.9, 0.9 * cr, 0.9);
+    const cr = K(a, [0.36, 1], [0.46, 0.42, 'i']); w.put(P.box, 22, 8.5 * cr, 98, 0.04, 0.35, 0, 0.9); P.box.scale.set(0.9, 0.9 * cr, 0.9);
     return { a: lamp(-20, 120), fill: [-0.4, 0.3, 0.85] };
   },
   shove(w, t) {                                                            // somebody's back hits her. She hunches, and doesn't turn round
@@ -258,16 +259,17 @@ export const S = {
   // ------------------------------------------------ 44.6 · he was so strong
   strong(w, t) {                                                           // his eyes, over his own arm, and our hands on it
     const { A, L } = w, a = twos(t); w.hide(); L.show('13', 1); L.open(0); const q = (sin(a * 17) + sin(a * 29 + 1) * 0.6) * (1 - ss(1.1, 1.9, a)) * 0.8, b = A.big, sag = ss(0.9, 2.0, a); show(w, 'big'); const W = [-17 + q, 153 + q - sag * 4, 74];
-    eyes(w, { at: [4, 160, 124], to: [3, 158 - t * 1.5, 40], fov: 50, t: t * 1.6, shake: 1.2, roll: 0.04 }); b.stand({ x: 6, z: 28, ry: -0.1, lean: [0.04, 0, 0.05], breath: w.air(a), head: [0.05, 0.12, 0.12] }).face({ lid: K(a, [0, 1.25], [1.2, 1.15], [1.27, 0.1, 'h'], [1.4, 0.95, 'h'], [1.67, 0.7, 'h'], [1.9, 0.45, 'h']), worry: 1, raise: mix(0.75, 0.5, sag), open: (0.2 + 0.62 * w.air(a)) * (1 - sag * 0.5), stretch: 0.4, corner: -0.35, look: K(a, [0, [-0.05, 0.1]], [1.5, [-0.05, 0.1]], [1.67, [0, 0.45], 'h']), sweat: 1, keep: 0, teeth: 0 });
+    eyes(w, { at: [4, 160, 124], to: [3, 158 - t * 1.5, 40], fov: 50, t: t * 1.6, shake: 1.2, roll: 0.04 }); b.stand({ x: 6, z: 28, ry: -0.1, lean: [0.04, 0, 0.05], breath: w.air(a) * 1.4, shrug: 3.6 + w.air(a) * 2.2 - sag * 3, head: [0.05 + sin(a * 23) * 0.012, -0.02 + sag * 0.2 - w.air(a) * 0.07, 0.12] }).face({ lid: K(a, [0, 1.55], [1.2, 1.4], [1.27, 0.1, 'h'], [1.4, 1.1, 'h'], [1.67, 0.75, 'h'], [1.9, 0.4, 'h']), worry: 1, raise: mix(1.1, 0.5, sag), open: (0.45 + 0.85 * w.air(a)) * (1 - sag * 0.55), stretch: -0.1, corner: -0.55, look: K(a, [0, [-0.05, 0.1]], [1.5, [-0.05, 0.1]], [1.67, [0, 0.45], 'h']), sweat: 1, keep: 0, teeth: 0 });
     b.arm('l', { to: W, world: true, pinch: 1, pole: [1, -0.5, 0.3], pose: 'claw', back: [0, 0.2, 1], dir: [-1, 0.25, 0.1], off: 0.5 }).arm('r', { to: [-34, 6, 6], pole: [-1, -0.6, 0], pose: 'show' }); const E = b.elbow('l'), ax = new THREE.Vector3(...W).sub(E).normalize(), p = (k) => new THREE.Vector3(...W).addScaledVector(ax, k).toArray(), r = A.red; r.root.visible = true; r.stand({ x: 0, z: 122, y: 0, ry: F, lean: [0.08, 0, 0] }).only('arms');
     r.grasp('l', { at: p(-7), axis: ax.toArray(), back: [0, 0.35, 0.93], r: 4.3, pose: 'wrap', pole: [-1, -0.8, 0.2] }).grasp('r', { at: p(-17), axis: ax.toArray(), back: [0, 0.35, 0.93], r: 4.8, pose: 'wrap', pole: [1, -0.8, 0.2] });
     return { a: lamp(-40, 112), fill: [-0.4, 0.05, 0.9] };
   },
-  slack(w, t) {                                                            // the arm stops pulling
-    const { A, L } = w, a = twos(t); w.hide(); L.show('11', 1); L.open(0); const h = 0.55, q = (sin(a * 19) + sin(a * 33) * 0.5) * (a < h ? 1 - a / h * 0.6 : 0), fall = K(a, [h, 0], [h + 0.5, 1, 's'], [h + 0.62, 0.94, 's']), W = [2 + q * 0.6, 160 + q - fall * 15, 80 + fall * 5], b = A.big; show(w, 'big');
-    eyes(w, { at: [4, 162, 128], to: [2, 151 - K(t, [h, 0], [h + 0.6, 10]), 76], fov: 48, t, shake: a < h ? 1.2 : 0.5, roll: 0.03 }); b.stand({ x: 18, z: 32, ry: -0.2, lean: [0.03 + fall * 0.04, 0, 0.06], breath: w.air(a), head: [-0.3, 0.1 + fall * 0.55, 0.1 + fall * 0.1] }).face({ lid: mix(0.9, 0, fall), worry: 1, open: 0.3, keep: 0, teeth: 0, sweat: 1 });
-    b.arm('r', { to: W, world: true, pinch: 1, pole: [-0.5, -1, 0.55], pose: fall > 0.5 ? 'hold' : 'show', back: mixv([0.2, 0.05, -1], [0.5, 0.4, -0.8], fall), dir: mixv([0.05, 1, -0.05], [0.25, 0.35, 0.9], fall), off: 0.5 }).arm('l', { to: [34, -24 - fall * 26, 14], pole: [1, -0.6, 0], pose: fall > 0.5 ? 'rest' : 'claw' }); if (fall < 0.5) thing(w); else { w.dark(w.P.puffer, 1); w.inHand(b, 'r', w.P.puffer, M4(-0.4, 6.9, -3.2, 0, PI, PI / 2)); } grip(w, W, b.elbow('r').toArray(), { x: 3, z: 124, y: 4 });
-    return { a: lamp(-46, 112), fill: [-0.35, 0.1, 0.95], text: t > 1.9 ? null : null };
+  slack(w, t) {                                                            // the arm stops pulling, and the hand hangs from the wrist we're still holding
+    const { A, L } = w, a = twos(t); w.hide(); L.show('11', 1); L.open(0); const h = 0.55, q = (sin(a * 19) + sin(a * 33) * 0.5) * (a < h ? 1 - a / h * 0.6 : 0), fall = K(a, [h, 0], [h + 0.42, 1, 'i'], [h + 0.54, 0.9, 'o'], [h + 0.7, 1, 's']), sag = K(a, [h, 0], [h + 0.8, 1]), W = [2 + q * 0.6 - sag, 160 + q - sag * 7, 80 + sag * 6], b = A.big, sw = a > h + 0.6 ? sin((a - h - 0.6) * 5.5) * exp(-(a - h - 0.6) * 1.6) * 0.09 : 0; show(w, 'big');
+    eyes(w, { at: [4, 162, 128], to: [2, 153 - K(t, [h, 0], [h + 0.45, 13, 's']), 76], fov: 48, t, shake: a < h ? 1.2 : 0.5, roll: 0.03 }); b.stand({ x: 18, z: 32, ry: -0.2, lean: [0.03 + sag * 0.04, 0, 0.06], breath: w.air(a), shrug: (1 - sag) * 3, head: [-0.3, 0.05 + sag * 0.62, 0.1 + sag * 0.14] }).face({ lid: a < h + 0.1 ? 0.6 : 0, worry: 1, raise: 0.3, open: 0.3, keep: 0, teeth: 0, sweat: 1 });
+    const back = mixv(mixv([0.2, 0.05, -1], [0.6, 0.75, 0.1], min(1, fall * 2)), [0.15, 0.7, 0.72], max(0, fall * 2 - 1)), dir = mixv(mixv([0.05, 1, -0.05], [0.12, 0.35, 0.95], min(1, fall * 2)), [0.08 + sw, -0.72, 0.7], max(0, fall * 2 - 1));
+    b.arm('r', { to: W, world: true, pinch: 1, pole: [-0.5, -1, 0.55], pose: fall > 0.62 ? 'rest' : fall > 0.3 ? 'hold' : 'show', back, dir, off: 0.5 }).arm('l', { to: [34, -24 - sag * 26, 14], pole: [1, -0.6, 0], pose: sag > 0.4 ? 'rest' : 'claw' }); if (fall < 0.3) thing(w); else { w.dark(w.P.puffer, 1); w.inHand(b, 'r', w.P.puffer, M4(-0.4, 6.9, -3.2, 0, PI, PI / 2)); } grip(w, W, b.elbow('r').toArray(), { x: 3, z: 124, y: 4 });
+    return { a: lamp(-46, 112), fill: [-0.35, 0.1, 0.95] };
   },
   eleven(w, t) { const { L } = w; w.hide(); L.show('11', 1); L.open(0); eyes(w, { at: [2, 155, 92], to: [0, 214, 190], fov: 40, t: t * 0.6, shake: 0.5, roll: 0.02 }); return { a: lamp(0, 100), fill: HIS, rim: [-0.9, -0.2, 0.3], text: { lines: ['IT TOOK US', 'EIGHT FLOORS.'], y: 1010, size: 118, lead: 140 } }; },
   // ------------------------------------------------ 50.3 · something small and blue
@@ -275,7 +277,7 @@ export const S = {
     const { A, L, P } = w, a = twos(t), dr = m.drop; w.hide(); L.show('7', 1); L.open(0); const b = A.big; show(w, 'big'); b.only('arm_r');
     const go = m.slide, u = max(0, t - go), S1 = 1.02, s = u < S1 ? 1 - (1 - u / S1) ** 2.2 : 1, px = mix(-20, 28.5, s), pz = mix(96, 146, s), stop = m.stop, f1 = ss(go, stop, t); eyes(w, { at: [mix(-20, 12, f1), 25 + 2 * f1, mix(142, 188, f1)], to: [t < go ? -20 : mix(px, 30.5, ss(stop - 0.35, stop, t)), 7.5, t < go ? 94 : pz], fov: 46, t, shake: 0.6 });
     const i = min(8, max(0, floor(K(a, [dr - 0.42, 0], [dr + 0.1, 8.99, 's'])))); const lay = K(a, [0, 1], [0.24, 0, 'i'], [0.32, 0.14, 'o'], [0.4, 0, 'i']); b.stand({ x: -28, z: 52, y: -128, ry: 0 }); b.arm('r', { to: [-33, 5.0 + lay * 20, 88], world: true, pole: [-0.6, 1, -0.4], pose: `let${i}`, dir: [0.8, -0.12 + lay * 0.2, 0.42], back: [0.1, -1, 0.15], off: 0.5 }); b.arms.r.up.visible = false;
-    if (t < dr) { w.dark(P.puffer, 0); w.inHand(b, 'r', P.puffer, M4(-0.4, 6.2, -2.9, 0, PI, PI / 2)); } else { const f = min(1, (t - dr) / 0.12); w.put(P.puffer, t < go ? mix(-23, -20, f) : px, 1.6 + (t < go ? (1 - f) * 3 : 0), t < go ? mix(93, 96, f) : pz, PI / 2, 0, (t < go ? 0.4 : 0.4 + s * 15.2)); }
+    if (t < dr) { w.dark(P.puffer, 0); w.inHand(b, 'r', P.puffer, M4(-0.4, 6.2, -2.9, 0, PI, PI / 2)); } else { const f = min(1, (t - dr) / 0.12); w.put(P.puffer, t < go ? mix(-23, -20, f) : px, 1.6 + (t < go ? (1 - f) * 3 : 0), t < go ? mix(93, 96, f) : pz, 0, (t < go ? -0.5 : -0.5 + s * 14.6), PI / 2); }
     w.put(P.sneaker, 47, 0, 143, 0, -1.9, 0); w.put(P.sneaker2, 60, 0, 158, 0, -2.2, 0); w.put(P.ox2, 14, 0, 34, 0, 0.3, 0); w.put(P.ox3, 32, 0, 30, 0, 0.1, 0);
     return { a: lamp(-16, 126), fill: [0.2, 0.4, 0.9] };
   },
@@ -284,42 +286,43 @@ export const S = {
     const { A, L } = w, a = twos(t), v = m.voice('g01', a); w.hide(); L.show('6', 1); L.open(0); eyes(w, { at: [2, 151, 92], to: [-10, 147, 170], fov: 44, t, shake: 0.8 }); show(w, 'girl'); const tn = K(a, [0, 1], [0.5, 0, 's']), off = K(a, [0.42, 0], [0.8, 1, 's']);
     const g = A.girl; g.stand({ x: -12, z: 160, ry: F + tn * 1.7, head: [tn * 0.35 + K(a, [1.0, 0], [1.2, 0.28], [1.7, 0.28], [1.9, 0]), K(a, [0, 0.45], [0.4, 0.4], [0.85, 0.32], [1.75, 0.3], [1.95, -0.02, 's']), 0] }).face({ look: K(a, [0, [0, -0.8]], [0.9, [0.2, -0.75]], [1.75, [0.5, -0.6]], [1.85, [0, 0.12], 'h']), lid: K(a, [0, 0.7], [0.9, 1.1]), raise: K(a, [0.8, 0], [1.1, 0.6]), worry: 0.7, open: v.o * 0.62, corner: -0.08 });
     g.arm('r', { to: mixv([-9.2, 15, 11], [-13, -4, 18], off), pole: [-1, -0.5, 0.2], pose: 'grip', back: [-0.9, 0.1, 0.4], dir: [0.1, 1, -0.1], off: 0.3 }).arm('l', { to: mixv([9.2, 15, 11], [13, -4, 18], off), pole: [1, -0.5, 0.2], pose: 'grip', back: [0.9, 0.1, 0.4], dir: [-0.1, 1, -0.1], off: 0.3 }); phonesOff(g, off);
-    return { a: lamp(10, 116), fill: HIS, rim: [-0.9, -0.2, 0.3], text: t > m.g01 - 0.05 ? { lines: ["“WHAT'S WRONG", 'WITH HIM?”'], y: 1306, size: 100, lead: 118 } : null };
+    return { a: lamp(16, 86), fill: HIS, rim: [-0.9, -0.2, 0.3], text: t > m.g01 - 0.05 ? { lines: ["“WHAT'S WRONG", 'WITH HIM?”'], y: 1306, size: 100, lead: 118 } : null };
   },
   // ------------------------------------------------ 54.7 · she tries it. Twice
-  puff(w, t, m) {                                                          // holds it up, shakes it, leans down to his mouth (past the edge of the picture), and tries it
-    const { A, L, P } = w, a = twos(t); w.hide(); L.show('4', 1); L.open(0); L.lampOff(1); const go = K(a, [0.55, 0], [0.98, 1, 's']), cg = ss(0.5, 1.15, t); eyes(w, { at: [-2, 132, 158], to: [mix(-32, -47, cg), mix(66, 57, cg), 70], fov: mix(48, 50, cg), t, shake: 0.7 }); show(w, 'girl', 'big');
-    const sq = [m.p1, m.p2].reduce((q, h) => q + (a >= h && a < h + 0.2 ? 1 : 0), 0), wait = K(a, [m.p2 + 0.32, 0], [m.p2 + 0.55, 1]), shk = a < 0.5 ? sin(a * 34) * 2.6 : 0; lying(w, a, 0);
-    const g = kneeling(w, a, 0, { x: -40, lean: mix(-0.16, -0.02, go) - wait * 0.06, turn: mix(0, 0.12, go), open: 0.16 }); g.head.rotation.x -= mix(0.02, 0.12, go) + wait * 0.1;
-    const px = mix(-35, -58, go), py = mix(60, 37.5, go) + shk, pz = mix(82, 100, go); g.arm('r', { to: [px + mix(-7, 3, go), py + mix(1, 4, go) - sq * 0.8, pz - 12.5], world: true, pole: [-1, 0.1, -0.3], pose: 'grip', dir: mixv([0.2, 0.35, 1], [-0.35, -0.35, 0.8], go), back: mixv([-0.8, 0.5, 0.2], [-0.3, 0.8, 0.5], go), off: 0.3 }).arm('l', { to: mixv([-20, 46, 78], [-42, 38, 90], go), world: true, pole: [1, 0.1, -0.3], pose: 'hold', dir: mixv([-0.4, -0.4, 0.7], [-0.8, -0.35, 0.4], go), back: [0.4, 0.8, 0.5] });
-    w.put(P.puffer, px, py - 1 - sq * 0.9, pz, mix(0.1, 0.35, go), mix(-0.9, -2.2, go), 0); return { a: lamp(-20, 126), fill: [-0.35, -0.5, 0.78] };
+  puff(w, t, m) {                                                          // holds it up, shakes it, puts it to his lips, and tries it. Twice
+    const { A, L, P } = w, a = twos(t); w.hide(); L.show('4', 1); L.open(0); L.lampOff(1); const go = K(a, [0.55, 0], [0.98, 1, 's']), cg = ss(0.45, 1.1, t); show(w, 'girl', 'big');
+    const sq = [m.p1, m.p2].reduce((q, h) => q + (a >= h && a < h + 0.2 ? 1 : 0), 0), wait = K(a, [m.p2 + 0.32, 0], [m.p2 + 0.55, 1]), shk = a < 0.5 ? sin(a * 34) * 2.6 : 0; lying(w, a, 0, 0.42); A.big.root.updateMatrixWorld(true); const M = A.big.head.localToWorld(new THREE.Vector3(0, -7.4, 11.5)).toArray();
+    eyes(w, { at: [-6, 134, 160], to: [mix(-36, M[0] + 16, cg), mix(72, 56, cg), mix(66, M[2], cg)], fov: mix(50, 51, cg), t, shake: 0.7 });
+    const g = kneeling(w, a, 0, { al: -12, lean: mix(-0.16, 0.06, go) - wait * 0.05, turn: mix(0, 0.1, go), open: 0.16 }); g.head.rotation.x -= mix(0.02, 0.1, go) + wait * 0.1;
+    const h0 = [-30, 60 + shk, 78], px = mix(h0[0], M[0] + 1.5, go), py = mix(h0[1], M[1] + 4.6, go), pz = mix(h0[2], M[2] + 1.5, go); g.arm('r', { to: [px + mix(-7, -5, go), py + mix(1, 7, go) - sq * 0.8, pz + mix(-12.5, -10, go)], world: true, pole: [-1, 0.1, -0.3], pose: 'grip', dir: mixv([0.2, 0.35, 1], [0.35, -0.5, 0.8], go), back: mixv([-0.8, 0.5, 0.2], [-0.35, 0.8, 0.45], go), off: 0.3 }).arm('l', { to: mixv([-14, 46, 74], [M[0] + 12, M[1] - 3, M[2] - 9], go), world: true, pole: [1, 0.1, -0.3], pose: 'hold', dir: mixv([-0.4, -0.4, 0.7], [-0.75, -0.1, 0.6], go), back: [0.4, 0.8, 0.4] });
+    w.put(P.puffer, px, py - 1 - sq * 0.9, pz, mix(0.1, 1.25, go), mix(-0.9, 0.35, go), 0); return { a: lamp(-20, 126), fill: [-0.35, -0.5, 0.78] };
   },
-  ours(w, t) {                                                             // our own two hands, still closed round nothing
-    const { A, L } = w, a = twos(t); w.hide(); L.show('3', 1); L.open(0); const r = A.red, q = (sin(a * 23) + sin(a * 37) * 0.6) * 0.3; eyes(w, { at: [2, 156, 104], to: [1, 119, 60], fov: 52, t, shake: 0.6 }); r.root.visible = true; r.stand({ x: 2, z: 114, ry: F, lean: [0.1, 0, 0] }).only('arms'); L.lampOff(1); const at = [1, 128, 68], ax = [0.16, 1, 0.35];
-    r.grasp('r', { at: [at[0] + 0.8 + q, at[1] + 4 + q, at[2] + 1.6], axis: ax, back: [0.6, 0.35, 0.8], r: 3.4, pose: 'wrap', pole: [1, -0.6, 0.2] }).grasp('l', { at: [at[0] - 0.8 - q, at[1] - 5.5 - q * 0.8, at[2] - 1.6], axis: ax, back: [-0.55, 0.35, 0.85], r: 3.6, pose: 'wrap', pole: [-1, -0.6, 0.2] });
+  ours(w, t) {                                                             // our own two hands. They're still closed, and there's nothing in them
+    const { A, L } = w, a = twos(t); w.hide(); L.show('3', 1); L.open(0); const r = A.red, q = (sin(a * 23) + sin(a * 37) * 0.6) * 0.35, go = K(a, [0.8, 0], [1.2, 1, 's']); eyes(w, { at: [1, 156 - t * 1.0, 104 - t * 2.0], to: [0, 121, 62], fov: 54, t, shake: 0.6 }); r.root.visible = true; r.stand({ x: 1, z: 114, ry: F, lean: [0.1, 0, 0] }).only('arms'); L.lampOff(1);
+    r.arm('r', { to: [10.5 + go * 2.5, 121 + q - go * 2, 77], world: true, pole: [1, -0.7, 0.2], pose: go > 0.4 ? 'open' : 'claw', dir: [-0.42 + go * 0.25, 0.72, -0.55], back: [0.72, 0.35, 0.6], off: 0.4 }).arm('l', { to: [-10.5 - go * 2.5, 117 - q - go * 2, 77], world: true, pole: [-1, -0.7, 0.2], pose: go > 0.4 ? 'open' : 'claw', dir: [0.42 - go * 0.25, 0.72, -0.55], back: [-0.72, 0.35, 0.6], off: 0.4 });
     return { a: lamp(-16, 92), fill: [-0.4, 0.3, 0.85] };
   },
   // ------------------------------------------------ 59.1 · the ground floor
   open(w, t, m) {
-    const { A, L, P } = w, a = twos(t), o = ss(0.25, 1.25, t), push = m.push(a); w.hide(); L.show('G', 0); L.open(o); L.lampOff(1); L.far.forEach((q) => (q.visible = false)); eyes(w, { at: [6, 158, 188], to: [0, 72, 40], fov: 82, t, shake: 0.6 }); show(w, 'old', 'suit', 'cour', 'girl', 'big', 'red'); crowd(w, a, 0); lying(w, a, push); arms2(kneeling(w, a, push), push); mess(w);
+    const { A, L, P } = w, a = twos(t), o = ss(0.25, 1.25, t), push = m.push(a); w.hide(); L.show('G', 0); L.open(o); L.lampOff(1); L.far.forEach((q) => (q.visible = false)); eyes(w, { at: [1, 158, 188], to: [-5 - ss(1, 4, t) * 2, 73 - ss(1, 4, t) * 2, 40], fov: 83 - ss(0.8, 4.1, t) * 7, t, shake: 0.6 }); show(w, 'old', 'suit', 'cour', 'girl', 'big', 'red'); crowd(w, a, 0); lying(w, a, push); arms2(kneeling(w, a, push), push); mess(w);
     A.red.only('coat', 'head', 'hair', 'arms', 'legs'); A.red.stand({ x: 14, z: 232, ry: F }); down(A.red);                                     // behind our own eyes: only her shadow comes in with the daylight
     return { a: lamp(-6, 92), b: { dir: [0.1, 0.17, 1], at: [0, 70, 90], size: 190, dist: 700 }, fill: [-0.5, 0.3, 0.8], rim: [0.2, 0.1, 0.9], bg: '#e9eef0', soft: 4 };
   },
   shut(w, t) { return doors(w, t, 'G', 2); },
   // ------------------------------------------------ 65.1 · four of them look up. She doesn't
   up(w, t, m) {
-    const { A, L, P } = w, a = twos(t), push = m.push(a); w.hide(); L.show('G', 2); L.open(0); L.lampOff(1); eyes(w, { at: [6, 158, 188], to: [0, 72, 40], fov: 82, t, shake: 0.5 }); show(w, 'old', 'suit', 'cour', 'girl', 'big'); crowd(w, a, 1); lying(w, a, push); arms2(kneeling(w, a, push), push); mess(w);
+    const { A, L, P } = w, a = twos(t), push = m.push(a); w.hide(); L.show('G', 2); L.open(0); L.lampOff(1); eyes(w, { at: [1, 158, 188], to: [-4, 74, 40], fov: 82, t, shake: 0.5 }); show(w, 'old', 'suit', 'cour', 'girl', 'big'); crowd(w, a, 1); lying(w, a, push); arms2(kneeling(w, a, push), push); mess(w);
     return { a: lamp(-6, 104), fill: [-0.5, 0.2, 0.85], text: { lines: ["WE'D ALL THOUGHT", 'IT WAS FOR US.'], y: 1318, size: 90, lead: 108 } };
   },
-  again(w, t) { const r = S.first(w, t); r.text = { ...r.text, o: ss(1.75, 1.85, t) }; if (t < 1.75) r.text = null; return r; },
+  again(w, t) { const r = S.first(w, t); r.text = t < 0.18 ? null : t < 1.72 ? { lines: ['ONLY HE WAS RIGHT.'], y: 1318, size: 90 } : { ...r.text, o: ss(1.75, 1.85, t) }; return r; },
 };
-// the three of them against the back wall. up: 0 looking at him, 1 their eyes go up to the speaker over our head
-function crowd(w, a, up) { const { A } = w, u = (d) => (up ? K(a, [d, 0], [d + 0.4, 1, 's']) : 0), F1 = up ? { lid: 1.2, raise: 0.7, worry: 0.5 } : { lid: 0.9, raise: 0.25, worry: 0.6 };
-  A.old.stand({ x: 36, z: 22, ry: -0.12, breath: gasp(a, 2) * 0.4, head: [mix(-0.3, 0, u(0.05)), mix(0.24, -0.38, u(0.05)), 0] }).face({ ...F1, look: [mix(-0.4, -0.05, u(0)), mix(-0.6, 0.6, u(0))] }); knitting(w, A.old, a);
-  A.suit.stand({ x: 0, z: 17, ry: 0.0, breath: gasp(a + 1, 1.8) * 0.5, head: [mix(-0.12, 0, u(0.18)), mix(0.1, -0.36, u(0.18)), 0] }).face({ ...F1, look: [mix(-0.2, 0, u(0.1)), mix(-0.95, 0.6, u(0.1))], open: up ? 0.22 * u(0.3) : 0, teeth: 0 }); down(A.suit);
-  A.cour.stand({ x: -40, z: 19, ry: 0.12, head: [mix(0.1, 0, u(0.1)), mix(0.3, -0.34, u(0.1)), 0] }).face({ ...F1, look: [mix(0.1, 0, u(0.05)), mix(-0.75, 0.6, u(0.05))] }); down(A.cour); }
+// the three of them against the back wall, over to the right: nobody stands behind her. up: 0 looking at him, 1 their eyes go up to the speaker over our head
+function crowd(w, a, up, o = {}) { const { A } = w, u = (d) => (up ? K(a, [d, 0], [d + 0.4, 1, 's']) : 0), F1 = up ? { lid: 1.2, raise: 0.7, worry: 0.5 } : { lid: 0.9, raise: 0.25, worry: 0.6 };
+  A.suit.stand({ x: -1, z: 16, ry: -0.05, breath: gasp(a + 1, 1.8) * 0.5, head: [mix(-0.34, 0, u(0.18)), mix(0.1, -0.36, u(0.18)), 0] }).face({ ...F1, look: [mix(-0.35, 0, u(0.1)), mix(-0.95, 0.6, u(0.1))], open: up ? 0.22 * u(0.3) : 0, teeth: 0 }); down(A.suit);
+  A.old.stand({ x: 29, z: 25, ry: -0.16, breath: gasp(a, 2) * 0.4, head: [mix(-0.4, 0.05, u(0.05)), mix(0.24, -0.38, u(0.05)), 0] }).face({ ...F1, look: [mix(-0.4, -0.05, u(0)), mix(-0.6, 0.6, u(0))] }); knitting(w, A.old, a);
+  const hm = up ? 1 : K(a, [1.5, 0], [2.1, 1, 's']); A.cour.stand({ x: 57, z: 18, ry: -0.3, head: [mix(-0.35, 0.1, u(0.1)), mix(0.3, -0.34, u(0.1)), 0] }).face({ ...F1, look: [mix(-0.3, 0, u(0.05)), mix(-0.75, 0.6, u(0.05))] }); down(A.cour); if (hm > 0) A.cour.arm('l', { to: mixv([20, -44, 8], [8, 5 + u(0.1) * 2, 19], hm), pole: [0.5, -1, 0.1], pose: hm > 0.5 ? 'hold' : 'rest', back: mixv([1, 0, 0.3], [0.25, 0.1, 1], hm), dir: mixv([0, -1, 0.1], [-0.62, 0.78, -0.1], hm), off: 0.5 }); }     /* one hand goes to his mouth */
 // what came out of the box, and his lunch
-function mess(w) { const { P } = w; w.put(P.cake, 35, 0, 129, 0, 0.25, 0, 1.08); w.put(P.box, 66, 15.5, 126, 0, 0.35, 1.5); P.box.scale.set(1, 1, 1); w.put(P.lunch, -2, 5, 142, -1.45, 0.5, 0, 0.85); }
+function mess(w) { const { P, A } = w, h = A.big.wrist('r'); w.put(P.cake, 62, 0, 80, 0, 0.25, 0, 1.08); w.put(P.box, 92, 15.5, 66, 0, 0.5, 1.5); P.box.scale.set(1, 1, 1); w.put(P.lunch, h.x + 24, 5, h.z + 6, -1.45, 0.5, 0, 0.85); }
 // the eyes swing from one point to another by angle, the way a head turns
 function turnTo(t, a, b, at, p, q) { const k = ss(a, b, t), A = [p[0] - at[0], p[1] - at[1], p[2] - at[2]], B = [q[0] - at[0], q[1] - at[1], q[2] - at[2]]; let u = atan2(A[0], A[2]), v = atan2(B[0], B[2]); if (v - u > PI) v -= 2 * PI; if (u - v > PI) v += 2 * PI; const e = Math.hypot(A[0], A[2]), f = Math.hypot(B[0], B[2]), n = mix(u, v, k), r = 100, g = mix(A[1] / e, B[1] / f, k); return [at[0] + sin(n) * r, at[1] + g * r, at[2] + cos(n) * r]; }
 function mixv(a, b, t) { return a.map((v, i) => v + (b[i] - v) * t); }
@@ -327,13 +330,16 @@ function mixv(a, b, t) { return a.map((v, i) => v + (b[i] - v) * t); }
 function tilted(w, t, txt, roll) { const { L } = w; w.hide(); L.show(txt, 1); L.open(0); eyes(w, { at: [6 + sin(t * 30) * 0.8, 154 + cos(t * 26) * 0.7, 104], to: [sin(t * 23) * 2, 219, 190], fov: 30, t: t * 3, shake: 1.8, roll: roll + sin(t * 21) * 0.012 }); return { a: lamp(0, 100), fill: HIS, rim: [-0.9, -0.2, 0.3] }; }
 // headphones: on her ears, then round her neck
 function phonesOff(g, k) { for (const n of ['phones', 'pads']) { const p = g.parts[n]; p.position.set(0, mix(0, -15.5, k), mix(0, 5.4, k)); p.rotation.set(mix(0, -1.75, k), 0, 0); p.scale.setScalar(1); } }
-// him, on his back across the lift: his feet to the right, his face past the left edge of the picture. push: how far his chest goes down
-function lying(w, a, push) {
-  const b = w.A.big; b.only('coat', 'zip', 'shirt', 'strap', 'card', 'legs', 'arms', 'collar'); b.stand({ x: 0, y: 0, z: 0, ry: 0, breath: -push * 1.6 }); b.root.position.set(103, 17.5 - push * 1.6, 88); b.root.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0)));
-  b.arm('r', { to: [-34, -44, -9], pole: [-1, 0, -0.4], pose: 'let8', dir: [-0.4, -1, 0], back: [0, 0, -1] }).arm('l', { to: [40, -46, -10], pole: [1, 0, -0.4], pose: 'let8', dir: [0.2, -1, 0], back: [0, 0, -1] });
+// him, on his back across the lift, on a slant: his feet come towards us on the right, and his face is turned away from us, towards her. push: how far his chest goes down
+const LIE = 0.36, CHEST = [-38, 88], DX = cos(LIE), DZ = sin(LIE);
+function lying(w, a, push, turn = 0.95) {
+  const b = w.A.big; b.only('head', 'coat', 'zip', 'shirt', 'wings', 'strap', 'card', 'legs', 'arms', 'collar'); b.parts.hair.visible = b.parts.comb.visible = false; b.stand({ x: 0, y: 0, z: 0, ry: 0, breath: -push * 1.6, head: [turn, 0.1, 0.05] }).face({ lid: 0, open: 0.25, teeth: 0, worry: 0.2, keep: 0 }); b.root.position.set(CHEST[0] + DX * 133, 17.5 - push * 1.6, CHEST[1] + DZ * 133); b.root.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(DZ, 0, -DX), new THREE.Vector3(-DX, 0, -DZ), new THREE.Vector3(0, 1, 0)));
+  b.arm('r', { to: [-36, -42, -9], pole: [-1, 0, -0.4], pose: 'let8', dir: [-0.4, -1, 0], back: [0, 0, -1] }).arm('l', { to: [40, -46, -10], pole: [1, 0, -0.4], pose: 'let8', dir: [0.2, -1, 0], back: [0, 0, -1] });
 }
+// a point on him: along (cm from his chest towards his feet), across (away from us), up
+const onHim = (al, ac, y) => [CHEST[0] + DX * al + DZ * ac, y, CHEST[1] + DZ * al - DX * ac];
 // the girl on her knees on the far side of him, facing us
-function kneeling(w, a, push, o = {}) { const g = w.A.girl; g.parts.kneel.visible = true; g.parts.legs.visible = false; g.stand({ x: o.x ?? -30, y: -40 - push * 3.5, z: 44, ry: 0.0, lean: [0.5 + push * 0.06 + (o.lean ?? 0), 0, 0], head: [o.turn ?? 0, 0.28, 0] }).face({ look: [0, -0.55], worry: 0.9, raise: 0.3, lid: 0.95, open: o.open ?? 0.24, teeth: 0 }); phonesOff(g, 1); return g; }
-const arms2 = (g, push) => g.arm('r', { to: [-33, 38 - push * 4.5, 80], world: true, pole: [-0.3, 0.2, -1], pose: 'rest', dir: [0.25, -0.75, 0.55], back: [-0.2, 0.6, 0.7] }).arm('l', { to: [-27, 40 - push * 4.5, 80], world: true, pole: [0.3, 0.2, -1], pose: 'rest', dir: [-0.25, -0.75, 0.55], back: [0.2, 0.6, 0.7] });
+function kneeling(w, a, push, o = {}) { const g = w.A.girl, k = onHim(o.al ?? 0, 42, 0); g.parts.kneel.visible = true; g.parts.legs.visible = false; g.stand({ x: k[0], y: -40 - push * 3.5, z: k[2], ry: -LIE + (o.ry ?? 0), lean: [0.5 + push * 0.06 + (o.lean ?? 0), 0, 0], head: [o.turn ?? 0, 0.28, 0] }).face({ look: [0, -0.55], worry: 0.9, raise: 0.3, lid: 0.95, open: o.open ?? 0.24, teeth: 0 }); phonesOff(g, 1); return g; }
+const arms2 = (g, push) => { const q = onHim(2, 1, 38 - push * 4.5); return g.arm('r', { to: [q[0] - 3, q[1], q[2]], world: true, pole: [-0.3, 0.2, -1], pose: 'rest', dir: [0.25, -0.75, 0.55], back: [-0.2, 0.6, 0.7] }).arm('l', { to: [q[0] + 3, q[1] + 2, q[2]], world: true, pole: [0.3, 0.2, -1], pose: 'rest', dir: [-0.25, -0.75, 0.55], back: [0.2, 0.6, 0.7] }); };
 // the man on the bicycle: his thumb's on the bell as he comes past them
 function ride(st, x, z, t, hit) { const b = st.bike, r = st.rider, a = twos(t); b.position.set(x, 0, z); b.rotation.set(0, PI, 0); b.userData.W.forEach((q) => (q.rotation.z = -x / 34)); r.position.set(x + 19, 4, z); r.rotation.set(0, -PI / 2, 0); const g = r.userData, c = -x / 22; g.body.position.y = 96; g.body.rotation.x = 0.42; g.L.forEach(([A, B], i) => { const s = sin(c + (i ? PI : 0)), k = cos(c + (i ? PI : 0)); A.rotation.x = -1.15 - 0.36 * s; B.rotation.x = 1.25 + 0.36 * k; }); g.R.forEach(([A, B], i) => { A.rotation.set(-1.55, 0, (i ? 1 : -1) * 0.12); B.rotation.x = -0.35 - (i && abs(a - hit) < 0.1 ? 0.25 : 0); }); }

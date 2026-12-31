@@ -39,6 +39,7 @@ export const STUFF = {
   grey:  { lit: '#a9b5be', mid: '#6b7985', dark: '#29333c', rim: '#56636e', t1: 0.38, t2: 0.36 },
   grey2: { lit: '#b9c4cc', mid: '#7a8893', dark: '#2f3942', rim: '#5a6773', t1: 0.38, t2: 0.36 },
   paper: { lit: '#f3f6f7', mid: '#b3bec7', dark: '#4d5964', rim: '#8794a0', t1: 0.28, t2: 0.3 },
+  plaster:{ lit: '#c3ccd3', mid: '#a4b0b9', dark: '#6b7883', rim: '#a4b0b9', t1: 0.1, t2: 0.1, line: 0.7 }, plaster2:{ lit: '#8794a0', mid: '#77858f', dark: '#56636e', rim: '#77858f', t1: 0.1, t2: 0.1, line: 0.3 },
   tissue:{ lit: '#ffffff', mid: '#e3e8eb', dark: '#aab5be', rim: '#c3ccd3', t1: 0.1, t2: 0.1 },
   nail:  { lit: '#ffffff', mid: '#c3ccd3', dark: '#46525d', rim: '#5a6773', t1: 0.3, t2: 0.3 },
   red:   { lit: '#e2141f', mid: '#a50d18', dark: '#43060c', rim: '#7d0a12', t1: 0.32, t2: 0.4 },

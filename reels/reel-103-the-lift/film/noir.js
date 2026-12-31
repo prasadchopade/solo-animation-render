@@ -30,7 +30,7 @@ export class Noir {
     this.orthoA = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 1000); this.orthoB = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 1000);
     // the last pass: contours, a breath of tooth, the picture's shiver, the lettering
     this.P = { tC: { value: this.main.textures[0] }, tG: { value: this.main.textures[1] }, tText: { value: null }, uText: { value: 0 }, uRes: { value: new THREE.Vector2(W * this.SS, H * this.SS) },
-      uInk: { value: HEX('#07090c') }, uLine: { value: 1 }, uShiver: { value: 0 }, uGhost: { value: 0 }, uFade: { value: 0 }, uLidT: { value: 0 }, uLidB: { value: 0 }, uGrain: { value: 0.012 }, uSeed: { value: 0 }, uVig: { value: 0.0 } };
+      uInk: { value: HEX('#07090c') }, uEnc: { value: new THREE.Matrix3() }, uLine: { value: 1 }, uShiver: { value: 0 }, uGhost: { value: 0 }, uFade: { value: 0 }, uLidT: { value: 0 }, uLidB: { value: 0 }, uGrain: { value: 0.012 }, uSeed: { value: 0 }, uVig: { value: 0.0 } };
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: this.P, depthTest: false, depthWrite: false, vertexShader: 'out vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: POST }));
     this.postScene = new THREE.Scene(); this.postScene.add(quad); this.postCam = new THREE.Camera(); quad.frustumCulled = false;
   }
@@ -155,7 +155,7 @@ void main() {
 }`;
 
 const POST = `
-precision highp float; in vec2 v; layout(location = 0) out vec4 oC; uniform sampler2D tC, tG, tText; uniform vec2 uRes; uniform vec3 uInk; uniform float uLine, uGhost, uShiver, uFade, uLidT, uLidB, uGrain, uSeed, uText, uVig;
+precision highp float; in vec2 v; layout(location = 0) out vec4 oC; uniform sampler2D tC, tG, tText; uniform vec2 uRes; uniform vec3 uInk; uniform mat3 uEnc; uniform float uLine, uGhost, uShiver, uFade, uLidT, uLidB, uGrain, uSeed, uText, uVig;
 float h21(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 vec3 one(vec2 uv) {
   vec4 g = textureLod(tG, uv, 0.); vec3 c = textureLod(tC, uv, 0.).rgb; float e = 0.;
@@ -175,5 +175,5 @@ void main() {
   if (uText > 0.) { vec4 t = texture(tText, v); c = mix(c, t.rgb / max(t.a, 1e-4), t.a * uText); }
   c += (h21(floor(v * uRes / 2.) + uSeed) - .5) * uGrain;
   c = mix(c, vec3(0.), uFade);
-  oC = vec4(c, 1.);
+  oC = vec4(clamp(uEnc * c, 0., 1.), 1.);
 }`;

@@ -70,6 +70,8 @@ export function drawFace(g, F0, s = {}) {
       brush(g, [[x - 0.05, y - w * 0.2, 0.09], [x + 0.14 + rr * 0.14, y + w * (0.42 + rr * 0.26) * (1 - t * 0.5), 0.015]].map((p) => p), INK); }
     g.restore();
   }
+  // sweat: a few drops, always in the same places
+  if (s.sweat > 1) for (const [x, y, r] of [[-3.4, 4.7, 0.34], [2.2, 5.6, 0.3], [4.6, 3.3, 0.36], [-5.3, 1.9, 0.32], [5.7, -1.9, 0.3], [-5.6, -3.2, 0.34]]) { g.fillStyle = INK; g.beginPath(); g.moveTo(x, y + r * 3.1); g.quadraticCurveTo(x + r * 1.5, y + r * 0.6, x + r, y - r * 0.4); g.arc(x, y - r * 0.3, r * 1.04, 0, PI, true); g.quadraticCurveTo(x - r * 1.5, y + r * 0.6, x, y + r * 3.1); g.fill(); g.fillStyle = WHITE; g.beginPath(); g.ellipse(x - r * 0.12, y - r * 0.05, r * 0.62, r * 0.95, 0, 0, 7); g.fill(); }
   // the mouth: lips as one shape each, then the line between them (or the dark between them)
   const m = F.mouth, my = m.y, w = m.w * (1 - (s.purse ?? 0) * 0.3) * (1 + (s.stretch ?? 0) * 0.14), co = m.corner + (s.corner ?? 0), lc = m.dark ? '#7a0000' : WASH;
   if (m.lipU) { const u = m.lipU; poly(g, [[-w, my + co * 0.8], [-w * 0.6, my + u * 0.55], [-0.62, my + u], [-0.18, my + u * 0.92], [0, my + u * 0.78], [0.18, my + u * 0.92], [0.62, my + u], [w * 0.6, my + u * 0.55], [w, my + co * 0.8], [w * 0.4, my - 0.02], [-w * 0.4, my - 0.02]], lc); }

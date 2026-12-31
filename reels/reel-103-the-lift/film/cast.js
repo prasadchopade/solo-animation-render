@@ -143,11 +143,11 @@ export const CAST = {
     "m": "cloth"
    },
    "tissue": {
-    "m": "tissue",
+    "m": "plaster",
     "head": 1
    },
    "spot": {
-    "m": "ink",
+    "m": "plaster2",
     "head": 1
    }
   },
