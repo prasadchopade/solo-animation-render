@@ -95,7 +95,7 @@
   };
 
   // ------------------------------------------------------------------ the two halves
-  let place = null, dark = null, altC = null, lakeC = null, realC = null, grain = null;
+  let place = null, moonless = null, dark = null, altC = null, lakeC = null, realC = null, grain = null;
   const canvasOf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   LAKE.build = () => {
     if (place) return;
@@ -110,7 +110,8 @@
   /** the scene above the waterline, into a canvas whose origin is (-M, -MT). P.dog is null in the real world. P.zoom: LAKE.near's k. P.bare: nobody there at all */
   LAKE.above = (g, C, P) => {
     LAKE.build(C);
-    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(place, 0, 0); g.translate(M, MT);
+    if (P.bare) moonless = moonless || LAKE.place(LAKE.NIGHT, { moon: [-9999, -9999, 1] });                // the shore further along: there's only one moon
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(P.bare ? moonless : place, 0, 0); g.translate(M, MT);
     if (P.clouds) { LAKE.clouds(g, P.clouds); }
     if (P.storm) { dark = dark || LAKE.place(LAKE.NIGHT, { storm: 1 }); g.save(); g.globalAlpha = P.storm; g.drawImage(dark, -M, -MT); g.restore(); }
     if (P.scene) { P.scene(g, C); g.save(); g.globalCompositeOperation = 'soft-light'; g.globalAlpha = 0.58; g.drawImage(grain, -M, -MT); g.restore(); LAKE.shoreline(g, C); return; }
