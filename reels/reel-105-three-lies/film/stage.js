@@ -89,7 +89,10 @@
     (S.hands || []).forEach((h, i) => { U['n' + i] = handU(h); });
     (S.bodies || []).forEach((b, i) => { U['b' + i] = bodyU(b); });
     pass(D.prog, T.s, { ...U, pre: 8 / T.q }, {});          // coarse: one ray for each 8×8 block
-    pass(D.prog, T.g, { ...U, pre: 0 }, { ST: T.s.ts[0] });
+    // in strips, so no single draw is long enough for the browser to think its painter has hung
+    const n = S.strips || 8; gl.enable(gl.SCISSOR_TEST);
+    for (let i = 0; i < n; i++) { const a = Math.floor(T.gh * i / n), b = Math.floor(T.gh * (i + 1) / n); gl.scissor(0, a, T.gw, b - a); pass(D.prog, T.g, { ...U, pre: 0 }, { ST: T.s.ts[0] }); gl.flush(); }
+    gl.disable(gl.SCISSOR_TEST);
   }
 
   // carve + print. pr: { seed, over: a 2D canvas (R white cut, G black plate, B orange), burn: [[line, front, glow], …] per hand, hot, rain }
