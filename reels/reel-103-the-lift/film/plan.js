@@ -22,3 +22,12 @@ for (const k in LINES) SAY[k] = +(CUTS.find((c) => c[0] === LINES[k][0])[1] + LI
 export const COUNT = { t0: SAY.c02, step: 0.5 };
 // how far down her hands are at time T: 0 up, 1 down
 export const push = (T) => { const u = (T - COUNT.t0 + 0.06) / COUNT.step, f = u - Math.floor(u), s = (a, b) => { const t = Math.min(1, Math.max(0, (f - a) / (b - a))); return t * t * (3 - 2 * t); }; return f < 0.32 ? s(0, 0.27) : 1 - s(0.36, 0.86); };
+// his breath, on one clock for the picture and the sound. How long one breath takes at time T (seconds): it gets quicker floor by floor, and at MARK.limp it stops
+const PER = [[0, 1.2], [4.05, 1.2], [12, 1.55], [17, 1.45], [20, 1.25], [27, 1.05], [31, 0.92], [36, 0.82], [38, 0.7], [42.5, 0.7], [44.2, 0.85], [46, 1.05]], AGAIN = CUTS.find((c) => c[0] === 'again')[1];
+const per = (T) => { let i = 0; while (i < PER.length - 2 && T > PER[i + 1][0]) i++; const [a, u] = PER[i], [b, v] = PER[i + 1]; return u + (v - u) * Math.min(1, Math.max(0, (T - a) / (b - a))); }, PH = [0.21]; for (let i = 0; i < 48 * 60; i++) PH.push(PH[i] + 1 / 60 / per(i / 60));
+const phase = (T) => { const x = Math.max(0, T) * 60, i = Math.min(PH.length - 2, Math.floor(x)); return PH[i] + (PH[i + 1] - PH[i]) * (x - i); };
+export const IN = 0.3;     // this much of a breath is the breath in
+// 0 empty, 1 full. The last picture is the first one again, breath and all
+export const air = (T0) => { let T = T0 >= AGAIN - 1e-6 ? T0 - AGAIN : T0; if (T > MARK.limp) return 0.12; const u = phase(T) % 1, s = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }; return u < IN ? s(0, IN, u) : 1 - s(IN, 1, u); };
+// every breath as [in from, out from, until], for the sound
+export const BREATHS = []; { let n = Math.floor(phase(0)); const at = (p) => { let a = 0, b = 47.9; for (let k = 0; k < 40; k++) { const m = (a + b) / 2; phase(m) < p ? (a = m) : (b = m); } return a; }; for (let i = n; ; i++) { const a = i <= phase(0) ? -(phase(0) - i) * per(0) : at(i), b = i + IN <= phase(0) ? -(phase(0) - i - IN) * per(0) : at(i + IN), c = at(i + 1); if (a > MARK.limp) break; BREATHS.push([a, b, Math.min(c, MARK.limp)].map((v) => +v.toFixed(4))); if (c >= MARK.limp) break; } }

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Noir } from './noir.js';
 import { buildWorld } from './world.js';
 import { S } from './shots.js';
-import { CUTS, END, MARK, SAY, push } from './plan.js';
+import { CUTS, END, MARK, SAY, push, air } from './plan.js';
 import { SAID } from './said.js';
 import { drawText } from './type.js';
 export async function makeFilm(o) {
@@ -18,9 +18,10 @@ export async function makeFilm(o) {
     if (D >= 0) { w.cam.updateMatrixWorld(true); const p = speaker.clone().project(w.cam), x = (p.x * 0.5 + 0.5) * W, y = (0.5 - p.y * 0.5) * H, a = Math.exp(-D * 2.1); g.lineCap = 'round'; g.strokeStyle = '#ffffff'; for (let i = 0; i < 3; i++) { const r = 74 + i * 46 + D * 90, wob = Math.sin(D * 75 + i) * 4 * a; g.globalAlpha = a * (1 - i * 0.22); g.lineWidth = 13 - i * 2.5; for (const s of [0, Math.PI]) { g.beginPath(); g.arc(x + wob, y, r, s - 0.62, s + 0.62); g.stroke(); } } g.globalAlpha = 1; }
     tx.needsUpdate = true;
   }
+  function paint(f, T) { const sh = f.shiver > 0.02 ? f.shiver : 0; N.P.uShiver.value = sh ? Math.sin(T * 81) * sh * 13 : 0; N.P.uGhost.value = sh ? 1 : 0; letter(f, T); N.render({ scene: w.scene, camera: w.cam, bg: '#0a0d10', ...f }); }
   function draw(T) {
     let i = 0; while (i < CUTS.length - 1 && T >= CUTS[i + 1][1] - 1e-6) i++; const [name, t0] = CUTS[i], t = T - t0, m = { voice: (id, a) => voice(id, t0 + a), push: (a) => push(t0 + a), sinceBell: t0 - MARK.bell }; for (const k in MARK) m[k] = MARK[k] - t0; for (const k in SAY) m[k] = SAY[k] - t0;
-    const f = S[name](w, t, m), sh = f.shiver > 0.02 ? f.shiver : 0; N.P.uShiver.value = sh ? Math.sin(T * 81) * sh * 13 : 0; N.P.uGhost.value = sh ? 1 : 0; letter(f, T); N.render({ scene: w.scene, camera: w.cam, bg: '#0a0d10', ...f }); return name;
+    w.air = (a) => air(t0 + a); paint(S[name](w, t, m), T); return name;
   }
-  return { N, w, draw, CUTS, END };
+  return { N, w, draw, paint, CUTS, END };
 }

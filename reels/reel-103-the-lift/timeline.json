@@ -16,10 +16,10 @@
   "file": "vo.json"
  },
  "mix": {
-  "music": -10,
-  "sfx": -6,
+  "music": 0,
+  "sfx": -3,
   "vo": 0,
-  "duck": true
+  "duck": false
  },
  "marks": {
   "hook": 0,
@@ -28,13 +28,238 @@
  },
  "sfx": [
   {
+   "at": 0.0,
+   "type": "wav",
+   "file": "audio/fx/first.wav",
+   "gain": 1.0,
+   "what": "your own breath, close, the bell dying away, your hand going into your coat"
+  },
+  {
+   "at": 8.1334,
+   "type": "wav",
+   "file": "audio/fx/street.wav",
+   "gain": 0.75,
+   "what": "the square: people, a bicycle, the bell, everybody running"
+  },
+  {
+   "at": 15.8,
+   "type": "wav",
+   "file": "audio/fx/yard.wav",
+   "gain": 0.9,
+   "what": "the last bell put down so it does not ring; he breathes out"
+  },
+  {
+   "at": 19.8,
+   "type": "wav",
+   "file": "audio/fx/date.wav",
+   "gain": 0.75,
+   "what": "a restaurant with nobody talking; a spoon"
+  },
+  {
+   "at": 24.2,
+   "type": "wav",
+   "file": "audio/fx/lobby.wav",
+   "gain": 0.7,
+   "what": "the lift doors, a hand, the button, somebody on the stairs, a bump"
+  },
+  {
+   "at": 24.24,
+   "type": "wav",
+   "file": "audio/fx/his_far.wav",
+   "gain": 1.0,
+   "what": "somebody breathing, at the back of the lift"
+  },
+  {
+   "at": 34.9,
+   "type": "wav",
+   "file": "audio/fx/his_back.wav",
+   "gain": 0.9,
+   "what": "and close behind you"
+  },
+  {
+   "at": 36.2,
+   "type": "wav",
+   "file": "audio/fx/shut1.wav",
+   "gain": 0.8,
+   "what": "the doors shut; the bell"
+  },
+  {
+   "at": 38.16,
+   "type": "wav",
+   "file": "audio/fx/start.wav",
+   "gain": 0.5,
+   "what": "the lift lets go"
+  },
+  {
+   "at": 39.2,
+   "type": "wav",
+   "file": "audio/fx/looks.wav",
+   "gain": 0.8,
+   "what": "a look at each of them"
+  },
+  {
+   "at": 39.2,
+   "type": "wav",
+   "file": "audio/fx/his_turn.wav",
+   "gain": 0.8,
+   "what": "his breath"
+  },
+  {
+   "at": 41.4,
+   "type": "wav",
+   "file": "audio/fx/his_side.wav",
+   "gain": 0.9,
+   "what": "his breath, off to one side"
+  },
+  {
+   "at": 49.3334,
+   "type": "wav",
+   "file": "audio/fx/tune1.wav",
+   "gain": 1.0,
+   "what": "a tiny tune, out of her headphones"
+  },
+  {
+   "at": 54.7334,
+   "type": "wav",
+   "file": "audio/fx/his_him.wav",
+   "gain": 0.95,
+   "what": "his breath, now you notice it"
+  },
+  {
+   "at": 59.1334,
+   "type": "wav",
+   "file": "audio/fx/his_out1.wav",
+   "gain": 0.9,
+   "what": "his breath"
+  },
+  {
+   "at": 62.3334,
+   "type": "wav",
+   "file": "audio/fx/his_palm.wav",
+   "gain": 0.95,
+   "what": "his breath"
+  },
+  {
+   "at": 62.3334,
+   "type": "wav",
+   "file": "audio/fx/palm.wav",
+   "gain": 0.62,
+   "what": "wait, wait; the box dropped; his wrist grabbed"
+  },
+  {
+   "at": 69.0,
+   "type": "wav",
+   "file": "audio/fx/his_out2.wav",
+   "gain": 0.9,
+   "what": "his breath"
+  },
+  {
+   "at": 72.1334,
+   "type": "wav",
+   "file": "audio/fx/his_show.wav",
+   "gain": 0.9,
+   "what": "his breath"
+  },
+  {
+   "at": 74.0134,
+   "type": "wav",
+   "file": "audio/fx/fight.wav",
+   "gain": 0.62,
+   "what": "cloth, shoes, a steel wall"
+  },
+  {
+   "at": 75.2,
+   "type": "wav",
+   "file": "audio/fx/his_fist.wav",
+   "gain": 0.62,
+   "what": "his breath"
+  },
+  {
+   "at": 78.0,
+   "type": "wav",
+   "file": "audio/fx/his_mid.wav",
+   "gain": 0.72,
+   "what": "his breath"
+  },
+  {
+   "at": 84.5334,
+   "type": "wav",
+   "file": "audio/fx/tune2.wav",
+   "gain": 1.0,
+   "what": "a tiny tune"
+  },
+  {
+   "at": 86.6,
+   "type": "wav",
+   "file": "audio/fx/his_end.wav",
+   "gain": 0.6,
+   "what": "his last breaths"
+  },
+  {
+   "at": 98.4,
+   "type": "wav",
+   "file": "audio/fx/floor.wav",
+   "gain": 0.72,
+   "what": "his hand on the floor; plastic on steel, one long roll"
+  },
+  {
+   "at": 102.5334,
+   "type": "wav",
+   "file": "audio/fx/ask.wav",
+   "gain": 0.9,
+   "what": "her headphones come off"
+  },
+  {
+   "at": 102.5334,
+   "type": "wav",
+   "file": "audio/fx/tune3.wav",
+   "gain": 1.0,
+   "what": "a tiny tune, and nothing else to hear"
+  },
+  {
+   "at": 107.1334,
+   "type": "wav",
+   "file": "audio/fx/puff.wav",
+   "gain": 0.5,
+   "what": "the inhaler, shaken, and twice"
+  },
+  {
+   "at": 112.6,
+   "type": "wav",
+   "file": "audio/fx/pushes.wav",
+   "gain": 0.55,
+   "what": "her hands, twice a second"
+  },
+  {
+   "at": 115.1,
+   "type": "wav",
+   "file": "audio/fx/ground.wav",
+   "gain": 0.8,
+   "what": "the ground floor; the doors open on an ordinary day"
+  },
+  {
+   "at": 123.6,
+   "type": "wav",
+   "file": "audio/fx/shut2.wav",
+   "gain": 0.8,
+   "what": "the doors shut; the same bell"
+  },
+  {
+   "at": 132.0,
+   "type": "wav",
+   "file": "audio/fx/again.wav",
+   "gain": 1.0,
+   "what": "your own breath, close, the bell dying away"
+  },
+  {
    "at": "end",
    "type": "wav",
    "file": "../../engine/endcard/endcard.wav",
    "gain": 1,
-   "what": "end card sound"
+   "what": "end card sound (its chord; the dot rings at +0.82 s)"
   }
  ],
  "gl": true,
- "blurMax": 8
+ "blurMax": 8,
+ "ss": 1.5
 }
