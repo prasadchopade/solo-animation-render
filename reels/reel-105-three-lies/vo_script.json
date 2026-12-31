@@ -4,56 +4,57 @@
  "ref_text": "It had been raining since the afternoon. Nobody in the house had slept. The clock in the hall was four minutes slow, and everybody knew it.",
  "lines": [
   {
-   "id": "d01",
-   "text": "I give him his drops every night at eight. Tonight, I..."
+   "id": "p01",
+   "text": "He's awake, Doctor! He wants his drops!"
   },
   {
-   "id": "d02",
-   "text": "You mustn't blame yourself. Anyone can leave a step wet."
+   "id": "p02",
+   "text": "You all right, ma'am?"
   },
   {
-   "id": "d03",
-   "text": "Sleeves up, Inspector."
+   "id": "h01",
+   "text": "No."
   },
   {
-   "id": "d04",
-   "text": "He's had the whole bottle."
-  },
-  {
-   "id": "v01",
-   "text": "Is there anyone else?"
+   "id": "h02",
+   "text": "Inspector?"
   }
  ],
  "cast_lines": [
-  "d01",
-  "d02",
-  "d03",
-  "d04",
-  "v01"
+  "p01",
+  "p02",
+  "h01",
+  "h02"
  ],
  "cast": [
   {
-   "id": "k-santa",
+   "id": "k-liam",
    "engine": "kokoro",
-   "voice": "am_santa",
+   "voice": "am_liam",
    "speed": 1.0
   },
   {
-   "id": "k-lewis",
+   "id": "k-echo",
    "engine": "kokoro",
-   "voice": "bm_lewis",
+   "voice": "am_echo",
    "speed": 1.0
   },
   {
-   "id": "k-george",
+   "id": "k-eric",
    "engine": "kokoro",
-   "voice": "bm_george",
+   "voice": "am_eric",
    "speed": 1.0
   },
   {
-   "id": "k-daniel",
+   "id": "k-fenrir",
    "engine": "kokoro",
-   "voice": "bm_daniel",
+   "voice": "am_fenrir",
+   "speed": 1.0
+  },
+  {
+   "id": "k-puck",
+   "engine": "kokoro",
+   "voice": "am_puck",
    "speed": 1.0
   },
   {
@@ -63,15 +64,15 @@
    "speed": 1.0
   },
   {
-   "id": "k-onyx",
+   "id": "k-daniel",
    "engine": "kokoro",
-   "voice": "am_onyx",
+   "voice": "bm_daniel",
    "speed": 1.0
   },
   {
-   "id": "k-adam",
+   "id": "k-lewis",
    "engine": "kokoro",
-   "voice": "am_adam",
+   "voice": "bm_lewis",
    "speed": 1.0
   },
   {
@@ -79,18 +80,6 @@
    "engine": "kokoro",
    "voice": "am_michael",
    "speed": 1.0
-  },
-  {
-   "id": "k-lewis96",
-   "engine": "kokoro",
-   "voice": "bm_lewis",
-   "speed": 0.94
-  },
-  {
-   "id": "k-george96",
-   "engine": "kokoro",
-   "voice": "bm_george",
-   "speed": 0.94
   }
  ]
 }
