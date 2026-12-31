@@ -42,7 +42,7 @@
     // how much of the lamp each material gives back
     vec3 chisel(vec3 n, float k, float a){ vec3 c=normalize(n+1e-4)*k, i=floor(c), best=n; float d=1e9;
       for(int z=0;z<2;z++) for(int y=0;y<2;y++) for(int x=0;x<2;x++){ vec3 g=i+vec3(x,y,z); vec3 o=g+.5*(vec3(h21(g.xy+g.z*7.1),h21(g.yz+g.x*3.7+11.),h21(g.zx+g.y*5.3+23.))-.5); vec3 m=normalize(o+1e-4); float e=distance(m*k,c); if(e<d){ d=e; best=m; } } return normalize(mix(n,best,a)); }
-    float alb(float m){ return m==1.?1.: m==2.?1.12: m==3.?.140: m==4.?.235: m==5.?1.3: m==6.?0.: m==7.?.16: m==8.?.34: m==9.?.9: m==10.?1.15: m==11.?.92: m==12.?1.2: m==13.?.30: m==14.?.30: m==15.?0.: m==16.?.02: m==17.?.12: m==18.?.10: m==19.?.86: .8; }
+    float alb(float m){ return m==1.?1.: m==2.?1.12: m==3.?.140: m==4.?.235: m==5.?1.3: m==6.?0.: m==7.?.16: m==8.?.34: m==9.?.9: m==10.?.46: m==11.?.92: m==12.?1.2: m==13.?.30: m==14.?.30: m==15.?0.: m==16.?.02: m==17.?.12: m==18.?.10: m==19.?.86: .8; }
     ${D.light || 'float gobo(vec3 p){ return 1.; }'}
     void main(){
       vec2 q=(uv-.5)*vec2(1.,${(H / W).toFixed(6)})*2.; float cr=cos(roll), sr=sin(roll); q=vec2(cr*q.x-sr*q.y, sr*q.x+cr*q.y);

@@ -7,7 +7,7 @@
     hs-=.012*sin(an*19.)+.010*sin(an*43.+2.);
     float he=${y1.toFixed(3)}-.13*smoothstep(.45,.95,p.z)+.035*sin(an*13.+.7)+.022*sin(an*31.); hs=smax(hs, -(p.y-he), .035);
     float fy=${y0.toFixed(3)}+.030*sin(p.x*17.+1.3)+.022*sin(p.x*37.)+.10*smoothstep(.30,.60,abs(p.x))*-1.; float wn=max(max(abs(p.x)-.60+.10*smoothstep(-.10,-.62,p.y), p.y-fy), .02-p.z); hs=smax(hs,-wn,.035);
-    if(hs<r.x){ r=vec2(hs,4.); ft.x=0.; ${streak ? `if(abs(p.x-.34-.05*sin(p.y*3.))<.075+.012*sin(p.y*23.) && p.y>-.2) r.y=10.;` : ''} } }`;
+    if(hs<r.x){ r=vec2(hs,4.); ft.x=0.; ${streak ? `if(abs(p.x-.34-.05*sin(p.y*3.))<.075+.012*sin(p.y*23.) && p.y>-.2) r.y=12.;` : ''} } }`;
   const HER = { jawW: .46, faceW: .640, noseL: .90, noseW: .76, noseHook: .25, browT: .046, ears: 0, neckR: .37 };
 
   const P = {};
@@ -25,12 +25,12 @@
     lines: `if(r.y==1.&&p.z>.2){ float a=cut2(s.xy, vec2(.205,-.37), vec2(.30,-.47), vec2(.315,-.63), .017), e=cut2(s.xy, vec2(.185,-.165), vec2(.31,-.225), vec2(.45,-.15), .013), c=min(cut2(s.xy, vec2(.51,.035), vec2(.57,.075), vec2(.63,.09), .010), cut2(s.xy, vec2(.51,-.03), vec2(.57,-.045), vec2(.63,-.07), .010)); if(min(a,min(e,c))<0.) ft.x=1.; }` };
   P.groom = { shade: 'half', jawW: .52, jawY: -.58, chinY: -.96, chinR: .20, faceW: .68, cheek: .5, noseL: .92, noseW: 1.05, browT: .050, whiteBrow: 1, neckR: .46, lipM: 1,
     // fair, curly, parted by his mother
-    hair: `{ float cu=.045*sin(p.x*15.+p.y*6.)*sin(p.y*14.+p.z*9.)+.030*sin(p.z*21.+p.x*11.); float hs=sdEll(p-vec3(0.,.46,-.14), vec3(.90,.90,1.02))-cu; float hl=.60+.14*sin(p.x*2.6+1.)+.05*sin(p.x*13.); hs=smax(hs, -(p.y-hl+.95*smoothstep(.55,-.1,p.z)+.10*(1.-smoothstep(.62,.80,abs(p.x)))), .05); hs=smax(hs,-(p.y+.14),.03); if(hs<r.x){ r=vec2(hs,10.); ft.x=0.; if(gQ>.5&&abs(fract(length(p.xy*vec2(1.,.8)-vec2(-.35,.2))*4.2+.5*sin(p.x*7.))-.5)<.075) ft.x=1.; } }` };
+    hair: `{ float cu=.045*sin(p.x*15.+p.y*6.)*sin(p.y*14.+p.z*9.)+.030*sin(p.z*21.+p.x*11.); float hs=sdEll(p-vec3(0.,.46,-.14), vec3(.90,.90,1.02))-cu; float hl=.60+.14*sin(p.x*2.6+1.)+.05*sin(p.x*13.); hs=smax(hs, -(p.y-hl+.95*smoothstep(.55,-.1,p.z)+.10*(1.-smoothstep(.62,.80,abs(p.x)))), .05); hs=smax(hs,-(p.y+.14),.03); if(hs<r.x){ r=vec2(hs,10.); ft.x=0.; if(gQ>.5){ if(p.z>.05) r.y=12.; if(p.z>.05&&abs(fract(length(p.xy*vec2(1.,.8)-vec2(-.35,.2))*4.2+.5*sin(p.x*7.))-.5)<.075) ft.x=1.; } } }` };
   P.nephew = { shade: 'gaunt', jawW: .36, jawY: -.66, chinY: -1.16, chinZ: .46, chinR: .12, faceW: .535, cheek: -1.2, noseL: 1.30, noseW: .84, noseHook: 1.2, browT: .034, neckR: .37, skullW: .73, eyeR: .172, eyeX: .285, mouthY: -.72, lipM: 1,
     hair: `{ float hs=sdEll(p-vec3(0.,.40,-.18), vec3(.82,.86,1.0)); hs=smax(hs, -(p.y-.60-.10*abs(p.x)+1.0*smoothstep(.55,-.1,p.z)), .04); hs=smax(hs,-(p.y+.16),.03); if(hs<r.x){ r=vec2(hs,4.); ft.x=0.; } }`,
     lines: `if(r.y==1.||r.y==7.){ float a=sdArc(s, vec3(.03,-.60,.88), vec3(.17,-.612,.86), vec3(.30,-.668,.72), .018); if(a<.010) r.y=6.; }` };
   P.doctor = { shade: 'side', jawW: .49, jawY: -.56, chinY: -.95, chinR: .20, faceW: .68, cheek: .6, cheekY: -.24, noseL: 1.04, noseW: 1.22, browT: .066, whiteBrow: 1, neckR: .45, skullW: .82, lipM: 1,
-    hair: `{ float hs=smin(sdEll(s-vec3(.78,.02,-.28), vec3(.21,.42,.52)), sdEll(p-vec3(0.,-.01,-.70), vec3(.80,.50,.42)), .42)+.020*sin(p.y*17.+p.x*5.); hs=smax(hs, p.y-.40-.05*sin(p.x*9.+p.z*7.), .06); if(hs<r.x){ r=vec2(hs,10.); ft.x=0.; }
+    hair: `{ float hs=smin(sdEll(s-vec3(.75,.02,-.34), vec3(.17,.40,.48)), sdEll(p-vec3(0.,-.01,-.70), vec3(.78,.50,.40)), .42)+.020*sin(p.y*17.+p.x*5.); hs=smax(hs, p.y-.40-.05*sin(p.x*9.+p.z*7.), .06); if(hs<r.x){ r=vec2(hs,10.); ft.x=0.; }
         float mv=.050*M.x+.018*M.y; float mo=sdArc(s, vec3(-.03,-.50+mv,.93), vec3(.20,-.505+mv*1.1,.90), vec3(.43,-.67+mv*1.9,.68), .092)+.007*sin(s.x*52.); if(mo<r.x){ r=vec2(mo,10.); ft.x=0.; } }`,
     lines: `if(r.y==1.&&p.z>.1){ float b=min(cut2(p.xy, vec2(-.27,.47), vec2(.0,.505), vec2(.27,.47), .013), cut2(p.xy, vec2(-.20,.60), vec2(.0,.63), vec2(.20,.60), .011)), c=min(cut2(s.xy, vec2(.57,.05), vec2(.63,.10), vec2(.69,.12), .011), min(cut2(s.xy, vec2(.58,-.02), vec2(.64,-.02), vec2(.70,-.03), .011), cut2(s.xy, vec2(.57,-.09), vec2(.63,-.13), vec2(.68,-.17), .011))); if(min(b,c)<0.) ft.x=1.; }`,
     extra: `{ vec3 g0=s-vec3(.315,-.015,.815); g0.xz*=rot(.20); float rg=length(vec2(length(g0.xy)-.262, g0.z))-.0155; float br=sdArc(s, vec3(.0,.05,.95), vec3(.04,.06,.94), vec3(.075,.03,.90), .015); float te=sdCap(s, vec3(.560,.02,.76), vec3(.82,.03,.02), .014); float gl=min(rg,min(br,te)); if(gl<r.x){ r=vec2(gl,16.); ft.x=0.; } }` };
