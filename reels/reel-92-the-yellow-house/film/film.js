@@ -20,7 +20,7 @@
     const crack = en('n01') + 0.26, clink = en('n02') + 0.06, go = at('n2b') - 0.02, bang = en('n2b') + 0.45, pick = en('o01') + 0.18;
     const back = en('n04') + 0.05, f0 = back + 0.46, into = f0 + 0.40, glass = en('nw') + 0.08;
     T = {
-      crack, clink, go, bang, ask: at('o01') - 0.12, pick, ringEnd: pick + 2.6, cuffs: wi('n04', 3) - 0.06,
+      crack, clink, go, bang, ask: at('o01') - 0.12, pick, ringEnd: pick + 2.6, yes: pick + 2.6 + 0.42, cuffs: wi('n04', 3) - 0.06,
       back, f0, into, home: into + 0.42,                             // the tape runs back, the film's own frame 0, and in at his window
       drive: at('n8y') - 0.06, still: at('nw') - 0.12,               // the car goes; the empty street
       glass, kick: glass + 1.62, same: glass + 3.70,                 // the replay at speed, until his window looks just as it did
@@ -281,7 +281,7 @@
     L.ground(g, tw, { door, prints: PRINTS.slice(0, Math.floor(seen)) });
     if (fall > 0.35) { for (let i = 0; i < 5; i++) { ell(g, 226 + i * 52, 1522 + (i % 2) * 6, 34, 9); g.fillStyle = '#ffffff'; g.fill(); } }
     if (L.LOW() && !o.noMen) { if (tw < X.in1) L.longShadow(g, 486, 1516, 24, 108); else if (tw > X.hall1 + 0.10 && tw < X.cuffed) { const w = clamp((tw - X.hall1) / (X.out1 - X.hall1)); L.longShadow(g, lerp(318, 627, w), lerp(1512, 1590, w), 24, 118); } }
-    L.light('out'); if (o.slipper) L.slipper(g, 592, 1592, 0.72);
+    L.light('out'); if (o.slipper) L.slipper(g, 566, 1595, 0.92);
     if (!o.noMen && L.LOW() && tw < X.in2) { const a = D.TEX.a; D.TEX.a = 0; L.light('rim'); g.save(); g.translate(-3.4, -2.6); burglar(g, tw, false); g.restore(); L.light('out'); D.TEX.a = a; }              // the porch lamp on his edges
     if (!o.noMen) burglar(g, tw, false);
     if (!(glass > 0) && tw < X.in2) L.porchLight(g);
@@ -389,10 +389,14 @@
       if (t > TT.pick) {
         const k = 1 - clamp((t - TT.pick) / (TT.ringEnd - TT.pick)), pop = mj(clamp((t - TT.pick) / 0.26));
         g.save(); g.translate(866, 390); g.scale(pop, pop); ring(g, 0, 0, 58, k, k < 0.24 ? RED : SUN, 17); g.restore();
-        const lit = sstep(TT.ringEnd, TT.ringEnd + 0.10, t), hit = Math.exp(-Math.max(0, t - TT.ringEnd - 0.04) * 9) * lit;
-        for (const [i, s, col] of [[0, 'YES', '#1f8a5b'], [1, 'NO', '#d23a2c']]) { const p2 = mj(clamp((t - TT.pick - 0.05 - i * 0.09) / 0.28)); card(g, i ? 546 : 104, 1292, 392, 232, { s: p2 * (i ? 1 : 1 + 0.07 * lit + 0.09 * hit), rot: i ? 0.012 : -0.012, col: i || lit <= 0.5 ? CREAM : '#ffe27a', draw: (q, w) => txt(q, s, w / 2, 170, 176, col, { align: 'center' }) }); }
-        // whoever said NO was right: a tick on the corner of the card, and no more than that
-        const tk = clamp((t - TT.ringEnd - 0.05) / 0.17); if (tk > 0) { const z = tk < 0.6 ? 1.22 * mj(tk / 0.6) : lerp(1.22, 1, mj((tk - 0.6) / 0.4)); g.save(); g.translate(896, 1304); g.rotate(0.05); g.scale(z, z); ell(g, 3, 6, 50, 50); g.fillStyle = 'rgba(19,33,58,0.32)'; g.fill(); ell(g, 0, 0, 48, 48); g.fillStyle = '#1f8a5b'; g.fill(); pen(g, CREAM, 7); g.stroke(); pen(g, '#ffffff', 14); g.beginPath(); g.moveTo(-21, 1); g.lineTo(-6, 17); g.lineTo(22, -16); g.stroke(); g.restore(); }
+        // the ring's out. First NO, for whoever said it: a tick, and the card steps forward. Then YES lights up, as the voice says "if you said yes": one thing at a time
+        const no = mj(clamp((t - TT.ringEnd) / 0.12)), lit = sstep(TT.yes - 0.03, TT.yes + 0.07, t), hit = Math.exp(-Math.max(0, t - TT.yes) * 9) * lit;
+        for (const [i, s, col] of [[0, 'YES', '#1f8a5b'], [1, 'NO', '#d23a2c']]) {
+          const p2 = mj(clamp((t - TT.pick - 0.05 - i * 0.09) / 0.28)); g.save(); g.globalAlpha *= i ? 1 - 0.55 * lit : 1 - 0.55 * no * (1 - lit);
+          card(g, i ? 546 : 104, 1292, 392, 232, { s: p2 * (i ? 1 + 0.03 * no * (1 - lit) : 1 - 0.05 * no * (1 - lit) + 0.07 * lit + 0.09 * hit), rot: i ? 0.012 : -0.012, col: i || lit <= 0.5 ? CREAM : '#ffe27a', draw: (q, w) => txt(q, s, w / 2, 170, 176, col, { align: 'center' }) });
+          const tk = i ? clamp((t - TT.ringEnd - 0.02) / 0.17) : 0; if (tk > 0) { const z = tk < 0.6 ? 1.25 * mj(tk / 0.6) : lerp(1.25, 1, mj((tk - 0.6) / 0.4)); g.save(); g.translate(884, 1312); g.rotate(0.05); g.scale(z, z); ell(g, 3, 6, 60, 60); g.fillStyle = 'rgba(19,33,58,0.32)'; g.fill(); ell(g, 0, 0, 58, 58); g.fillStyle = '#1f8a5b'; g.fill(); pen(g, CREAM, 8); g.stroke(); pen(g, '#ffffff', 17); g.beginPath(); g.moveTo(-26, 1); g.lineTo(-8, 21); g.lineTo(27, -20); g.stroke(); g.restore(); }
+          g.restore();
+        }
       }
       g.restore();
     }
@@ -473,7 +477,7 @@
   }
   // the replay, at speed, without a word: the tape again, the wall turns to glass, the last stairs, the kick, the old man out behind his back.
   // The camera lets the old man go and stays with the burglar, in and up to the window, till the wall is back and the picture is the one you had
-  const KS = 0.545, KV = 1.10, KW = 0.1 * 0.07 + KS * (KV - 0.07);                        // after the kick the world runs at about half speed for a second (the first two frames all but stand still), then at its own
+  const KS = 0.50, KV = 1.12, KW = 0.1 * 0.07 + KS * (KV - 0.07);                        // after the kick the world runs at about half speed for a second (the first two frames all but stand still), then at its own
   function twReplay(t) {
     const TT = times(), b = E.bang, u = t - TT.glass, v = t - TT.kick, R = 0.50, w0 = E.go - 0.04;
     if (u < R) return lerp(b + 7.5, w0, mj(u / R));
@@ -490,7 +494,7 @@
   }
   function shotGlass(g, t) {
     const TT = times(), tw = twReplay(t), u = t - TT.glass, v = t - TT.kick, a = shake(t, TT.kick, 15), K0 = TT.kick;
-    const c = spline(t, [[TT.glass, 470, 1402, 2.24], [TT.glass + 0.28, 500, 1180, 1.58], [TT.glass + 0.60, 545, 930, 1.46], [K0 - 0.45, 532, 812, 1.98], [K0 - 0.05, 516, 764, 2.46], [K0 + 0.22, 510, 756, 2.66], [K0 + 0.62, 452, 750, 2.80], [K0 + 1.05, 376, 742, 3.02], [K0 + 1.50, 326, 730, 3.28], [TT.same, ...M]]);
+    const c = spline(t, [[TT.glass, 470, 1402, 2.24], [TT.glass + 0.28, 505, 1140, 1.72], [TT.glass + 0.60, 566, 890, 1.74], [K0 - 0.45, 540, 800, 2.34], [K0 - 0.05, 514, 757, 2.84], [K0 + 0.22, 508, 752, 2.98], [K0 + 0.62, 452, 748, 3.04], [K0 + 1.08, 380, 742, 3.14], [K0 + 1.52, 328, 731, 3.32], [TT.same, ...M]]);
     quiet(c[2]); cam(g, c, a[0], a[1]); FLINCH = v;
     const glass = u < 1.5 ? sstep(0.20, 0.60, u) : 1 - sstep(TT.same - 0.62, TT.same - 0.12, t);
     world(g, tw, { mid: v > 0 && v < 1.0 ? (q) => burst(q, v, 1 - sstep(0.55, 0.95, v)) : null, glass, t: 0, catT: v > 0 ? t : undefined, catLook: v > 0 ? key(t, [[K0, 0.9], [K0 + 0.45, 0.9], [K0 + 1.25, -0.25]]) : undefined, catEar: v > 0 && v < 0.8 ? 1 : undefined, noCop: v > 0, car: v > 0 ? false : undefined }); FLINCH = null;

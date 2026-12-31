@@ -140,9 +140,9 @@
       ell(g, x, y - h * 1.15, w * 1.2, h * 0.9); g.fillStyle = 'rgba(70,40,60,0.28)'; g.fill();                                              // the lid's shadow on the white
       ell(g, lx, ly, 11.4, 11.4); g.fillStyle = '#2a1712'; g.fill(); ell(g, lx, ly, 10.6, 10.6); g.fillStyle = '#6a4228'; g.fill();
       pen(g, 'rgba(214,150,92,0.55)', 0.7); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU + (i % 3) * 0.05; g.beginPath(); g.moveTo(lx + Math.cos(a) * 6.6, ly + Math.sin(a) * 6.6); g.lineTo(lx + Math.cos(a) * (9.2 + (i % 2)), ly + Math.sin(a) * (9.2 + (i % 2))); g.stroke(); }
-      ell(g, lx, ly, 6.9, 6.9); g.fillStyle = '#120d12'; g.fill();
-      if (o.mirror > 0) you(g, lx, ly - 0.2, 1, o.mirror); else { ell(g, lx - 3, ly - 3.5, 2.6, 2.6); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fill(); }
-      ell(g, lx + 4.6, ly + 5.0, 1.5, 1.1, -0.6); g.fillStyle = 'rgba(255,255,255,0.45)'; g.fill();
+      const pr = lerp(6.9, 9.5, o.mirror ?? 0); ell(g, lx, ly, pr, pr); g.fillStyle = '#120d12'; g.fill();                                              // his pupils widen as he sees you
+      if (o.mirror > 0) { g.save(); ell(g, lx, ly, 10.3, 10.3); g.clip(); you(g, lx, ly - 0.1, lerp(1, 1.62, o.mirror), clamp(o.mirror * 2)); g.restore(); } else { ell(g, lx - 3, ly - 3.5, 2.6, 2.6); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fill(); }
+      ell(g, lx + 4.6, ly + 5.0, 1.5, 1.1, -0.6); g.fillStyle = `rgba(255,255,255,${0.45 * (1 - (o.mirror ?? 0))})`; g.fill();
     }
     if (o.heavy) { g.fillStyle = o.lidC; g.fillRect(x - w - 2, y - h - 2, 2 * w + 4, h * 2 * o.heavy); }
     g.restore();

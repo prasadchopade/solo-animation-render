@@ -310,188 +310,195 @@
     },
     {
       "at": 27.73,
+      "type": "tick",
+      "gain": 0.42,
+      "what": "the ring runs out: the tick on NO",
+      "pitch": 1.5
+    },
+    {
+      "at": 28.57,
       "type": "clack",
       "gain": 0.5,
-      "what": "the ring runs out: YES",
+      "what": "and YES lights up",
       "pitch": 1.2
     },
     {
       "at": 16.03,
       "type": "wav",
-      "gain": 0.55,
+      "gain": 0.5,
       "what": "the old man, muffled: I live here! He's still up there! ... He broke down my door! ... He's still up there!",
       "file": "audio/fx/plea.wav"
     },
     {
-      "at": 37.78,
+      "at": 38.2,
       "type": "wav",
       "gain": 0.42,
       "what": "I live here! He's still up there! through the car's glass, as it goes",
       "file": "audio/fx/plea_car.wav"
     },
     {
-      "at": 29.6,
+      "at": 30.02,
       "type": "wav",
       "gain": 0.42,
       "what": "a cuff shuts (above the voice's band)",
       "file": "audio/fx/cuff.wav"
     },
     {
-      "at": 30.82,
+      "at": 31.24,
       "type": "wav",
       "gain": 0.42,
       "what": "a cuff shuts (above the voice's band)",
       "file": "audio/fx/cuff.wav"
     },
     {
-      "at": 32.85,
+      "at": 33.27,
       "type": "wav",
       "gain": 0.62,
       "what": "the tape runs back, and stops on the first frame",
       "file": "audio/fx/tape.wav"
     },
     {
-      "at": 33.77,
+      "at": 34.19,
       "type": "birds",
       "gain": 0.22,
       "what": "the birds, as they were",
-      "len": 1.96
+      "len": 1.95
     },
     {
-      "at": 37.8,
+      "at": 38.22,
       "type": "wav",
       "gain": 0.62,
       "what": "the car pulls away (low)",
       "file": "audio/fx/carout.wav"
     },
     {
-      "at": 43.62,
+      "at": 44.04,
       "type": "wav",
       "gain": 0.62,
       "what": "the tape again",
       "file": "audio/fx/tape.wav"
     },
     {
-      "at": 43.94,
+      "at": 44.36,
       "type": "wav",
       "gain": 0.55,
       "what": "the front wall turns to glass, top to bottom",
       "file": "audio/fx/glass.wav"
     },
     {
-      "at": 45.1831,
+      "at": 45.6031,
       "type": "wav",
       "gain": 0.42,
       "what": "him, creeping up",
       "file": "audio/fx/creep2.wav"
     },
     {
-      "at": 45.8791,
+      "at": 46.2991,
       "type": "wav",
       "gain": 0.42,
       "what": "him, creeping up",
       "file": "audio/fx/creep3.wav"
     },
     {
-      "at": 46.5155,
+      "at": 46.9355,
       "type": "wav",
       "gain": 0.42,
       "what": "him, creeping up",
       "file": "audio/fx/creep4.wav"
     },
     {
-      "at": 44.7986,
+      "at": 45.2186,
       "type": "wav",
       "gain": 0.4,
       "what": "him, in his slippers, to the other side of the same door",
       "file": "audio/fx/tip1.wav"
     },
     {
-      "at": 45.4376,
+      "at": 45.8576,
       "type": "wav",
       "gain": 0.4,
       "what": "him, in his slippers, to the other side of the same door",
       "file": "audio/fx/tip2.wav"
     },
     {
-      "at": 46.0767,
+      "at": 46.4967,
       "type": "wav",
       "gain": 0.4,
       "what": "him, in his slippers, to the other side of the same door",
       "file": "audio/fx/tip3.wav"
     },
     {
-      "at": 46.86,
+      "at": 47.28,
       "type": "wav",
       "gain": 1.3,
       "what": "the same BANG, seen this time",
       "file": "audio/fx/bang.wav"
     },
     {
-      "at": 47.6534,
+      "at": 48.1321,
       "type": "wav",
       "gain": 0.42,
       "what": "the burglar, in and up to the window",
       "file": "audio/fx/boot4.wav"
     },
     {
-      "at": 48.277,
+      "at": 48.8119,
       "type": "wav",
       "gain": 0.42,
       "what": "the burglar, in and up to the window",
       "file": "audio/fx/boot5.wav"
     },
     {
-      "at": 49.1034,
+      "at": 49.636,
       "type": "wav",
       "gain": 0.42,
       "what": "the burglar, in and up to the window",
       "file": "audio/fx/boot6.wav"
     },
     {
-      "at": 49.4034,
+      "at": 49.936,
       "type": "wav",
       "gain": 0.42,
       "what": "the burglar, in and up to the window",
       "file": "audio/fx/boot1.wav"
     },
     {
-      "at": 48.4422,
+      "at": 48.992,
       "type": "wav",
       "gain": 0.42,
       "what": "the old man, out behind his back",
       "file": "audio/fx/tip1.wav"
     },
     {
-      "at": 48.7359,
+      "at": 49.3119,
       "type": "wav",
       "gain": 0.42,
       "what": "the old man, out behind his back",
       "file": "audio/fx/tip2.wav"
     },
     {
-      "at": 49.0294,
+      "at": 49.576,
       "type": "wav",
       "gain": 0.42,
       "what": "the old man, out behind his back",
       "file": "audio/fx/tip3.wav"
     },
     {
-      "at": 49.8632,
+      "at": 50.396,
       "type": "wav",
       "gain": 0.52,
       "what": "the old man's cup comes off its saucer: the sound that stopped him on the stairs",
       "file": "audio/fx/clink.wav"
     },
     {
-      "at": 49.78,
+      "at": 50.2,
       "type": "wav",
       "gain": 0.34,
       "what": "and the wall comes back",
       "file": "audio/fx/glass.wav"
     },
     {
-      "at": 58.45,
+      "at": 58.87,
       "type": "wav",
       "gain": 0.72,
       "what": "the curtain's rings along their rail",
