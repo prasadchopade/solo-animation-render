@@ -165,10 +165,10 @@
   // ================================================================ 7 · the car, and what she says
   D2('car', { heads: [PEOPLE.maid], bodies: [{ kind: 'dress', sw: 1.45, arms: 0 }], ...S.window() });
   shot({ id: 'car', def: 'car', from: at('stairs') - .34, pose(t) {
-    const a = at('stairs'), b = a - .14, u = snap(t, b), c = at('stairs', 7) - .40, dn = snap(t, c) * (1 - snap(t, c + .42)), n = nod(t, 'stairs', .9);
+    const a = at('stairs'), b = a - .14, u = snap(t, b), c = at('stairs', 8) - .40, dn = snap(t, c) * (1 - snap(t, c + .42)), n = nod(t, 'stairs', .9);
     const C = cast(person({ eye: [-.05, -.42 - .05 * dn + n.y * .6, -.75], hs: 1.22, yaw: 1.30 * (1 - u) - .12 * u, pit: -.02 - .09 * dn + n.p, rol: -.06 + n.r, by: .7 - .5 * u, sw: 1.45, face: { mouth: talk(t, 'stairs', [0, -.35, -.2, 0], .7), brow: [.35, .35, .1, 1], lid: lids(t, [.95, .95, .65, 0], [b, c, c + .42], [c + 1.5]), gaze: [-.02, -.02 - .32 * dn], dark: 1 } }));
     return { cam: { ro: [0, -.9, LENS], ta: [0, -1.0, 0], fov: .1153 }, key: { p: [-3.2, 2.2, 13], I: 1.2, k: 10 }, rim: { p: [4, 7, 2], I: 1.4 }, hs: 16, ...C, far: 80 };
-  }, print(t, st, O) { LETTERS.block(O, ['POLICE'], 540, 1352, 118, { align: 'c', seed: 31, w: .19 }); say(O, t, [[at('stairs'), ["I'M SORRY I LEFT", 'THE STAIRS WET.']], [at('stairs', 7), ['I ALWAYS WASH', 'THEM AT SIX.']]], 99, { h: 66, y: 290 }); return { rain: [1, -.10, LENS + 3, LENS + 12] }; } });
+  }, print(t, st, O) { LETTERS.block(O, ['POLICE'], 540, 1352, 118, { align: 'c', seed: 31, w: .19 }); say(O, t, [[at('stairs'), ["I'M SO SORRY."]], [at('stairs', 3), ['I LEFT THE', 'STAIRS WET.']], [at('stairs', 8), ['I ALWAYS WASH', 'THEM AT SIX.']]], 99, { h: 66, y: 290 }); return { rain: [1, -.10, LENS + 3, LENS + 12] }; } });
 
   D2('think', { heads: [PEOPLE.her], bodies: [{ kind: 'coat', cuff: 0 }], ...S.house() });
   shot({ id: 'think', def: 'think', from: at('nine') - .16, pose(t) {
