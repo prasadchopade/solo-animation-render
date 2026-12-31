@@ -1,0 +1,198 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "s01",
+   "text": "Take your hand out."
+  },
+  {
+   "id": "s02",
+   "text": "Show us your hand!"
+  },
+  {
+   "id": "h01",
+   "text": "Sorry."
+  },
+  {
+   "id": "h02",
+   "text": "Oh, sorry."
+  },
+  {
+   "id": "g01",
+   "text": "What's wrong with him?"
+  },
+  {
+   "id": "c03",
+   "text": "One... two... three... four... five... six... seven... eight..."
+  },
+  {
+   "id": "c04",
+   "text": "Nine... ten... eleven... twelve... thirteen... fourteen... fifteen... sixteen..."
+  },
+  {
+   "id": "c05",
+   "text": "One. Two. Three. Four. Five. Six. Seven. Eight."
+  },
+  {
+   "id": "c06",
+   "text": "Nine. Ten. Eleven. Twelve. Thirteen. Fourteen. Fifteen. Sixteen."
+  },
+  {
+   "id": "c07",
+   "text": "Seventeen, eighteen, nineteen, twenty."
+  }
+ ],
+ "ref_text": "The new elevator goes straight down. It doesn't stop.",
+ "cast_lines": [
+  "s01",
+  "s02",
+  "h01",
+  "h02",
+  "g01",
+  "c01",
+  "c02"
+ ],
+ "cast": [
+  {
+   "id": "am-michael",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 1.0
+  },
+  {
+   "id": "am-onyx",
+   "engine": "kokoro",
+   "voice": "am_onyx",
+   "speed": 1.0
+  },
+  {
+   "id": "am-adam",
+   "engine": "kokoro",
+   "voice": "am_adam",
+   "speed": 1.0
+  },
+  {
+   "id": "am-fenrir",
+   "engine": "kokoro",
+   "voice": "am_fenrir",
+   "speed": 1.0
+  },
+  {
+   "id": "am-eric",
+   "engine": "kokoro",
+   "voice": "am_eric",
+   "speed": 1.0
+  },
+  {
+   "id": "am-liam",
+   "engine": "kokoro",
+   "voice": "am_liam",
+   "speed": 1.0
+  },
+  {
+   "id": "am-echo",
+   "engine": "kokoro",
+   "voice": "am_echo",
+   "speed": 1.0
+  },
+  {
+   "id": "bm-lewis",
+   "engine": "kokoro",
+   "voice": "bm_lewis",
+   "speed": 1.0
+  },
+  {
+   "id": "bm-daniel",
+   "engine": "kokoro",
+   "voice": "bm_daniel",
+   "speed": 1.0
+  },
+  {
+   "id": "bm-george",
+   "engine": "kokoro",
+   "voice": "bm_george",
+   "speed": 1.0
+  },
+  {
+   "id": "bm-fable",
+   "engine": "kokoro",
+   "voice": "bm_fable",
+   "speed": 1.0
+  },
+  {
+   "id": "af-sky",
+   "engine": "kokoro",
+   "voice": "af_sky",
+   "speed": 1.0
+  },
+  {
+   "id": "af-nicole",
+   "engine": "kokoro",
+   "voice": "af_nicole",
+   "speed": 1.0
+  },
+  {
+   "id": "af-jessica",
+   "engine": "kokoro",
+   "voice": "af_jessica",
+   "speed": 1.0
+  },
+  {
+   "id": "af-river",
+   "engine": "kokoro",
+   "voice": "af_river",
+   "speed": 1.0
+  },
+  {
+   "id": "af-sarah",
+   "engine": "kokoro",
+   "voice": "af_sarah",
+   "speed": 1.0
+  },
+  {
+   "id": "af-bella",
+   "engine": "kokoro",
+   "voice": "af_bella",
+   "speed": 1.0
+  },
+  {
+   "id": "af-nova",
+   "engine": "kokoro",
+   "voice": "af_nova",
+   "speed": 1.0
+  },
+  {
+   "id": "af-aoede",
+   "engine": "kokoro",
+   "voice": "af_aoede",
+   "speed": 1.0
+  },
+  {
+   "id": "af-kore",
+   "engine": "kokoro",
+   "voice": "af_kore",
+   "speed": 1.0
+  }
+ ],
+ "take": [
+  {
+   "id": "g-aoede",
+   "engine": "kokoro",
+   "voice": "af_aoede",
+   "speed": 1.0
+  },
+  {
+   "id": "s-echo",
+   "engine": "kokoro",
+   "voice": "am_echo",
+   "speed": 1.0
+  },
+  {
+   "id": "h-onyx",
+   "engine": "kokoro",
+   "voice": "am_onyx",
+   "speed": 1.0
+  }
+ ]
+}

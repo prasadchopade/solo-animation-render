@@ -1,0 +1,5 @@
+// Where every shot starts (seconds), when every line is said, and the moments the picture and the sound share.
+export const CUTS = [['first', 0], ['shake', 4.3], ['scatter', 5.55], ['yard', 7.9], ['date', 10.0], ['foot', 12.3], ['press', 14.05], ['back', 15.7], ['number', 18.5], ['turn', 20.2], ['old', 21.3], ['suit', 23.4], ['cour', 24.95], ['girl', 26.5], ['him', 28.5], ['out1', 30.9], ['palm', 32.2], ['out2', 35.7], ['show', 37.2], ['fist', 38.75], ['n17', 40.15], ['wall', 40.6], ['small', 41.9], ['shoes', 42.6], ['shove', 43.4], ['n14', 44.0], ['strong', 44.45], ['slack', 46.5], ['eleven', 48.9], ['floor', 50.4], ['ask', 52.5], ['puff', 54.8], ['ours', 57.6], ['open', 59.0], ['shut', 63.3], ['up', 65.0], ['again', 67.5]];
+export const END = 71.0;
+export const SAY = {};   // filled from film/said.js (tools/place): id -> { t0, t1, env }
+export const MARK = { streetBell: 4.86, words2: 6.75, spoon: 12.02, press: 14.75, bump: 17.95, bell: 19.12, grab: 33.75, up: 37.45, out: 38.2, slam: 41.0, drop: 51.0, slide: 51.12, stop: 52.1, p1: 55.95, p2: 56.85, bell2: 63.92 };
