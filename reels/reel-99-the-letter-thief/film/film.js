@@ -83,7 +83,7 @@ const SHOTS = [
   // END
   { name: 'fall', a: M('fall'), b: M('door'), cam: () => FIN(), build: end, act(E, t) { BEAT.fall(E.F, { hand: ez(t, M('fall') + 0.02, M('fall') + 0.28), take: swing(clamp((t - M('fall') - 0.20) / (M('catch') - M('fall') - 0.20))), wince: ez(t, M('e4') - 0.10, M('e4') + 0.05), t, times: [M('catch'), M('e1'), M('e2'), M('e3'), M('e4')] }); E.lamps = E.F.lights({ E: 1.6 }); } },
   // the radio, and a line of light round somebody who's standing in front of a door
-  { name: 'light', a: M('door'), b: M('latch') + 0.02, cam: (t) => FIN({ px: lerp(742, 764, (t - M('door')) / 0.76), ground: 1955, hgt: 1.55, dist: 13, x: 0.12 }), build: end, act: doorway },
+  { name: 'light', a: M('door'), b: M('latch') + 0.02, cam: (t) => FIN({ px: lerp(742, 764, (t - M('door')) / 0.76), ground: 1878, hgt: 1.55, dist: 13, x: 0.10 }), build: end, act: doorway },
   // it opens
   { name: 'door', a: M('latch') + 0.02, b: M('hatshot'), cam: () => FIN(), build: end, act: doorway },
   // the hat, from one pair of hands to another
