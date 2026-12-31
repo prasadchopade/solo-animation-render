@@ -16,7 +16,7 @@
     "file": "vo.json"
   },
   "mix": {
-    "music": -2.5,
+    "music": 1.5,
     "sfx": -5,
     "vo": 3.2,
     "duck": true,
