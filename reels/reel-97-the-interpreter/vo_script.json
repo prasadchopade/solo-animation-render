@@ -1,0 +1,121 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "ref_text": "It was late, and the room was cold. Nobody had said a word since supper. Somewhere outside, a goat was eating something it shouldn't.",
+ "lines": [
+  {
+   "id": "h1",
+   "text": "He says your mother is...",
+   "text_kokoro": "He says your mother [is](/ˈɪz/)..."
+  },
+  {
+   "id": "h1b",
+   "text": "He says your mother is",
+   "text_kokoro": "He says your mother [is](/ˈɪz/)?"
+  },
+  {
+   "id": "h1c",
+   "text": "He says your mother is",
+   "text_kokoro": "He says, your mother, [is](/ˈɪz/),"
+  },
+  {
+   "id": "h1d",
+   "text": "He says your mother is",
+   "text_kokoro": "He says your mother [is](/ˈɪːz/) —"
+  },
+  {
+   "id": "h2",
+   "text": "Unforgettable."
+  },
+  {
+   "id": "h3",
+   "text": "He'd love to see your villages... all lit up."
+  },
+  {
+   "id": "h4",
+   "text": "Yes."
+  },
+  {
+   "id": "h5",
+   "text": "Unforgettable.",
+   "text_kokoro": "Unforgettable!"
+  },
+  {
+   "id": "h6",
+   "text": "I'm so dead."
+  },
+  {
+   "id": "k1",
+   "text": "My mother does smell like a goat."
+  },
+  {
+   "id": "k1b",
+   "text": "My mother does smell like a goat.",
+   "text_kokoro": "[My](/mI/) [mother](/mʌðəɹ/) [does](/dˈʌz/) [smell](/smɛl/) [like](/lIk/) a [goat](/ɡˈOt/)."
+  },
+  {
+   "id": "k2",
+   "text": "My son was in the front row."
+  },
+  {
+   "id": "k3",
+   "text": "Mine too."
+  },
+  {
+   "id": "b3",
+   "text": "For the... party?"
+  },
+  {
+   "id": "b3b",
+   "text": "For the party?"
+  }
+ ],
+ "cast_lines": [
+  "b3",
+  "b3b"
+ ],
+ "cast": [
+  {
+   "id": "onyx",
+   "engine": "kokoro",
+   "voice": "am_onyx"
+  },
+  {
+   "id": "adam",
+   "engine": "kokoro",
+   "voice": "am_adam"
+  },
+  {
+   "id": "fenrir",
+   "engine": "kokoro",
+   "voice": "am_fenrir"
+  },
+  {
+   "id": "michael",
+   "engine": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "fable",
+   "engine": "kokoro",
+   "voice": "bm_fable"
+  }
+ ],
+ "take": [
+  {
+   "id": "her",
+   "engine": "kokoro",
+   "voice": "af_heart"
+  },
+  {
+   "id": "blue",
+   "engine": "kokoro",
+   "voice": "am_onyx"
+  },
+  {
+   "id": "red",
+   "engine": "kokoro",
+   "voice": "am_adam"
+  }
+ ]
+}
