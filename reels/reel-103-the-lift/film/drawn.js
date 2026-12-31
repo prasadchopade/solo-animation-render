@@ -154,9 +154,9 @@ export const D = {
       { z: 205, line: 1.1, draw(g) { bent(g, [640, 764], 0.72, w.air(a), { a, arm: 'down', sweat: 0 }); } },
       { z: 112, line: 1.1, draw(g) { at(g, [1196, 330], 0.02, 0.66, () => { suitBust(g); suitFace(g, { frown: 0.5, look: [see ? -0.8 : 0, 0.1], lid: 0.95 }); }); } },
       { z: 92, line: 1.1, draw(g) { at(g, [-76, 900], 0, 0.84, () => { oldBust(g); oldFace(g, { look: [see ? 0.9 : 0.1, see ? 0.1 : 0.9], lid: 0.95, turn: see * 0.5 }); }); } },
-      ...(a > 0.33 && a < 1.24 ? [{ ref: 0.93, z: 54, line: 1.3, draw(g) { at(g, [640 + hx, 1930 + hy], 0.02, 1.36, () => palm(g, { back: 1, spread: 0.9 })); redArm(g, [[760 + hx, 2700], [690 + hx, 2280], [640 + hx, 1950 + hy]], [360, 300, 236], { side: 1 }); } }] : [])];
+      ...(a > 0.33 && a < 1.24 ? [{ ref: 0.93, z: 54, line: 1.3, draw(g) { at(g, [640 + hx, 1930 + hy], 0.02, 1.36, () => palm(g, { back: 1, spread: 0.9 })); tube(g, [[720 + hx, 2700], [680 + hx, 2280], [640 + hx, 1950 + hy]], [250, 230, 200], W, 8, { dark: 0.3, side: -1 }); } }] : [])];   /* no red here: a red sleeve before the struggle gives the first picture away */
   } },
-  press: { ref: 0.8, sheets(t, m) { const a = twos(t), h = m.press, z = a < h ? mix(1, 0.35, eo(0, 0.3, a)) * (a < h - 0.06 ? 1 : 0.4) : a < h + 0.14 ? 0 : ss(h + 0.14, h + 0.6, a) * 1.6; return [{ z: 60, line: 1.3, draw(g) { g.translate(z * 190, z * 210); at(g, [1010, 1640], 0.56, [-1.14, 1.14], () => point(g)); redArm(g, [[1560, 2260], [1270, 1940], [1052, 1684]], [380, 300, 214], { side: -1 }); } }]; } },
+  press: { ref: 0.8, sheets(t, m) { const a = twos(t), h = m.press, z = a < h ? mix(1, 0.35, eo(0, 0.3, a)) * (a < h - 0.06 ? 1 : 0.4) : a < h + 0.14 ? 0 : ss(h + 0.14, h + 0.6, a) * 1.6; return [{ z: 60, line: 1.3, draw(g) { g.translate(z * 190, z * 210); tube(g, [[1560, 2160], [1290, 1890], [1040, 1672]], [280, 226, 172], W, 8, { dark: 0.15, side: -1 }); at(g, [1010, 1640], 0.56, [-1.14, 1.14], () => point(g)); } }]; } },
   // ------------------------------------------------ backing in: the stairs, the man who shakes his head, her headphones; then his hand
   back: { ref: 2.2, sheets(t, m, w) {
     const a = twos(t), sk = a > 0.42 && a < 1.3 ? sin((a - 0.42) * 15) * (1 - ss(1.0, 1.3, a)) : 0, go = ss(0.2, 3.2, a), st = abs(sin(a * 6.6)); return [
