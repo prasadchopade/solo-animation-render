@@ -56,7 +56,8 @@
       vec3 p=ro+rd*t; gQ=1.; gK=9.; vec2 rr=map(p); float kB=gK; gQ=0.; vec4 ft=gF; float ob=gO, m=rr.y; vec3 n=nor(p, max(.0022, 1.3*pxW*t));
       vec3 ng=n, nb=n; if(facet>0.&&m!=5.&&m!=6.&&ob<40.) { nb=chisel(n, m==1.?2.6:m==10.||m==4.?2.2:1.9, 1.); n=chisel(n, m==1.?2.6:m==10.||m==4.?2.2:1.9, facet*(m==1.?.80:.62)); }
       vec3 L=keyP-p; float ld=length(L); vec3 l=L/ld; float nl=dot(n,l);
-      float sh=nl>0.&&dot(ng,l)>-.12? shadow(p+ng*(.006+.0012*t),l,ld,keyK):0.;
+      bool fl=m==12.||m==6.||m==15.||(m==1.&&ob<20.&&ob>0.);          // drawn or flat: no shadow falls on these, so none is worked out
+      float sh=!fl&&nl>0.&&dot(ng,l)>-.12? shadow(p+ng*(.006+.0012*t),l,ld,keyK):0.;
       float a=alb(m), tone=a*keyI*max(nl,0.)*sh*gobo(p);
       vec3 rl=normalize(rimP-p); float fr=pow(1.-max(dot(n,-rd),0.),2.6); tone+=a*rimI*fr*max(dot(n,rl),0.);
       tone+=a*fill*(.55+.45*n.y)*ao(p,n)+a*amb*max(dot(n,-rd),0.);
