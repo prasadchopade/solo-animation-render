@@ -2,7 +2,7 @@
 // goes up past the stair windows and behind a wall; a man in blue, grey on top, comes down. It's the old man who lives there.
 // One world (place.js, people.js) drawn on a world clock tw. The first pass runs tw = t; the tape and the glass replay map t back onto the
 // same clock, so it is the same people on the same steps. Every shot is a camera on that world. Pure function of t. 30 fps, no motion blur.
-// This is the second cut (HQ, 31 Dec): the pick, he lives there, where's the burglar. The first cut's second half is in cut-1/.
+// HQ's order (31 Dec): the pick, he lives there, they believed you, where's the burglar. The two earlier cuts are in cut-1/ and cut-2/.
 (() => {
   const { W, H, clamp, lerp } = C;
   const K = window.KIT, D = window.D, P = window.P, L = window.L;
@@ -14,17 +14,18 @@
   // ------------------------------------------------------------------ the clock, from the placed narration
   const at = (p) => words(p)[0].t0, wi = (p, i) => words(p)[Math.min(i, words(p).length - 1)].t0;
   const en = (p) => { const w = words(p); return w[w.length - 1].t1; };
+  const ix = (p, s) => { const i = words(p).findIndex((w) => w.w.toLowerCase().startsWith(s)); if (i < 0) throw new Error(`no '${s}' in ${p}`); return i; };       // where a word is in its line
   let T = null, E = null;
   function times() {
     if (T) return T;
     const crack = en('n01') + 0.26, clink = en('n02') + 0.06, go = at('n2b') - 0.02, bang = en('n2b') + 0.45, pick = en('o01') + 0.18;
-    const back = en('n04') + 0.05, f0 = back + 0.46, into = f0 + 0.40, glass = en('nw') + 0.08;
+    const ringEnd = pick + 2.6, back = ringEnd + 0.04, f0 = back + 0.46, into = f0 + 0.36, click = wi('nb', ix('nb', 'yes')) + 0.03, glass = en('nw') + 0.08;
     T = {
-      crack, clink, go, bang, ask: at('o01') - 0.12, pick, ringEnd: pick + 2.6, yes: pick + 2.6 + 0.42, cuffs: wi('n04', 3) - 0.06,
-      back, f0, into, home: into + 0.42,                             // the tape runs back, the film's own frame 0, and in at his window
-      drive: at('n8y') - 0.06, still: at('nw') - 0.12,               // the car goes; the empty street
-      glass, kick: glass + 1.62, same: glass + 3.70,                 // the replay at speed, until his window looks just as it did
-      seen: at('n11') - 0.36, curtain: en('n11') + 1.0, end: tb('end'),
+      crack, clink, go, bang, ask: at('o01') - 0.12, pick, ringEnd,
+      back, f0, into, home: into + 0.42, no: wi('n8x', 5) + 0.12,    // the ring's out, and the tape runs straight back to the film's own frame 0, and in at his window; then the tick, for whoever said NO
+      cuffs: at('nb') - 0.06, click, drive: click + 0.07, still: at('nw') - 0.12,       // if you said yes: one click, and on it the car; the empty street
+      glass, kick: glass + 1.54, same: glass + 3.62,                 // the replay at speed, until his window looks just as it did
+      seen: at('n11') - 0.36, curtain: en('n11') + 0.60, end: tb('end'),
     };
     // the same events on the world clock (tw = t in the first pass)
     E = {
@@ -389,23 +390,16 @@
       if (t > TT.pick) {
         const k = 1 - clamp((t - TT.pick) / (TT.ringEnd - TT.pick)), pop = mj(clamp((t - TT.pick) / 0.26));
         g.save(); g.translate(866, 390); g.scale(pop, pop); ring(g, 0, 0, 58, k, k < 0.24 ? RED : SUN, 17); g.restore();
-        // the ring's out. First NO, for whoever said it: a tick, and the card steps forward. Then YES lights up, as the voice says "if you said yes": one thing at a time
-        const no = mj(clamp((t - TT.ringEnd) / 0.12)), lit = sstep(TT.yes - 0.03, TT.yes + 0.07, t), hit = Math.exp(-Math.max(0, t - TT.yes) * 9) * lit;
-        for (const [i, s, col] of [[0, 'YES', '#1f8a5b'], [1, 'NO', '#d23a2c']]) {
-          const p2 = mj(clamp((t - TT.pick - 0.05 - i * 0.09) / 0.28)); g.save(); g.globalAlpha *= i ? 1 - 0.55 * lit : 1 - 0.55 * no * (1 - lit);
-          card(g, i ? 546 : 104, 1292, 392, 232, { s: p2 * (i ? 1 + 0.03 * no * (1 - lit) : 1 - 0.05 * no * (1 - lit) + 0.07 * lit + 0.09 * hit), rot: i ? 0.012 : -0.012, col: i || lit <= 0.5 ? CREAM : '#ffe27a', draw: (q, w) => txt(q, s, w / 2, 170, 176, col, { align: 'center' }) });
-          const tk = i ? clamp((t - TT.ringEnd - 0.02) / 0.17) : 0; if (tk > 0) { const z = tk < 0.6 ? 1.25 * mj(tk / 0.6) : lerp(1.25, 1, mj((tk - 0.6) / 0.4)); g.save(); g.translate(884, 1312); g.rotate(0.05); g.scale(z, z); ell(g, 3, 6, 60, 60); g.fillStyle = 'rgba(19,33,58,0.32)'; g.fill(); ell(g, 0, 0, 58, 58); g.fillStyle = '#1f8a5b'; g.fill(); pen(g, CREAM, 8); g.stroke(); pen(g, '#ffffff', 17); g.beginPath(); g.moveTo(-26, 1); g.lineTo(-8, 21); g.lineTo(27, -20); g.stroke(); g.restore(); }
-          g.restore();
-        }
+        for (const [i, s, col] of [[0, 'YES', '#1f8a5b'], [1, 'NO', '#d23a2c']]) { const p2 = mj(clamp((t - TT.pick - 0.05 - i * 0.09) / 0.28)); card(g, i ? 546 : 104, 1292, 392, 232, { s: p2, rot: i ? 0.012 : -0.012, draw: (q, w) => txt(q, s, w / 2, 170, 176, col, { align: 'center' }) }); }
       }
       g.restore();
     }
   }
-  // the handcuffs, close on the wrists: blue sleeves, bare hands, her glove shutting the second one
+  // the handcuffs, close on the wrists: blue sleeves, bare hands, her glove shutting the second one. One click, on "yes", and it cuts on the click
   function shotCuffs(g, t) {
-    D.brush(0.5, 0.75); const TT = times(), u = t - TT.cuffs, c1 = TT.cuffs + 0.42, click = wi('n04', 7) - 0.03, shut = (c) => mj(clamp((t - c + 0.14) / 0.14)), k = shut(click), kick = (jolt(t, c1, 7, 9) + jolt(t, click, 7, 9)) * 10;
+    D.brush(0.5, 0.75); const TT = times(), u = t - TT.cuffs, click = TT.click, v = clamp(u / (click - 0.07 - TT.cuffs)), k = lerp(0.62 * Math.pow(v, 1.6), 1, mj(clamp((t - click + 0.07) / 0.07))), kick = jolt(t, click, 7, 9) * 10;
     soft(g, 15, (q) => { cam(q, [560, 1500, 4.2]); L.light('shade'); L.front(q, { wall: 1, door: 1, porch: 1 }); L.light('snow'); L.ground(q, 0); L.light(null); flatT(q); blob(q, [[60, -260, 1], [1020, -260, 1], [1030, 520], [960, 1420, 1], [120, 1420, 1], [50, 520]], 0.6); ink(q, '#2a61c8', { ts: 3 }); q.beginPath(); q.rect(100, 1410, 880, 700); ink(q, '#373d4d', { ts: 3 }); });
-    flatT(g); const z = 1 + 0.06 * clamp(u / 2); g.translate(540, 960); g.scale(z, z); g.translate(-540, -960 + kick);
+    flatT(g); const z = 1.02 + 0.07 * v; g.translate(540, 960); g.scale(z, z); g.translate(-540, -960 + kick);
     const LK = P.LOOK.old, BL = P.COL.BLUE, BD = P.COL.BLUED;
     // m: +1 the arm on our left, -1 its mirror. Its forearm comes down from the elbow at his side to the wrist at (540 -/+ 128, 1010)
     const A = 0.80, W = [-128, 1010], at0 = (m, f) => { g.save(); g.translate(540, 0); g.scale(m, 1); f(); g.restore(); };
@@ -424,14 +418,14 @@
     });
     const palm = (x, y, rot, fl) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(1, fl); P.handBack(g, LK, 4.0); g.restore(); };
     // one hand hangs; the other lies across its wrist. Two hands, two thumbs
-    sleeve(-1); palm(650, 1046, 1.86, 1); bracelet(-1, shut(c1));
+    sleeve(-1); palm(650, 1046, 1.86, 1); bracelet(-1, 1);
     sleeve(1);
     g.save(); g.globalAlpha *= 0.34; g.translate(14, 34); g.save(); g.translate(436, 1042); g.rotate(0.30); blob(g, [[-20, -84], [120, -100], [292, -70], [304, 72], [150, 112], [-20, 86]], 0.7); g.fillStyle = '#3a1c2c'; g.fill(); g.restore(); g.restore();      // the upper hand's shadow
     palm(432, 1036, 0.30, 1); bracelet(1, k);
     // two links between them
     for (const [x, y, r] of [[506, 906, 0.35], [540, 918, 1.57], [574, 906, -0.35]]) { g.save(); g.translate(x, y); g.rotate(r); pen(g, '#5b6474', 20); ell(g, 0, 0, 30, 15); g.stroke(); pen(g, '#c4ccd8', 11); ell(g, 0, 0, 30, 15); g.stroke(); g.restore(); }
-    // her gloves shutting them, one after the other, each gone after its click
-    for (const [m, c] of [[-1, c1], [1, click]]) { const gx = sstep(c + 0.12, c + 0.42, t); if (gx < 1) { g.save(); g.translate(540, 0); g.scale(m, 1); g.translate(-540 - gx * 520, gx * 260); tube(g, [[-110, 640], [70, 720], [220, 800]], 250, 220, 180); ink(g, '#25395f', { ts: 3 }); g.save(); g.translate(268, 836); g.rotate(0.59); g.scale(4.0, 4.0); P.hand(g, P.LOOK.cop, 0, 0, 0, 'grip', { fl: 1 }); g.restore(); g.restore(); } }
+    // her glove shutting the second one
+    g.save(); tube(g, [[-110, 640], [70, 720], [220, 800]], 250, 220, 180); ink(g, '#25395f', { ts: 3 }); g.save(); g.translate(268, 836); g.rotate(0.59); g.scale(4.0, 4.0); P.hand(g, P.LOOK.cop, 0, 0, 0, 'grip', { fl: 1 }); g.restore(); g.restore();
     flatT(g); tagYes(g);
   }
   // his window, framed the same whoever is standing in it: the old man, the burglar, the curtain
@@ -454,25 +448,28 @@
   // the mug, the cat. He lives there
   function shotBack(g, t) {
     const TT = times(), r = mj(clamp((t - TT.back) / (TT.f0 - TT.back))), n = Math.max(0, t - TT.f0), k = mj(clamp((t - TT.into) / (TT.home - TT.into))), F = camFirst(0);
-    const tw = t < TT.f0 ? lerp(TT.ringEnd - 0.2, 0, r) : n - 0.55 * Math.max(0, n - 1.1);
-    const c = t < TT.f0 ? zoomTo(camFirst(TT.ringEnd - 0.2), F, r) : zoomTo(F, M, k); if (t > TT.home) c[2] *= 1 + 0.02 * (t - TT.home);
+    const tw = t < TT.f0 ? lerp(TT.ringEnd, 0, r) : n - 0.55 * Math.max(0, n - 1.1);
+    const c = t < TT.f0 ? zoomTo(camFirst(TT.back), F, r) : zoomTo(F, M, k); if (t > TT.home) c[2] *= 1 + 0.02 * (t - TT.home);
     street(g, tw, c, { cop: { op: 0 }, gone: t < TT.into ? 0 : Math.max(1e-6, clamp((t - TT.into) / 0.26)) });
     const run = t < TT.f0 ? 1 - 0.55 * r : 0; tape(g, t, run, clamp((t - TT.back) / 0.07) * (1 - clamp((t - TT.f0 + 0.05) / 0.12)));
     flatT(g);
-    tagYes(g, sstep(TT.home - 0.16, TT.home - 0.04, t));
-    wordsLine(g, t, [['HE', wi('n8x', 3) - 0.05], ['LIVES', wi('n8x', 4) - 0.05, SUN], ['THERE.', wi('n8x', 5) - 0.05]], 506, 552, 142, '#ffffff', OUT);
+    wordsLine(g, t, [['HE', wi('n8x', 3) - 0.05], ['LIVES', wi('n8x', 4) - 0.05, SUN], ['THERE.', wi('n8x', 5) - 0.05]], 505, 538, 147, '#ffffff', OUT);
+    // and whoever said NO was right: their own card, with a tick on it, under his window
+    const nk = clamp((t - TT.no) / 0.16); if (nk > 0) {
+      const pop = (u) => (u < 0.6 ? 1.12 * mj(u / 0.6) : lerp(1.12, 1, mj((u - 0.6) / 0.4))); card(g, 345, 1290, 330, 196, { s: pop(nk), rot: 0.012, draw: (q, w) => txt(q, 'NO', w / 2, 146, 152, '#d23a2c', { align: 'center' }) });
+      const tk = clamp((t - TT.no - 0.10) / 0.17); if (tk > 0) { g.save(); g.translate(664, 1306); g.rotate(0.05); const z = 1.1 * pop(tk); g.scale(z, z); ell(g, 3, 6, 50, 50); g.fillStyle = 'rgba(19,33,58,0.32)'; g.fill(); ell(g, 0, 0, 48, 48); g.fillStyle = '#1f8a5b'; g.fill(); pen(g, CREAM, 7); g.stroke(); pen(g, '#ffffff', 14); g.beginPath(); g.moveTo(-21, 1); g.lineTo(-6, 17); g.lineTo(22, -16); g.stroke(); g.restore(); }
+    }
   }
-  // but they believed you: close on the car's back window as it pulls away, him shouting at you through the glass. Then the empty street, his
-  // open door, his slipper
-  // he's cuffed behind his back, so it's only his face at the glass, shouting at you, and his breath on the pane
-  const seatMan = (tw) => (g) => { const sh = Math.max(0, Math.sin(tw * 13)); g.save(); g.translate(114 + Math.sin(tw * 6.5) * 2.2, -132); g.rotate(0.04 * Math.sin(tw * 4.1)); g.scale(0.245, 0.245); P.manFront(g, P.LOOK.old, { head: { op: 0.55 + 0.65 * sh, brow: 0.55, sad: 1, look: [-1, 1], turn: -0.05, rot: -0.03, y: 4 } }); g.restore(); for (const [dx, dy, r, a] of [[-19, -1, 9, 0.22], [20, 0, 9, 0.22], [0, 9, 13, 0.14]]) { ell(g, 113 + dx, -143 + dy, r * (0.8 + 0.35 * sh), r * 0.6 * (0.8 + 0.35 * sh)); g.fillStyle = `rgba(255,255,255,${a})`; g.fill(); } };
+  // they believed you: close on the car's back window as it pulls away, him shouting for help through the glass. Then the empty street, his open
+  // door, his slipper. He's cuffed behind his back, so it's only his face at the glass, and his breath on the pane in front of his mouth
+  const seatMan = (tw) => (g) => { const sh = Math.max(0, Math.sin(tw * 11.5)); g.save(); g.translate(112 + Math.sin(tw * 5.1) * 1.8, -140 - 2 * sh); g.rotate(0.035 * Math.sin(tw * 3.7)); g.scale(0.25, 0.25); P.manFront(g, P.LOOK.old, { head: { op: 0.50 + 0.60 * sh, plead: 1, look: [-0.5, 0.5], turn: 0, y: 4 } }); g.restore(); for (const [dx, dy, rx, ry, a] of [[-1, 5, 24, 12, 0.10], [1, 6, 15, 7.5, 0.07]]) { ell(g, 112 + dx, -141 + dy, rx * (0.72 + 0.35 * sh), ry * (0.72 + 0.35 * sh)); g.fillStyle = `rgba(235,243,255,${a})`; g.fill(); } };
   function shotAway(g, t) {
-    const TT = times(), u = t - TT.drive, tw = E.cop1 + 9 + u, cx = 706 - 1350 * Math.pow(Math.max(0, u - 0.12) / 1.7, 2);
-    const c = spline(t, [[TT.drive, 818, 1558, 3.30], [TT.drive + 0.50, 790, 1552, 3.18], [TT.still - 0.30, 560, 1452, 2.32], [TT.still + 0.35, 462, 1404, 2.12], [TT.glass, 470, 1402, 2.24]]);
+    const TT = times(), u = t - TT.drive, tw = E.cop1 + 9 + u, cx = 706 - 1350 * Math.pow(Math.max(0, u - 0.30) / 1.78, 2);
+    const c = spline(t, [[TT.drive, 822, 1566, 4.90], [TT.drive + 0.60, 804, 1562, 4.45], [TT.still - 0.42, 590, 1458, 2.45], [TT.still + 0.30, 462, 1404, 2.12], [TT.glass, 470, 1402, 2.24]]);
     quiet(c[2]); cam(g, c); world(g, tw, { cuffed: 0, slipper: true, carX: cx, seat: seatMan(tw), noCop: true, car: cx > -560 });
     flatT(g);
-    const a = 1 - sstep(en('n8y') + 0.10, en('n8y') + 0.26, t); tagYes(g, a);
-    wordsLine(g, t, [['BUT', wi('n8y', 0) - 0.05], ['THEY', wi('n8y', 1) - 0.05]], 512, 528, 116, '#ffffff', { ...OUTS, a }); wordsLine(g, t, [['BELIEVED', wi('n8y', 2) - 0.05], ['YOU.', wi('n8y', 3) - 0.05, SUN]], 512, 664, 146, '#ffffff', { ...OUT, a });
+    const a = 1 - sstep(en('nb') + 0.08, en('nb') + 0.24, t), w0 = ix('nb', 'they'); tagYes(g, a);
+    wordsLine(g, t, [['THEY', wi('nb', w0) - 0.05]], 512, 528, 116, '#ffffff', { ...OUTS, a }); wordsLine(g, t, [['BELIEVED', wi('nb', w0 + 1) - 0.05], ['YOU.', wi('nb', w0 + 2) - 0.05, SUN]], 512, 664, 146, '#ffffff', { ...OUT, a });
     wordsLine(g, t, [['SO', wi('nw', 0) - 0.05], ['WHERE’S', wi('nw', 1) - 0.05]], 506, 440, 141, '#ffffff', OUT); wordsLine(g, t, [['THE', wi('nw', 2) - 0.05], ['BURGLAR?', wi('nw', 3) - 0.05]], 506, 594, 158, SUN, OUT);
   }
   // the replay, at speed, without a word: the tape again, the wall turns to glass, the last stairs, the kick, the old man out behind his back.
@@ -544,9 +541,9 @@
     build(root, Sc) { Sc.g = C.canvas(root); },
     run(t, b, Sc) {
       const g = Sc.g, TT = times(); clear(g); D.brush(); D.tone(null); g.save();
-      if (t < TT.cuffs) shotFirst(g, t);
-      else if (t < TT.back) shotCuffs(g, t);
-      else if (t < TT.drive) shotBack(g, t);
+      if (t < TT.back) shotFirst(g, t);
+      else if (t < TT.cuffs) shotBack(g, t);
+      else if (t < TT.drive) shotCuffs(g, t);
       else if (t < TT.glass) shotAway(g, t);
       else if (t < TT.same) shotGlass(g, t);
       else shotEnd(g, t);

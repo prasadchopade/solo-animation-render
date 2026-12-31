@@ -4,7 +4,7 @@
 // (draw.js limb); hands are whole poses, swapped and never morphed; hair, hat and moustache are drawn in the head's own frame.
 (() => {
   const { clamp, lerp } = C;
-  const { TAU, sstep, mj, R, ell, lg, rg, blob, line, ink, pen, limb, tube, bend, joint } = window.D;
+  const { TAU, sstep, mj, R, ell, lg, rg, poly, blob, line, ink, pen, limb, tube, bend, joint } = window.D;
   const SK = '#e6aa80', SKD = '#c98a61', SKH = '#f3c29c';
   const BLUE = '#2f6bdc', BLUED = '#2150b0', BLUEDD = '#1a3f8d', GREY = '#8e98a5', GREYD = '#707a88', GREYH = '#aeb7c2';
   const TRO = '#3b4152', TROD = '#2d3242';
@@ -135,7 +135,7 @@
     if (lid > 0.85) { pen(g, '#2a1c24', 6); g.beginPath(); g.moveTo(x - w, y + 2); g.quadraticCurveTo(x, y + 10, x + w, y + 2); g.stroke(); return; }
     g.save(); ell(g, x, y, w, h); g.fillStyle = '#fffaf0'; g.fill(); ell(g, x, y, w, h); g.clip();
     const lx = x + (o.look?.[0] ?? 0), ly = y + (o.look?.[1] ?? 0);
-    if (!o.iris) { ell(g, lx, ly, 9.5, 9.5); g.fillStyle = '#1c1720'; g.fill(); ell(g, lx - 3, ly - 3.5, 2.8, 2.8); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fill(); }
+    if (!o.iris) { ell(g, lx, ly, o.pupil ?? 9.5, o.pupil ?? 9.5); g.fillStyle = '#1c1720'; g.fill(); ell(g, lx - 3, ly - 3.5, 2.8, 2.8); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fill(); }
     else {
       ell(g, x, y - h * 1.15, w * 1.2, h * 0.9); g.fillStyle = 'rgba(70,40,60,0.28)'; g.fill();                                              // the lid's shadow on the white
       ell(g, lx, ly, 11.4, 11.4); g.fillStyle = '#2a1712'; g.fill(); ell(g, lx, ly, 10.6, 10.6); g.fillStyle = '#6a4228'; g.fill();
@@ -179,25 +179,34 @@
     blob(g, [[-111, -64], [0, -80], [111, -64], [112, -34], [0, -48], [-112, -34]], 0.5); ink(g, GREYD, { ts: 0.7 });
     pen(g, 'rgba(210,218,228,0.45)', 4); for (let i = 0; i < 15; i++) { const u = i / 14 * 2 - 1, y = -50 - 14 * (1 - u * u); g.beginPath(); g.moveTo(u * 102, y - 14); g.lineTo(u * 102, y + 15); g.stroke(); }
   }
-  function headFront(g, L, o = {}) {                     // facing us; o: op, close, look [x, y], brow (-1 frown .. 1 raised), turn (-1..1: the features slide)
-    const op = o.op ?? 0, tn = (o.turn ?? 0) * 20, sk = L.skin, skD = L.skinD, br = o.brow ?? 0;
-    const cop = L.id === 'cop', chin = 116 + op * 16; seen(g, L, -112, cop ? -186 : -156, 112, 122); if (L.hat) return burglarFront(g, L, o);
+  function headFront(g, L, o = {}) {                     // facing us; o: op, close, look [x, y], brow (-1 frown .. 1 raised), turn (-1..1: the features slide), plead (1: shouting for help)
+    const pl = o.plead ?? 0, op = o.op ?? 0, tn = (o.turn ?? 0) * 20, sk = L.skin, skD = L.skinD, br = o.brow ?? 0;
+    const cop = L.id === 'cop', chin = 116 + op * (16 + 20 * pl); seen(g, L, -112, cop ? -186 : -156, 112, 122); if (L.hat) return burglarFront(g, L, o);
     if (cop) { blob(g, [[-96, -30], [-108, 30], [-88, 84], [-40, 96], [40, 96], [88, 84], [108, 30], [96, -30]], 0.7); ink(g, '#2a1a16', { ts: 0.8 }); }          // her hair, gathered low behind
     for (const k of [-1, 1]) { ell(g, k * 97 + tn * 0.2, 10, 19, 27, k * 0.1); ink(g, sk, { ts: 0.9 }); ell(g, k * 98 + tn * 0.2, 12, 9, 15, k * 0.1); ink(g, skD, { tx: 0 }); }
     const face = [[-94, -30], [-84, -100], [0, -128], [84, -100], [94, -30], [87, 40], [56, 96 + op * 8], [0, chin], [-56, 96 + op * 8], [-87, 40]];
     blob(g, face, 0.62); ink(g, sk, { ts: 0.9 });
     g.save(); blob(g, face, 0.62); g.clip();
     ell(g, 0, 128, 120, 44); g.fillStyle = cop ? 'rgba(70,30,20,0.20)' : 'rgba(160,84,48,0.20)'; g.fill();
-    for (const k of [-1, 1]) { ell(g, k * 58 + tn, 40, 24, 16); g.fillStyle = cop ? 'rgba(200,80,60,0.20)' : 'rgba(224,96,72,0.26)'; g.fill(); }
+    for (const k of [-1, 1]) { ell(g, k * 58 + tn, 40, 24, 16); g.fillStyle = cop ? 'rgba(200,80,60,0.20)' : `rgba(224,96,72,${0.26 * (1 - pl)})`; g.fill(); }
     g.restore();
     // the mouth
     const mx = tn * 0.9;
-    if (op > 0.05) { blob(g, [[mx - 26, 66], [mx, 62], [mx + 26, 66], [mx + 20, 72 + op * 24], [mx, 76 + op * 30], [mx - 20, 72 + op * 24]], 0.7); g.fillStyle = '#4a141c'; g.fill(); if (op > 0.3) { R(g, mx - 16, 65, 32, 7, 3); g.fillStyle = '#fbf4e6'; g.fill(); } }
+    if (pl > 0) {                                                    // tall, wider at the bottom, its corners pulled down; no teeth, and the lines that go with it
+      pen(g, 'rgba(120,62,44,0.42)', 5); for (const k of [-1, 1]) { g.beginPath(); g.moveTo(mx + k * 24, 40); g.quadraticCurveTo(mx + k * 50, 60, mx + k * 45, 88 + op * 12); g.stroke(); }
+      blob(g, [[mx, 58], [mx + 17, 62], [mx + 27, 82 + op * 9], [mx + 32, 95 + op * 21], [mx + 15, 97 + op * 24], [mx, 95 + op * 24], [mx - 15, 97 + op * 24], [mx - 32, 95 + op * 21], [mx - 27, 82 + op * 9], [mx - 17, 62]], 0.55); g.fillStyle = '#3d1018'; g.fill();
+      g.save(); g.clip(); ell(g, mx, 108 + op * 24, 22, 15); g.fillStyle = '#b04b50'; g.fill(); g.restore();
+    } else if (op > 0.05) { blob(g, [[mx - 26, 66], [mx, 62], [mx + 26, 66], [mx + 20, 72 + op * 24], [mx, 76 + op * 30], [mx - 20, 72 + op * 24]], 0.7); g.fillStyle = '#4a141c'; g.fill(); if (op > 0.3) { R(g, mx - 16, 65, 32, 7, 3); g.fillStyle = '#fbf4e6'; g.fill(); } }
     else if (L.id !== 'old') { pen(g, cop ? '#6b3128' : '#5d2c2c', 6); g.beginPath(); const sm = o.smile ?? 0, my = 70; g.moveTo(mx - 25, my - sm * 6); g.quadraticCurveTo(mx, my + sm * 9, mx + 25, my - sm * 6); g.stroke(); }
     // the eyes and brows
     for (const k of [-1, 1]) {
-      eyeF(g, k, k * 39 + tn, -10, { close: o.close, look: o.look, heavy: o.heavy, lidC: skD });
+      eyeF(g, k, k * 39 + tn, -10, { close: o.close, look: o.look, heavy: o.heavy, lidC: skD, eh: pl > 0 ? 18.5 : undefined, ew: pl > 0 ? 19 : undefined, pupil: pl > 0 ? 7.6 : undefined });
       pen(g, L.id === 'old' ? GREYD : cop ? '#2a1a16' : '#2c2430', L.id === 'old' ? 15 : 13); g.beginPath();
+      if (pl > 0) {                                                   // the lids slope down and away, the brows climb to the middle
+        g.save(); g.beginPath(); g.ellipse(k * 39 + tn, -10, 19.5, 18.5, 0, 0, TAU); g.clip(); poly(g, [[k * 26 + tn, -34], [k * 62 + tn, -34], [k * 62 + tn, -8], [k * 40 + tn, -25]]); g.fillStyle = skD; g.fill(); g.restore();
+        pen(g, '#2a1c24', 5); g.beginPath(); g.moveTo(k * 22 + tn, -22); g.quadraticCurveTo(k * 40 + tn, -32, k * 59 + tn, -8); g.stroke(); pen(g, 'rgba(120,62,44,0.40)', 4); g.beginPath(); g.moveTo(k * 26 + tn, 15); g.quadraticCurveTo(k * 41 + tn, 22, k * 56 + tn, 11); g.stroke();
+        pen(g, GREYD, 15); g.beginPath(); g.moveTo(k * 11 + tn, -62); g.quadraticCurveTo(k * 36 + tn, -52, k * 66 + tn, -27); g.stroke(); continue;
+      }
       const by = 0;
       const sd = o.sad ?? 0; g.moveTo(k * 14 + tn, -36 + by - br * 10 + (br < 0 ? -br * 9 : 0) - sd * 10); g.quadraticCurveTo(k * 38 + tn, -46 + by - br * 10 - sd * 1, k * 64 + tn, -37 + by - br * 6 + sd * 10); g.stroke();       // sad: the inner ends up, the outer ends down
     }

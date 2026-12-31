@@ -174,7 +174,7 @@
     if (wall > 0.01) { g.save(); g.globalAlpha *= wall; pane(W1, [0.30, 0.80], [0.5], 41); pane(W2, [0.23, 0.77], [0.5], 42); if (!o.noTop) pane(WT, [0.745], [], 43); g.restore(); }
     // the icicles hang from the roof's edge, in front of the window's frame
     pen(g, 'rgba(225,243,255,0.95)', 7); const ri = mulberry32(9); for (let i = 0; i < 17; i++) { const ix = X0 - 20 + i * 52 + ri() * 22, il = 10 + ri() * 24; g.beginPath(); g.moveTo(ix, TOP + 4); g.lineTo(ix + 1, TOP + 4 + il); g.stroke(); }
-    if (wall < 0.99) { g.save(); g.globalAlpha *= 1 - wall; pen(g, 'rgba(255,255,255,0.55)', 3.5); g.setLineDash([12, 9]); for (const w of [W1, W2]) g.strokeRect(w.x, w.y, w.w, w.h); g.setLineDash([]); g.restore(); }
+
     // the front door: closed, or hanging open on the dark hall with its jamb split
     const dk = o.door ?? 0, D0 = DOOR;
     if (dk > 0 && wall > 0.01) { g.save(); g.globalAlpha *= wall; g.fillStyle = LOW() ? 'rgba(70,24,30,0.14)' : 'rgba(46,16,40,0.46)'; g.fillRect(D0.x, D0.y, D0.w, D0.h); g.restore(); }
