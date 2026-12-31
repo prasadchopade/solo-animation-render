@@ -13,15 +13,12 @@
   const bump = (t, a, up, down) => (t < a ? 0 : t < a + up ? mj((t - a) / up) : 1 - mj(clamp((t - a - up) / down)));
   const wag = (t, a, b, hz, amp) => { const e = Math.min(move(t, a, a + 0.25), 1 - move(t, b - 0.25, b)); return e <= 0 ? 0 : e * amp * (0.5 - 0.5 * Math.cos((t - a) * hz * Math.PI * 2)); };
   const blink = (t, at) => { let c = 1; for (const a of at) c = Math.min(c, 1 - bump(t, a, 0.07, 0.10)); return c; };
-  const D = LAKE.DECK, BX = 786, REST = 484, SLEEVE = 543, HX = 284;                          // the boy; the ball's place; where it meets his sleeve; the dog
-  const W = T.w3, P = T.paw, O = T.open, G = T.reach, TO = T.touch, E = T.ear, R = T.rain, U = T.up, K = T.coat, X = T.close, SWAP = K + 0.05;             // P: the paw's on his arm; SWAP: his head comes down, his arm starts out
+  const D = LAKE.DECK, BX = 786, HX = 284, BALL = { x: 484, y: 813, a: 0.5 };               // the boy; the dog; an old ball, lying there: it never moves, in either half
+  const W = T.w2, P = T.paw, O = T.open, G = T.reach, TO = T.touch, E = T.ear, R = T.rain, U = T.up, K = T.coat, X = T.close, SWAP = K + 0.05;             // P: the paw's on his arm; SWAP: his head comes down, his arm starts out
 
   /** the slow push in: 7 % by the time he touches the water, from nothing on frame 0, about the middle of the waterline. (At 8 his hair touches the words) */
   const near = (t) => (t <= 0 ? 0 : 0.5 - 0.5 * Math.cos(Math.PI * clamp(t / TO)));
   FILM.zoom = (t) => 1 + 0.07 * near(t);
-  // ------------------------------------------------------------------ the ball the dog has: out to his sleeve and back to its place
-  FILM.ball = (t) => { const x = t < 2.62 ? REST : t < 2.98 ? lerp(REST, SLEEVE, 1 - Math.pow(1 - seg(t, 2.62, 2.98), 1.7)) : lerp(SLEEVE, REST, move(t, 3.0, 3.66)); return { x, y: 813, a: 0.5 + (x - REST) / 29 }; };
-
   // ------------------------------------------------------------------ the dog
   const GONE = ROLLS ? T.roll : TO + 3.6;                                                       // the last strip with him in it has left the picture
   FILM.dog = (t) => {
@@ -29,11 +26,11 @@
     const act2 = t >= E, te = t - E < 1.55 ? E + (t - E) * 1.194 : t + 0.30, rise = act2 ? keys(te, [[0, 0], [0.38, 0.45], [0.92, 0.45], [1.2, 0.68], [1.42, 0.68], [1.85, 1]], E) : 1;   // te: he comes back a fifth quicker than the times below
     const o = { x: HX, rise, breath: Math.sin(t * 2.0) * 1.6 };
     if (!act2) {
-      o.dx = keys(t, [[2.1, 0], [2.55, 92], [2.64, 104], [2.86, 96], [3.34, 8], [W, 0], [P, 14], [O + 0.05, 14], [O + 0.34, 4]]); o.dy = keys(t, [[2.1, 0], [2.55, 10], [2.86, 6], [3.34, -8], [W, -4], [P + 0.03, -16], [O + 0.05, -16], [O + 0.34, -48], [TO - 0.4, -40]]);
-      o.roll = keys(t, [[0.30, 5], [0.62, 12.5], [1.02, 12.5], [1.32, 5], [2.1, 5], [2.55, 20], [2.86, 18], [3.34, 9], [W, 6], [P + 0.24, 16], [O + 0.04, 16], [O + 0.34, 3], [TO - 0.3, -3]]); o.brow = keys(t, [[0, 0.7], [W, 0.7], [P, 1]]); o.ear = keys(t, [[O + 0.05, 0], [O + 0.32, 1]]);
+      o.dx = keys(t, [[W, 0], [P, 14], [O + 0.05, 14], [O + 0.34, 4]]); o.dy = keys(t, [[W - 0.3, 0], [W, -4], [P + 0.03, -16], [O + 0.05, -16], [O + 0.34, -48], [TO - 0.4, -40]]);
+      o.roll = keys(t, [[0.30, 5], [0.62, 12.5], [1.02, 12.5], [1.32, 5], [W, 6], [P + 0.24, 16], [O + 0.04, 16], [O + 0.34, 3], [TO - 0.3, -3]]); o.brow = keys(t, [[0, 0.7], [W, 0.7], [P, 1]]); o.ear = keys(t, [[O + 0.05, 0], [O + 0.32, 1]]);
       o.flick = -16 * bump(t, 0.16, 0.07, 0.20) - 10 * bump(t, W - 0.05, 0.07, 0.18); o.flick2 = 10 * bump(t, 1.5, 0.08, 0.2);
-      o.tail = wag(t, 0.22, 1.86, 2.6, 22) + wag(t, 2.95, 3.6, 2.6, 16) + wag(t, O + 0.1, TO + 5, 3.4, 26);
-      o.eyes = { open: blink(t, [1.25, W - 0.16]), gx: keys(t, [[0, 0.44], [0.30, 0.44], [0.40, 0.03], [1.04, 0.03], [1.16, 0.44], [2.1, 0.44], [2.5, 0.12], [2.75, 0.44], [O + 0.05, 0.44], [O + 0.34, 0.34], [TO - 0.2, 0.22]]), gy: keys(t, [[0, -0.02], [0.30, -0.02], [0.40, 0.06], [1.04, 0.06], [1.16, -0.02], [2.1, 0], [2.5, 0.34], [2.86, 0.12], [3.34, 0.02], [O + 0.05, 0], [O + 0.34, 0.26], [TO - 0.2, 0.44]]) };
+      o.tail = wag(t, 0.22, 1.86, 2.6, 22) + wag(t, O + 0.1, TO + 5, 3.4, 26);
+      o.eyes = { open: blink(t, [1.25]), gx: keys(t, [[0, 0.44], [0.30, 0.44], [0.40, 0.03], [1.04, 0.03], [1.16, 0.44], [O + 0.05, 0.44], [O + 0.34, 0.34], [TO - 0.2, 0.22]]), gy: keys(t, [[0, -0.02], [0.30, -0.02], [0.40, 0.06], [1.04, 0.06], [1.16, -0.02], [W, 0.02], [O + 0.05, 0], [O + 0.34, 0.26], [TO - 0.2, 0.44]]) };
       { const k = Math.min(move(t, W - 0.04, P), 1 - move(t, G - 0.05, G + 0.45)); o.x += 46 * k; }                                             // he leans in to reach
       if (t > W + 0.01 && t < G + 0.36) { const a = [o.x + 96, D - 5], b = [604, 784], u = t < G - 0.06 ? move(t, W + 0.01, P + 0.02) : 1 - move(t, G - 0.05, G + 0.34); o.arm = { x: lerp(a[0], b[0], u), y: lerp(a[1], b[1], u) - 62 * Math.sin(Math.PI * u) }; }
     } else {
@@ -55,8 +52,8 @@
     o.brow = keys(t, [[0, 0.8], [P, 0.8], [O + 0.4, 1], [out, 1], [out + 0.7, 0.45], [R, 0.5], [R + 0.4, 1]]); o.part = 0.75 * held; o.mouth = keys(t, [[0, 0.4], [out, 0.4], [out + 0.6, -0.25], [R, -0.2], [R + 0.6, 0.4]]);
     // his eyes never leave the dog in the water: when the dog moves, they follow him there
     const d = FILM.dog(t) || { dx: 0, dy: 0 }, fx = (d.dx || 0) * 0.0011, fy = -(d.dy || 0) * 0.0016;
-    o.eyes = { open: blink(t, [1.75, P - 0.1, E - 0.7, R + 1.2]), down: lerp(0.92, 0.70, held), gx: -0.24 + fx, gy: 0.16 + fy, wet };
-    o.dx = 2.5 * bump(t, 2.98, 0.06, 0.25); o.dy = keys(t, [[0, 0], [G, 0], [TO, 4], [TO + 2.6, 4], [TO + 3.6, 0], [out, 0], [out + 0.7, 4]]);
+    o.eyes = { open: blink(t, [1.75, E - 0.7, R + 1.2]), down: lerp(0.92, 0.70, held), gx: -0.24 + fx, gy: 0.16 + fy, wet };
+    o.dx = 0; o.dy = keys(t, [[0, 0], [G, 0], [TO, 4], [TO + 2.6, 4], [TO + 3.6, 0], [out, 0], [out + 0.7, 4]]);
     const sink = 21 * near(t); o.dy += sink;                                                  // his head sinks a little as we come in: it keeps clear of the words
     o.open = keys(t, [[O, 0], [O + 0.34, 1], [G - 0.08, 1], [G, 0.35]]); if (t > TO + 3) o.open = 0;
     // the hand: open, out past the dog, down; it stays; it comes back up and hangs there, dripping; it goes home as the lake settles
@@ -68,7 +65,7 @@
       o.reach = { wx, wy, tx, ty, soft: move(t, TO + 2.8, TO + 4), drop: t > DRIP && t < H0 ? (((t - DRIP) / 1.15) % 1) : 0 }; o.dx += -10 * u * (1 - h);
       if (u < 0.30 || h > 0.62) { o.reach.flat = lerp(3, -Math.atan2(ty - wy, wx - tx) * 180 / Math.PI, u < 0.30 ? u / 0.30 : clamp((1 - h) / 0.38)); o.reach.open = u < 0.30 ? 0.35 * (1 - u / 0.30) : 0; }   // it lies flat until it's on its way, and again as it comes home
     }
-    // he bows his head a little lower over the water when the words say he never looks up; and then, in the rain, he looks up. It's the same face, whichever way it's turned
+    // he bows his head a little lower over the water before the paw comes; and then, in the rain, he looks up. It's the same face, whichever way it's turned
     const back = move(t, U + 0.02, U + 0.42), down = move(t, K, K + 0.40); o.up = t < U ? -0.7 * move(t, 1.70, 1.96) : lerp(-0.7, 1, back);
     if (t >= U) {
       o.wetHair = t > U + 0.07; o.roll = lerp(5, -8, back); o.dx = 5 * back; o.dy = sink - 9 * back; o.brow = lerp(1, 1.5, back); o.part = 0.55 * back; o.mouth = lerp(0.4, -0.3, back); o.x = lerp(BX, 792, move(t, U + 0.2, K));
@@ -105,8 +102,8 @@
   };
   // two clues for the second watch: a leaf that comes in on the lake (in 'the sky') after frame 0, rocks when the rings reach it, and lies there to the end of the
   // wide shot; and a fish that makes a ring beside the moon
-  FILM.leaf = (t) => { const hit = TO + 1.55, w = t > hit ? Math.exp(-(t - hit) * 0.55) : 0, s = Math.sin((t - hit) * 4.4) * w, x = t < hit ? -34 + 22 * t : -34 + 22 * hit + 15 * (1 - Math.exp(-(t - hit) * 0.5)) - 4.2 * (t - hit); return { x: x + 4 * s, y: 412 - 0.6 * Math.max(0, t - hit) + 1.6 * Math.sin(t * 1.3) - 7 * s, a: -0.34 + 0.05 * Math.sin(t * 0.9) + 0.30 * s + (t > R + 0.9 ? 0.05 * Math.sin(t * 9) * move(t, R + 0.9, R + 2) : 0) }; };
-  const FISH = 3.3;
+  FILM.leaf = (t) => { const hit = TO + 1.55, w = t > hit ? Math.exp(-(t - hit) * 0.55) : 0, s = Math.sin((t - hit) * 4.4) * w, x = t < hit ? -34 + 28 * t : -34 + 28 * hit + 15 * (1 - Math.exp(-(t - hit) * 0.5)) - 4.2 * (t - hit); return { x: x + 4 * s, y: 412 - 0.6 * Math.max(0, t - hit) + 1.6 * Math.sin(t * 1.3) - 7 * s, a: -0.34 + 0.05 * Math.sin(t * 0.9) + 0.30 * s + (t > R + 0.9 ? 0.05 * Math.sin(t * 9) * move(t, R + 0.9, R + 2) : 0) }; };
+  const FISH = W - 0.3;
   // where the coat keeps the rain off, in the air: from the top of his sleeve down to the boards
   const dryOf = (S, x) => [...BOY.sleeveTop(S, x).slice().reverse().map(([a, b]) => [a, b - 4]), [694, 690, 1], [690, 905, 1], [S.w[0] - 80, 905, 1], [S.w[0] - 84, S.w[1] + 30]];
   const splashes = (g, C, t, k, share) => {
@@ -120,8 +117,7 @@
   const SET = { size: 86, y: 360, lead: 100 };
   const LINES = [
     { a: 0, b: T.w2, up: ['HIS DOG HAS NO', 'REFLECTION.'], uf: [650, 506], dn: ['HIS DOG IS ONLY', 'A REFLECTION.'], df: [650, 540], s: 101 },
-    { a: T.w2, b: T.w3, up: ['HE NEVER', 'LOOKS UP.'], uf: [452, 470], dn: ['HE NEVER', 'LOOKS AWAY.'], df: [452, 520], s: 102 },
-    { a: T.w3, b: TO + 2.1, up: ['HE NEVER', 'PETS HIM.'], uf: [452, 470], dn: ['ONE TOUCH', "AND HE'S GONE."], df: [490, 590], s: 103 },
+    { a: T.w2, b: TO + 2.1, up: ['HE NEVER', 'PETS HIM.'], uf: [452, 470], dn: ['HE NEVER', 'LOOKS AWAY.'], df: [452, 520], s: 103 },
     ...(ROLLS ? [{ a: TO + 2.1, b: T.settle, dn: ['HIS DOG IS ONLY', 'A REFLECTION.'], df: [650, 540], s: 101, lights: T.lit }] : [{ a: T.line, b: T.settle, both: ['HIS DOG IS ONLY', 'A REFLECTION.'], uf: [650, 540], s: 171 }]),       // B: the line that was there all along, the right way up at last, and it lights
     { a: T.rule, b: T.rule + 1.95, both: ['ONE TOUCH', "AND HE'S GONE."], uf: [490, 590], s: 173 },                                  // the rule, before the rain. The close-up only has to break it
   ];
@@ -139,10 +135,10 @@
     if (t < X) {
       const { storm, clouds, water } = FILM.weather(t), C = LAKE.blend(LAKE.NIGHT, LAKE.STORM, storm), boy = FILM.boy(t), dog = FILM.dog(t), coat = boy.share, dry = coat ? dryOf(coat, 792) : null, zoom = FILM.zoom(t);
       // what's under the coat stays whole, cut out along its own outline. As the coat passes over the dog, so does he
-      if (coat) water.still = (mg) => LAKE.near(mg, zoom, () => BOY.sharing(mg, boy, C, D, () => { mg.save(); mg.beginPath(); { const e = coat.w[0] - 96 - 200 * move(t, K + 0.95, K + 1.3); mg.moveTo(1080, 300); for (let y = 300, i = 0; y < 1000; y += 13, i++) { const q = e + 13 * Math.sin(i * 2.4) + 7 * Math.sin(i * 5.1 + t * 9); mg.lineTo(q, y); mg.lineTo(q, y + 13); } mg.lineTo(1080, 1000); } mg.clip(); DOG.lying(mg, dog, C, D); mg.restore(); const b = FILM.ball(t); LAKE.ball(mg, C, b.x, b.y, 0); }, true));
+      if (coat) water.still = (mg) => LAKE.near(mg, zoom, () => BOY.sharing(mg, boy, C, D, () => { mg.save(); mg.beginPath(); { const e = coat.w[0] - 96 - 200 * move(t, K + 0.95, K + 1.3); mg.moveTo(1080, 300); for (let y = 300, i = 0; y < 1000; y += 13, i++) { const q = e + 13 * Math.sin(i * 2.4) + 7 * Math.sin(i * 5.1 + t * 9); mg.lineTo(q, y); mg.lineTo(q, y + 13); } mg.lineTo(1080, 1000); } mg.clip(); DOG.lying(mg, dog, C, D); mg.restore(); LAKE.ball(mg, C, BALL.x, BALL.y, 0); }, true));
       const over = storm > 0.3 ? (g2) => splashes(g2, C, t, clamp(water.rain * 1.1), coat) : null;
-      const lake = { zoom, boy, ball: FILM.ball(t), storm, clouds, over, rain: { t, k: 0.3 * water.rain, dry }, dog, without: !!dog && t > T.touch + 0.2 && t < GONE, words: L && L.up ? (g2) => alpha(g2, shown(t, L, 'up'), () => PRINT.words(g2, L.up, { ...SET, col: C.words, fit: L.uf, seed: L.s })) : null };
-      const real = { zoom, boy, ball: { x: REST, y: 813, a: 0.5 }, storm, clouds, over, rain: { t, k: water.rain, dry } };
+      const lake = { zoom, boy, ball: BALL, storm, clouds, over, rain: { t, k: 0.3 * water.rain, dry }, dog, without: !!dog && t > T.touch + 0.2 && t < GONE, words: L && L.up ? (g2) => alpha(g2, shown(t, L, 'up'), () => PRINT.words(g2, L.up, { ...SET, col: C.words, fit: L.uf, seed: L.s })) : null };
+      const real = { zoom, boy, ball: BALL, storm, clouds, over, rain: { t, k: water.rain, dry } };
       const floats = (q) => {
         const f = FILM.leaf(t); if (f.x > -30) LAKE.leaf(q, f.x, f.y, f.a, 0.45 * storm);
         if (L && L.dn && !FILM.COVER) alpha(q, shown(t, L), () => LAKE.turned(q, () => PRINT.words(q, L.dn, { ...SET, col: L.lights ? PRINT.mixHex(C.hidden, C.words, move(t, L.lights - 0.30, L.lights + 0.30)) : C.hidden, fit: L.df, seed: L.s - 30 })));
