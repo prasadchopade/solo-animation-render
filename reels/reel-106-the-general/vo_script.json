@@ -1,0 +1,23 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "note": "The narrator is the barber (af_heart). Lines ending in a letter are other wordings of the same line, recorded so the best read can be chosen.",
+ "ref_text": "The road runs along the river for about a mile, and then it turns back towards the town. Most mornings there's nobody on it.",
+ "lines": [
+  {
+   "id": "n15c",
+   "text": "Then they found Brenda."
+  },
+  {
+   "id": "n15d",
+   "text": "Then they found Linda."
+  }
+ ],
+ "cast": [],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ }
+}
