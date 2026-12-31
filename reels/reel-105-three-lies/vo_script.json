@@ -1,51 +1,23 @@
 {
- "voice": "af_heart",
+ "voice": "bm_lewis,bm_daniel",
  "speed": 1.0,
  "ref_text": "It had been raining since the afternoon. Nobody in the house had slept. The clock in the hall was four minutes slow, and everybody knew it.",
  "lines": [
   {
-   "id": "p02a",
-   "text": "Ma'am? You all right?"
+   "id": "d01",
+   "text": "I give him his drops every night at eight. Tonight, I..."
   },
   {
-   "id": "p02b",
-   "text": "You all right, ma'am?",
-   "text_kokoro": "You all right, [ma'am](/mˈɑːm/)?"
+   "id": "d02",
+   "text": "You mustn't blame yourself. Anyone can leave a step wet."
   },
   {
-   "id": "p02c",
-   "text": "You all right, ma'am?",
-   "text_kokoro": "You all right [ma'am](/mˌæm/)?"
+   "id": "d03",
+   "text": "Sleeves up, Inspector."
   },
   {
-   "id": "p02d",
-   "text": "You all right, Inspector?"
-  }
- ],
- "cast_lines": [
-  "p02a",
-  "p02b",
-  "p02c",
-  "p02d"
- ],
- "cast": [
-  {
-   "id": "k-liam",
-   "engine": "kokoro",
-   "voice": "am_liam",
-   "speed": 1.0
-  },
-  {
-   "id": "k-liam106",
-   "engine": "kokoro",
-   "voice": "am_liam",
-   "speed": 1.06
-  },
-  {
-   "id": "k-liam94",
-   "engine": "kokoro",
-   "voice": "am_liam",
-   "speed": 0.94
+   "id": "d04",
+   "text": "He's had the whole bottle."
   }
  ]
 }
