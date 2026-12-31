@@ -19,7 +19,8 @@
       S.stem(h, cv([A[0], [T[0] - u[0] * 10, T[1] - u[1] * 10]]), '#8a5f3a', { w: 5.6 }); const hd = sm([[T[0] + u[0] * 14, T[1] + u[1] * 14, 1], [T[0] + n2[0] * 7, T[1] + n2[1] * 7], [T[0] - u[0] * 13, T[1] - u[1] * 13, 1], [T[0] - n2[0] * 7, T[1] - n2[1] * 7]]);
       S.fillRows(h, hd, '#dfe3e6', { w: 4 }); S.outline(h, hd, P.ink, { w: 3.8 });
     }, R);
-    if (q.spear === 'up') pin(g, spear('spu', [20, -6], [20, -158]));
+    if (q.spear === 'up') pin(g, spear('spu', [20, -6], [20, -136]));
+    if (q.spear === 'lamp') { pin(g, st('lpole', [24, -6], [24, -162], 5 * k, '#8a5f3a')); const x = 24 * k, y = -170 * k; g.save(); const gl = g.createRadialGradient(x, y, 2, x, y, 54); gl.addColorStop(0, 'rgba(255,196,80,0.8)'); gl.addColorStop(1, 'rgba(255,176,60,0)'); g.fillStyle = gl; g.fillRect(x - 56, y - 56, 112, 112); g.restore(); pin(g, part('s.lamp', [-20, -24, 20, 24], (h) => { const B = oval(0, 0, 13, 14, 0, 24); S.fillRows(h, B, '#ffd45e', { w: 4, under: 0.94 }); S.outline(h, B, P.ink, { w: 3.6 }); for (const y2 of [-14, 14]) S.satin(h, cv([[-7, y2], [7, y2]]), 5, '#c23a22', { w: 3.4 }); }, { shadow: 0, px: 0, py: 0, res: 2.4 }), { x, y }); }
     if (q.spear === 'down') pin(g, spear('spd', [22, -150], [22, -14]));
     const tunic = shapeAt(id + 'tun', [[-17, -80], [0, -84], [17, -80], [25, -28, 1], [-25, -28, 1]], k, col, 'laid', { w, bars: 17, tack: 14, barC: q.side === 'r' ? P.redL : P.blueL, seed: 3, lw: 4.4, ...R });
     pin(g, tunic);
@@ -88,9 +89,9 @@
   }
   // its own small cloud, raining on nobody else. t: seconds (the drops fall)
   function cloud(g, x, y, k, t, o = {}) {
-    const id = `cloud.${k}`, C1 = part(id, [-50 * k, -30 * k, 50 * k, 22 * k], (h) => { const Q = sm(sc([[-38, 8], [-42, -6], [-26, -14], [-14, -24], [4, -22], [14, -16], [30, -16], [40, -2], [34, 10], [0, 12]], k)); S.fillRows(h, Q, '#8fa3b4', { w: 5 }); S.outline(h, Q, P.ink, { w: 4.2 }); }, { res: 2, blur: 3 });
+    const id = `cloud.${k}`, C1 = part(id, [-50 * k, -30 * k, 50 * k, 22 * k], (h) => { const Q = sm(sc([[-38, 8], [-42, -6], [-26, -14], [-14, -24], [4, -22], [14, -16], [30, -16], [40, -2], [34, 10], [0, 12]], k)); S.fillRows(h, Q, '#8fa3b4', { w: o.w || 5 }); S.outline(h, Q, P.ink, { w: o.lw || 4.2 }); }, { res: o.w ? 1.2 : 2, blur: 3 });
     const f = Math.floor(t * 10);                                          // drops step ten times a second
-    for (let i = 0; i < 6; i++) { const u = ((f * 0.21 + i * 0.37) % 1), dx = (-30 + i * 12) * k, dy = (14 + u * (o.fall || 34)) * k; g.strokeStyle = '#3f86ad'; g.lineWidth = 3.4; g.lineCap = 'round'; g.globalAlpha = u > 0.85 ? 0.4 : 1; g.beginPath(); g.moveTo(x + dx, y + dy); g.lineTo(x + dx - 2 * k, y + dy + 7 * k); g.stroke(); g.globalAlpha = 1; }
+    for (let i = 0; i < (o.drops || 6); i++) { const n = o.drops || 6, u = ((f * 0.21 + i * 0.37) % 1), dx = (-32 + i * 66 / (n - 1)) * k, dy = (14 + u * (o.fall || 34)) * k; g.strokeStyle = '#3f86ad'; g.lineWidth = Math.max(3.4, 1.7 * k); g.lineCap = 'round'; g.globalAlpha = u > 0.85 ? 0.4 : 1; g.beginPath(); g.moveTo(x + dx, y + dy); g.lineTo(x + dx - 2 * k, y + dy + 7 * k); g.stroke(); g.globalAlpha = 1; }
     pin(g, C1, { x, y, px: 0, py: 0 });
   }
 
@@ -164,7 +165,7 @@
     g.drawImage(floorCloth(), -20, 1340);
     pin(g, part('win', [40, 300, 530, 830], (h) => {
       const V = sm(WIN); h.save(); S.trace(h, V); h.clip(); S.under(h, V, '#0c1530', 1); S.sew(h, S.laid(V, { w: 7, ang: 0, seed: 12 }), '#101c3d', { w: 7, sheen: 0.06 });
-      for (const [x, y] of [[132, 470], [180, 420], [304, 440], [420, 540], [150, 560], [254, 396], [230, 510], [440, 460]]) { S.stem(h, cv([[x - 7, y], [x + 7, y]]), '#e9dfc8', { w: 3 }); S.stem(h, cv([[x, y - 7], [x, y + 7]]), '#e9dfc8', { w: 3 }); }
+      for (const [x, y] of [[132, 470], [180, 420], [304, 440], [420, 540], [150, 560], [254, 396], [230, 510], [440, 460]]) star(h, x, y, 7);
       S.sew(h, S.rows(oval(366, 478, 32, 32), { w: 5.4 }), '#f3ebd8', { w: 5.4 });
       const hill = (P0, c, s) => { const Q = sm(P0); S.fillLaid(h, Q, c, { w: 7, ang: -0.12, bars: 0, seed: s }); S.stem(h, cv(P0.slice(1, -1)), '#9fb4cf', { w: 5 }); };
       hill(H1, '#2b4a72', 3); hill(H2, '#35637c', 4); h.restore(); FR(h, WIN, 20, '#8a94ad'); FR(h, [[66, 782], [498, 782]], 24, '#8a94ad');
@@ -219,7 +220,7 @@
   const curl2 = (x, y, r) => { const p = []; for (let a = 0; a < 9; a += 0.5) p.push([x + Math.cos(a) * r * (1 - a / 11), y + Math.sin(a) * r * (1 - a / 11)]); return cv(p); };
   function sword(g, q = {}) {
     const K0 = part('sword', [-74, -64, 560, 64], (h) => {
-      const B = sm([[40, -21, 1], [430, -18], [500, -12], [540, 0, 1], [500, 12], [430, 18], [40, 21, 1]]); S.fillLaid(h, B, '#dce3e8', { w: 7, ang: 0, bars: 0, seed: 8, under: 0.75 }); S.stem(h, cv([[52, 0], [470, 0]]), '#8d9cab', { w: 6 }); S.outline(h, B, P.ink, { w: 6 });
+      const B = sm([[40, -21, 1], [430, -18], [500, -12], [540, 0, 1], [500, 12], [430, 18], [40, 21, 1]]); S.fillLaid(h, B, '#b4c3d1', { w: 7, ang: 0, bars: 0, seed: 8, under: 0.75 }); S.stem(h, cv([[52, -11], [480, -9]]), '#eef4f8', { w: 5 }); S.stem(h, cv([[52, 0], [470, 0]]), '#6f8193', { w: 6 }); S.outline(h, B, P.ink, { w: 8 });
       S.satin(h, cv([[-34, 0], [28, 0]]), 30, P.ink, { w: 5, twist: 0 }); S.satin(h, cv([[-32, 0], [26, 0]]), 22, '#7c4a35', { w: 6 }); S.satin(h, cv([[-20, 0], [-14, 0]]), 23, P.gold, { w: 5 }); S.satin(h, cv([[4, 0], [10, 0]]), 23, P.gold, { w: 5 });
       const D = oval(36, 0, 14, 46); S.fillRows(h, D, P.gold, { w: 6 }); S.outline(h, D, P.ink, { w: 5.6 }); S.knot(h, -48, 0, 20, P.ink); S.knot(h, -48, 0, 16.5, P.gold);
     }, { px: 0, py: 0, sh: 0.5 });
@@ -235,7 +236,7 @@
     }
     soldier(g, { side: 'r', x: 386, y: Y, boy: 1, face: q.face || 'side', spear: 'down', tip: -0.26, look: q.look, ...(q.redBoy || {}) });
     soldier(g, { side: 'b', x: 694, y: Y, boy: 1, blind: 1, face: 'side', spear: 'up', flip: 1, tip: 0.06, ...(q.blueBoy || {}) });
-    if (q.goat !== false) { goat(g, { x: 524, y: Y, k: 1.16, head: 'graze', ...(q.goat || {}) }); cloud(g, 536, Y - 108, 0.8, t, { fall: 22 }); }
+    if (q.goat !== false) { goat(g, { x: 524, y: Y, k: 1.16, head: 'graze', ...(q.goat || {}) }); cloud(g, 520, Y - 98, 0.74, t, { fall: 20 }); }
   }
   // ------------------------------------------------------------------ the last picture: hills at night, two lines going home, two boys and a cheese
   function lantern(g, x, y, k = 1) { g.save(); const gl = g.createRadialGradient(x, y, 2, x, y, 46 * k); gl.addColorStop(0, 'rgba(255,214,120,0.55)'); gl.addColorStop(1, 'rgba(255,214,120,0)'); g.fillStyle = gl; g.fillRect(x - 50 * k, y - 50 * k, 100 * k, 100 * k); g.restore(); pin(g, part('lamp' + k, [-14 * k, -14 * k, 14 * k, 14 * k], (h) => { S.knot(h, 0, 0, 8.6 * k, '#0b1225'); S.knot(h, 0, 0, 6.6 * k, '#ffd66e'); }, { shadow: 0, res: 2, px: 0, py: 0 }), { x, y }); }
@@ -244,10 +245,11 @@
     [[[-30, 1120, 1], [-30, 960, 1], [220, 918], [520, 966], [800, 900], [1110, 958, 1], [1110, 1300, 1], [-30, 1300, 1]], '#2b5474', '#8fb0c4'],
     [[[-30, 1300, 1], [-30, 1180, 1], [300, 1132], [540, 1120], [780, 1132], [1110, 1180, 1], [1110, 1960, 1], [-30, 1960, 1]], '#2f6a6a', '#a9cdbf'],
   ];
+  const star = (h, x, y, k, w = 3) => { for (const a of [0.3, 1.347, 2.394]) S.stem(h, cv([[x - Math.cos(a) * k, y - Math.sin(a) * k], [x + Math.cos(a) * k, y + Math.sin(a) * k]]), '#efe6d2', { w }); };   // six points: a star, never a cross
   function hills(g) {
     sky(g, 'night', -20, 1100, [[0, '#0d1733'], [420, '#16244c'], [760, '#26407a'], [1000, '#31508a']], { seed: 81, mix: 80 });
     pin(g, part('nightsky', [-20, 200, 1100, 760], (h) => {
-      const r = S.rng(17); for (let i = 0; i < 26; i++) { const x = 40 + r() * 1000, y = 250 + r() * 380; if (Math.hypot(x - 540, y - 470) < 150) continue; const k = 4 + r() * 5; S.stem(h, cv([[x - k, y], [x + k, y]]), '#efe6d2', { w: 2.8 }); S.stem(h, cv([[x, y - k], [x, y + k]]), '#efe6d2', { w: 2.8 }); }
+      const r = S.rng(17); for (let i = 0; i < 26; i++) { const x = 40 + r() * 1000, y = 250 + r() * 380; if (Math.hypot(x - 540, y - 470) < 150) continue; const k = 4 + r() * 5; star(h, x, y, k, 2.6); }
     }, { shadow: 0 }));
     HILLS.forEach(([P0, c, e], i) => pin(g, part('hill' + i, S.bbox(sm(P0), 12), (h) => { const Q = sm(P0); S.fillLaid(h, Q, c, { w: 8, ang: [-0.1, 0.08, 0.02][i], bars: 96, tack: 200, barC: S.lit(S.hex(c), 1.12), seed: 90 + i, sheen: 0.06 }); S.stem(h, cv(P0.slice(1, -2)), e, { w: 6 }); }, { shadow: 0 })));
   }
@@ -265,11 +267,11 @@
     const L = (n, p, col = P.ink, w = 4.6) => pin(g, K.line(id + n, p, col, w));
     if (r) for (const [x, y] of [[352, 902], [372, 914], [340, 922], [384, 898]]) { g.fillStyle = '#a5603a'; g.beginPath(); g.arc(x, y, 3.4, 0, S.TAU); g.fill(); }
     L('ala', [[420, 890], [406, 908], [416, 926]]); L('nos', [[428, 926], [436, 920]], P.ink, 4);
-    if (!q.blind) { K.eye(g, id + '.eye', { x: 370, y: 862, w: 24, h: 16, open: q.open ?? 0.9, look: q.look || [0.7, 0.3], skin: P.skin, bag: 0 }); L('brow', r ? [[346, 832], [372, 824], [398, 832]] : [[346, 834], [372, 828], [396, 834]], r ? '#9a5526' : P.silver, 6.4); }
+    if (!q.blind) { K.eye(g, id + '.eye', { x: 370, y: 862, w: 24, h: 16, open: q.open ?? 0.9, look: q.look || [0.7, 0.3], skin: P.skin, bag: 0 }); L('brow', r ? [[346, 832], [372, 824], [398, 832]] : [[346, 834], [372, 828], [396, 834]], r ? '#9a5526' : '#3b2a2c', 6.4); }
     if (jw > 0.15) { const n = Math.round(jw * 3); pin(g, part(id + 'mo' + n, [350, 930, 440, 1010], (h) => { const Q = sm([[372, 960], [398, 954], [416, 958], [410, 970 + n * 5], [388, 974 + n * 6]]); S.fillRows(h, Q, P.mouth, { w: 4.6 }); S.outline(h, Q, P.ink, { w: 4.2 }); }, { shadow: 0 })); } else L('sm', [[416, 960], [396, 972], [372, 966], [362, 954]]);
     L('cheek', [[344, 940], [352, 962], [348, 982]], P.skinD, 4);
     pin(g, sh('ear', [[232, 862], [254, 852], [268, 872], [262, 906], [242, 916], [230, 896]], P.skinD, { w: 5 }));
-    pin(g, K.flow(id + 'hair', [[206, 830], [200, 872], [214, 912]], [[238, 826], [232, 866], [232, 902]], r ? P.ging : P.silver, { w: 5.4, seed: 3, lw: 4.4 }));
+    pin(g, K.shape(id + 'mop', r ? [[186, 880], [178, 806], [206, 746], [280, 722], [356, 736], [404, 786], [424, 836, 1], [392, 822], [372, 846, 1], [346, 816], [318, 840, 1], [292, 812], [262, 842, 1], [246, 838], [240, 900, 1], [222, 872], [206, 912, 1]] : [[196, 886], [184, 806], [214, 744], [290, 722], [360, 740], [400, 790], [410, 842, 1], [378, 816], [350, 838, 1], [330, 808], [296, 834, 1], [272, 814], [252, 850, 1], [244, 902, 1], [228, 876], [212, 918, 1]], r ? P.ging : '#3b2a2c', 'rows', { w: 5.8, lw: 5, seed: 3, top: (h) => { for (const q0 of [[[214, 800], [250, 760], [310, 744]], [[232, 822], [276, 782], [344, 768]], [[300, 800], [340, 784], [382, 800]]]) S.stem(h, cv(q0), r ? '#8a4a1e' : '#59434a', { w: 4 }); } }));
     pin(g, part(id + 'helm', [70, 520, 580, 900], (h) => {
       const D = sm([[132, 812, 1], [128, 720], [170, 622], [262, 566], [354, 562], [446, 612], [492, 706], [494, 806, 1], [310, 778]]); S.fillRows(h, D, '#aeb8c8', { w: 7, seed: 6, shade: (x, y, d) => 0.88 + 0.22 * d }); S.outline(h, D, P.ink, { w: 6 });
       S.stem(h, cv([[196, 640], [176, 700], [172, 764]]), '#dfe6ee', { w: 6 }); for (const [x, y] of [[180, 790], [246, 776], [312, 770], [378, 774], [444, 788]]) { S.knot(h, x, y, 8, P.ink); S.knot(h, x, y, 5.8, '#e6ebf0'); }
@@ -285,12 +287,18 @@
   function goatHead(g, q = {}) {
     const W = '#f1e8d5', H = '#8c7a62', ch = q.chew || 0; g.save(); g.translate(q.x || 0, q.y || 0); if (q.s) { g.translate(540, 1000); g.scale(q.s, q.s); g.translate(-540, -1000); }
     const f = (n, p, c, o = {}) => K.shape('gh.' + n, p, c, 'rows', { w: 6.4, lw: 5.6, under: 0.84, ...o });
-    pin(g, f('neck', [[482, 1010], [598, 1010], [628, 1200], [452, 1200]], W, { seed: 4 }));
+    if (q.neck !== 0) pin(g, f('neck', [[484, 1000], [596, 1000], [612, 1120], [632, 1300, 1], [448, 1300, 1], [468, 1120]], W, { seed: 4 }));
     for (const s of [-1, 1]) { const A = cv([[540 + s * 24, 878], [540 + s * 34, 812], [540 + s * 52, 752], [540 + s * 84, 712], [540 + s * 112, 710]]); pin(g, part('gh.horn' + s, S.bbox(A, 30), (h) => { S.satin(h, A, (t) => 41 - 27 * t, P.ink, { w: 5.4, twist: 0 }); S.satin(h, A, (t) => 32 - 25 * t, H, { w: 5.4 }); }));
       pin(g, f('ear' + s, [[540 + s * 56, 902], [540 + s * 98, 888], [540 + s * 134, 912], [540 + s * 104, 934], [540 + s * 64, 930]], '#e3d3b8', { px: 540 + s * 56, py: 912 }), { r: s * (q.ear || 0) }); }
     pin(g, f('face', [[540, 852], [584, 862], [604, 902], [596, 962], [574, 1028], [540, 1052], [506, 1028], [484, 962], [476, 902], [496, 862]], W, { seed: 6, shade: (x, y, d) => 0.92 + 0.14 * d }));
     pin(g, K.flow('gh.tuft', [[516, 846], [508, 884], [524, 922]], [[566, 846], [572, 884], [548, 926]], '#d8caae', { w: 5.6, seed: 4, lw: 4.6 }));
-    for (const s of [-1, 1]) { const x = 540 + s * 33, y = 932, id = 'gh.eye' + s; pin(g, part(id, [x - 34, y - 30, x + 34, y + 30], (h) => { const Q = oval(x, y, 21, 16, 0, 26); S.fillRows(h, Q, '#dca42e', { w: 4.6 }); S.outline(h, Q, P.ink, { w: 4.4 }); S.satin(h, cv([[x - 13, y + 1], [x + 13, y + 1]]), 9, '#1d1620', { w: 4, twist: 0 }); const T = sm([[x - 25, y - 3, 1], [x - 20, y - 19], [x, y - 24], [x + 20, y - 19], [x + 25, y - 3, 1]]); S.fillRows(h, T, '#e6dac2', { w: 4.6 }); S.stem(h, cv([[x - 25, y - 3], [x + 25, y - 3]]), P.ink, { w: 6 }); }, { shadow: 0 })); }
+    const lid = Math.round((q.lid ?? 1) * 3), pu = q.pup || [0, 0];                    // lid 1 = half shut, unimpressed; 0 = wide open
+    for (const s of [-1, 1]) {
+      const x = 540 + s * 33, y = 932, B0 = [x - 36, y - 40, x + 36, y + 32], ly = y - 19 + lid * 5.4;
+      pin(g, part('gh.eb' + s, B0, (h) => { const Q = oval(x, y, 22, 18, 0, 26); S.fillRows(h, Q, '#e0a92f', { w: 4.6 }); S.outline(h, Q, P.ink, { w: 4.6 }); }, { shadow: 0 }));
+      pin(g, part('gh.pu' + s, B0, (h) => S.satin(h, cv([[x - 13, y + 1], [x + 13, y + 1]]), 9.5, '#1d1620', { w: 4, twist: 0 }), { shadow: 0 }), { x: pu[0] * 6, y: pu[1] * 8 });
+      pin(g, part('gh.li' + s + lid, B0, (h) => { const T = sm([[x - 26, ly, 1], [x - 21, y - 20], [x, y - 26], [x + 21, y - 20], [x + 26, ly, 1]]); S.fillRows(h, T, '#e6dac2', { w: 4.6 }); S.stem(h, cv([[x - 26, ly], [x + 26, ly]]), P.ink, { w: 6.4 }); }, { shadow: 0 }), { r: (q.cross || 0) * s, px: x, py: y });
+    }
     if (q.behind) q.behind(g);
     const mx = ch * 13, my = Math.abs(ch) * 7;
     pin(g, K.flow('gh.beard', [[516, 1046], [510, 1092], [522, 1150], [538, 1186]], [[564, 1046], [572, 1092], [558, 1150], [542, 1188]], '#d8caae', { w: 5.6, seed: 7, lw: 5, px: 540, py: 1046 }), { x: mx, y: my, r: -ch * 0.12 });
@@ -303,8 +311,9 @@
     pin(g, part('cheese', [170, 1080, 910, 1430], (h) => {
       const B = sm([[214, 1168, 1], [866, 1168, 1], [866, 1330], [700, 1388], [540, 1400], [380, 1388], [214, 1330]]), T = oval(540, 1168, 326, 62, 0, 90);
       S.fillLaid(h, B, '#d9982c', { w: 8, ang: 1.5708, bars: 0, seed: 21, fold: (x) => 1.12 - Math.abs(x - 540) / 900 }); S.outline(h, B, P.ink, { w: 6.4 }); S.fillRows(h, T, '#f4d474', { w: 7.4, seed: 22 }); S.outline(h, T, P.ink, { w: 6 });
-      for (const [x, y, r] of [[330, 1268, 25], [474, 1310, 18], [612, 1262, 29], [742, 1304, 20], [806, 1236, 14], [270, 1330, 13], [560, 1360, 13]]) { S.fillRows(h, oval(x, y, r * 1.1, r, 0, 26), '#a86f1f', { w: 5 }); S.outline(h, oval(x, y, r * 1.1, r, 0, 26), P.ink, { w: 4.4 }); }
-      for (const [x, y, r] of [[400, 1160, 15], [660, 1176, 18], [560, 1146, 9]]) { S.fillRows(h, oval(x, y, r * 1.5, r * 0.6, 0, 22), '#c98f30', { w: 4.4 }); S.outline(h, oval(x, y, r * 1.5, r * 0.6, 0, 22), P.ink, { w: 3.8 }); }
+      { const C0 = sm([[540, 1168, 1], [856, 1183, 1], [856, 1338, 1], [762, 1370, 1], [762, 1213, 1]]); S.fillRows(h, C0, '#fae7a4', { w: 7, seed: 24 }); S.outline(h, C0, P.ink, { w: 6 }); S.stem(h, cv([[762, 1213], [762, 1370]]), P.ink, { w: 6 }); for (const [x, y, r] of [[808, 1250, 17], [828, 1310, 11], [742, 1194, 7]]) { S.fillRows(h, oval(x, y, r * 0.8, r, 0, 22), '#d9b04e', { w: 4.6 }); S.outline(h, oval(x, y, r * 0.8, r, 0, 22), P.ink, { w: 3.8 }); } }
+      for (const [x, y, r] of [[330, 1268, 25], [474, 1310, 18], [612, 1262, 29], [700, 1322, 17], [270, 1330, 13], [560, 1360, 13]]) { S.fillRows(h, oval(x, y, r * 1.1, r, 0, 26), '#a86f1f', { w: 5 }); S.outline(h, oval(x, y, r * 1.1, r, 0, 26), P.ink, { w: 4.4 }); }
+      for (const [x, y, r] of [[400, 1160, 15], [520, 1192, 14], [640, 1142, 10]]) { S.fillRows(h, oval(x, y, r * 1.5, r * 0.6, 0, 22), '#c98f30', { w: 4.4 }); S.outline(h, oval(x, y, r * 1.5, r * 0.6, 0, 22), P.ink, { w: 3.8 }); }
     }), q);
   }
   // the men on the hills, going home both ways, a lantern each. t: seconds
@@ -322,6 +331,53 @@
     cheese(g, { y: 26, ...(q.cheese || {}) });
     if (q.front) q.front(g);
   }
-  function moon(g, x, y, r) { pin(g, part(`moon${x}_${y}_${r}`, [x - r - 60, y - r - 60, x + r + 60, y + r + 60], (h) => { const Q = oval(x, y, r, r, 0, 80); S.under(h, Q, '#e9e3cf', 0.85); S.sew(h, S.rows(Q, { w: 7, seed: 9, shade: (a, b, d) => 0.9 + d * 0.16 }), '#ece6d2', { w: 7, sheen: 0.16 }); S.outline(h, Q, '#8d97b0', { w: 5.4 }); for (const [a, b, c] of [[-60, -50, 20], [50, -70, 14], [70, 20, 18], [-30, 60, 16]]) S.sew(h, S.rows(oval(x + a, y + b, c, c, 0, 20), { w: 5 }), '#cfcabb', { w: 5 }); }, { sh: 0.1 })); }
-  window.WORLD = { bed, goatHead, moon, lines, wedge, lastPicture, hills, boy, cheese, lantern, sky, sun, goingHome, strip, sword, room, bag, yarn, NIGHT, LAMP, soldier, goat, cloud, table, spears, hemBand, shapeAt, sc, STEEL };
+  // the goat to itself: side on, its head turned to us, wet. x y = between its feet; up 0..1 = how far the head has come up
+  function goatBig(g, q = {}) {
+    const W = '#f1e8d5', u = q.up ?? 1, t = q.t || 0; g.save(); g.translate(q.x, q.y);
+    const f = (n, p, c, o = {}) => K.shape('gb.' + n, p, c, 'rows', { w: 9, lw: 9.5, under: 0.84, blur: 7, ...o }), leg = (n, a, b) => { const A = cv([a, b]); pin(g, part('gb.' + n, S.bbox(A, 60), (h) => { S.satin(h, A, 74, P.ink, { w: 7, twist: 0 }); S.satin(h, A, 58, W, { w: 7 }); S.satin(h, cv([[b[0], b[1] - 34], [b[0], b[1] + 4]]), 61, '#4b3a44', { w: 7 }); }, { blur: 7 })); };
+    leg('l1', [-322, -270], [-334, -6]); leg('l2', [-196, -260], [-184, -4]); leg('l3', [90, -260], [84, -6]); leg('l4', [204, -270], [218, -4]);
+    { const A = cv([[-392, -500], [-456, -556], [-446, -640]]); pin(g, part('gb.tail', S.bbox(A, 60), (h) => { S.satin(h, A, (k) => 70 - 24 * k, P.ink, { w: 7, twist: 0 }); S.satin(h, A, (k) => 54 - 22 * k, W, { w: 7 }); }, { px: -392, py: -500 }), { r: Math.sin(t * 9) * 0.12 }); }
+    pin(g, f('body', [[-400, -500], [-312, -590], [-70, -604], [130, -612], [262, -596], [312, -440], [280, -290], [150, -232], [-70, -214], [-300, -232], [-396, -330]], W, { seed: 4, top: (h) => { for (let i = 0; i < 16; i++) { const x = -330 + i * 36, y = -290 + (i % 3) * 16; S.stem(h, cv([[x, y], [x - 7, y + 46], [x + 4, y + 88]]), i % 2 ? '#cfc4ab' : '#ddd1b8', { w: 6.6 }); } } }));
+    for (let i = 0; i < 6; i++) { const k = (t * 1.6 + i * 0.37) % 1; g.save(); g.globalAlpha *= 1 - k; g.strokeStyle = '#3f86ad'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); const x = -300 + i * 70, y = -196 + k * 150; g.moveTo(x, y); g.lineTo(x - 2, y + 22); g.stroke(); g.restore(); }   // wet through
+    g.save(); g.translate(168, -352 + 260 * (1 - u)); g.scale(2.12, 2.12); g.translate(-540, -1010); goatHead(g, { chew: q.chew || 0, ear: q.ear || 0, lid: q.lid ?? 1, pup: q.pup || [0, 0], cross: q.cross || 0, neck: 0 }); g.restore();
+    g.restore();
+    cloud(g, q.x - 208, q.y - 742, 4.4, t, { fall: 34, w: 9, lw: 8, drops: 11 });
+  }
+  // The last picture, part for part the first: a boy where each king was, a cheese where the table was, a low moon where the sun was, and the goat
+  // where she was. w: the clock on twos; T: the film's times
+  const EAT = [[-60, 1290], [100, 1282], [330, 1296], [560, 1300], [712, 1282], [764, 1206], [728, 1080], [650, 972], [566, 914]];
+  function meadow(g) {
+    pin(g, part('meadow', [-20, 1440, 1100, 1930], (h) => {
+      const r = S.rng(23); for (let i = 0; i < 34; i++) { const x = r() * 1080, y = 1490 + r() * 400, k = 0.7 + r() * 0.8, c = r() < 0.5 ? '#7fae8c' : '#4f8f7c'; for (const d of [-1, 0, 1]) S.stem(h, cv([[x + d * 5 * k, y], [x + d * 9 * k, y - 18 * k], [x + d * 17 * k, y - (d ? 30 : 38) * k]]), c, { w: 5 }); if (r() < 0.36) { const fx = x + (r() - 0.5) * 60, fy = y - 24 * k; for (let a = 0; a < 5; a++) S.knot(h, fx + Math.cos(a * 1.257) * 8, fy + Math.sin(a * 1.257) * 8, 5.4, '#efe6d2'); S.knot(h, fx, fy, 4.6, '#dba02a'); } }
+    }, { shadow: 0 }));
+  }
+  function lastPicture2(g, q) {
+    const { t, w, T } = q, L = window.LT, bk = (u, k = 1) => { u = clamp(u); const c = 1.7 * k; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+    hills(g); moon(g, 838, 452, 92, '#f0c25e'); lines(g, t); meadow(g);
+    const up = bk((w - T.goatUp) / 0.26, 0.7), part2 = bk((w - T.goatUp - 0.02) / 0.2, 0.8), ch = t > T.eat ? Math.sin(w * 13) : 0, tk = clamp((w - T.tink + 0.08) / 0.08), hit = t > T.tink ? Math.exp(-(t - T.tink) * 9) * Math.sin((t - T.tink) * 46) : 0;
+    // the string: how far it has been pulled in, letter by letter
+    const P0 = cv(EAT, 6), D = [0]; for (let i = 1; i < P0.length; i++) D.push(D[i - 1] + Math.hypot(P0[i][0] - P0[i - 1][0], P0[i][1] - P0[i - 1][1])); const LEN = D[D.length - 1], at = (s) => { s = clamp(s, 0, LEN); let i = 1; while (i < D.length - 1 && D[i] < s) i++; const f = (s - D[i - 1]) / Math.max(1e-6, D[i] - D[i - 1]); return [lerp(P0[i - 1][0], P0[i][0], f), lerp(P0[i - 1][1], P0[i][1], f), Math.atan2(P0[i][1] - P0[i - 1][1], P0[i][0] - P0[i - 1][0])]; };
+    const CAP = 116, word = 'WET GOAT', cs = []; { let s = 246; for (const c of word) { if (c === ' ') { s += 34 * CAP / 100; continue; } const gw = L.glyph(c) * CAP / 100; cs.push([c, s + gw / 2]); s += gw + 13 * CAP / 100; } }
+    const swing = t < T.goatUp + 0.2 ? 0 : Math.sin((t - T.goatUp) * 9) * 0.13 * Math.exp(-(t - T.goatUp - 0.2) * 1.8), bites = 7, e = clamp((t - T.eat) / (T.end - T.eat + 0.16)) * bites, pull = t < T.eat ? 0 : (() => { const i = Math.floor(e), f = clamp((e - i) / 0.55), ends = cs.map(([, c]) => LEN - c + 26).reverse(), A = i ? ends[i - 1] : 0, B = ends[Math.min(i, bites - 1)]; return lerp(A, B, bk(f, 0.4)); })();
+    const letters = (h, mouth) => cs.forEach(([c, s0], i) => { const s = s0 + pull, inM = s > LEN - 92; if (s > LEN + 10 || inM !== mouth) return; const [x, y, a] = at(s), rise = clamp((s - (LEN - 330)) / 150); L.one(h, c, 'scarlet', CAP, x, y, (1 - rise) * (swing * (0.7 + 0.3 * Math.sin(i * 2.1)) + clamp(a, -0.12, 0.12) * 0.4) + rise * (a + 0.9) * 0.6, { s: 1 - 0.42 * clamp((s - (LEN - 170)) / 170) }); });
+    const thread = (h) => { const Q = []; for (let i = 0; i <= 40; i++) { const p = at(lerp(0, LEN, i / 40)); Q.push([p[0], p[1]]); } S.stem(h, Q, '#d2301c', { w: 7, tilt: 0.12, sheen: 0.3 }); };
+    if (up > 0.02) {
+      g.save(); g.translate(0, -151 + 620 * (1 - up)); g.translate(540, 1000); g.scale(1.6, 1.6); g.translate(-540, -1000);
+      goatHead(g, { chew: ch * 0.6, ear: Math.sin(w * 6) * 0.06, lid: 1, behind: up < 0.98 ? null : (h) => { h.save(); h.translate(540, 1000); h.scale(1 / 1.6, 1 / 1.6); h.translate(-540, -1000 + 151); letters(h, true); h.restore(); } }); g.restore();
+      cloud(g, 540, 372 + 500 * (1 - up), 2.1, t, { fall: 40 });
+    }
+    // the boys: brim to brim, then out of its way
+    const lean = 24 * bk(tk, 0.8), out = 145 * part2, sg = 'wait';
+    for (const d of [1, -1]) {
+      const tx = 60 + lean - out + (d > 0 ? hit * 4 : -hit * 4);
+      g.save(); if (d < 0) { g.translate(1080, 0); g.scale(-1, 1); } g.translate(tx, 196); g.scale(0.86, 0.86);
+      const startled = t >= T.goatUp && t < T.goatUp + 0.5, chew = t < T.tink - 0.5 ? (Math.sin(w * 11 + d) > 0 ? 0.6 : 0) : 0;
+      boy(g, { side: d > 0 ? 'r' : 'b', blind: d < 0 && !(t > T.goatUp + 0.12), tip: (d > 0 ? -0.09 : 0.05) - 0.06 * part2 + hit * 0.05, lift: startled ? -16 : 0, jaw: startled ? 0.9 : chew, open: startled ? 1.25 : 0.9, look: t < T.goatUp ? [0.7, 0.15] : [0.9, -0.55], nod: -0.05 * part2, arm: t < T.goatUp, hand: [404, 1052], wedge: t < T.goatUp ? 0.34 : 0 });
+      g.restore();
+    }
+    cheese(g, { y: 44, sx: 1.14, sy: 1.04, px: 540, py: 1290 });
+    if (up > 0.98) { thread(g); letters(g, false); }
+  }
+  function moon(g, x, y, r, c = '#ece6d2') { const gold = c !== '#ece6d2'; pin(g, part(`moon${x}_${y}_${r}`, [x - r - 60, y - r - 60, x + r + 60, y + r + 60], (h) => { const Q = oval(x, y, r, r, 0, 80), k = r / 118; S.under(h, Q, c, 0.85); S.sew(h, S.rows(Q, { w: 7, seed: 9, shade: (a, b, d) => 0.9 + d * 0.16 }), c, { w: 7, sheen: 0.16 }); S.outline(h, Q, gold ? '#a8651b' : '#8d97b0', { w: 5.4 }); for (const [a, b, z] of [[-74, -56, 20], [66, -78, 14], [84, 18, 18], [-78, 44, 13]]) S.sew(h, S.rows(oval(x + a * k, y + b * k, z * k, z * k, 0, 24), { w: 5 }), gold ? '#d9a63f' : '#cfcabb', { w: 5 }); }, { sh: 0.1 })); }
+  window.WORLD = { star, bed, goatBig, lastPicture2, goatHead, moon, lines, wedge, lastPicture, hills, boy, cheese, lantern, sky, sun, goingHome, strip, sword, room, bag, yarn, NIGHT, LAMP, soldier, goat, cloud, table, spears, hemBand, shapeAt, sc, STEEL };
 })();

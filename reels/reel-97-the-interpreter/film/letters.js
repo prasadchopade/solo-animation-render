@@ -57,7 +57,7 @@
     scarlet: { c: '#d2301c', e: '#5c1414', ed: 4, sheen: 0.26 },
     flame: { c: '#f2563a', e: '#1a1020', ed: 6, sheen: 0.22 },
     woad: { c: '#2c6088', e: '#142a44', ed: 4, sheen: 0.28 },
-    gold: { c: '#e2a51e', e: '#4a2a10', ed: 7, sheen: 0.62 },
+    gold: { c: '#e29a10', e: '#3c1f0b', ed: 10, sheen: 0.55 },
     ink: { c: '#33253a', e: '#1c1322', ed: 2, sheen: 0.24 },
     cream: { c: '#f3e9d2', e: '#0e1830', ed: 6, sheen: 0.1 },
     sky: { c: '#8fc3de', e: '#0e1830', ed: 6, sheen: 0.2 },
@@ -120,6 +120,12 @@
       let q = r; if (Math.cos(q) < 0) q += Math.PI; S.pin(g, Kp, { x, y: y + 1, r: q * (o.follow ?? 0.8) + sw, sh: 0.3 });
     }
   }
+  // one letter by itself, hung by the middle of its top edge: x y, r (turned), s (scale). For letters that have left the cloth
+  function one(g, ch, st, cap, x, y, r = 0, o = {}) {
+    const k = cap / 100, w = G[ch][0] * k, K1 = S.part(`str|${ch}|${st}|${cap}`, [-w / 2 - 8, -8, w / 2 + 8, cap * (ch === ',' ? 1.2 : 1) + 10], (h) => sewLetter(h, { ch, x: -w / 2, y: 0, k }, st), { blur: 3, px: 0, py: 0 });
+    S.pin(g, K1, { x, y, r, s: o.s, a: o.a, sh: o.sh ?? 0.3 });
+  }
+  const glyph = (ch) => G[ch][0];
   const strungLen = (text, cap, track = 9) => { let s = 0; for (const ch of text) s += (ch === ' ' ? 26 : G[ch][0] + track) * cap / 100; return s; };
-  window.LT = { strung, strungLen, G, T, row, width, draw, holes, sewLetter, stitches, STYLE, tip };
+  window.LT = { strung, strungLen, one, glyph, G, T, row, width, draw, holes, sewLetter, stitches, STYLE, tip };
 })();
