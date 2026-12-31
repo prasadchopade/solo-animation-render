@@ -1,0 +1,968 @@
+{
+ "note": "Single source of truth for picture + sound, in SECONDS (bpm 60, so one beat is one second). film.js reads the marks via film/data.js; sync.mjs turns sfx into cues.json. No voice and no music: every sound belongs to something in the picture. The Root Cause end card: 'end' to 'done' = 3.0 s, engine/endcard.",
+ "title": "On Monday It Grew Teeth",
+ "duration": 44.2,
+ "fps": 30,
+ "bpm": 60,
+ "formats": [
+  "9x16"
+ ],
+ "music": {
+  "source": "none"
+ },
+ "mix": {
+  "music": 0,
+  "sfx": 0,
+  "vo": 0,
+  "duck": false
+ },
+ "marks": {
+  "hook": 0,
+  "end": 41.2,
+  "done": 44.2
+ },
+ "sfx": [
+  {
+   "at": 0,
+   "type": "wav",
+   "file": "audio/fx/000_growl_low.wav",
+   "gain": 1,
+   "what": "growl low"
+  },
+  {
+   "at": 1.14,
+   "type": "wav",
+   "file": "audio/fx/001_growl_open.wav",
+   "gain": 1,
+   "what": "growl open"
+  },
+  {
+   "at": 1.565,
+   "type": "wav",
+   "file": "audio/fx/002_snap.wav",
+   "gain": 1,
+   "what": "snap"
+  },
+  {
+   "at": 1.7,
+   "type": "wav",
+   "file": "audio/fx/003_cereal_bowl.wav",
+   "gain": 1,
+   "what": "cereal bowl"
+  },
+  {
+   "at": 2.26,
+   "type": "wav",
+   "file": "audio/fx/004_bird0.wav",
+   "gain": 1,
+   "what": "bird0"
+  },
+  {
+   "at": 2.4,
+   "type": "wav",
+   "file": "audio/fx/005_bird1.wav",
+   "gain": 1,
+   "what": "bird1"
+  },
+  {
+   "at": 2.51,
+   "type": "wav",
+   "file": "audio/fx/006_bird2.wav",
+   "gain": 1,
+   "what": "bird2"
+  },
+  {
+   "at": 2.52,
+   "type": "wav",
+   "file": "audio/fx/007_yawn.wav",
+   "gain": 1,
+   "what": "yawn"
+  },
+  {
+   "at": 3.0,
+   "type": "wav",
+   "file": "audio/fx/008_chatter_1.wav",
+   "gain": 1,
+   "what": "chatter 1"
+  },
+  {
+   "at": 4.07,
+   "type": "wav",
+   "file": "audio/fx/009_snatch.wav",
+   "gain": 1,
+   "what": "snatch"
+  },
+  {
+   "at": 4.18,
+   "type": "wav",
+   "file": "audio/fx/010_thump_down.wav",
+   "gain": 1,
+   "what": "thump down"
+  },
+  {
+   "at": 4.3,
+   "type": "wav",
+   "file": "audio/fx/011_cereal_wood.wav",
+   "gain": 1,
+   "what": "cereal wood"
+  },
+  {
+   "at": 4.855,
+   "type": "wav",
+   "file": "audio/fx/012_jerk.wav",
+   "gain": 1,
+   "what": "jerk"
+  },
+  {
+   "at": 5.6,
+   "type": "wav",
+   "file": "audio/fx/013_bed_creak.wav",
+   "gain": 1,
+   "what": "bed creak"
+  },
+  {
+   "at": 5.74,
+   "type": "wav",
+   "file": "audio/fx/014_little_breath.wav",
+   "gain": 1,
+   "what": "little breath"
+  },
+  {
+   "at": 5.97,
+   "type": "wav",
+   "file": "audio/fx/015_roar_tiny.wav",
+   "gain": 1,
+   "what": "roar tiny"
+  },
+  {
+   "at": 6.22,
+   "type": "wav",
+   "file": "audio/fx/016_roar_lands.wav",
+   "gain": 1,
+   "what": "roar lands"
+  },
+  {
+   "at": 6.92,
+   "type": "wav",
+   "file": "audio/fx/017_breath_in.wav",
+   "gain": 1,
+   "what": "breath in"
+  },
+  {
+   "at": 7.58,
+   "type": "wav",
+   "file": "audio/fx/018_growl_full.wav",
+   "gain": 1,
+   "what": "growl full"
+  },
+  {
+   "at": 7.9,
+   "type": "wav",
+   "file": "audio/fx/019_dive.wav",
+   "gain": 1,
+   "what": "dive"
+  },
+  {
+   "at": 7.92,
+   "type": "wav",
+   "file": "audio/fx/020_springs.wav",
+   "gain": 1,
+   "what": "springs"
+  },
+  {
+   "at": 8.4,
+   "type": "wav",
+   "file": "audio/fx/021_head_on_table.wav",
+   "gain": 1,
+   "what": "head on table"
+  },
+  {
+   "at": 8.5,
+   "type": "wav",
+   "file": "audio/fx/022_ring_rolls.wav",
+   "gain": 1,
+   "what": "ring rolls"
+  },
+  {
+   "at": 8.8,
+   "type": "wav",
+   "file": "audio/fx/023_asleep_1.wav",
+   "gain": 1,
+   "what": "asleep 1"
+  },
+  {
+   "at": 9.18,
+   "type": "wav",
+   "file": "audio/fx/024_crayon.wav",
+   "gain": 1,
+   "what": "crayon"
+  },
+  {
+   "at": 9.5,
+   "type": "wav",
+   "file": "audio/fx/025_crayon_down.wav",
+   "gain": 1,
+   "what": "crayon down"
+  },
+  {
+   "at": 10.08,
+   "type": "wav",
+   "file": "audio/fx/026_plaster_peel.wav",
+   "gain": 1,
+   "what": "plaster peel"
+  },
+  {
+   "at": 10.14,
+   "type": "wav",
+   "file": "audio/fx/027_asleep_2.wav",
+   "gain": 1,
+   "what": "asleep 2"
+  },
+  {
+   "at": 10.28,
+   "type": "wav",
+   "file": "audio/fx/028_pat_1.wav",
+   "gain": 1,
+   "what": "pat 1"
+  },
+  {
+   "at": 10.42,
+   "type": "wav",
+   "file": "audio/fx/029_pat_2.wav",
+   "gain": 1,
+   "what": "pat 2"
+  },
+  {
+   "at": 10.62,
+   "type": "wav",
+   "file": "audio/fx/030_up_on_chair.wav",
+   "gain": 1,
+   "what": "up on chair"
+  },
+  {
+   "at": 10.75,
+   "type": "wav",
+   "file": "audio/fx/031_off_the_hook.wav",
+   "gain": 1,
+   "what": "off the hook"
+  },
+  {
+   "at": 10.955,
+   "type": "wav",
+   "file": "audio/fx/032_tink.wav",
+   "gain": 1,
+   "what": "tink"
+  },
+  {
+   "at": 11.2,
+   "type": "wav",
+   "file": "audio/fx/033_low_note.wav",
+   "gain": 1,
+   "what": "low note"
+  },
+  {
+   "at": 11.485,
+   "type": "wav",
+   "file": "audio/fx/034_wings.wav",
+   "gain": 1,
+   "what": "wings"
+  },
+  {
+   "at": 12.08,
+   "type": "wav",
+   "file": "audio/fx/035_lamp_hit.wav",
+   "gain": 1,
+   "what": "lamp hit"
+  },
+  {
+   "at": 12.125,
+   "type": "wav",
+   "file": "audio/fx/036_howl.wav",
+   "gain": 1,
+   "what": "howl"
+  },
+  {
+   "at": 12.36,
+   "type": "wav",
+   "file": "audio/fx/037_lamp_squeak0.wav",
+   "gain": 1,
+   "what": "lamp squeak0"
+  },
+  {
+   "at": 12.64,
+   "type": "wav",
+   "file": "audio/fx/038_lamp_squeak1.wav",
+   "gain": 1,
+   "what": "lamp squeak1"
+  },
+  {
+   "at": 12.92,
+   "type": "wav",
+   "file": "audio/fx/039_lamp_squeak2.wav",
+   "gain": 1,
+   "what": "lamp squeak2"
+  },
+  {
+   "at": 13.0,
+   "type": "wav",
+   "file": "audio/fx/040_chatter_nearer.wav",
+   "gain": 1,
+   "what": "chatter nearer"
+  },
+  {
+   "at": 13.26,
+   "type": "wav",
+   "file": "audio/fx/041_stair1.wav",
+   "gain": 1,
+   "what": "stair1"
+  },
+  {
+   "at": 13.62,
+   "type": "wav",
+   "file": "audio/fx/042_stair2.wav",
+   "gain": 1,
+   "what": "stair2"
+  },
+  {
+   "at": 13.93,
+   "type": "wav",
+   "file": "audio/fx/043_stair3.wav",
+   "gain": 1,
+   "what": "stair3"
+  },
+  {
+   "at": 14.21,
+   "type": "wav",
+   "file": "audio/fx/044_stair4.wav",
+   "gain": 1,
+   "what": "stair4"
+  },
+  {
+   "at": 14.47,
+   "type": "wav",
+   "file": "audio/fx/045_stair5.wav",
+   "gain": 1,
+   "what": "stair5"
+  },
+  {
+   "at": 14.72,
+   "type": "wav",
+   "file": "audio/fx/046_stair6.wav",
+   "gain": 1,
+   "what": "stair6"
+  },
+  {
+   "at": 14.97,
+   "type": "wav",
+   "file": "audio/fx/047_stair7.wav",
+   "gain": 1,
+   "what": "stair7"
+  },
+  {
+   "at": 15.22,
+   "type": "wav",
+   "file": "audio/fx/048_stair8.wav",
+   "gain": 1,
+   "what": "stair8"
+  },
+  {
+   "at": 15.56,
+   "type": "wav",
+   "file": "audio/fx/049_stair_creaks.wav",
+   "gain": 1,
+   "what": "stair creaks"
+  },
+  {
+   "at": 16.1,
+   "type": "wav",
+   "file": "audio/fx/050_big_breath.wav",
+   "gain": 1,
+   "what": "big breath"
+  },
+  {
+   "at": 16.375,
+   "type": "wav",
+   "file": "audio/fx/051_door.wav",
+   "gain": 1,
+   "what": "door"
+  },
+  {
+   "at": 16.4,
+   "type": "wav",
+   "file": "audio/fx/052_ROAR.wav",
+   "gain": 1,
+   "what": "ROAR"
+  },
+  {
+   "at": 16.4,
+   "type": "wav",
+   "file": "audio/fx/053_machine.wav",
+   "gain": 1,
+   "what": "machine"
+  },
+  {
+   "at": 16.5,
+   "type": "wav",
+   "file": "audio/fx/054_hood_wings.wav",
+   "gain": 1,
+   "what": "hood wings"
+  },
+  {
+   "at": 17.105,
+   "type": "wav",
+   "file": "audio/fx/055_eek_dad.wav",
+   "gain": 1,
+   "what": "eek dad"
+  },
+  {
+   "at": 18.68,
+   "type": "wav",
+   "file": "audio/fx/056_thumb_on_the_tape.wav",
+   "gain": 1,
+   "what": "thumb on the tape"
+  },
+  {
+   "at": 19.1,
+   "type": "wav",
+   "file": "audio/fx/057_she_comes_up.wav",
+   "gain": 1,
+   "what": "she comes up"
+  },
+  {
+   "at": 19.845,
+   "type": "wav",
+   "file": "audio/fx/058_hands_go.wav",
+   "gain": 1,
+   "what": "hands go"
+  },
+  {
+   "at": 20.0,
+   "type": "wav",
+   "file": "audio/fx/059_chair.wav",
+   "gain": 1,
+   "what": "chair"
+  },
+  {
+   "at": 20.32,
+   "type": "wav",
+   "file": "audio/fx/060_hand_comes_out.wav",
+   "gain": 1,
+   "what": "hand comes out"
+  },
+  {
+   "at": 20.48,
+   "type": "wav",
+   "file": "audio/fx/061_torch.wav",
+   "gain": 1,
+   "what": "torch"
+  },
+  {
+   "at": 20.82,
+   "type": "wav",
+   "file": "audio/fx/062_thread.wav",
+   "gain": 1,
+   "what": "thread"
+  },
+  {
+   "at": 21.225,
+   "type": "wav",
+   "file": "audio/fx/063_ow.wav",
+   "gain": 1,
+   "what": "ow"
+  },
+  {
+   "at": 21.72,
+   "type": "wav",
+   "file": "audio/fx/064_paper_up.wav",
+   "gain": 1,
+   "what": "paper up"
+  },
+  {
+   "at": 22.1,
+   "type": "wav",
+   "file": "audio/fx/065_tap1.wav",
+   "gain": 1,
+   "what": "tap1"
+  },
+  {
+   "at": 22.32,
+   "type": "wav",
+   "file": "audio/fx/066_tap2.wav",
+   "gain": 1,
+   "what": "tap2"
+  },
+  {
+   "at": 22.48,
+   "type": "wav",
+   "file": "audio/fx/067_you.wav",
+   "gain": 1,
+   "what": "you"
+  },
+  {
+   "at": 23.0,
+   "type": "wav",
+   "file": "audio/fx/068_me.wav",
+   "gain": 1,
+   "what": "me"
+  },
+  {
+   "at": 23.17,
+   "type": "wav",
+   "file": "audio/fx/069_no0.wav",
+   "gain": 1,
+   "what": "no0"
+  },
+  {
+   "at": 23.3,
+   "type": "wav",
+   "file": "audio/fx/070_no1.wav",
+   "gain": 1,
+   "what": "no1"
+  },
+  {
+   "at": 23.44,
+   "type": "wav",
+   "file": "audio/fx/071_no2.wav",
+   "gain": 1,
+   "what": "no2"
+  },
+  {
+   "at": 23.57,
+   "type": "wav",
+   "file": "audio/fx/072_no3.wav",
+   "gain": 1,
+   "what": "no3"
+  },
+  {
+   "at": 24.08,
+   "type": "wav",
+   "file": "audio/fx/073_a_house_at_night.wav",
+   "gain": 1,
+   "what": "a house at night"
+  },
+  {
+   "at": 24.54,
+   "type": "wav",
+   "file": "audio/fx/074_colander_off.wav",
+   "gain": 1,
+   "what": "colander off"
+  },
+  {
+   "at": 24.94,
+   "type": "wav",
+   "file": "audio/fx/075_on_top_of_the_hood.wav",
+   "gain": 1,
+   "what": "on top of the hood"
+  },
+  {
+   "at": 25.27,
+   "type": "wav",
+   "file": "audio/fx/076_hood_slides.wav",
+   "gain": 1,
+   "what": "hood slides"
+  },
+  {
+   "at": 25.48,
+   "type": "wav",
+   "file": "audio/fx/077_tink_2.wav",
+   "gain": 1,
+   "what": "tink 2"
+  },
+  {
+   "at": 25.6,
+   "type": "wav",
+   "file": "audio/fx/078_plop.wav",
+   "gain": 1,
+   "what": "plop"
+  },
+  {
+   "at": 26.08,
+   "type": "wav",
+   "file": "audio/fx/079_hers0.wav",
+   "gain": 1,
+   "what": "hers0"
+  },
+  {
+   "at": 26.174,
+   "type": "wav",
+   "file": "audio/fx/080_his0.wav",
+   "gain": 1,
+   "what": "his0"
+  },
+  {
+   "at": 26.2,
+   "type": "wav",
+   "file": "audio/fx/081_hers1.wav",
+   "gain": 1,
+   "what": "hers1"
+  },
+  {
+   "at": 26.288,
+   "type": "wav",
+   "file": "audio/fx/082_his1.wav",
+   "gain": 1,
+   "what": "his1"
+  },
+  {
+   "at": 26.634,
+   "type": "wav",
+   "file": "audio/fx/083_hers2.wav",
+   "gain": 1,
+   "what": "hers2"
+  },
+  {
+   "at": 26.707,
+   "type": "wav",
+   "file": "audio/fx/084_his2.wav",
+   "gain": 1,
+   "what": "his2"
+  },
+  {
+   "at": 26.748,
+   "type": "wav",
+   "file": "audio/fx/085_hers3.wav",
+   "gain": 1,
+   "what": "hers3"
+  },
+  {
+   "at": 26.816,
+   "type": "wav",
+   "file": "audio/fx/086_his3.wav",
+   "gain": 1,
+   "what": "his3"
+  },
+  {
+   "at": 26.9,
+   "type": "wav",
+   "file": "audio/fx/087_his_stair_creaks.wav",
+   "gain": 1,
+   "what": "his stair creaks"
+  },
+  {
+   "at": 27.0,
+   "type": "wav",
+   "file": "audio/fx/088_gasps.wav",
+   "gain": 1,
+   "what": "gasps"
+  },
+  {
+   "at": 27.46,
+   "type": "wav",
+   "file": "audio/fx/089_hers4.wav",
+   "gain": 1,
+   "what": "hers4"
+  },
+  {
+   "at": 27.554,
+   "type": "wav",
+   "file": "audio/fx/090_his4.wav",
+   "gain": 1,
+   "what": "his4"
+  },
+  {
+   "at": 27.58,
+   "type": "wav",
+   "file": "audio/fx/091_hers5.wav",
+   "gain": 1,
+   "what": "hers5"
+  },
+  {
+   "at": 27.668,
+   "type": "wav",
+   "file": "audio/fx/092_his5.wav",
+   "gain": 1,
+   "what": "his5"
+  },
+  {
+   "at": 27.73,
+   "type": "wav",
+   "file": "audio/fx/093_eek_hers.wav",
+   "gain": 1,
+   "what": "eek hers"
+  },
+  {
+   "at": 27.85,
+   "type": "wav",
+   "file": "audio/fx/094_eek_his.wav",
+   "gain": 1,
+   "what": "eek his"
+  },
+  {
+   "at": 28.46,
+   "type": "wav",
+   "file": "audio/fx/095_arm_up.wav",
+   "gain": 1,
+   "what": "arm up"
+  },
+  {
+   "at": 28.94,
+   "type": "wav",
+   "file": "audio/fx/096_turns.wav",
+   "gain": 1,
+   "what": "turns"
+  },
+  {
+   "at": 29.12,
+   "type": "wav",
+   "file": "audio/fx/097_giggle.wav",
+   "gain": 1,
+   "what": "giggle"
+  },
+  {
+   "at": 29.68,
+   "type": "wav",
+   "file": "audio/fx/098_curtain.wav",
+   "gain": 1,
+   "what": "curtain"
+  },
+  {
+   "at": 30.14,
+   "type": "wav",
+   "file": "audio/fx/099_ta_da.wav",
+   "gain": 1,
+   "what": "ta da"
+  },
+  {
+   "at": 30.66,
+   "type": "wav",
+   "file": "audio/fx/100_flap.wav",
+   "gain": 1,
+   "what": "flap"
+  },
+  {
+   "at": 31.06,
+   "type": "wav",
+   "file": "audio/fx/101_breath_huge.wav",
+   "gain": 1,
+   "what": "breath huge"
+  },
+  {
+   "at": 31.9,
+   "type": "wav",
+   "file": "audio/fx/102_growl_friday.wav",
+   "gain": 1,
+   "what": "growl friday"
+  },
+  {
+   "at": 32.5,
+   "type": "wav",
+   "file": "audio/fx/103_snore_1.wav",
+   "gain": 1,
+   "what": "snore 1"
+  },
+  {
+   "at": 32.6,
+   "type": "wav",
+   "file": "audio/fx/104_heads0.wav",
+   "gain": 1,
+   "what": "heads0"
+  },
+  {
+   "at": 32.71,
+   "type": "wav",
+   "file": "audio/fx/105_heads1.wav",
+   "gain": 1,
+   "what": "heads1"
+  },
+  {
+   "at": 32.8,
+   "type": "wav",
+   "file": "audio/fx/106_heads2.wav",
+   "gain": 1,
+   "what": "heads2"
+  },
+  {
+   "at": 32.92,
+   "type": "wav",
+   "file": "audio/fx/107_heads3.wav",
+   "gain": 1,
+   "what": "heads3"
+  },
+  {
+   "at": 33.0,
+   "type": "wav",
+   "file": "audio/fx/108_heads4.wav",
+   "gain": 1,
+   "what": "heads4"
+  },
+  {
+   "at": 33.5,
+   "type": "wav",
+   "file": "audio/fx/109_whistle_1.wav",
+   "gain": 1,
+   "what": "whistle 1"
+  },
+  {
+   "at": 34.87,
+   "type": "wav",
+   "file": "audio/fx/110_breath_goes.wav",
+   "gain": 1,
+   "what": "breath goes"
+  },
+  {
+   "at": 34.94,
+   "type": "wav",
+   "file": "audio/fx/111_shoulders.wav",
+   "gain": 1,
+   "what": "shoulders"
+  },
+  {
+   "at": 35.7,
+   "type": "wav",
+   "file": "audio/fx/112_leans.wav",
+   "gain": 1,
+   "what": "leans"
+  },
+  {
+   "at": 35.92,
+   "type": "wav",
+   "file": "audio/fx/113_board.wav",
+   "gain": 1,
+   "what": "board"
+  },
+  {
+   "at": 36.15,
+   "type": "wav",
+   "file": "audio/fx/114_roar_tiny_2.wav",
+   "gain": 1,
+   "what": "roar tiny 2"
+  },
+  {
+   "at": 37.26,
+   "type": "wav",
+   "file": "audio/fx/115_snore_2.wav",
+   "gain": 1,
+   "what": "snore 2"
+  },
+  {
+   "at": 37.7,
+   "type": "wav",
+   "file": "audio/fx/116_stands.wav",
+   "gain": 1,
+   "what": "stands"
+  },
+  {
+   "at": 38.1,
+   "type": "wav",
+   "file": "audio/fx/117_fills_up.wav",
+   "gain": 1,
+   "what": "fills up"
+  },
+  {
+   "at": 38.44,
+   "type": "wav",
+   "file": "audio/fx/118_snore_big.wav",
+   "gain": 1,
+   "what": "snore big"
+  },
+  {
+   "at": 40.46,
+   "type": "wav",
+   "file": "audio/fx/119_whistle_2.wav",
+   "gain": 1,
+   "what": "whistle 2"
+  },
+  {
+   "at": "end",
+   "type": "wav",
+   "file": "../../engine/endcard/endcard.wav",
+   "gain": 1,
+   "what": "end card sound (its chord; the dot rings at +0.82 s)"
+  }
+ ],
+ "gl": true,
+ "shots": [
+  [
+   "monday",
+   1.7
+  ],
+  [
+   "one",
+   1.3
+  ],
+  [
+   "tuesday",
+   1.3
+  ],
+  [
+   "two",
+   0.8
+  ],
+  [
+   "wednesday",
+   3.3
+  ],
+  [
+   "three",
+   0.7
+  ],
+  [
+   "drawing",
+   1.0
+  ],
+  [
+   "plaster",
+   0.5
+  ],
+  [
+   "colander",
+   0.6
+  ],
+  [
+   "thursday",
+   1.8
+  ],
+  [
+   "stairs",
+   3.4
+  ],
+  [
+   "kitchen",
+   1.7
+  ],
+  [
+   "mom",
+   1.5
+  ],
+  [
+   "hide",
+   0.7
+  ],
+  [
+   "hand",
+   2.5
+  ],
+  [
+   "both",
+   3.2
+  ],
+  [
+   "climb",
+   1.7
+  ],
+  [
+   "wall",
+   1.8
+  ],
+  [
+   "open",
+   1.5
+  ],
+  [
+   "breath",
+   1.5
+  ],
+  [
+   "row",
+   2.0
+  ],
+  [
+   "sees",
+   1.1
+  ],
+  [
+   "end",
+   5.6
+  ]
+ ]
+}
