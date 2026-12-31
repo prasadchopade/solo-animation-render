@@ -31,14 +31,24 @@
   {"id": "n11e", "text": "He's just seen you.", "text_kokoro": "He's [just](/ʤʌst/) seen — [you](/jˈu/)."},
   {"id": "n11f", "text": "He's just seen you.", "text_kokoro": "[He's](/hiz/) [just](/ʤʌst/) [seen](/sˌin/) [you](/jˈu/)!"},
   {"id": "n04a", "text": "If you said yes, he leaves in handcuffs.", "text_kokoro": "If you said yes, he leaves [in](/ˌɪn/) handcuffs."},
-  {"id": "n04b", "text": "If you said yes, he leaves in handcuffs.", "text_kokoro": "If you said yes, he [leaves](/lˌivz/) [in](/ˈɪn/) handcuffs."}
+  {"id": "n04b", "text": "If you said yes, he leaves in handcuffs.", "text_kokoro": "If you said yes, he [leaves](/lˌivz/) [in](/ˈɪn/) handcuffs."},
+  {"id": "o2", "text": "Yes or no?"},
+  {"id": "o2a", "text": "Yes or no?", "text_kokoro": "[Yes](/jˈɛs/) or [no](/nˈO/)?"},
+  {"id": "o2b", "text": "Yes or no?", "text_kokoro": "Yes, or [no](/nˈO/)?"},
+  {"id": "o2c", "text": "Yes or no?", "text_kokoro": "[Yes](/jˈɛs/) or [no](/nˈO/)!"},
+  {"id": "nw", "text": "So where's the burglar?"},
+  {"id": "nwa", "text": "So where's the burglar?", "text_kokoro": "So [where's](/wˈɛɹz/) the [burglar](/bˈɜɹɡləɹ/)?"},
+  {"id": "nwb", "text": "So where's the burglar?", "text_kokoro": "So, [where's](/wˌɛɹz/) the [burglar](/bˈɜɹɡləɹ/)?"},
+  {"id": "nwc", "text": "So where's the burglar?", "text_kokoro": "[So](/sˈO/) [where's](/wˌɛɹz/) the [burglar](/bˈɜɹɡləɹ/)?"}
  ],
  "ref_text": "The bakery on the corner opens at seven, and by eight the whole street smells of bread and coffee.",
- "cast_note": "three auditions: (1) o01 and m01 read by alloy, kore, aoede, bella, emma, isabella, michael, lewis and adam; (2) o02 and o03, the stress on 'him' and on the shouted 'You', read by alloy, kore, aoede, sarah, nova, emma and isabella; (3) the narrator's last three lines with the stress moved onto 'you' (n08a..n11c); (4) this one, n11 with a breath before 'you', and a clearer 'in' in n04",
- "cast_lines": ["n11d", "n11e", "n11f", "n04a", "n04b"],
+ "cast_note": "five auditions: (1) o01 and m01 read by alloy, kore, aoede, bella, emma, isabella, michael, lewis and adam; (2) o02 and o03, the stress on 'him' and on the shouted 'You', read by alloy, kore, aoede, sarah, nova, emma and isabella; (3) the narrator's last three lines with the stress moved onto 'you' (n08a..n11c); (4) n11 with a breath before 'you', and a clearer 'in' in n04; (5) the two new lines of HQ's second half: the officer's 'Yes or no?' (o2, k-emma) and 'So where's the burglar?' (nw, k-heart)",
+ "cast_lines": ["o2", "o2a", "o2b", "o2c", "nw", "nwa", "nwb", "nwc"],
  "cast": [
   {"id": "k-heart", "engine": "kokoro", "voice": "af_heart"},
-  {"id": "k-heart96", "engine": "kokoro", "voice": "af_heart", "speed": 0.96}
+  {"id": "k-heart96", "engine": "kokoro", "voice": "af_heart", "speed": 0.96},
+  {"id": "k-emma", "engine": "kokoro", "voice": "bf_emma"},
+  {"id": "k-emma96", "engine": "kokoro", "voice": "bf_emma", "speed": 0.96}
  ],
  "take": {"id": "k-heart", "engine": "kokoro", "voice": "af_heart", "speed": 1.0}
 }
