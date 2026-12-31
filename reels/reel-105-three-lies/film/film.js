@@ -15,7 +15,7 @@
     if (idle > 0) { idle--; return; }
     const list = window.SHOTS || []; let s = list[0]; for (const k of list) if (t >= k.from - 1e-6) s = k; if (!s) return;
     const d = Math.floor(t * 10 + 1e-4), td = Math.max(s.from, d / 10), st = s.pose(td, d);
-    STAGE.shoot(st.def || s.def, st, `${s.id}|${st.key ?? d}`);
+    STAGE.shoot(st.def || s.def, st, s.id + JSON.stringify(st));          // a pose that hasn't changed isn't sculpted again
     clearO(); const pr = s.print ? s.print(t, st, O, d) || {} : {};
     // the cut lines breathe slowly: one picture holds for three drawings, unless the shot moves everything anyway
     STAGE.pull(g, { over: OC, seed: 1.37 + .61 * (Math.floor(d / (pr.boil || 3)) % 4), ...pr });

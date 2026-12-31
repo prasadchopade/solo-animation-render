@@ -16,7 +16,7 @@
     const D = DEFS[name], nh = (D.heads || []).length, na = (D.hands || []).length, nb = (D.bodies || []).length;
     const parts = [...(D.heads || []).map((F, i) => head(i, F)), ...(D.hands || []).map((F, i) => hand(i, F)), ...(D.bodies || []).map((B, i) => body(i, B))].join('\n');
     const calls = [];
-    for (let i = 0; i < nh; i++) calls.push(`q=head${i}(p,f); if(q.x<r.x){ r=q; gF=vec4(f.x,0.,0.,0.); gO=${i + 1}.; }`);
+    for (let i = 0; i < nh; i++) calls.push(`gK=9.; q=head${i}(p,f); if(q.x<r.x){ r=q; gF=vec4(f.x,0.,0.,0.); gO=${i + 1}.; kq=gK; }`);
     for (let i = 0; i < na; i++) calls.push(`q=hand${i}(p,f); if(q.x<r.x){ r=q; gF=vec4(f.x,f.y>0.?f.y+${i * 4}.:0.,f.z,f.w); gO=${i + 10}.; }`);
     for (let i = 0; i < nb; i++) calls.push(`q=body${i}(p,f); if(q.x<r.x){ r=q; gF=vec4(f.x,0.,0.,0.); gO=${i + 20}.; }`);
     const centre = [];
@@ -29,10 +29,10 @@
     vec4 gF; float gO;
     ${D.uni || ''}
     ${D.set || 'vec2 setMap(vec3 p, out vec4 f){ f=vec4(0.); return vec2(1e3,0.); }'}
-    vec2 map(vec3 p){ vec2 r=vec2(1e3,0.), q; vec4 f; gF=vec4(0.); gO=0.;
+    vec2 map(vec3 p){ vec2 r=vec2(1e3,0.), q; vec4 f; float kq=9.; gF=vec4(0.); gO=0.;
       q=setMap(p,f); if(q.x<r.x){ r=q; gF=f; gO=40.; }
       ${calls.join('\n      ')}
-      return r; }
+      gK=kq; return r; }
     vec3 centreOf(float o){ ${centre.join(' ')} return vec3(0.); }
     vec3 nor(vec3 p, float e){ vec3 n=vec3(0.); for(int i=0;i<4;i++){ vec3 k=.5773*(2.*vec3((((i+3)>>1)&1),((i>>1)&1),(i&1))-1.); n+=k*map(p+e*k).x; } return normalize(n); }
     float shadow(vec3 o, vec3 d, float md, float k){ float r=1., t=${(D.sMin || .02).toFixed(3)}*2.; for(int i=0;i<${D.shadowSteps || 44};i++){ float h=map(o+d*t).x; r=min(r,k*h/t); t+=clamp(h,${(D.sMin || .02).toFixed(3)},${(D.sMax || .6).toFixed(3)}); if(r<.005||t>md) break; } return clamp(r,0.,1.); }

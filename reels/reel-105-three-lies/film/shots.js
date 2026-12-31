@@ -38,7 +38,7 @@
     const h = girlHand(t), L = girlLie(t), R = mul(mul(RZ(-h.rol), RX(-h.pit)), RY(h.yaw)), bc = apply(R, [.20, .78, .27]).map((v, i) => h.at[i] + v * h.s), Rb = mul(R, mul(RZ(-2.02), RY(.10))), col = (j) => [Rb[0][j], Rb[1][j], Rb[2][j], 0];
     const dn = seg(t, T1.a, T1.a + .25) * (1 - seg(t, T1.up, T1.up + .2));                                   // down to the wrist, then up at us
     return { cam: { ro: [0, -.24, 7.6], ta: [0, -.28, 0], fov: .162 }, key: { p: [-2.9, 1.7, 7.8], I: 1.18, k: 12 }, rim: { p: [5, 2.5, -3], I: 1.1 }, hot: { p: L.on ? hotAt(h, L, .16) : [0, 0, 0], I: L.on ? .72 : 0 }, hs: 17,
-      heads: [{ at: [.03, -.02, 0], yaw: -.08 - .06 * dn, pit: -.04 - .16 * dn, rol: .06 + .05 * dn, mouth: talk(t, 'girl', mix([0, .05, -.05, .1], [0, .42, 0, 0], seg(t, T1.up, T1.up + .3))), brow: mix([.30, .30, 0, .85], [.5, .5, 0, .2], dn), lid: blink(t, [1, 1, .95 - .3 * dn, 0].map((v, i) => (i < 2 ? v - .42 * dn : v)), [1.0, T1.up - .1]), gaze: [.02 - .05 * dn, -.42 * dn], dark: 1 }],
+      heads: [{ at: [.03, -.02, 0], yaw: -.08 - .06 * dn, pit: -.04 - .13 * dn, rol: .06 + .05 * dn, mouth: talk(t, 'girl', mix([0, .05, -.05, .1], [0, .42, 0, 0], seg(t, T1.up, T1.up + .3))), brow: mix([.30, .30, 0, .85], [.5, .5, 0, .2], dn), lid: blink(t, [1, 1, .95 - .2 * dn, 0].map((v, i) => (i < 2 ? v - .16 * dn : v)), [T1.a + .02, T1.up - .02]), gaze: [.02 - .03 * dn, -.30 * dn], dark: 1 }],
       hands: [h], bodies: [{ at: [.03, -1.22, -.2], sw: 1.15 }], u: { bar: [[...bc, .345], col(0), col(1), col(2)] } };
   }, print(t, st, O, d) {
     const L = girlLie(t), h = st.hands[0]; fire(O, st.cam, h, L, t, d, { ph: 2.3 });
@@ -58,7 +58,7 @@
   D2('groom', { heads: [PEOPLE.groom], hands: [{}], bodies: [{ kind: 'suit', bow: 2, cuff: 1 }], ...S.wall() });
   const groomLie = (t) => lie(t, at('groom') + .30, .80, 0, 1, 7);
   shot({ id: 'groom', def: 'groom', from: at('groom') - .05, pose(t) {
-    const L = groomLie(t), u = seg(t, at('groom') + .42, at('groom') + .65), P = person({ eye: [-.45, 0, 0], hs: 1.28, yaw: -.05 + .24 * u, pit: .02, rol: -.05, by: .05, L: { down: 1 }, R: { w: [1.42, -1.92, 1.5], palm: [-.12, .05, 1], pole: [.5, -1, .1], pose: { ...POSE.flat }, cuff: .85, s: 1.12, ...WR }, face: { mouth: talk(t, 'groom', [.16, .95, .35, 0]), brow: [.5 + .3 * u, .5 + .3 * u, 0, .5 * u], lid: [.9, .9, .5, 0], gaze: [.42 * u, -.18 * u], dark: 1 } });
+    const L = groomLie(t), u = seg(t, at('groom') + .42, at('groom') + .65), P = person({ eye: [-.45, 0, 0], hs: 1.28, yaw: -.05 + .24 * u, pit: .02, rol: -.05, by: .05, L: { down: 1 }, R: { w: [1.42, -1.92, 1.5], palm: [-.12, .05, 1], pole: [.5, -1, .1], pose: { ...POSE.flat }, cuff: .85, s: 1.12, ...WR }, face: { mouth: talk(t, 'groom', [.10 * (1 - u), .95 - .35 * u, .35, 0]), brow: [.5 + .3 * u, .5 + .3 * u, 0, .5 * u], lid: [.9, .9, .5, 0], gaze: [.42 * u, -.18 * u], dark: 1 } });
     return { ...CU({ ty: -1.1 }), hot: { p: L.on ? hotAt(P.hands[0], L) : [0, 0, 0], I: L.on ? 1.3 : 0, f: .30 }, ...cast(P), u: { wl: [3.0, 0, -.6, .6] } };
   }, print(t, st, O, d) { const L = groomLie(t); fire(O, st.cam, st.hands[0], L, t, d, { size: 1.9, n: 30, s: 170 }); say(O, t, [[at('groom'), ['NO.']]], 99, { h: 130, x: 770, y: 330 }); return { burn: [L.b], hot: L.on ? flick(t) : 0 }; } });
 
@@ -69,7 +69,7 @@
   const EYE = [.12, 0, 0], brideLie = (t) => lie(t, at('fine') + .48, 1.0, 1, -1, 6);
   const wristPose = (o = {}) => watch(EYE, [-.30, 3.05, 2.35], { ...WR, ...o });
   shot({ id: 'bride', def: 'bride', from: at('fine') - .30, pose(t) {
-    const L = brideLie(t), dn = seg(t, at('second') + .1, at('second') + .35), P = person({ eye: EYE, hs: 1.26, yaw: .10 - .18 * dn, pit: -.02 - .12 * dn, rol: .05, by: 0, sw: 1.4, L: { down: 1 }, R: wristPose({ pose: { ...POSE.loose, wr: [.10, 0] } }), face: { mouth: talk(t, 'fine', [.12, .95, .35, 0].map((v, i) => v * (1 - .75 * dn))), brow: [.55 - .3 * dn, .55 - .3 * dn, 0, .35], lid: blink(t, [.86 - .3 * dn, .86 - .3 * dn, .45, .15 * (1 - dn)], [at('fine') - .12, at('fine') + 1.0]), gaze: [.28 * (1 - dn) * seg(t, at('fine') + .55, at('fine') + .75), -.42 * dn], dark: 1 } });
+    const L = brideLie(t), dn = seg(t, at('second') + .1, at('second') + .35), P = person({ eye: EYE, hs: 1.26, yaw: .10 - .18 * dn, pit: -.02 - .12 * dn, rol: .05, by: 0, sw: 1.4, L: { down: 1 }, R: wristPose({ pose: { ...POSE.loose, wr: [.10, 0] } }), face: { mouth: talk(t, 'fine', [0, 1.0 - .75 * dn, .45 * (1 - dn), 0]), brow: [.55 - .3 * dn, .55 - .3 * dn, 0, .35], lid: blink(t, [.86 - .3 * dn, .86 - .3 * dn, .45, .15 * (1 - dn)], [at('fine') - .12, at('fine') + 1.0]), gaze: [.28 * (1 - dn) * seg(t, at('fine') + .55, at('fine') + .75), -.42 * dn], dark: 1 } });
     return { ...CU({}), hot: { p: L.on ? hotAt(P.hands[0], L) : [0, 0, 0], I: L.on ? 1.3 : 0, f: .26 }, ...cast(P), u: { wl: [3.0, 0, .5, .6] } };
   }, print(t, st, O, d) { const L = brideLie(t); fire(O, st.cam, st.hands[0], L, t, d, { size: 1.9, n: 30, s: 170, seed: 5 }); say(O, t, [[at('fine'), ["I'M FINE."]]], at('second') - .05, { h: 104 }); return { burn: [L.b], hot: L.on ? flick(t) : 0 }; } });
 
@@ -78,7 +78,7 @@
   shot({ id: 'steps', def: 'steps', from: at('keep') - .12, pose(t) {
     const a = at('any'), pull = seg(t, at('keep') + .75, at('keep') + 1.35), gone = seg(t, a + .75, a + 1.05), lk = K(t, [[a + .35, 0], [a + .6, -.62], [a + 1.25, -.62], [a + 1.55, .60]]), cf = .62 * (1 - pull);
     const W = wristPose({ pose: { ...POSE.loose, wr: [.10, 0] }, cuff: cf, s: 1.12 }), cu = [W.w[0] + .72 + cf * .75, W.w[1] + .02, W.w[2] - .10];       // the edge of the sleeve
-    const P = person({ eye: EYE, hs: 1.26, yaw: lk, pit: -.20 + .20 * seg(t, a + .3, a + .55), rol: .03, by: 0, L: { w: mix([cu[0] - 1.05, cu[1] + .66, cu[2] + .42], [-1.1, -4.9, 1.5], gone), palm: [-.15, -.75, -.7], pole: mix([-1, .55, .30], [-1, -.55, .1], gone), pose: { ...POSE.pinch, side: 1 }, cuff: .02, s: 1.05 }, R: W, face: { mouth: [0, -.1, -.1, 0], brow: [.05, .05, .25, 0], lid: blink(t, [.86, .86, .5, 0], [at('keep') + 1.0, a + .5, a + 1.35]), gaze: [lk * .7, -.30 * (1 - seg(t, a + .25, a + .45))], dark: lk > .1 ? 1 : lk < -.1 ? -1 : 1 } });
+    const P = person({ eye: EYE, hs: 1.26, yaw: lk, pit: -.20 + .20 * seg(t, a + .3, a + .55), rol: .03, by: 0, L: { w: mix([cu[0] - .98, cu[1] - .62, cu[2] + .62], [-1.1, -5.2, 1.5], gone), palm: [.30, -.20, -1], pole: [-1, -.75, .15], pose: { ...POSE.pinch, side: 1 }, cuff: .02, s: 1.05 }, R: W, face: { mouth: [0, -.1, -.1, 0], brow: [.05, .05, .25, 0], lid: blink(t, [.92, .92, .5, 0], [at('keep') + 1.42, a + .52, a + 1.35]), gaze: [lk * .7, -.26 * (1 - seg(t, a + .25, a + .45))], dark: lk > .1 ? 1 : lk < -.1 ? -1 : 1 } });
     P.hands.reverse(); return { ...CU({}), wet: .5, ...cast(P), u: { hz: [27, 0, 0, 5.0], hy: 1.2 }, far: 60 };
   }, print(t, st, O) { say(O, t, [[at('any'), ["DETECTIVES", "AREN'T SUPPOSED", 'TO HAVE ANY']]], 99, { h: 66, y: 292 }); return { burn: [[0, 0, 0, 4], [0, 0, 0, 0]], rain: [1, -.10, 15.2, 26] }; } });
 
@@ -127,10 +127,14 @@
   shot({ id: 'doc1', def: 'doctor', from: at('none') - .08, pose(t) {
     const gl = seg(t, at('want') + .75, at('want') + .95) * (1 - seg(t, at('want') + 1.5, at('want') + 1.7));      // he looks at her cuff
     return { ...CU({}), ...cast(doc(t, { yaw: -.04 + .05 * gl, pit: -.02 - .05 * gl, face: { mouth: [0, .62, .1, 0], brow: [.35, .35, 0, .5], lid: blink(t, [.80, .80, .55, .25], [at('none') + .7, at('want') + 1.6]), gaze: [.28 * gl, -.36 * gl], dark: 1 } })), u: { wl: [3.2, .8, .2, .5] } };
-  }, print(t, st, O) { tag(O, 'THE DOCTOR', 96, 1440); if (t > at('none') + .1) say(O, t, [[at('none') + .1, ['NO LINES LEFT:', "CAN'T LIE"]], [at('kill2'), ['DID YOU', 'KILL HIM?'], { h: 80 }]], 99, { h: 70 }); return { burn: [[0, 0, 0, 0]] }; } });
+  }, print(t, st, O) { tag(O, 'THE DOCTOR', 96, 1440); if (t > at('none') + .1) say(O, t, [[at('none') + .1, ['NO LINES LEFT:', "CAN'T LIE"]]], 99, { h: 70 }); return { burn: [[0, 0, 0, 0]] }; } });
+  D2('ask', { heads: [PEOPLE.her], bodies: [{ kind: 'coat', cuff: 0 }], ...S.wall() });
+  shot({ id: 'ask', def: 'ask', from: at('kill2') - .10, pose(t) { const a = at('kill2'), u = seg(t, a - .1, a + .15);
+    return { ...CU({ fov: .160 - .010 * lin(t, a - .1, end('kill2')), ty: -.80, y: -.7, dark: -1 }), wet: .4, ...cast(person({ eye: [.05, 0, 0], hs: 1.28, yaw: -.16 + .06 * u, pit: .03 - .04 * u, rol: -.03, by: -.1, L: { down: 1 }, R: { down: 1 }, face: { mouth: talk(t, 'kill2', [0, -.10, -.1, 0]), brow: [.10, .02 + .15 * u, .30, 0], lid: blink(t, [.80, .80, .5, .12], [a + .72]), gaze: [-.06, -.02], dark: -1 } })), u: { wl: [3.2, .8, -.2, .5] } }; },
+    print(t, st, O) { say(O, t, [[at('kill2'), ['DID YOU', 'KILL HIM?']]], 99, { h: 84 }); return {}; } });
   shot({ id: 'doc2', def: 'doctor', from: at('eight') - .10, pose(t) {
     const w = window.WORDS.filter((x) => x.p === 'eight'), tn = w[9].t0, a = end('eight') - .45, u = seg(t, a, a + .35), z = lin(t, at('eight') - .1, at('maid1'));
-    return { ...CU({ fov: .165 - .018 * z, ty: -.72 + .14 * z, y: -.7 }), ...cast(doc(t, { yaw: -.03 + .34 * u, pit: -.02 - .06 * u, rol: .05 + .03 * u, w: { cuff: 1 }, face: { mouth: talk(t, 'eight', [0, .42 + .2 * u, .05, 0]), brow: [.3 + .2 * u, .3 + .2 * u, .05, .4 + .3 * u], lid: blink(t, [.80, .80, .55, .2], [at('eight') + .9, tn - .15]), gaze: [.44 * u, -.10 * u], dark: 1 } })), u: { wl: [3.2, .8, .2, .5] } };
+    return { ...CU({ fov: .165 - .018 * z, ty: -.72 + .14 * z, y: -.7 }), ...cast(doc(t, { yaw: -.03 + .50 * u, pit: -.02 - .05 * u, rol: .05 + .03 * u, w: { cuff: 1 }, face: { mouth: talk(t, 'eight', [0, .42 + .2 * u, .05, 0]), brow: [.3 + .2 * u, .3 + .2 * u, .05, .4 + .3 * u], lid: blink(t, [.80, .80, .55, .2], [at('eight') + .9, tn - .15]), gaze: [.50 * u, -.08 * u], dark: 1 } })), u: { wl: [3.2, .8, .2, .5] } };
   }, print(t, st, O) { const w = window.WORDS.filter((x) => x.p === 'eight'); say(O, t, [[at('eight'), ['I GIVE HIM', 'HIS DROPS']], [w[5].t0, ['EVERY NIGHT', 'AT EIGHT.']], [w[9].t0, ['TONIGHT, I…']]], 99, { h: 84 }); return { burn: [[0, 0, 0, 0]] }; } });
 
   D2('maid', { heads: [PEOPLE.maid], hands: [{}], bodies: [{ kind: 'dress', sw: 1.45 }], ...S.wall() });
@@ -155,24 +159,24 @@
   shot({ id: 'think', def: 'think', from: at('nine') - .16, pose(t) {
     const a = at('nine'), w = at('wet'), nar = seg(t, a + .75, a + 1.0), tr = seg(t, w + 1.05, w + 1.4), z = lin(t, a - .16, end('wet') + .3);
     const P = person({ eye: [-.75, 0, 0], hs: 1.28, yaw: -.30 + .30 * nar + .95 * tr, pit: -.02, rol: .03, by: .1 * tr, L: { down: 1 }, R: { down: 1 }, face: { mouth: [0, -.12, -.15, .1], brow: [.1, .1 + .3 * nar, .3 + .2 * nar, 0], lid: blink(t, [.78 - .16 * nar, .78 - .16 * nar, .5, .2 * nar], [a + .3, w + 1.0]), gaze: [-.25 + .25 * nar + .42 * seg(t, w + .85, w + 1.0), 0], dark: tr > .15 ? 1 : -1 } });
-    return { ...CU({ fov: .185 - .02 * z, ty: -1.0 + .25 * z }), wet: .5, ...cast(P), u: { hz: [27, 1, t > w - .2 ? 1 : 0, 3.4], hy: 1.9 }, far: 60 };
+    return { ...CU({ fov: .185 - .02 * z, ty: -1.0 + .25 * z }), wet: .5, ...cast(P), u: { hz: [27, 1, 1, 3.4], hy: 1.9 }, far: 60 };
   }, print(t, st, O) { say(O, t, [[at('nine'), ['HE FELL AT NINE.'], { h: 76 }], [at('wet'), ['SO WHO TOLD HER', 'THEY WERE STILL WET?']]], 99, { h: 58 }); return { rain: [1, -.10, 15.2, 26] }; } });
 
   // ================================================================ 8 · before the police came
   D2('flash', { heads: [PEOPLE.maid, PEOPLE.doctor], hands: [{}, {}], bodies: [{ kind: 'dress', sw: 1.45, arms: 0 }, { kind: 'suit', bow: 3, sw: 1.75, chest: 1.46, waist: 1.46, depth: 1.15 }], ...S.bottleWall() });
-  const flash = (t, cam) => {
-    const a = at('blame'), up = seg(t, a + 1.35, a + 1.6), nod = K(t, [[a + 1.9, 0], [a + 2.05, 1], [a + 2.25, 0]]), H = [1.15, .30, 2.0], hold = [1.22, -2.62, 3.9];
+  const flash = (t, cam, lo = 0) => {
+    const a = at('blame'), up = seg(t, a + 1.35, a + 1.6), nod = K(t, [[a + 1.9, 0], [a + 2.05, 1], [a + 2.25, 0]]), H = [1.15, .30, 2.0], hold = [1.22, -2.62 - lo, 3.9];
     const C = cast(person({ eye: [-1.25, -.55, -.5], hs: 1.22, yaw: .42, pit: .10 + .06 * up, rol: .03, by: .2, sw: 1.45, face: { mouth: [.05, -.4, -.2, 0], brow: [.4, .4, .1, 1], lid: blink(t, [.95, .95, .7, 0], [a + .7, a + 2.7]), gaze: [.30, .22], dark: 1 } }),
       person({ eye: H, hs: 1.30, yaw: Math.PI + .86, pit: -.10 - .06 * nod, by: Math.PI + .10, sw: 1.75, R: { w: [-.66, -2.36, 1.30], palm: [-.2, -1, -.2], pole: [-.4, -1, .5], pose: { ...POSE.rest }, cuff: 0, s: 1.10 }, L: { w: hold, palm: [-.15, .35, 1], pole: [1, -.35, .15], pose: { ...POSE.grip }, cuff: .05, s: 1.12 }, face: { dark: -1 } }));
     const sw = .06 * Math.sin(t * 2.1), R = mul(RZ(Math.PI - .28 + sw), RX(.05)), col = (j) => [R[0][j], R[1][j], R[2][j], 0]; C.hands.reverse();
-    return { cam, key: { p: [-7, 5, 10], I: 1.2, k: 10 }, rim: { p: [7, 4, -4], I: 1.2 }, hs: 17, ...C, u: { wl: [3.6, .8, -.6, .6], bo: [[.52, -2.80, 4.50, .90], col(0), col(1), col(2)] } };
+    return { cam, key: { p: [-7, 5, 10], I: 1.2, k: 10 }, rim: { p: [7, 4, -4], I: 1.2 }, hs: 17, ...C, u: { wl: [3.6, .8, -.6, .6], bo: [[.52, -2.80 - lo, 4.50, .90], col(0), col(1), col(2)] } };
   };
   // the word on the label, upside down like the bottle
   const label = (O, st) => { const b = st.u.bo[0], p = STAGE.project(st.cam, [b[0], b[1] - .02, b[2] + .48 * b[3]]), up = [st.u.bo[2][0], st.u.bo[2][1]], px = 540 / (st.cam.fov * p[2]) * b[3]; O.save(); O.translate(p[0], p[1]); O.rotate(Math.atan2(up[0], up[1])); LETTERS.block(O, ['DROPS'], 0, px * .02, px * .235, { align: 'c', seed: 17, fill: '#0f0', w: .2 }); O.restore(); };
   shot({ id: 'flash', def: 'flash', from: at('blame') - .40, pose: (t) => flash(t, { ro: [.1, -.2, 16], ta: [.1, -1.10, 0], fov: .212 }), print(t, st, O) {
     label(O, st); tag(O, 'BEFORE THE POLICE CAME', 540, 292, 52, 'c'); say(O, t, [[at('blame') + .2, ["YOU MUSTN'T", 'BLAME YOURSELF.']], [at('blame', 4), ['ANYONE CAN LEAVE', 'A STEP WET.']]], 99, { h: 56, y: 380 }); return { burn: [[0, 0, 0, 0], [0, 0, 0, 0]] }; } });
-  shot({ id: 'bottle', def: 'flash', from: at('house') - .08, pose(t) { const z = lin(t, at('house') - .1, end('house') + .3); return flash(t, { ro: [.50, -2.7, 16], ta: [.55, -2.95 - .06 * z, 4], fov: .122 - .010 * z }); }, print(t, st, O) {
-    label(O, st); const p = STAGE.project(st.cam, [.52, -4.02, 4.50]), a = t - end('house') + .42, y = p[1] + 1500 * Math.max(0, a) * Math.max(0, a); if (a > 0 && a < .8) { for (const [c, m] of [['#0f0', 1.7], ['#f00', 1]]) { O.save(); O.fillStyle = c; O.beginPath(); O.moveTo(p[0], y - 34 * m); O.lineTo(p[0] + 13 * m, y); O.lineTo(p[0], y + 14 * m); O.lineTo(p[0] - 13 * m, y); O.closePath(); O.fill(); O.restore(); } }
+  shot({ id: 'bottle', def: 'flash', from: at('house') - .08, pose(t) { const z = lin(t, at('house') - .1, end('house') + .3); return flash(t, { ro: [.50, -4.1, 16], ta: [.55, -4.32 - .05 * z, 4], fov: .122 - .010 * z }, 1.45); }, print(t, st, O) {
+    label(O, st); const p = STAGE.project(st.cam, [.36, -5.40, 4.50]), a = t - end('house') + .42, y = p[1] + 1500 * Math.max(0, a) * Math.max(0, a); if (a > 0 && a < .8) { for (const [c, m] of [['#0f0', 1.7], ['#f00', 1]]) { O.save(); O.fillStyle = c; O.beginPath(); O.moveTo(p[0], y - 34 * m); O.lineTo(p[0] + 13 * m, y); O.lineTo(p[0], y + 14 * m); O.lineTo(p[0] - 13 * m, y); O.closePath(); O.fill(); O.restore(); } }
     say(O, t, [[at('house'), ['THE OLD MAN HAD', 'LEFT HIM THE HOUSE.']]], 99, { h: 62 }); return { burn: [[0, 0, 0, 0], [0, 0, 0, 0]] }; } });
 
   // ================================================================ 9 · yes or no
@@ -198,7 +202,7 @@
   D2('door', { heads: [PEOPLE.police], hands: [{}], bodies: [{ kind: 'tunic', cape: 1.7 }], ...S.door() });
   const T17 = at('awake') - .34, dcam = { ro: [0, -.6, 16], ta: [0, -.72, 0], fov: .212 };
   shot({ id: 'door', def: 'door', from: T17, pose(t) {
-    const a = at('awake'), op = 1.95 * (1 - Math.pow(1 - lin(t, T17 + .05, T17 + .26), 3)), inn = E(lin(t, T17 + .12, T17 + .45)), br = Math.sin((t - a) * 9) * .05, e = [.05, -.35 + .40 * inn + br, -3.2 + 3.4 * inn], up = seg(t, at('awake', 3) - .25, at('awake', 3));
+    const a = at('awake'), op = 1.95 * (1 - Math.pow(1 - lin(t, T17 + .05, T17 + .26), 3)), inn = E(lin(t, T17 + .12, T17 + .45)), br = Math.sin((t - a) * 9) * .05, e = [.05, -.35 + .40 * inn + br, -6.6 + 6.8 * inn], up = seg(t, at('awake', 3) - .25, at('awake', 3));
     const P = person({ eye: e, hs: 1.28, yaw: .02, pit: .03, rol: .04, by: 0, br: .02, L: { down: 1 }, R: watch(e, [.10, 3.55 - .75 * up, 1.9 + .5 * up], { ...WR, lw: .042, pose: { ...POSE.fist }, cuff: 1 }), face: { mouth: talk(t, 'awake', [.35, .95, .4, 0], 1.1), brow: [.9, .9, 0, 0], lid: blink(t, [1, 1, .5, .15], [a + 1.0, a + 1.9]), gaze: [0, 0], dark: 1 } });
     return { cam: dcam, key: { p: [-5, 5, 11], I: 1.2, k: 9 }, rim: { p: [5, 5, -9], I: 1.6 }, hs: 17, wet: .5, ...cast(P), u: { dr: [2.15, 2.75, op, 1.9] }, far: 60 };
   }, print(t, st, O) { say(O, t, [[at('awake'), ["HE'S AWAKE, DOCTOR!"]], [at('awake', 3), ['HE WANTS HIS DROPS!']]], 99, { h: 64 }); return { burn: [[0, 0, 0, 7]], rain: [1, -.10, 19.5, 30] }; } });
@@ -224,7 +228,7 @@
   D2('freed', { heads: [PEOPLE.maid, PEOPLE.police], bodies: [{ kind: 'dress', sw: 1.45, arms: 0, cape: .35 }, { kind: 'tunic', arms: 0 }], ...S.house() });
   shot({ id: 'freed', def: 'freed', from: at('maam') - .62, pose(t) {
     const a = at('maam'), u = seg(t, a - .34, a - .1), C = cast(person({ eye: [-1.12, -.62, .5], hs: 1.22, yaw: .55 * (1 - u) + .12 * u, pit: .12 * (1 - u), rol: .03, by: .2, sw: 1.45, face: { mouth: [0, -.05 + .2 * u, -.1, 0], brow: [.5, .5, 0, .75], lid: blink(t, [.95, .95, .65, .1], [a + 1.15]), gaze: [.36 * (1 - u) - .04 * u, .22 * (1 - u)], dark: 1 } }),
-      person({ eye: [1.02, .38, -.7], hs: 1.28, yaw: -.55 * (1 - u) - .10 * u, pit: -.12 * (1 - u), rol: -.04, by: -.2, face: { mouth: talk(t, 'maam', [0, .25, 0, 0]), brow: [.3 + .3 * u, .3 + .3 * u, 0, .5], lid: blink(t, [.88, .88, .5, .1], [a + .9]), gaze: [-.34 * (1 - u), -.24 * (1 - u)], dark: 1 } }));
+      person({ eye: [1.02, .38, -.7], hs: 1.28, yaw: -.55 * (1 - u) - .10 * u, pit: -.12 * (1 - u), rol: -.04, by: -.2, face: { mouth: talk(t, 'maam', [0, .25, 0, 0]), brow: [.3 + .3 * u, .3 + .3 * u, 0, .5], lid: blink(t, [.88, .88, .5, .1], [a + .9]), gaze: [-.34 * (1 - u), -.24 * (1 - u)], dark: -1 } }));
     return { ...CU({ fov: .212, ty: -.62, y: -.6 }), wet: .5, ...C, u: { hz: [27, 0, 0, -6.4], hy: 1.2 }, far: 60 };
   }, print(t, st, O) { say(O, t, [[at('maam'), ['YOU ALL RIGHT,', 'INSPECTOR?']]], 99, { h: 70 }); return { rain: [1, -.10, 17.0, 26] }; } });
 
@@ -233,7 +237,7 @@
     const n = at('no'), op = K(t, [[n - .52, 0], [n - .38, .38], [n - .18, .30], [n - .06, 0]]), up = seg(t, n - .62, n - .42), h = { at: [-.10, -1.06, 2.0], s: .64, rol: -.98, pit: -.05, yaw: .20, ...WR, turn: 0, arm: [3.0, .27, .38, .74], pose: { side: 1, ...POSE.fist } };
     return { cam: { ro: [0, -.24, 7.6], ta: [0, -.28, 0], fov: .162 }, key: { p: [-2.9, 1.7, 7.8], I: 1.18, k: 12 }, rim: { p: [5, 2.5, -3], I: 1.2 }, hs: 17, wet: .4, hands: [h], bodies: [{ at: [.03, -1.28, -.2], s: .82 }],
       heads: [{ at: [.03, -.02, 0], s: 1, yaw: -.08, pit: -.10 + .07 * up, rol: .06, mouth: t < n - .03 ? [op, .25 * op, .1, 0] : talk(t, 'no', [0, -.05, -.05, 0]), brow: mix([0, 0, .1, .25], [.16, .16, 0, .6], up), lid: blink(t, [.66 + .24 * up, .66 + .24 * up, .5, 0], [n + .62]), gaze: [.02, -.26 * (1 - up)], dark: 1 }] };
-  }, print(t, st, O, d) { const h = st.hands[0], n = at('no'); fire(O, st.cam, h, { age: t - at('maam') + 1.2, i: 1, on: 0 }, t, d, { ss: .50, fade: .04, lean: .62, dx: 26 }); say(O, t, [[n, ['NO.']]], 99, { h: 128 }); return { burn: [[0, 0, 0, 0]], rain: [1, -.10, 8.6, 18] }; } });
+  }, print(t, st, O, d) { const h = st.hands[0], n = at('no'); fire(O, st.cam, h, { age: t - at('maam') + 1.2, i: 1, on: 0 }, t, d, { ss: .40, fade: .04, lean: .85, dx: 34 }); say(O, t, [[n, ['NO.']]], 99, { h: 128 }); return { burn: [[0, 0, 0, 0]], rain: [1, -.10, 8.6, 18] }; } });
 
   window.SHOTS = list; window.SHOT = Object.fromEntries(list.map((s) => [s.id, s]));
 })();

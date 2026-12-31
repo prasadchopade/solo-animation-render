@@ -1,7 +1,7 @@
 {
   "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
   "title": "Three Lies",
-  "duration": 73.5,
+  "duration": 73.0,
   "fps": 30,
   "bpm": 120,
   "formats": [
@@ -16,58 +16,58 @@
     "file": "vo.json"
   },
   "mix": {
-    "music": -7,
-    "sfx": -5,
+    "music": -6,
+    "sfx": -2.5,
     "vo": 3.2,
     "duck": true,
     "spectral": true
   },
   "marks": {
     "hook": 0,
-    "end": 141.0,
-    "done": 147.0
+    "end": 140.0,
+    "done": 146.0
   },
   "sfx": [
     {
       "at": 0.0,
       "type": "wav",
       "file": "audio/fx/match.wav",
-      "gain": 0.75,
+      "gain": 0.7,
       "what": "the match that opens the film"
     },
     {
       "at": 0.04,
       "type": "wav",
       "file": "audio/fx/hiss_girl.wav",
-      "gain": 0.62,
+      "gain": 0.6,
       "what": "her first lie burns"
     },
     {
       "at": 11.78,
       "type": "wav",
       "file": "audio/fx/hiss_groom.wav",
-      "gain": 0.72,
+      "gain": 0.92,
       "what": "the groom's line burns, and the organ stops"
     },
     {
       "at": 14.18,
       "type": "wav",
       "file": "audio/fx/pews.wav",
-      "gain": 0.55,
+      "gain": 0.85,
       "what": "the whole church turns round"
     },
     {
       "at": 16.56,
       "type": "wav",
       "file": "audio/fx/hiss_bride.wav",
-      "gain": 0.7,
+      "gain": 0.95,
       "what": "the bride's line burns"
     },
     {
       "at": 21.38,
       "type": "wav",
       "file": "audio/fx/cuff.wav",
-      "gain": 0.22,
+      "gain": 0.15,
       "what": "rain, and a sleeve"
     },
     {
@@ -81,14 +81,14 @@
       "at": 30.12,
       "type": "wav",
       "file": "audio/fx/press.wav",
-      "gain": 0.85,
+      "gain": 0.8,
       "what": "the stopwatch starts"
     },
     {
       "at": 30.7,
       "type": "wav",
       "file": "audio/fx/ticks.wav",
-      "gain": 0.35,
+      "gain": 0.22,
       "what": "its ticks"
     },
     {
@@ -116,14 +116,14 @@
       "at": 40.41,
       "type": "wav",
       "file": "audio/fx/tick.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 42.41,
       "type": "wav",
       "file": "audio/fx/tock.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
@@ -137,133 +137,133 @@
       "at": 46.41,
       "type": "wav",
       "file": "audio/fx/tock.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 48.41,
       "type": "wav",
       "file": "audio/fx/tick.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 50.41,
       "type": "wav",
       "file": "audio/fx/tock.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 52.41,
       "type": "wav",
       "file": "audio/fx/tick.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 54.41,
       "type": "wav",
       "file": "audio/fx/tock.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 56.41,
       "type": "wav",
       "file": "audio/fx/tick.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 58.41,
       "type": "wav",
       "file": "audio/fx/tock.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
-      "at": 61.32,
+      "at": 60.59,
       "type": "wav",
       "file": "audio/fx/hiss_maid.wav",
-      "gain": 0.82,
+      "gain": 0.8,
       "what": "the maid's last line burns"
     },
     {
-      "at": 64.61,
+      "at": 63.88,
       "type": "wav",
       "file": "audio/fx/press.wav",
       "gain": 0.85,
       "what": "the stopwatch stops"
     },
     {
-      "at": 67.65,
+      "at": 66.92,
       "type": "wav",
       "file": "audio/fx/cardoor.wav",
       "gain": 0.6,
       "what": "a car door"
     },
     {
-      "at": 80.97,
+      "at": 80.24,
       "type": "wav",
       "file": "audio/fx/rewind.wav",
-      "gain": 0.34,
+      "gain": 0.32,
       "what": "time goes back: before the police came"
     },
     {
-      "at": 93.46,
+      "at": 92.16,
       "type": "wav",
       "file": "audio/fx/drop0.wav",
-      "gain": 0.55,
+      "gain": 0.6,
       "what": "the last drop"
     },
     {
       "at": 94.41,
       "type": "wav",
       "file": "audio/fx/tock.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 96.41,
       "type": "wav",
       "file": "audio/fx/tick.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 98.41,
       "type": "wav",
       "file": "audio/fx/tock.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 100.41,
       "type": "wav",
       "file": "audio/fx/tick.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 102.41,
       "type": "wav",
       "file": "audio/fx/tock.wav",
-      "gain": 0.1,
+      "gain": 0.62,
       "what": "the house clock"
     },
     {
       "at": 104.41,
       "type": "wav",
       "file": "audio/fx/tick.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
-      "at": 106.33,
+      "at": 105.06,
       "type": "wav",
       "file": "audio/fx/leaves.wav",
-      "gain": 0.55,
+      "gain": 0.85,
       "what": "she walks out"
     },
     {
@@ -274,73 +274,73 @@
       "what": "the house clock"
     },
     {
-      "at": 108.29,
+      "at": 107.02,
       "type": "wav",
       "file": "audio/fx/door.wav",
-      "gain": 0.95,
+      "gain": 1.0,
       "what": "the front door"
+    },
+    {
+      "at": 112.41,
+      "type": "wav",
+      "file": "audio/fx/tick.wav",
+      "gain": 0.62,
+      "what": "the house clock"
     },
     {
       "at": 114.41,
       "type": "wav",
       "file": "audio/fx/tock.wav",
-      "gain": 0.62,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 116.41,
       "type": "wav",
       "file": "audio/fx/tick.wav",
-      "gain": 0.1,
+      "gain": 0.07,
       "what": "the house clock"
     },
     {
       "at": 118.41,
       "type": "wav",
       "file": "audio/fx/tock.wav",
-      "gain": 0.1,
-      "what": "the house clock"
-    },
-    {
-      "at": 120.41,
-      "type": "wav",
-      "file": "audio/fx/tick.wav",
       "gain": 0.62,
       "what": "the house clock"
     },
     {
-      "at": 121.49,
+      "at": 120.33,
       "type": "wav",
       "file": "audio/fx/rewind.wav",
-      "gain": 0.55,
+      "gain": 0.8,
       "what": "time goes back: a minute ago"
     },
     {
-      "at": 126.33,
+      "at": 125.17,
       "type": "wav",
       "file": "audio/fx/whump.wav",
       "gain": 0.55,
       "what": "her last lie catches"
     },
     {
-      "at": 126.35,
+      "at": 125.19,
       "type": "wav",
       "file": "audio/fx/hiss_last.wav",
-      "gain": 0.92,
+      "gain": 1.0,
       "what": "her last lie burns, the longest"
     },
     {
-      "at": 128.59,
+      "at": 127.43,
       "type": "wav",
       "file": "audio/fx/runs.wav",
       "gain": 0.3,
       "what": "the policeman runs for the house"
     },
     {
-      "at": 137.47,
+      "at": 136.31,
       "type": "wav",
       "file": "audio/fx/tss0.wav",
-      "gain": 0.4,
+      "gain": 0.55,
       "what": "rain on a hot wrist"
     },
     {
@@ -351,5 +351,5 @@
       "what": "end card sound"
     }
   ],
-  "q": 0.5
+  "q": 0.55
 }

@@ -38,7 +38,7 @@
       // windows, two of them lit
       vec2 c=vec2(floor(q.x/2.6+.5),floor((q.y-.6)/2.9+.5)); vec2 w=q-vec2(c.x*2.6,c.y*2.9+.6); if(abs(c.x)<3.5&&abs(c.y)<1.5&&!(abs(c.x)<.5&&c.y<.5)){ vec2 a=abs(w)-vec2(.55,.86); float d=max(a.x,a.y); bool lit=(c.x==-2.&&c.y==1.)||(c.x==2.&&c.y==0.); if(d<0.){ r.y=lit?12.:3.; if(min(abs(w.x),abs(w.y-.15))<.045) r.y=6.; } if(abs(d)<.055&&!lit) f.x=1.; }
       // the front door, its step, and whoever's in it
-      { vec2 d=q-vec2(0.,-1.6); vec2 a=abs(d)-vec2(.92,1.75); float b=max(a.x,a.y); if(b<0.){ r.y=hz.y>.5?12.:3.; if(hz.z>.5){ vec2 m=d-vec2(.05,0.); float man=min(length(m-vec2(0.,.62))-.23, min(max(abs(m.x)-.40+.10*smoothstep(-.2,.35,m.y),abs(m.y+.35)-.72), max(abs(abs(m.x)-.16)-.13,abs(m.y+1.35)-.45))); man=min(man, max(abs(m.y-.78)-.03,abs(m.x)-.34)); man=min(man, max(abs(m.x)-.19,abs(m.y-.93)-.15)); if(man<0.) r.y=6.; } } if(abs(b)<.07) f.x=1.; if(abs(d.y+1.90)<.10&&abs(d.x)<1.5) f.x=1.; }
+      { vec2 d=q-vec2(0.,-1.6); vec2 a=abs(d)-vec2(.92,1.75); float b=max(a.x,a.y); if(b<0.){ r.y=hz.y>.5?12.:3.; if(hz.z>.5){ vec2 m=d-vec2(.05,0.); float man=min(length(m-vec2(0.,.62))-.23, min(max(abs(m.x)-.40+.10*smoothstep(-.2,.35,m.y),abs(m.y+.35)-.72), max(abs(abs(m.x)-.16)-.13,abs(m.y+1.35)-.45))); man=min(man, max(abs(m.y-.78)-.03,abs(m.x)-.34)); man=min(man, max(abs(m.x)-.19,abs(m.y-.93)-.15)); if(man<0.) r.y=6.; } } if(abs(b)<.07) f.x=1.; if(abs(d.y+1.90)<.10&&abs(d.x)<1.5) f.x=1.; if(hz.y>.5&&d.y<-1.95&&abs(d.x)<.95+.62*(-1.95-d.y)){ float st=abs(fract((d.y+.02*sin(d.x*9.))*2.3)-.5); if(st>.17+.05*(-1.95-d.y)) r.y=12.; } if(hz.y>.5&&length(vec2(d.x,(d.y-2.35)*1.3))<.24) r.y=12.; }
       return r; }` });
 
   // a stopwatch. dl: place and size, then its three rows; dh: the hand's angle in turns
