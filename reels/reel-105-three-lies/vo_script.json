@@ -25,5 +25,7 @@
   "engine": "kokoro",
   "voice": "bm_lewis,bm_daniel",
   "speed": 1.0
- }
+ },
+ "cast": [],
+ "cast_lines": []
 }
