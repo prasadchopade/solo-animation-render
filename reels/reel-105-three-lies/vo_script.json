@@ -1,0 +1,29 @@
+{
+ "voice": "bm_lewis,bm_daniel",
+ "speed": 1.0,
+ "ref_text": "It had been raining since the afternoon. Nobody in the house had slept. The clock in the hall was four minutes slow, and everybody knew it.",
+ "lines": [
+  {
+   "id": "d01",
+   "text": "I give him his drops every night at eight. Tonight, I..."
+  },
+  {
+   "id": "d02",
+   "text": "You mustn't blame yourself. Anyone can leave a step wet."
+  },
+  {
+   "id": "d03",
+   "text": "Sleeves up, Inspector."
+  },
+  {
+   "id": "d04",
+   "text": "He's had the whole bottle."
+  }
+ ],
+ "take": {
+  "id": "lewdan",
+  "engine": "kokoro",
+  "voice": "bm_lewis,bm_daniel",
+  "speed": 1.0
+ }
+}
