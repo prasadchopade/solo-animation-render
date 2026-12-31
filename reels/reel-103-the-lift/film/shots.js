@@ -193,7 +193,7 @@ export const S = {
   },
   // ------------------------------------------------ 30.9 · the suit starts it
   out1(w, t, m) {
-    const { A, L } = w, a = twos(t), v = m.voice('s01', a); w.hide(); L.show('24', 1); L.open(0); const q = eo(-0.05, 0.2, t); eyes(w, { at: [6, 148, 100 + ss(0.2, 1.6, t) * 7], to: [mix(40, -12, q), mix(140, 164, q), 158], fov: 60, t, shake: 1.2 }); show(w, 'suit', 'cour');
+    const { A, L } = w, a = twos(t), v = m.voice('s01', a); w.hide(); L.show('24', 1); L.open(0); const q = eo(-0.05, 0.2, t); eyes(w, { at: [6, 148, 100 + ss(0.2, 1.6, t) * 7], to: [mix(40, -5, q), mix(140, 164, q), 158], fov: 60, t, shake: 1.2 }); show(w, 'suit', 'cour');
     A.suit.stand({ x: -13, z: 158, ry: toward(-13, 158, 6, 60), lean: [0.05, 0, 0], head: [0, 0.03, 0.02] }).face({ look: [0.05, 0.1], frown: 0.85, lid: 1.05, open: v.o * 0.8, corner: -0.2 }); const pt = K(a, [0.05, 0], [0.3, 1, 'b']); A.suit.arm('r', { to: mixv([-14, -36, 14], [-12, -13, 40], pt), pole: [-1, -0.6, 0], pose: 'point', dir: [0.18, 0.12, 1], back: [-0.5, 0.9, 0], off: 0.5 }).arm('l', { to: [18, -44, 8], pose: 'hold' });
     A.cour.stand({ x: 38, z: 172, ry: toward(38, 172, 6, 60), head: [0, 0, 0] }).face({ look: [0, 0.1], lid: 1.2, raise: 0.3 }); boxed(w, A.cour);
     return { a: lamp(10, 74), fill: [0.7, 0.05, -0.7], rim: [-0.9, -0.2, 0.3], text: t > m.s01 - 0.05 ? { lines: ['“TAKE YOUR', 'HAND OUT.”'], y: 1312, size: 98, lead: 116 } : null };
@@ -313,7 +313,7 @@ export const S = {
   // ------------------------------------------------ 65.1 · four of them look up. She doesn't
   up(w, t, m) {
     const { A, L, P } = w, a = twos(t), push = m.push(a); w.hide(); L.show('G', 0); L.open(0); L.lampOff(1); eyes(w, { at: [-6, 158, 188], to: [-12, 74, 40], fov: 82, t, shake: 0.5 }); show(w, 'old', 'suit', 'cour', 'girl', 'big'); crowd(w, a, 1); lying(w, a, push); arms2(kneeling(w, a, push), push); mess(w);
-    return { a: lamp(-6, 104), fill: [-0.5, 0.2, 0.85], text: t > m.g02 - 0.05 && t < m.look + 0.12 ? { lines: ["“THAT'S JUST", 'THE ELEVATOR.”'], y: 1356, size: 78, lead: 92 } : null };
+    return { a: lamp(-6, 104), fill: [-0.5, 0.2, 0.85], text: t > m.g02 - 0.05 && t < m.look + 0.12 ? { lines: ["“THAT'S JUST", 'THE ELEVATOR.”'], y: 1372, size: 72, lead: 82 } : null };
   },
   again(w, t) { const r = S.first(w, t); r.text = t < 0.18 ? null : t < 1.72 ? { ...r.text, lines: ['HE HAD JUST', 'MET US.'] } : { ...r.text, o: ss(1.75, 1.85, t) }; return r; },
 };

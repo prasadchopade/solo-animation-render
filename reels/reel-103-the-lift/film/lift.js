@@ -64,7 +64,8 @@ export function digit(g, ch, x, y, w, h, t, col) {
 }
 function drawPanel(g, txt, arrow, ring) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0a0d10'; g.fillRect(0, 0, 1024, 256); g.strokeStyle = '#39434c'; g.lineWidth = 6; g.strokeRect(5, 5, 1014, 246);
-  const w = 92, n = txt.length, x0 = 512 - (n * w + (n - 1) * 34) / 2 - 10; [...txt].forEach((c, i) => digit(g, c, x0 + i * (w + 34), 38, w, 180, 27, '#f4f7f8'));
+  if (txt === 'G') drawText(g, 'G', 506, 34, { size: 188, align: 'center', col: '#f4f7f8' }); else {
+  const w = 92, n = txt.length, x0 = 512 - (n * w + (n - 1) * 34) / 2 - 10; [...txt].forEach((c, i) => digit(g, c, x0 + i * (w + 34), 38, w, 180, 27, '#f4f7f8')); }
   g.fillStyle = arrow ? '#f4f7f8' : '#222a32'; g.beginPath(); if (txt === 'G') {} else if (arrow === 2 || arrow === -2) { g.moveTo(700, 172); g.lineTo(790, 172); g.lineTo(745, 88); } else { g.moveTo(700, 92); g.lineTo(790, 92); g.lineTo(745, 176); } g.closePath(); if (arrow === -2) g.fillStyle = '#222a32'; g.fill();   // 1 down, 2 up; 0 and -2 unlit
   g.fillStyle = '#2a333c'; g.beginPath(); g.arc(168, 128, 62, 0, 7); g.fill(); g.fillStyle = '#0a0d10'; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const u = i * 15 + (j & 1 ? 7 : 0), v = j * 13; if (u * u + v * v < 2300) { g.beginPath(); g.arc(168 + u, 128 + v, 4.8, 0, 7); g.fill(); } }   // the speaker
 }

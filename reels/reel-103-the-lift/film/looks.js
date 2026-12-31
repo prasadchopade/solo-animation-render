@@ -52,8 +52,8 @@ export const STUFF = {
   navy:  { lit: '#5a6b86', mid: '#323f55', dark: '#121824', rim: '#28334a', t1: 0.4, t2: 0.4 },
   ochre: { lit: '#e0b04a', mid: '#a5782a', dark: '#4a3412', rim: '#7a581f', t1: 0.3, t2: 0.3 },
   overall: { lit: '#8a9ba3', mid: '#55666f', dark: '#1d272d', rim: '#36454d', t1: 0.38, t2: 0.36 },
-  brass: { lit: '#e3cf9a', mid: '#a08650', dark: '#3a2f1b', rim: '#6d5a34', t1: 0.5, t2: 0.42 },
-  iron:  { lit: '#c3c8c6', mid: '#7a807e', dark: '#262b2c', rim: '#4a5150', t1: 0.5, t2: 0.42 },
+  brass: { lit: '#dcae45', mid: '#7a5a14', dark: '#0b0c0e', rim: '#0b0c0e', t1: 0.42, t2: 0.60 },
+  iron:  { lit: '#bcc8d0', mid: '#56636f', dark: '#0b0c0e', rim: '#0b0c0e', t1: 0.42, t2: 0.60 },
   cream: { lit: '#f7efdf', mid: '#c9b996', dark: '#5e5138', rim: '#94835d', t1: 0.3, t2: 0.3 },
   ink:   { lit: '#39434c', mid: '#1b2229', dark: '#07090c', rim: '#1b2229', t1: 0.4, t2: 0.4 },
 };

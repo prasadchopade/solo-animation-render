@@ -57,7 +57,7 @@ const PROFILE = [[0, 1.0], [0.16, 0.995], [0.3, 0.96], [0.38, 0.9], [0.42, 0.8],
 export function bellOf(N, r, stuff = 'brass') { const K = kit(N), id = newId(), b = K.lathe(PROFILE.map(([x, y]) => [x * r * 1.22, y * r * 1.55]), stuff, { id }, 44), G = new THREE.Group(); G.add(b); const c = K.ring(r * 0.17, r * 0.045, stuff, { id }); c.position.y = r * 1.68; G.add(c); for (const y of [0.12, 0.3, 0.86]) { const q = K.ring(r * 1.22 * (y > 0.5 ? 0.405 : y > 0.2 ? 0.552 : 0.69), r * 0.022, stuff, { id }); q.rotation.x = PI / 2; q.position.y = y * r * 1.55; G.add(q); } return G; }
 export function buildYard(N) {
   const K = kit(N), G = new THREE.Group(), R = rnd(77), B = []; const ground = K.m(new THREE.PlaneGeometry(6000, 6000), 'paper', { lit: '#c3ced5', mid: '#93a0aa', dark: '#46525e', rim: '#46525e', t1: 0.05, t2: 2, line: 0 }); ground.rotation.x = -PI / 2; G.add(ground);
-  const wall = K.box(3000, 420, 20, 'paper', { lit: '#a8b3bb', mid: '#7f8b95', dark: '#3f4a54', rim: '#3f4a54', t1: 0.1, t2: 0.2, line: 0 }); at(wall, 0, 210, -560); G.add(wall);
+  const wall = K.box(3000, 1600, 20, 'paper', { lit: '#a8b3bb', mid: '#7f8b95', dark: '#3f4a54', rim: '#3f4a54', t1: 0.1, t2: 0.2, line: 0 }); at(wall, 0, 800, -560); G.add(wall);
   // a mound: big ones at the bottom, small ones anywhere, none of them the right way up
   const put = (r, x, y, z, tilt, st) => { const b = bellOf(N, r, st); b.position.set(x, y, z); b.rotation.set(tilt * cos(R() * 6.28), R() * 6.28, tilt * sin(R() * 6.28)); G.add(b); B.push(b); };
   const H = (x, z) => 190 * max(0, 1 - (x * x / (330 * 330) + (z + 120) ** 2 / (250 * 250))) ** 0.8;
