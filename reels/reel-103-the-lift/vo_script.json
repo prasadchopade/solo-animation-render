@@ -1,0 +1,78 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "g02",
+   "text": "That's just the elevator."
+  },
+  {
+   "id": "n19a",
+   "text": "He had just met us."
+  },
+  {
+   "id": "n19b",
+   "text": "He'd just met us."
+  },
+  {
+   "id": "n06b",
+   "text": "But I was late, and the new elevator's quicker."
+  },
+  {
+   "id": "n06c",
+   "text": "But I was late. And the new elevator's quicker."
+  }
+ ],
+ "ref_text": "The new elevator goes straight down. It doesn't stop.",
+ "cast_lines": [
+  "g02",
+  "n19a",
+  "n19b",
+  "n06b",
+  "n06c"
+ ],
+ "cast": [
+  {
+   "id": "bella-100",
+   "engine": "kokoro",
+   "voice": "af_bella",
+   "speed": 1.0
+  },
+  {
+   "id": "bella-96",
+   "engine": "kokoro",
+   "voice": "af_bella",
+   "speed": 0.96
+  },
+  {
+   "id": "bella-104",
+   "engine": "kokoro",
+   "voice": "af_bella",
+   "speed": 1.04
+  },
+  {
+   "id": "heart-100",
+   "engine": "kokoro",
+   "voice": "af_heart",
+   "speed": 1.0
+  },
+  {
+   "id": "heart-97",
+   "engine": "kokoro",
+   "voice": "af_heart",
+   "speed": 0.97
+  },
+  {
+   "id": "heart-104",
+   "engine": "kokoro",
+   "voice": "af_heart",
+   "speed": 1.04
+  }
+ ],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ }
+}
