@@ -4,60 +4,70 @@
  "ref_text": "It had been raining since the afternoon. Nobody in the house had slept. The clock in the hall was four minutes slow, and everybody knew it.",
  "lines": [
   {
-   "id": "no1",
-   "text": "No.",
-   "text_kokoro": "[No](/nˈoʊ/)."
+   "id": "d01",
+   "text": "I give him his drops every night at eight. Tonight, I..."
   },
   {
-   "id": "no2",
-   "text": "No.",
-   "text_kokoro": "[No](/nˈQ/)."
+   "id": "d02",
+   "text": "You mustn't blame yourself. Anyone can leave a step wet."
   },
   {
-   "id": "no3",
-   "text": "No.",
-   "text_kokoro": "[No](/nˈɔʊ/)."
+   "id": "d03",
+   "text": "Sleeves up, Inspector."
   },
   {
-   "id": "no4",
-   "text": "No.",
-   "text_kokoro": "[No](/nˈo/)."
-  },
-  {
-   "id": "no5",
-   "text": "No.",
-   "text_kokoro": "... No."
-  },
-  {
-   "id": "no6",
-   "text": "No.",
-   "text_kokoro": "No..."
-  },
-  {
-   "id": "no7",
-   "text": "No.",
-   "text_kokoro": "[No](/nˈoːʊ/)."
-  },
-  {
-   "id": "no8",
-   "text": "No, ma'am."
-  },
-  {
-   "id": "no9",
-   "text": "Oh, no."
-  },
-  {
-   "id": "no0",
-   "text": "No.",
-   "text_kokoro": "[No](/nˌO/)."
+   "id": "d04",
+   "text": "He's had the whole bottle."
   }
  ],
- "cast_lines": [],
- "cast": [],
- "take": {
-  "id": "k-heart",
-  "engine": "kokoro",
-  "voice": "af_heart",
-  "speed": 1.0
- }
+ "cast_lines": [
+  "d01",
+  "d02",
+  "d03",
+  "d04"
+ ],
+ "cast": [
+  {
+   "id": "b-lew-geo",
+   "engine": "kokoro",
+   "voice": "bm_lewis,bm_george",
+   "speed": 1.0
+  },
+  {
+   "id": "b-lew2-geo",
+   "engine": "kokoro",
+   "voice": "bm_lewis,bm_lewis,bm_george",
+   "speed": 1.0
+  },
+  {
+   "id": "b-lew-fab",
+   "engine": "kokoro",
+   "voice": "bm_lewis,bm_fable",
+   "speed": 1.0
+  },
+  {
+   "id": "b-lew-dan",
+   "engine": "kokoro",
+   "voice": "bm_lewis,bm_daniel",
+   "speed": 1.0
+  },
+  {
+   "id": "b-lew2-san",
+   "engine": "kokoro",
+   "voice": "bm_lewis,bm_lewis,am_santa",
+   "speed": 1.0
+  },
+  {
+   "id": "b-lew-ony",
+   "engine": "kokoro",
+   "voice": "bm_lewis,am_onyx",
+   "speed": 1.0
+  },
+  {
+   "id": "k-lewis104",
+   "engine": "kokoro",
+   "voice": "bm_lewis",
+   "speed": 1.04
+  }
+ ]
 }
