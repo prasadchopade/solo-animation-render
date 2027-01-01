@@ -190,7 +190,8 @@ jobs:
       - name: Scorers (CPU)
         run: |
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url "$TORCH_CPU"
-          pip install -q faster-whisper librosa soundfile "transformers>=4.44,<4.50" phonemizer
+          # av<19.2: PyAV 19.2.0 (1 Jan 2027, 00:36 UTC) dropped an option faster-whisper 1.2.1 passes when it opens a file
+          pip install -q faster-whisper "av<19.2" librosa soundfile "transformers>=4.44,<4.50" phonemizer
       - uses: actions/download-artifact@v4
         if: inputs.task != 'check'
         with:
