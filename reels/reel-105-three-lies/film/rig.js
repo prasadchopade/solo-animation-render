@@ -24,10 +24,10 @@
       const S = add(neck, apply(Rb, [sg * (sw - .34), -.80, -.10]).map((v) => v * bs)), up = (q.up || 2.50) * bs, fo = (q.fore || 2.42) * bs;
       let W = a.w, pole = a.pole || apply(Rb, [sg * .5, -1, -.35]);
       if (a.down) { W = add(neck, apply(Rb, [sg * (sw + .10), -5.75, .55]).map((v) => v * bs)); pole = apply(Rb, [sg * .4, 0, -1]); }
-      const r = ik(S, W, up, fo, pole), cf = a.cuff ?? (a.down ? 0 : 1), hsz = a.s || .98 * bs;
+      const r = ik(S, W, up, fo, pole), cf = a.cuff ?? (a.down || a.mitt ? 0 : 1), hsz = a.s || .98 * bs;
       const cu = add(r.W, sub(r.el, r.W), a.down ? .02 : .10 + .62 * cf);
       arms.push({ el: r.el, cu, r2: a.r2 || (cf > .5 ? .45 : .33), r1: a.r1 || (cf > .5 ? .45 : .37) });
-      if (!a.down || a.real) hands.push({ at: r.W, s: hsz, rot: handRot(r.el, r.W, a.palm || [0, 0, 1]), arm: [len(sub(r.el, r.W)) / hsz, .265, .345, .74], turn: a.turn || 0, lw: a.lw || 0, gap: a.gap || 0, pose: { side: a.side || -sg, ...(a.pose || {}) }, chub: a.chub || 0, ...(a.arm ? { arm: a.arm } : {}) });
+      if ((!a.down || a.real) && !a.mitt) hands.push({ at: r.W, s: hsz, rot: handRot(r.el, r.W, a.palm || [0, 0, 1]), arm: [len(sub(r.el, r.W)) / hsz, .265, .345, .74], turn: a.turn || 0, lw: a.lw || 0, gap: a.gap || 0, pose: { side: a.side || -sg, ...(a.pose || {}) }, chub: a.chub || 0, ...(a.arm ? { arm: a.arm } : {}) });
     });
     return { head, body: { at: neck, s: bs, yaw: by, pit: q.bp || 0, rol: q.br || 0, sw, arms }, hands };
   }

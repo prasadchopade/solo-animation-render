@@ -94,8 +94,12 @@ if(hz.z>1.5){ man=max((length((m-vec2(0.,.86))/vec2(.215,.34))-1.)*.2,.86-m.y); 
       float g=p.y+7.4; if(g<r.x){ r=vec2(g,3.); f=vec4(0.); } r.x*=.85; return r; }` });
 
   // a medicine bottle. bo: place and size, then its three rows; it stands along its own y
-  const BOTTLE = `vec2 bottle(vec3 p, out vec4 f){ f=vec4(0.); vec3 q=(p-bo[0].xyz)/bo[0].w; q=vec3(dot(bo[1].xyz,q),dot(bo[2].xyz,q),dot(bo[3].xyz,q)); float bd=length(q-vec3(0.,.2,0.))-1.6; if(bd>.4) return vec2((bd+.2)*bo[0].w,0.); float R=length(q.xz); float b=max(R-.46,abs(q.y+.14)-.72)-.04; b=smin(b,sdCone(q,vec3(0.,.58,0.),vec3(0.,.86,0.),.30,.13),.14); b=smin(b,max(R-.14,abs(q.y-1.00)-.22),.05); b=min(b,max(R-.20,abs(q.y-1.22)-.065)); vec2 r=vec2(b,16.);
-      if(gQ>.5){ float an=atan(q.x,q.z); if(abs(q.y+.16)<.47&&abs(an)<1.05) r.y=12.; else if(abs(an+1.18)<.11&&q.y>-.74&&q.y<.55) r.y=12.; else if(abs(an-1.25)<.05&&q.y>-.70&&q.y<.50) r.y=12.; else if(abs(q.y-1.155)<.030||abs(q.y-1.29)<.012) r.y=12.; else if(abs(an+.55)<.16&&q.y>.62&&q.y<1.08) r.y=12.; } r.x*=bo[0].w*.85; return r; }`;
+  const BOTTLE = `vec2 bottle(vec3 p, out vec4 f){ f=vec4(0.); vec3 q=(p-bo[0].xyz)/bo[0].w; q=vec3(dot(bo[1].xyz,q),dot(bo[2].xyz,q),dot(bo[3].xyz,q)); float bd=length(q-vec3(0.,.35,0.))-1.75; if(bd>.4) return vec2((bd+.2)*bo[0].w,0.); float R=length(q.xz), an=atan(q.x,q.z);
+      float b=max(R-.44,abs(q.y+.14)-.70)-.05; b=smin(b,sdCone(q,vec3(0.,.56,0.),vec3(0.,.80,0.),.30,.15),.14); b=smin(b,max(R-.17,abs(q.y-.90)-.10),.05); vec2 r=vec2(b,16.);
+      if(gQ>.5){ if(abs(q.y+.16)<.47&&abs(an)<1.05) r.y=12.; else if(abs(an+1.20)<.10&&q.y>-.74&&q.y<.50) r.y=12.; else if(abs(an-1.27)<.05&&q.y>-.70&&q.y<.45) r.y=12.; else if(abs(an+.50)<.20&&q.y>.58&&q.y<.80) r.y=12.; else if(abs(q.y+.70)<.018) r.y=12.; }
+      float ca=max(R-.255-.012*step(.5,fract(an*3.5)),abs(q.y-1.03)-.13); if(ca<r.x){ r=vec2(ca,12.); if(gQ>.5&&fract(an*3.5)<.30) r.y=6.; }
+      float bu=smin(sdEll(q-vec3(0.,1.44,0.),vec3(.185,.30,.185)),max(R-.16,abs(q.y-1.19)-.05),.06); if(bu<r.x){ r=vec2(bu,16.); if(gQ>.5&&abs(an+.55)<.22&&q.y>1.28&&q.y<1.62) r.y=12.; }
+      r.x*=bo[0].w*.85; return r; }`;
   S.bottleWall = () => ({ uni: 'uniform vec4 wl, bo[4];', set: BOTTLE + 'vec2 setMap(vec3 p, out vec4 f){ f=vec4(0.); vec2 r=vec2(p.z+wl.x,13.); vec4 g; vec2 q=bottle(p,g); if(q.x<r.x){ r=q; f=g; } return r; }', light: S.wall().light });
 
   // the chocolate bar in its paper, bitten

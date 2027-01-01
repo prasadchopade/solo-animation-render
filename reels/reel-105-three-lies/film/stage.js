@@ -54,7 +54,7 @@
       for(int i=0;i<${D.steps || 110};i++){ r=map(ro+rd*t); if(r.x<max(.0006,.55*pxW*t)){ hit=true; break; } t+=r.x; if(t>far) break; }
       if(!hit&&t<far&&r.x<.004*t) hit=true;          // ran out of steps right beside something: that's it
       if(!hit){ G0=vec4(0.,-1000.,0.,0.); G1=vec4(0.,0.,99.,0.); G2=vec4(0.); return; }
-      vec3 p=ro+rd*t; gQ=1.; gK=9.; vec2 rr=map(p); float kB=gK; gQ=0.; vec4 ft=gF; float ob=gO, m=rr.y; vec3 n=nor(p, max(.0022, 1.3*pxW*t));
+      vec3 p=ro+rd*t; gPx=pxW*t; gQ=1.; gK=9.; vec2 rr=map(p); float kB=gK; gQ=0.; vec4 ft=gF; float ob=gO, m=rr.y; vec3 n=nor(p, max(.0022, 1.3*pxW*t));
       vec3 ng=n, nb=n; if(facet>0.&&m!=5.&&m!=6.&&ob<40.) { nb=chisel(n, m==1.?2.6:m==10.||m==4.?2.2:1.9, 1.); n=chisel(n, m==1.?2.6:m==10.||m==4.?2.2:1.9, facet*(m==1.?.80:.62)); }
       vec3 L=keyP-p; float ld=length(L); vec3 l=L/ld; float nl=dot(n,l);
       bool fl=m==12.||m==6.||m==15.||(m==1.&&ob<20.&&ob>0.);          // drawn or flat: no shadow falls on these, so none is worked out
@@ -70,7 +70,7 @@
       // the gouge runs along planes that hold the light and (nearly) the eye, so the cuts bend round the form
       vec3 dH=normalize(cross(kl,-w)+.36*(-w)+.0001); vec3 lp=p-co; float sp=hs*pxW*t;
       if(m==4.||m==10.) dH=normalize(cross(vec3(0.,1.,.12),-w)+.45*(-w));
-      if(ob==40.){ dH= abs(n.y)>.7? normalize(vec3(.25,0.,1.)) : normalize(vec3(.18,1.,.18)); }
+      if(m==13.) sp*=1.45; if(ob==40.){ dH= abs(n.y)>.7? normalize(vec3(.25,0.,1.)) : normalize(vec3(.18,1.,.18)); }
       if(facet>0.&&ob<40.&&m!=4.&&m!=10.){ vec3 cr=cross(nb,kl); if(dot(cr,dH)<0.) cr=-cr; dH=normalize(dH+facet*(m==1.?.75:.95)*cr/max(length(cr),.35)); }
       ${D.hatch || ''}
       if((m==3.||m==2.)&&ob>=20.&&ob<40.) sp*=m==2.?1.25:1.55; float U=dot(lp,dH)/sp, V=dot(lp,normalize(cross(dH,n)+1e-4))/(sp*4.);
