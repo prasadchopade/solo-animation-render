@@ -138,6 +138,7 @@
           if(Z.w<.5){ float jl=${f(o.chinY - .05)}+(${f(o.chinZ)}-p.z)*${f((o.jawY - o.chinY + .05) / (o.chinZ + .10))}, cu=p.z*13.+.7*sin(p.z*5.), nl=${f(o.chinY - .44)}+(.28-p.z)*1.5-pow(1.-abs(fract(cu)-.5)*2.,1.7)*(.02+.13*h11(floor(cu)*1.7+5.)); ${o.neckDark ? 'float cn=p.y*11.+.6*sin(p.y*5.), sa=pow(1.-abs(fract(cn)-.5)*2.,1.7)*(.02+.12*h11(floor(cn)*1.7+5.)); k=min(k,max(q2.y-jl,-.42+sa-p.z));' : `if(p.z>-.50&&p.z<${f(o.chinZ - .04)}) k=min(k,max(q2.y-jl,nl-q2.y));`}
             // from behind: the shadow of the hair falls across the neck, away from the lamp
             if(Z.w<-.5&&p.z<-.02&&p.y<-.25){ float bx=-p.x*Z.z, cv=p.y*12.+.7*sin(p.y*4.), sv=pow(1.-abs(fract(cv)-.5)*2.,1.7)*(.02+.12*h11(floor(cv)*1.9+2.)); k=min(k,-.22+(-.62-p.y)*.80-sv-bx); } } else { float un=(${f(o.chinY + .16)}-q2.y)-.9*max(p.z-${f(o.chinZ - .30)},0.); if(un>0.&&p.z>-.10&&p.z<${f(o.chinZ - .10)}) k=min(k, max(-un, -.17-q2.x)); }
+          { vec2 lq=vec2(q.x/.205,(q.y+.005)/.118); if(uo<.30&&q.z>-.02&&dot(lq,lq)<1.) k=max(k,.05); }          // a shut lid is never black: that's an eyepatch
           gK=k; } }
       ${o.hair}
       ${o.extra}
@@ -183,8 +184,8 @@
       if(gQ>.5 && d<.04){ if(f2-fg<.026 && f2<.050) ft.x=1.; if(nail<0. && fg<.02) ft.x=1.;
         float sg=n${id}[4].x>0.?1.:-1.; vec2 hp=vec2(p.x*sg,p.y); if(fg>.012&&p.y>.10){ if(p.z<-.02){ for(int i=1;i<5;i++){ vec2 k=n${id}[4+i*4].xy; k.x*=sg; vec2 e=hp-k, dr=normalize(vec2(k.x*.50,.02)-k); float al=dot(e,dr), ac=abs(dot(e,vec2(-dr.y,dr.x))); ${o.back === 1 ? '' : 'if(al>.15&&al<.47&&ac<.017*(1.-(al-.15)/.32)+.003) ft.x=1.;'} if(abs(length(e*vec2(1.,1.25)-vec2(0.,-.02))-.088)<.013&&e.y>.012) ft.x=1.; } }
           else if(p.z>.03){ if(min(cut2(hp,vec2(-.27,.60),vec2(-.02,.55),vec2(.13,.74),.019), cut2(hp,vec2(.17,.66),vec2(-.02,.46),vec2(.035,.13),.021))<0.) ft.x=1.; } } ${o.knuckles === 0 ? '' : 'if(kn<0. && fg<.02) ft.x=1.;'} }
-      ${o.line ? `if(d<.05 && p.y<-.15 && p.y>-1.0){ float an=mod(atan(p.x/a, p.z/b)-LN.y+3.14159,6.28318)-3.14159; for(int i=0;i<3;i++){ float ly=-.30-(LN.x>0.?LN.x:.150)*float(i);
-          float yc=p.y-ly-.012*sin(an*2.3+float(i)*2.); float w=(LN.w>0.?LN.w:.033)*(.72+.28*smoothstep(1.3,.4,abs(an))); if(abs(yc)<w){ ft.y=float(i)+1.; ft.z=(an+1.02)/2.04; ft.w=yc/w; } } }` : ''}
+      ${o.line ? `if(d<.05 && p.y<-.15 && p.y>-1.0){ float an=mod(atan(p.x/a, p.z/b)-LN.y+3.14159,6.28318)-3.14159; for(int i=0;i<3;i++){ float ly=-.36-(LN.x>0.?LN.x:.150)*float(i);
+          float yc=p.y-ly-.012*sin(an*2.3+float(i)*2.); float w=(LN.w>0.?LN.w:.033)*(.86+.14*smoothstep(1.3,.4,abs(an))); if(abs(yc)<w){ ft.y=float(i)+1.; ft.z=(an+1.02)/2.04; ft.w=yc/w; } } }` : ''}
       r.x*=A.w*.86; return r;
     }`;
   }
@@ -307,7 +308,7 @@
   // where a point on one of the wrist's lines is in the world: i = 0 (nearest the hand) .. 2, s = 0..1 along it
   function linePoint(h, i, s, lift = 0) {
     const { at = [0, 0, 0], s: sc = 1, arm = [2.6, .27, .40, .70] } = h, R = h.rot || mul(mul(RZ(-(h.rol || 0)), RX(-(h.pit || 0))), RY(h.yaw || 0));
-    const y = -.30 - (h.gap || .15) * i, yy = Math.min(1, -y / arm[0]), u = Math.min(1, yy / .75), sw = u * u * (3 - 2 * u), a = arm[1] + (arm[2] - arm[1]) * sw, b = a * (arm[3] + (.92 - arm[3]) * sw), an = s * 2.04 - 1.02 + (h.turn || 0);
+    const y = -.36 - (h.gap || .15) * i, yy = Math.min(1, -y / arm[0]), u = Math.min(1, yy / .75), sw = u * u * (3 - 2 * u), a = arm[1] + (arm[2] - arm[1]) * sw, b = a * (arm[3] + (.92 - arm[3]) * sw), an = s * 2.04 - 1.02 + (h.turn || 0);
     return apply(R, [(a + lift) * Math.sin(an), y, (b + lift) * Math.cos(an)]).map((v, k) => at[k] + v * sc);
   }
   window.CAST = { linePoint, OPS, head, hand, body, handPose, headU, handU, bodyU, RX, RY, RZ, mul, apply, f, v3 };
