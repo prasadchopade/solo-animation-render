@@ -1,0 +1,740 @@
+{
+  "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
+  "title": "First to Blink",
+  "duration": 70.900001,
+  "fps": 30,
+  "bpm": 120,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth (score.py → scripts/synth.py)"
+  },
+  "voiceover": {
+    "provider": "voice lab",
+    "voice": "af_heart",
+    "file": "vo.json"
+  },
+  "mix": {
+    "music": 0,
+    "sfx": -5,
+    "vo": 3.2,
+    "duck": true,
+    "spectral": true
+  },
+  "marks": {
+    "page": 0.0,
+    "far": 3.333333,
+    "magnus": 6.133333,
+    "lemon": 8.6,
+    "intro": 13.0,
+    "monMag": 23.466667,
+    "monNight": 24.6,
+    "monDay": 25.666667,
+    "tue": 28.066667,
+    "write": 34.4,
+    "oursNear": 36.866667,
+    "theirsNear": 38.466667,
+    "rub": 39.933333,
+    "tuck": 43.533333,
+    "wed": 47.8,
+    "night": 53.533333,
+    "saw": 62.066667,
+    "caught": 64.733333,
+    "notmine": 66.066667,
+    "crow": 70.066667,
+    "scared": 74.4,
+    "stepFar": 77.133333,
+    "lean": 78.933333,
+    "eyeWet": 83.333333,
+    "closer": 86.266667,
+    "blink": 87.466667,
+    "up": 91.0,
+    "tree": 98.066667,
+    "broom": 101.8,
+    "office": 104.733333,
+    "y2": 111.4,
+    "y6": 113.2,
+    "annual": 114.866667,
+    "again": 121.733333,
+    "peek": 128.733333,
+    "mine": 130.733333,
+    "last": 133.6,
+    "end": 135.8,
+    "done": 141.8
+  },
+  "sfx": [
+    {
+      "at": 0.04,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his eyelids, coming down",
+      "file": "audio/fx/at/000_lidsup.wav"
+    },
+    {
+      "at": 2.12,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "and going back up",
+      "file": "audio/fx/at/001_snapopen.wav"
+    },
+    {
+      "at": 6.1333,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "he's very big",
+      "file": "audio/fx/at/002_loom.wav"
+    },
+    {
+      "at": 10.04,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "half a lemon",
+      "file": "audio/fx/at/003_squeeze.wav"
+    },
+    {
+      "at": 10.32,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "in his eye",
+      "file": "audio/fx/at/004_sizzle.wav"
+    },
+    {
+      "at": 12.32,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "the other half",
+      "file": "audio/fx/at/005_squeeze.wav"
+    },
+    {
+      "at": 12.82,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "one drop",
+      "file": "audio/fx/at/006_drip1.wav"
+    },
+    {
+      "at": 15.48,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "the camera finds him",
+      "file": "audio/fx/at/007_swish.wav"
+    },
+    {
+      "at": 16.16,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his spoon, in his soup",
+      "file": "audio/fx/at/008_china2.wav"
+    },
+    {
+      "at": 16.68,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a page",
+      "file": "audio/fx/at/009_paper0.wav"
+    },
+    {
+      "at": 18.36,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his spoon, on the bowl",
+      "file": "audio/fx/at/010_china1.wav"
+    },
+    {
+      "at": 19.44,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "soup",
+      "file": "audio/fx/at/011_scribble.wav"
+    },
+    {
+      "at": 20.04,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "soup",
+      "file": "audio/fx/at/012_slurp.wav"
+    },
+    {
+      "at": 20.82,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his nurse",
+      "file": "audio/fx/at/013_swish.wav"
+    },
+    {
+      "at": 23.5067,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "Magnus, breathing",
+      "file": "audio/fx/at/014_nose.wav"
+    },
+    {
+      "at": 24.7,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "Dennis, breathing",
+      "file": "audio/fx/at/015_puff.wav"
+    },
+    {
+      "at": 25.6867,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a bowl",
+      "file": "audio/fx/at/016_china0.wav"
+    },
+    {
+      "at": 26.2067,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "two bowls",
+      "file": "audio/fx/at/017_china1.wav"
+    },
+    {
+      "at": 25.8667,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "2 soups.",
+      "file": "audio/fx/at/018_scribble.wav"
+    },
+    {
+      "at": 28.1467,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his heart",
+      "file": "audio/fx/at/019_heart0.wav"
+    },
+    {
+      "at": 29.9933,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his heart",
+      "file": "audio/fx/at/020_heart1.wav"
+    },
+    {
+      "at": 31.84,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "the last of it",
+      "file": "audio/fx/at/021_heart2.wav"
+    },
+    {
+      "at": 33.04,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "her sleeve",
+      "file": "audio/fx/at/022_swish.wav"
+    },
+    {
+      "at": 33.72,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "her watch",
+      "file": "audio/fx/at/023_tick0.wav"
+    },
+    {
+      "at": 34.12,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "her watch",
+      "file": "audio/fx/at/024_tick1.wav"
+    },
+    {
+      "at": 34.56,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "Died, 3:58.",
+      "file": "audio/fx/at/025_pencil.wav"
+    },
+    {
+      "at": 36.9667,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a big sleeve",
+      "file": "audio/fx/at/026_swish.wav"
+    },
+    {
+      "at": 37.0667,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "somebody asleep standing up",
+      "file": "audio/fx/at/027_snore.wav"
+    },
+    {
+      "at": 38.4667,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "nobody on that side is asleep",
+      "file": "audio/fx/at/028_loom.wav"
+    },
+    {
+      "at": 40.88,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "and she rubs it out",
+      "file": "audio/fx/at/029_rubout.wav"
+    },
+    {
+      "at": 42.64,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "and blows the crumbs off",
+      "file": "audio/fx/at/030_blow.wav"
+    },
+    {
+      "at": 43.96,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "one side",
+      "file": "audio/fx/at/031_tuck0.wav"
+    },
+    {
+      "at": 45.36,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "the other side",
+      "file": "audio/fx/at/032_tuck1.wav"
+    },
+    {
+      "at": 46.86,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a pat",
+      "file": "audio/fx/at/033_pat.wav"
+    },
+    {
+      "at": 47.2,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a pat",
+      "file": "audio/fx/at/034_pat.wav"
+    },
+    {
+      "at": 47.84,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "an enormous general",
+      "file": "audio/fx/at/035_boot0.wav"
+    },
+    {
+      "at": 48.48,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "an enormous general",
+      "file": "audio/fx/at/036_boot1.wav"
+    },
+    {
+      "at": 49.12,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "an enormous general",
+      "file": "audio/fx/at/037_boot2.wav"
+    },
+    {
+      "at": 52.52,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "through his moustache",
+      "file": "audio/fx/at/038_huff.wav"
+    },
+    {
+      "at": 57.68,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "down she goes",
+      "file": "audio/fx/at/039_swish.wav"
+    },
+    {
+      "at": 59.12,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his breathing",
+      "file": "audio/fx/at/040_puff.wav"
+    },
+    {
+      "at": 60.9,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his breathing",
+      "file": "audio/fx/at/041_puff.wav"
+    },
+    {
+      "at": 62.94,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a folder, coming down",
+      "file": "audio/fx/at/042_paper1.wav"
+    },
+    {
+      "at": 66.64,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "and going back up",
+      "file": "audio/fx/at/043_folder.wav"
+    },
+    {
+      "at": 69.38,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a crow",
+      "file": "audio/fx/at/044_caw.wav"
+    },
+    {
+      "at": 70.12,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "wings",
+      "file": "audio/fx/at/045_wing0.wav"
+    },
+    {
+      "at": 70.36,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "wings",
+      "file": "audio/fx/at/046_wing1.wav"
+    },
+    {
+      "at": 70.6,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "wings",
+      "file": "audio/fx/at/047_wing2.wav"
+    },
+    {
+      "at": 70.8,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "claws, on a skull",
+      "file": "audio/fx/at/048_claw0.wav"
+    },
+    {
+      "at": 70.96,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "claws, on a skull",
+      "file": "audio/fx/at/049_claw1.wav"
+    },
+    {
+      "at": 71.5,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "it turns round",
+      "file": "audio/fx/at/050_claw2.wav"
+    },
+    {
+      "at": 73.12,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a beak, on his head",
+      "file": "audio/fx/at/051_knock0.wav"
+    },
+    {
+      "at": 73.72,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a beak, on his head",
+      "file": "audio/fx/at/052_knock1.wav"
+    },
+    {
+      "at": 74.38,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "eight people breathe in",
+      "file": "audio/fx/at/053_gasp.wav"
+    },
+    {
+      "at": 76.3,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a collar",
+      "file": "audio/fx/at/054_strain.wav"
+    },
+    {
+      "at": 77.76,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "ten thousand people take one step back",
+      "file": "audio/fx/at/055_army.wav"
+    },
+    {
+      "at": 79.22,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a dead man's chair, going with him",
+      "file": "audio/fx/at/056_leaning.wav"
+    },
+    {
+      "at": 81.12,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "the soup",
+      "file": "audio/fx/at/057_china2.wav"
+    },
+    {
+      "at": 83.4333,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "Magnus's heart",
+      "file": "audio/fx/at/058_hisheart.wav"
+    },
+    {
+      "at": 84.2333,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "Magnus's heart",
+      "file": "audio/fx/at/059_hisheart.wav"
+    },
+    {
+      "at": 84.9533,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "Magnus's heart",
+      "file": "audio/fx/at/060_hisheart.wav"
+    },
+    {
+      "at": 85.5933,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "Magnus's heart",
+      "file": "audio/fx/at/061_hisheart.wav"
+    },
+    {
+      "at": 87.5467,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "Magnus's heart",
+      "file": "audio/fx/at/062_hisheart.wav"
+    },
+    {
+      "at": 88.0267,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "Magnus's heart",
+      "file": "audio/fx/at/063_hisheart.wav"
+    },
+    {
+      "at": 88.4,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "one blink",
+      "file": "audio/fx/at/064_eyelid.wav"
+    },
+    {
+      "at": 91.0,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "we won",
+      "file": "audio/fx/at/065_roar.wav"
+    },
+    {
+      "at": 94.82,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "up he goes",
+      "file": "audio/fx/at/066_lift.wav"
+    },
+    {
+      "at": 94.94,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "and his chair",
+      "file": "audio/fx/at/067_creak1.wav"
+    },
+    {
+      "at": 98.0867,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "sleigh bells",
+      "file": "audio/fx/at/068_sleigh.wav"
+    },
+    {
+      "at": 98.5867,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "sleigh bells",
+      "file": "audio/fx/at/069_sleigh.wav"
+    },
+    {
+      "at": 99.0867,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "sleigh bells",
+      "file": "audio/fx/at/070_sleigh.wav"
+    },
+    {
+      "at": 99.5867,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "sleigh bells",
+      "file": "audio/fx/at/071_sleigh.wav"
+    },
+    {
+      "at": 100.48,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a big red button",
+      "file": "audio/fx/at/072_button.wav"
+    },
+    {
+      "at": 100.58,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "sixty light bulbs",
+      "file": "audio/fx/at/073_bulbs.wav"
+    },
+    {
+      "at": 100.72,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a square full of people",
+      "file": "audio/fx/at/074_aah.wav"
+    },
+    {
+      "at": 101.92,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a broom, up his sleeve",
+      "file": "audio/fx/at/075_sleeve0.wav"
+    },
+    {
+      "at": 103.12,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a broom, up his sleeve",
+      "file": "audio/fx/at/076_sleeve1.wav"
+    },
+    {
+      "at": 104.16,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a broom, up his sleeve",
+      "file": "audio/fx/at/077_sleeve0.wav"
+    },
+    {
+      "at": 102.52,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "her sandwich",
+      "file": "audio/fx/at/078_chew0.wav"
+    },
+    {
+      "at": 103.62,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "her sandwich",
+      "file": "audio/fx/at/079_chew1.wav"
+    },
+    {
+      "at": 104.7533,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his papers",
+      "file": "audio/fx/at/080_flap0.wav"
+    },
+    {
+      "at": 107.0333,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his papers",
+      "file": "audio/fx/at/081_flap1.wav"
+    },
+    {
+      "at": 105.8333,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "somebody's teeth",
+      "file": "audio/fx/at/082_chatter.wav"
+    },
+    {
+      "at": 110.44,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "somebody's teeth",
+      "file": "audio/fx/at/083_chatter.wav"
+    },
+    {
+      "at": 110.34,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his papers",
+      "file": "audio/fx/at/084_flap0.wav"
+    },
+    {
+      "at": 111.41,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a rope, on a pole",
+      "file": "audio/fx/at/085_rope0.wav"
+    },
+    {
+      "at": 113.21,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a rope, on a pole",
+      "file": "audio/fx/at/086_rope1.wav"
+    },
+    {
+      "at": 114.8767,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "a rope, on a pole",
+      "file": "audio/fx/at/087_rope0.wav"
+    },
+    {
+      "at": 115.32,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "something hot",
+      "file": "audio/fx/at/088_sip.wav"
+    },
+    {
+      "at": 118.24,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "somebody very large sits down",
+      "file": "audio/fx/at/089_sitdown.wav"
+    },
+    {
+      "at": 118.84,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "Anyone?",
+      "file": "audio/fx/at/090_card.wav"
+    },
+    {
+      "at": 126.68,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his breathing",
+      "file": "audio/fx/at/091_puff.wav"
+    },
+    {
+      "at": 127.76,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his breathing",
+      "file": "audio/fx/at/092_puff.wav"
+    },
+    {
+      "at": 128.92,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "he leans, or is leant",
+      "file": "audio/fx/at/093_tilt.wav"
+    },
+    {
+      "at": 134.06,
+      "type": "wav",
+      "gain": 1.0,
+      "what": "his breathing",
+      "file": "audio/fx/at/094_puff.wav"
+    },
+    {
+      "at": "end",
+      "type": "wav",
+      "file": "../../engine/endcard/endcard.wav",
+      "gain": 1.0,
+      "what": "end card sound"
+    }
+  ]
+}
