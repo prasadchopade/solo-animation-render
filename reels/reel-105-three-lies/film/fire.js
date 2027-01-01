@@ -34,9 +34,9 @@
   // two threads of smoke cut white: age in s since it started, d = the drawing number (steps on threes), lean = how far it drifts as it climbs
   function smoke(g, x, y, s, age, d, k = 1, lean = .5) {
     if (age <= 0 || k <= 0) return; const n = 30, H = s * Math.min(1, age / 1.0) * 4.6, tt = d * .1;
-    for (const [j, off, sz] of [[0, 0, 1], [1, .16, .62]]) {
+    for (const [j, off, sz] of [[0, 0, 1.75]]) {
       const P = []; for (let i = 0; i <= n; i++) { const u = i / n; P.push([x + s * (off * (1 - u) + lean * 2.4 * Math.pow(u, 1.35) + Math.sin(u * (6.2 + j) - tt * 4.2 + j * 2.1) * .36 * u + ns(u * 3.5 - tt * 1.6 + j * 9, 5) * .22 * u), y - u * H * (1 - .18 * j)]); }
-      const L = [], Rr = []; for (let i = 0; i <= n; i++) { const u = i / n, a = P[Math.max(0, i - 1)], b = P[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, w = s * .078 * sz * k * Math.pow(Math.sin(Math.PI * Math.min(1, u * .94 + .05)), .8) * (.45 + .75 * Math.abs(ns(u * 7 + d * .31 + j * 5, 8))); L.push([P[i][0] + nx * w, P[i][1] + ny * w]); Rr.push([P[i][0] - nx * w, P[i][1] - ny * w]); }
+      const L = [], Rr = []; for (let i = 0; i <= n; i++) { const u = i / n, a = P[Math.max(0, i - 1)], b = P[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, w = s * .078 * sz * k * Math.pow(1 - u, .55) * Math.min(1, .35 + u * 5) * (.45 + .75 * Math.abs(ns(u * 7 + d * .31 + j * 5, 8))); L.push([P[i][0] + nx * w, P[i][1] + ny * w]); Rr.push([P[i][0] - nx * w, P[i][1] - ny * w]); }
       g.save(); g.beginPath(); g.moveTo(...L[0]); L.forEach((p) => g.lineTo(...p)); Rr.reverse().forEach((p) => g.lineTo(...p)); g.closePath(); g.strokeStyle = '#0f0'; g.lineJoin = 'round'; g.lineWidth = 7; g.stroke(); g.fillStyle = '#f00'; g.fill(); g.restore();
     }
   }
