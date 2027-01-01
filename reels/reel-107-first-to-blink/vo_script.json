@@ -5,32 +5,28 @@
  "ref_text": "The road runs along the river for about a mile, and then it turns back towards the town. Most mornings there's nobody on it.",
  "lines": [
   {
-   "id": "n22a",
-   "text": "Their side didn't love that."
+   "id": "n23a",
+   "text": "Which is fair."
   },
   {
-   "id": "n22b",
-   "text": "Their side did not love that."
+   "id": "n23b",
+   "text": "And honestly, fair."
   },
   {
-   "id": "n22c",
-   "text": "Nobody on their side liked that."
+   "id": "n23c",
+   "text": "Which, fair enough."
   },
   {
-   "id": "n22d",
-   "text": "That really got to them."
+   "id": "n23d",
+   "text": "I mean, fair."
   },
   {
-   "id": "n24a",
-   "text": "We still have a war every January. Nobody ever sits down."
+   "id": "n23e",
+   "text": "Which, honestly, is fair."
   },
   {
-   "id": "n24b",
-   "text": "We still put the other chair out every January. Nobody'll sit in it."
-  },
-  {
-   "id": "n24c",
-   "text": "We still do it every January, and nobody'll sit down."
+   "id": "n22e",
+   "text": "Their side didn't love that, I don't think."
   }
  ],
  "cast": [],
@@ -254,6 +250,34 @@
    "id": "n21e",
    "text": "He's not my patient.",
    "text_kokoro": "He's not [my](/mˈI/) [patient](/pˌAʃᵊnt/)."
+  },
+  {
+   "id": "n22a",
+   "text": "Their side didn't love that."
+  },
+  {
+   "id": "n22b",
+   "text": "Their side did not love that."
+  },
+  {
+   "id": "n22c",
+   "text": "Nobody on their side liked that."
+  },
+  {
+   "id": "n22d",
+   "text": "That really got to them."
+  },
+  {
+   "id": "n24a",
+   "text": "We still have a war every January. Nobody ever sits down."
+  },
+  {
+   "id": "n24b",
+   "text": "We still put the other chair out every January. Nobody'll sit in it."
+  },
+  {
+   "id": "n24c",
+   "text": "We still do it every January, and nobody'll sit down."
   }
  ]
 }
