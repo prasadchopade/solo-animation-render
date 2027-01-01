@@ -134,10 +134,13 @@ export const MORE = {
   cover(g) {
     sheet(g, FW, FH, (k) => { type(k, 'INCIDENT', 72, 318, 50, { space: 2 }); rule(k, 72, 346, 1008, 346, 5); }, (k) => {
       write(k, 'BANK ROBBERY', 292, 274, 50, { ink: 'B', w: 5, bold: 2, fat: 3.4, seed: 19, slant: 0.08, cond: 0.88 });
+      // the street: a line of policemen, six hours in, and her coming through the middle of it with her shopping. No guns on the cover (HQ, 1 Jan)
+      const F = 1660; line(k, [[-20, F - 26], [1100, F - 26]], { ink: 'B', w: 5, seed: 5 }); W.pelt(k, 0.4, { y0: 860, y1: F - 60, n: 40, out: (x, y) => y < 860 });
+      const cops = [[436, 0.74, { seed: 33, specs: 1, does: 'yawn', side: -1 }], [706, 0.76, { seed: 36, kind: 'old', does: 'sleep', side: 1, headW: 0.94 }], [212, 0.80, { seed: 34, kind: 'bob', w: 0.94, does: 'cup', side: 1, big: 1, lx: 1, ly: 1 }], [888, 0.82, { seed: 35, kind: 'round', w: 1.16, belly: 0.8, does: 'fold', big: 1, lx: -1, ly: 1 }], [46, 0.93, { seed: 31, kind: 'long', w: 1.0, tash: 1, lx: 1, ly: 0.9, big: 1 }], [1046, 0.94, { seed: 40, kind: 'old', w: 1.08, beard: 1, lx: -1, ly: 0.9 }]];
+      cops.forEach(([x, z, o], i) => salted(i + 3, () => at(k, x, F - 20 + (i > 3 ? 18 : 0), 0, z, () => Po.cop(k, { tuck: 0, ...o }))));
+      hatch(k, loop([[120, F + 96], [540, F + 84], [980, F + 96], [840, F + 126], [260, F + 128]], 8), { ink: 'B', ang: 1, gap: 8, w: 4.2, len: 240, seed: 9, jag: 20 }); W.pelt(k, 0.7, { y0: F + 40, y1: 1900, n: 22 });
+      at(k, 540, F + 96, 0.018, 1.06, () => M.front(k, { who: 'mine', lx: 0, ly: 0, up: { 1: 0.5 }, swing: 0.1 }));
       write(k, "SOMEBODY'S", 540, 396, 186, { ink: 'R', align: 'c', bold: 5, heavy: 5, fat: 24, w: 9, cond: 0.66, track: 12, seed: 31, slant: 0.02 }); write(k, 'MOM', 540, 622, 200, { ink: 'R', align: 'c', bold: 5, heavy: 5, fat: 27, w: 9.6, cond: 0.84, track: 18, seed: 37, slant: 0.02 });
-      const F = 1640; line(k, [[-20, F - 190], [1100, F - 190]], { ink: 'K', w: 5, seed: 599 }); for (let i = 0; i < 6; i++) { const y = F - 190 + 22 * (i + 1) * (i + 2) / 1.5; if (y < 1940) line(k, [[-20, y], [1100, y]], { ink: 'K', w: 3, passes: 1, seed: 600 + i }); } for (let i = -6; i < 7; i++) line(k, [[540 + i * 104, F - 190], [540 + i * 300, 1940]], { ink: 'K', w: 3, passes: 1, seed: 620 + i });
-      const r = (x, y, z, d, who) => salted(who + 3, () => at(k, x, y, 0, z, () => N.robber(k, { who, side: d, lx: d * 0.3, ly: 1.3, tilt: d * 0.13, noarm: 1 }))); r(196, F - 60, 0.74, 1, 1); r(890, F - 60, 0.78, -1, 3); r(40, F + 150, 0.86, 1, 0); r(1046, F + 150, 0.98, -1, 2);
-      at(k, 540, F + 90, 0, 1.24, () => M.front(k, { who: 'mine', lx: 0, ly: 0 }));
     }, { page: 1 });
   },
 };

@@ -1,7 +1,7 @@
 {
   "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' → 'done' = 3.0 s (6 beats), engine/endcard.",
   "title": "Somebody's Mom",
-  "duration": 66.33333499999999,
+  "duration": 67.233335,
   "fps": 30,
   "bpm": 120,
   "formats": [
@@ -24,26 +24,26 @@
   },
   "marks": {
     "guns": 0.0,
-    "near": 4.933333,
-    "slip": 8.733333,
-    "walk": 13.066667,
-    "captain": 16.266667,
-    "shirts": 24.266667,
-    "say": 32.066667,
-    "tidy": 41.533333,
-    "corner": 47.666667,
-    "lunch": 54.266667,
-    "fridge": 61.266667,
-    "hanky": 65.066667,
-    "stash": 71.733333,
-    "twos": 73.866667,
-    "stop": 78.733333,
-    "station": 86.333333,
-    "form": 99.866667,
-    "wall": 104.333333,
-    "bus": 113.4,
-    "end": 126.666667,
-    "done": 132.666667
+    "near": 4.333333,
+    "slip": 7.866667,
+    "walk": 12.133333,
+    "captain": 15.333333,
+    "shirts": 23.333333,
+    "say": 31.133333,
+    "tidy": 40.666667,
+    "corner": 47.466667,
+    "lunch": 54.066667,
+    "fridge": 61.066667,
+    "hanky": 64.866667,
+    "stash": 71.6,
+    "twos": 73.666667,
+    "stop": 78.6,
+    "station": 86.2,
+    "form": 99.666667,
+    "wall": 104.2,
+    "bus": 115.2,
+    "end": 128.466667,
+    "done": 134.466667
   },
   "sfx": [
     {
@@ -110,1274 +110,1274 @@
       "file": "audio/fx/at/008_rattle2.wav"
     },
     {
-      "at": 5.9733,
+      "at": 5.3733,
       "type": "wav",
       "gain": 1.0,
       "what": "four hands that aren't steady",
       "file": "audio/fx/at/009_rattle1.wav"
     },
     {
-      "at": 6.5733,
+      "at": 5.9733,
       "type": "wav",
       "gain": 1.0,
       "what": "they all look at their boots",
       "file": "audio/fx/at/010_wool0.wav"
     },
     {
-      "at": 8.7433,
+      "at": 7.8767,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/011_slap0.wav"
     },
     {
-      "at": 9.3633,
+      "at": 8.4967,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/012_slap1.wav"
     },
     {
-      "at": 9.9833,
+      "at": 9.1167,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/013_slap2.wav"
     },
     {
-      "at": 10.6033,
+      "at": 9.7367,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/014_slap3.wav"
     },
     {
-      "at": 11.2233,
+      "at": 10.3567,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/015_slap0.wav"
     },
     {
-      "at": 11.8433,
+      "at": 10.9767,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/016_slap1.wav"
     },
     {
-      "at": 12.4633,
+      "at": 11.5967,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/017_slap2.wav"
     },
     {
-      "at": 9.0733,
+      "at": 8.2067,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/018_flap0.wav"
     },
     {
-      "at": 9.6933,
+      "at": 8.8267,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/019_flap1.wav"
     },
     {
-      "at": 10.3133,
+      "at": 9.4467,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/020_flap2.wav"
     },
     {
-      "at": 10.9333,
+      "at": 10.0667,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/021_flap3.wav"
     },
     {
-      "at": 12.1733,
+      "at": 11.3067,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/022_flap1.wav"
     },
     {
-      "at": 8.9533,
+      "at": 8.0867,
       "type": "wav",
       "gain": 1.0,
       "what": "boots, going backwards",
       "file": "audio/fx/at/023_boot0.wav"
     },
     {
-      "at": 9.5733,
+      "at": 8.7067,
       "type": "wav",
       "gain": 1.0,
       "what": "boots, going backwards",
       "file": "audio/fx/at/024_boot1.wav"
     },
     {
-      "at": 10.1933,
+      "at": 9.3267,
       "type": "wav",
       "gain": 1.0,
       "what": "boots, going backwards",
       "file": "audio/fx/at/025_boot0.wav"
     },
     {
-      "at": 10.8133,
+      "at": 9.9467,
       "type": "wav",
       "gain": 1.0,
       "what": "boots, going backwards",
       "file": "audio/fx/at/026_boot1.wav"
     },
     {
-      "at": 11.4333,
+      "at": 10.5667,
       "type": "wav",
       "gain": 1.0,
       "what": "boots, going backwards",
       "file": "audio/fx/at/027_boot0.wav"
     },
     {
-      "at": 12.0533,
+      "at": 11.1867,
       "type": "wav",
       "gain": 1.0,
       "what": "boots, going backwards",
       "file": "audio/fx/at/028_boot1.wav"
     },
     {
-      "at": 12.6733,
+      "at": 11.8067,
       "type": "wav",
       "gain": 1.0,
       "what": "boots, going backwards",
       "file": "audio/fx/at/029_boot0.wav"
     },
     {
-      "at": 8.7733,
+      "at": 7.9067,
       "type": "wav",
       "gain": 1.0,
       "what": "varies",
       "file": "audio/fx/at/030_write0.wav"
     },
     {
-      "at": 9.7933,
+      "at": 8.9267,
       "type": "wav",
       "gain": 1.0,
       "what": "varies",
       "file": "audio/fx/at/031_write1.wav"
     },
     {
-      "at": 10.7733,
+      "at": 9.9067,
       "type": "wav",
       "gain": 1.0,
       "what": "SLIPPERS",
       "file": "audio/fx/at/032_write2.wav"
     },
     {
-      "at": 12.0133,
+      "at": 11.1467,
       "type": "wav",
       "gain": 1.0,
       "what": "a line under it",
       "file": "audio/fx/at/033_under.wav"
     },
     {
-      "at": 12.9667,
+      "at": 12.0333,
       "type": "wav",
       "gain": 1.0,
       "what": "the pen. Somebody else's turn",
       "file": "audio/fx/at/034_click.wav"
     },
     {
-      "at": 13.3467,
+      "at": 12.4133,
       "type": "wav",
       "gain": 1.0,
       "what": "and she's drawn in",
       "file": "audio/fx/at/035_draw0.wav"
     },
     {
-      "at": 13.4007,
+      "at": 12.4673,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/036_slap0.wav"
     },
     {
-      "at": 14.0687,
+      "at": 13.1353,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/037_slap1.wav"
     },
     {
-      "at": 14.7367,
+      "at": 13.8033,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/038_slap2.wav"
     },
     {
-      "at": 15.4047,
+      "at": 14.4713,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/039_slap3.wav"
     },
     {
-      "at": 16.0727,
+      "at": 15.1393,
       "type": "wav",
       "gain": 1.0,
       "what": "her slippers",
       "file": "audio/fx/at/040_slap0.wav"
     },
     {
-      "at": 13.2667,
+      "at": 12.3333,
       "type": "wav",
       "gain": 1.0,
       "what": "somebody asleep standing up",
       "file": "audio/fx/at/041_snore.wav"
     },
     {
-      "at": 14.6267,
+      "at": 13.6933,
       "type": "wav",
       "gain": 1.0,
       "what": "somebody else",
       "file": "audio/fx/at/042_yawn.wav"
     },
     {
-      "at": 16.3067,
+      "at": 15.3733,
       "type": "wav",
       "gain": 1.0,
       "what": "the captain",
       "file": "audio/fx/at/043_boot0.wav"
     },
     {
-      "at": 16.3067,
+      "at": 15.3733,
       "type": "wav",
       "gain": 1.0,
       "what": "a megaphone, too close",
       "file": "audio/fx/at/044_squeal.wav"
     },
     {
-      "at": 16.7067,
+      "at": 15.7733,
       "type": "wav",
       "gain": 1.0,
       "what": "the captain",
       "file": "audio/fx/at/045_boot1.wav"
     },
     {
-      "at": 19.4867,
+      "at": 18.5533,
       "type": "wav",
       "gain": 1.0,
       "what": "and it comes down",
       "file": "audio/fx/at/046_lower.wav"
     },
     {
-      "at": 20.4467,
+      "at": 19.5133,
       "type": "wav",
       "gain": 1.0,
       "what": "where she's looking",
       "file": "audio/fx/at/047_ray.wav"
     },
     {
-      "at": 23.5007,
+      "at": 22.5673,
       "type": "wav",
       "gain": 1.0,
       "what": "one drop",
       "file": "audio/fx/at/048_drop.wav"
     },
     {
-      "at": 24.5867,
+      "at": 23.6533,
       "type": "wav",
       "gain": 1.0,
       "what": "his shirt",
       "file": "audio/fx/at/049_tuck.wav"
     },
     {
-      "at": 26.5847,
+      "at": 25.6514,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/050_fwip1.wav"
     },
     {
-      "at": 26.996,
+      "at": 26.0627,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/051_fwip2.wav"
     },
     {
-      "at": 27.2379,
+      "at": 26.3046,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/052_fwip3.wav"
     },
     {
-      "at": 27.4267,
+      "at": 26.4934,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/053_fwip4.wav"
     },
     {
-      "at": 27.5865,
+      "at": 26.6532,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/054_fwip5.wav"
     },
     {
-      "at": 27.7274,
+      "at": 26.7941,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/055_fwip0.wav"
     },
     {
-      "at": 27.8548,
+      "at": 26.9214,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/056_fwip1.wav"
     },
     {
-      "at": 27.9718,
+      "at": 27.0384,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/057_fwip2.wav"
     },
     {
-      "at": 28.0805,
+      "at": 27.1472,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/058_fwip3.wav"
     },
     {
-      "at": 28.1825,
+      "at": 27.2492,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/059_fwip4.wav"
     },
     {
-      "at": 28.2789,
+      "at": 27.3456,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/060_fwip5.wav"
     },
     {
-      "at": 28.3704,
+      "at": 27.4371,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/061_fwip0.wav"
     },
     {
-      "at": 28.4578,
+      "at": 27.5245,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/062_fwip1.wav"
     },
     {
-      "at": 28.5415,
+      "at": 27.6081,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/063_fwip2.wav"
     },
     {
-      "at": 28.6219,
+      "at": 27.6886,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/064_fwip3.wav"
     },
     {
-      "at": 28.6994,
+      "at": 27.7661,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/065_fwip4.wav"
     },
     {
-      "at": 28.7743,
+      "at": 27.841,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/066_fwip5.wav"
     },
     {
-      "at": 28.8468,
+      "at": 27.9135,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/067_fwip0.wav"
     },
     {
-      "at": 28.9171,
+      "at": 27.9838,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/068_fwip1.wav"
     },
     {
-      "at": 28.9855,
+      "at": 28.0521,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/069_fwip2.wav"
     },
     {
-      "at": 29.0519,
+      "at": 28.1186,
       "type": "wav",
       "gain": 1.0,
       "what": "fifty shirts",
       "file": "audio/fx/at/070_fwip3.wav"
     },
     {
-      "at": 29.3067,
+      "at": 28.3733,
       "type": "wav",
       "gain": 1.0,
       "what": "me",
       "file": "audio/fx/at/071_write3.wav"
     },
     {
-      "at": 30.0667,
+      "at": 29.1333,
       "type": "wav",
       "gain": 1.0,
       "what": "hers",
       "file": "audio/fx/at/072_tuckme.wav"
     },
     {
-      "at": 31.9667,
+      "at": 31.0333,
       "type": "wav",
       "gain": 1.0,
       "what": "the pen",
       "file": "audio/fx/at/073_click.wav"
     },
     {
-      "at": 32.3067,
+      "at": 31.3733,
       "type": "wav",
       "gain": 1.0,
       "what": "and she's drawn in again",
       "file": "audio/fx/at/074_draw1.wav"
     },
     {
-      "at": 34.9867,
+      "at": 34.0533,
       "type": "wav",
       "gain": 1.0,
       "what": "SHOES.",
       "file": "audio/fx/at/075_write4.wav"
     },
     {
-      "at": 37.5267,
+      "at": 36.5933,
       "type": "wav",
       "gain": 1.0,
       "what": "NO.",
       "file": "audio/fx/at/076_write4.wav"
     },
     {
-      "at": 37.7867,
+      "at": 36.8533,
       "type": "wav",
       "gain": 1.0,
       "what": "three heads turn",
       "file": "audio/fx/at/077_wool1.wav"
     },
     {
-      "at": 37.8267,
+      "at": 36.8933,
       "type": "wav",
       "gain": 1.0,
       "what": "three heads turn",
       "file": "audio/fx/at/078_wool2.wav"
     },
     {
-      "at": 38.2867,
+      "at": 37.3533,
       "type": "wav",
       "gain": 1.0,
       "what": "where she's looking",
       "file": "audio/fx/at/079_ray.wav"
     },
     {
-      "at": 40.2467,
+      "at": 39.3133,
       "type": "wav",
       "gain": 1.0,
       "what": "one bag, set down",
       "file": "audio/fx/at/080_bagdown.wav"
     },
     {
-      "at": 42.3733,
+      "at": 41.5067,
       "type": "wav",
       "gain": 1.0,
       "what": "that one wasn't straight",
       "file": "audio/fx/at/081_straight.wav"
     },
     {
-      "at": 46.1253,
+      "at": 46.2187,
       "type": "wav",
       "gain": 1.0,
       "what": "and somebody had another one",
       "file": "audio/fx/at/082_tiny.wav"
     },
     {
-      "at": 50.8367,
+      "at": 50.6367,
       "type": "wav",
       "gain": 1.0,
       "what": "three fingers",
       "file": "audio/fx/at/083_point0.wav"
     },
     {
-      "at": 51.0767,
+      "at": 50.8767,
       "type": "wav",
       "gain": 1.0,
       "what": "three fingers",
       "file": "audio/fx/at/084_point1.wav"
     },
     {
-      "at": 51.3167,
+      "at": 51.1167,
       "type": "wav",
       "gain": 1.0,
       "what": "three fingers",
       "file": "audio/fx/at/085_point2.wav"
     },
     {
-      "at": 52.7367,
+      "at": 52.5367,
       "type": "wav",
       "gain": 1.0,
       "what": "and his hand goes up",
       "file": "audio/fx/at/086_raise.wav"
     },
     {
-      "at": 54.1667,
+      "at": 53.9667,
       "type": "wav",
       "gain": 1.0,
       "what": "the pen",
       "file": "audio/fx/at/087_click.wav"
     },
     {
-      "at": 54.5067,
+      "at": 54.3067,
       "type": "wav",
       "gain": 1.0,
       "what": "and again",
       "file": "audio/fx/at/088_draw2.wav"
     },
     {
-      "at": 55.2067,
+      "at": 55.0067,
       "type": "wav",
       "gain": 1.0,
       "what": "a swing of her arm",
       "file": "audio/fx/at/089_fwip0.wav"
     },
     {
-      "at": 55.7467,
+      "at": 55.5467,
       "type": "wav",
       "gain": 1.0,
       "what": "a swing of her arm",
       "file": "audio/fx/at/090_fwip1.wav"
     },
     {
-      "at": 56.2867,
+      "at": 56.0867,
       "type": "wav",
       "gain": 1.0,
       "what": "a swing of her arm",
       "file": "audio/fx/at/091_fwip2.wav"
     },
     {
-      "at": 56.8267,
+      "at": 56.6267,
       "type": "wav",
       "gain": 1.0,
       "what": "a swing of her arm",
       "file": "audio/fx/at/092_fwip3.wav"
     },
     {
-      "at": 57.3667,
+      "at": 57.1667,
       "type": "wav",
       "gain": 1.0,
       "what": "a swing of her arm",
       "file": "audio/fx/at/093_fwip4.wav"
     },
     {
-      "at": 55.7367,
+      "at": 55.5367,
       "type": "wav",
       "gain": 1.0,
       "what": "a row of sandwiches, landing",
       "file": "audio/fx/at/094_bread0.wav"
     },
     {
-      "at": 56.2767,
+      "at": 56.0767,
       "type": "wav",
       "gain": 1.0,
       "what": "a row of sandwiches, landing",
       "file": "audio/fx/at/095_bread1.wav"
     },
     {
-      "at": 56.8167,
+      "at": 56.6167,
       "type": "wav",
       "gain": 1.0,
       "what": "a row of sandwiches, landing",
       "file": "audio/fx/at/096_bread2.wav"
     },
     {
-      "at": 57.3567,
+      "at": 57.1567,
       "type": "wav",
       "gain": 1.0,
       "what": "a row of sandwiches, landing",
       "file": "audio/fx/at/097_bread0.wav"
     },
     {
-      "at": 57.8967,
+      "at": 57.6967,
       "type": "wav",
       "gain": 1.0,
       "what": "a row of sandwiches, landing",
       "file": "audio/fx/at/098_bread1.wav"
     },
     {
-      "at": 57.9867,
+      "at": 57.7867,
       "type": "wav",
       "gain": 1.0,
       "what": "somebody's stomach",
       "file": "audio/fx/at/099_growl1.wav"
     },
     {
-      "at": 57.5067,
+      "at": 57.3067,
       "type": "wav",
       "gain": 1.0,
       "what": "an arm",
       "file": "audio/fx/at/100_reach.wav"
     },
     {
-      "at": 59.9867,
+      "at": 59.7867,
       "type": "wav",
       "gain": 1.0,
       "what": "and it goes back",
       "file": "audio/fx/at/101_back.wav"
     },
     {
-      "at": 61.136,
+      "at": 60.936,
       "type": "wav",
       "gain": 1.0,
       "what": "fifteen people breathe out",
       "file": "audio/fx/at/102_ohh.wav"
     },
     {
-      "at": 61.4467,
+      "at": 61.2467,
       "type": "wav",
       "gain": 1.0,
       "what": "not that way",
       "file": "audio/fx/at/103_neck0.wav"
     },
     {
-      "at": 62.5207,
+      "at": 62.3207,
       "type": "wav",
       "gain": 1.0,
       "what": "not that way",
       "file": "audio/fx/at/104_neck1.wav"
     },
     {
-      "at": 63.7607,
+      "at": 63.5607,
       "type": "wav",
       "gain": 1.0,
       "what": "ah",
       "file": "audio/fx/at/105_neck2.wav"
     },
     {
-      "at": 65.0667,
+      "at": 64.8667,
       "type": "wav",
       "gain": 1.0,
       "what": "a hanky",
       "file": "audio/fx/at/106_rub.wav"
     },
     {
-      "at": 70.5667,
+      "at": 70.3667,
       "type": "wav",
       "gain": 1.0,
       "what": "a hanky",
       "file": "audio/fx/at/107_rub.wav"
     },
     {
-      "at": 65.3307,
+      "at": 65.1307,
       "type": "wav",
       "gain": 1.0,
       "what": "money, going in a bag",
       "file": "audio/fx/at/108_cash0.wav"
     },
     {
-      "at": 68.7627,
+      "at": 68.5627,
       "type": "wav",
       "gain": 1.0,
       "what": "sandwiches, going in a vault",
       "file": "audio/fx/at/109_bread0.wav"
     },
     {
-      "at": 67.0467,
+      "at": 66.8467,
       "type": "wav",
       "gain": 1.0,
       "what": "money, going in a bag",
       "file": "audio/fx/at/110_cash1.wav"
     },
     {
-      "at": 70.4787,
+      "at": 70.2787,
       "type": "wav",
       "gain": 1.0,
       "what": "sandwiches, going in a vault",
       "file": "audio/fx/at/111_bread1.wav"
     },
     {
-      "at": 68.7627,
+      "at": 68.5627,
       "type": "wav",
       "gain": 1.0,
       "what": "money, going in a bag",
       "file": "audio/fx/at/112_cash2.wav"
     },
     {
-      "at": 65.5947,
+      "at": 65.3947,
       "type": "wav",
       "gain": 1.0,
       "what": "sandwiches, going in a vault",
       "file": "audio/fx/at/113_bread2.wav"
     },
     {
-      "at": 72.4133,
+      "at": 72.28,
       "type": "wav",
       "gain": 1.0,
       "what": "so that's where it's going",
       "file": "audio/fx/at/114_cash1.wav"
     },
     {
-      "at": 71.8333,
+      "at": 71.7,
       "type": "wav",
       "gain": 1.0,
       "what": "an arm",
       "file": "audio/fx/at/115_reach.wav"
     },
     {
-      "at": 73.7667,
+      "at": 73.5667,
       "type": "wav",
       "gain": 1.0,
       "what": "the pen",
       "file": "audio/fx/at/116_click.wav"
     },
     {
-      "at": 74.0667,
+      "at": 73.8667,
       "type": "wav",
       "gain": 1.0,
       "what": "sixteen people, holding hands",
       "file": "audio/fx/at/117_feet0.wav"
     },
     {
-      "at": 74.8927,
+      "at": 74.6927,
       "type": "wav",
       "gain": 1.0,
       "what": "sixteen people, holding hands",
       "file": "audio/fx/at/118_feet1.wav"
     },
     {
-      "at": 75.7187,
+      "at": 75.5187,
       "type": "wav",
       "gain": 1.0,
       "what": "sixteen people, holding hands",
       "file": "audio/fx/at/119_feet2.wav"
     },
     {
-      "at": 76.5447,
+      "at": 76.3447,
       "type": "wav",
       "gain": 1.0,
       "what": "sixteen people, holding hands",
       "file": "audio/fx/at/120_feet0.wav"
     },
     {
-      "at": 77.3707,
+      "at": 77.1707,
       "type": "wav",
       "gain": 1.0,
       "what": "sixteen people, holding hands",
       "file": "audio/fx/at/121_feet1.wav"
     },
     {
-      "at": 78.1967,
+      "at": 77.9967,
       "type": "wav",
       "gain": 1.0,
       "what": "sixteen people, holding hands",
       "file": "audio/fx/at/122_feet2.wav"
     },
     {
-      "at": 75.5267,
+      "at": 75.3267,
       "type": "wav",
       "gain": 1.0,
       "what": "somebody's coffee",
       "file": "audio/fx/at/123_dropped.wav"
     },
     {
-      "at": 78.9733,
+      "at": 78.84,
       "type": "wav",
       "gain": 1.0,
       "what": "his arm, getting longer",
       "file": "audio/fx/at/124_arm.wav"
     },
     {
-      "at": 86.3333,
+      "at": 86.2,
       "type": "wav",
       "gain": 1.0,
       "what": "a clock",
       "file": "audio/fx/at/125_tick0.wav"
     },
     {
-      "at": 88.3333,
+      "at": 88.2,
       "type": "wav",
       "gain": 1.0,
       "what": "a clock",
       "file": "audio/fx/at/126_tick1.wav"
     },
     {
-      "at": 90.3333,
+      "at": 90.2,
       "type": "wav",
       "gain": 1.0,
       "what": "a clock",
       "file": "audio/fx/at/127_tick0.wav"
     },
     {
-      "at": 92.3333,
+      "at": 92.2,
       "type": "wav",
       "gain": 1.0,
       "what": "a clock",
       "file": "audio/fx/at/128_tick1.wav"
     },
     {
-      "at": 94.3333,
+      "at": 94.2,
       "type": "wav",
       "gain": 1.0,
       "what": "a clock",
       "file": "audio/fx/at/129_tick0.wav"
     },
     {
-      "at": 96.3333,
+      "at": 96.2,
       "type": "wav",
       "gain": 1.0,
       "what": "a clock",
       "file": "audio/fx/at/130_tick1.wav"
     },
     {
-      "at": 86.4333,
+      "at": 86.3,
       "type": "wav",
       "gain": 1.0,
       "what": "a blanket",
       "file": "audio/fx/at/131_blanket.wav"
     },
     {
-      "at": 91.8233,
+      "at": 91.69,
       "type": "wav",
       "gain": 1.0,
       "what": "one of them",
       "file": "audio/fx/at/132_sniff.wav"
     },
     {
-      "at": 96.3933,
+      "at": 96.26,
       "type": "wav",
       "gain": 1.0,
       "what": "his sleeve",
       "file": "audio/fx/at/133_back.wav"
     },
     {
-      "at": 97.1133,
+      "at": 96.98,
       "type": "wav",
       "gain": 1.0,
       "what": "two lines, across his hand",
       "file": "audio/fx/at/134_strike.wav"
     },
     {
-      "at": 100.7067,
+      "at": 100.5067,
       "type": "wav",
       "gain": 1.0,
       "what": "not somebody's mom",
       "file": "audio/fx/at/135_strike.wav"
     },
     {
-      "at": 101.7067,
+      "at": 101.5067,
       "type": "wav",
       "gain": 1.0,
       "what": "not four",
       "file": "audio/fx/at/136_nick.wav"
     },
     {
-      "at": 102.2667,
+      "at": 102.0667,
       "type": "wav",
       "gain": 1.0,
       "what": "five",
       "file": "audio/fx/at/137_five.wav"
     },
     {
-      "at": 103.0267,
+      "at": 102.8267,
       "type": "wav",
       "gain": 1.0,
       "what": "full stop",
       "file": "audio/fx/at/138_stop.wav"
     },
     {
-      "at": 104.3433,
+      "at": 104.21,
       "type": "wav",
       "gain": 1.0,
       "what": "a sketch",
       "file": "audio/fx/at/139_card0.wav"
     },
     {
-      "at": 105.3833,
+      "at": 105.25,
       "type": "wav",
       "gain": 1.0,
       "what": "a sketch",
       "file": "audio/fx/at/140_card1.wav"
     },
     {
-      "at": 106.3033,
+      "at": 106.17,
       "type": "wav",
       "gain": 1.0,
       "what": "a sketch",
       "file": "audio/fx/at/141_card2.wav"
     },
     {
-      "at": 107.3003,
+      "at": 107.167,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/142_pin1.wav"
     },
     {
-      "at": 107.3898,
+      "at": 107.2564,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/143_pin2.wav"
     },
     {
-      "at": 107.469,
+      "at": 107.3357,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/144_pin3.wav"
     },
     {
-      "at": 107.5422,
+      "at": 107.4089,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/145_pin4.wav"
     },
     {
-      "at": 107.6113,
+      "at": 107.478,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/146_pin5.wav"
     },
     {
-      "at": 107.6773,
+      "at": 107.5439,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/147_pin0.wav"
     },
     {
-      "at": 107.7407,
+      "at": 107.6074,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/148_pin1.wav"
     },
     {
-      "at": 107.8021,
+      "at": 107.6687,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/149_pin2.wav"
     },
     {
-      "at": 107.8617,
+      "at": 107.7284,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/150_pin3.wav"
     },
     {
-      "at": 107.9198,
+      "at": 107.7865,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/151_pin4.wav"
     },
     {
-      "at": 107.9766,
+      "at": 107.8433,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/152_pin5.wav"
     },
     {
-      "at": 108.0322,
+      "at": 107.8989,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/153_pin0.wav"
     },
     {
-      "at": 108.0868,
+      "at": 107.9534,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/154_pin1.wav"
     },
     {
-      "at": 108.1403,
+      "at": 108.007,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/155_pin2.wav"
     },
     {
-      "at": 108.193,
+      "at": 108.0597,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/156_pin3.wav"
     },
     {
-      "at": 108.2449,
+      "at": 108.1116,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/157_pin4.wav"
     },
     {
-      "at": 108.2961,
+      "at": 108.1628,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/158_pin5.wav"
     },
     {
-      "at": 108.3466,
+      "at": 108.2132,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/159_pin0.wav"
     },
     {
-      "at": 108.3964,
+      "at": 108.2631,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/160_pin1.wav"
     },
     {
-      "at": 108.4456,
+      "at": 108.3123,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/161_pin2.wav"
     },
     {
-      "at": 108.4943,
+      "at": 108.3609,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/162_pin3.wav"
     },
     {
-      "at": 108.5424,
+      "at": 108.4091,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/163_pin4.wav"
     },
     {
-      "at": 108.6372,
+      "at": 108.5038,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/164_pin0.wav"
     },
     {
-      "at": 108.7301,
+      "at": 108.5968,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/165_pin2.wav"
     },
     {
-      "at": 108.8215,
+      "at": 108.6881,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/166_pin4.wav"
     },
     {
-      "at": 108.9113,
+      "at": 108.778,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/167_pin0.wav"
     },
     {
-      "at": 108.9997,
+      "at": 108.8664,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/168_pin2.wav"
     },
     {
-      "at": 109.0869,
+      "at": 108.9536,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/169_pin4.wav"
     },
     {
-      "at": 109.1729,
+      "at": 109.0396,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/170_pin0.wav"
     },
     {
-      "at": 109.2579,
+      "at": 109.1245,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/171_pin2.wav"
     },
     {
-      "at": 109.3418,
+      "at": 109.2084,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/172_pin4.wav"
     },
     {
-      "at": 109.4247,
+      "at": 109.2914,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/173_pin0.wav"
     },
     {
-      "at": 109.5067,
+      "at": 109.3734,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/174_pin2.wav"
     },
     {
-      "at": 109.5879,
+      "at": 109.4545,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/175_pin4.wav"
     },
     {
-      "at": 109.6682,
+      "at": 109.5349,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/176_pin0.wav"
     },
     {
-      "at": 109.7478,
+      "at": 109.6145,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/177_pin2.wav"
     },
     {
-      "at": 109.8267,
+      "at": 109.6933,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/178_pin4.wav"
     },
     {
-      "at": 109.9048,
+      "at": 109.7715,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/179_pin0.wav"
     },
     {
-      "at": 109.9823,
+      "at": 109.849,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/180_pin2.wav"
     },
     {
-      "at": 110.0592,
+      "at": 109.9258,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/181_pin4.wav"
     },
     {
-      "at": 110.1354,
+      "at": 110.0021,
       "type": "wav",
       "gain": 1.0,
       "what": "another one",
       "file": "audio/fx/at/182_pin0.wav"
     },
     {
-      "at": 110.3533,
+      "at": 112.18,
       "type": "wav",
       "gain": 1.0,
       "what": "and one more",
       "file": "audio/fx/at/183_slide.wav"
     },
     {
-      "at": 110.7933,
+      "at": 112.62,
       "type": "wav",
       "gain": 1.0,
       "what": "hers",
       "file": "audio/fx/at/184_card1.wav"
     },
     {
-      "at": 112.1733,
+      "at": 114.0,
       "type": "wav",
       "gain": 1.0,
       "what": "her hand",
       "file": "audio/fx/at/185_back.wav"
     },
     {
-      "at": 116.54,
+      "at": 118.34,
       "type": "wav",
       "gain": 1.0,
       "what": "where she's looking, without turning round",
       "file": "audio/fx/at/186_ray.wav"
     },
     {
-      "at": 119.06,
+      "at": 120.86,
       "type": "wav",
       "gain": 1.0,
       "what": "one foot",
       "file": "audio/fx/at/187_shoe0.wav"
     },
     {
-      "at": 120.22,
+      "at": 122.02,
       "type": "wav",
       "gain": 1.0,
       "what": "and the other",
       "file": "audio/fx/at/188_shoe1.wav"
     },
     {
-      "at": 122.02,
+      "at": 123.82,
       "type": "wav",
       "gain": 1.0,
       "what": "it's later",
       "file": "audio/fx/at/189_offer.wav"
     },
     {
-      "at": 124.48,
+      "at": 126.28,
       "type": "wav",
       "gain": 1.0,
       "what": "take it",
