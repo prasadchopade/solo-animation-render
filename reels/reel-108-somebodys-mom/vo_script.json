@@ -1,0 +1,122 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "note": "n = the policewoman (af_heart). h = the woman, quiet, low and slow, one voice in every scene: a mix, two parts af_alloy to one part af_nicole, at 0.90. c = the captain (am_onyx). b = the biggest of the four boys (am_liam). The takes that are in the film are named in place_vo.py.",
+ "ref_text": "The road runs along the river for about a mile, and then it turns back towards the town. Most mornings there's nobody on it.",
+ "lines": [
+  {
+   "id": "n01a",
+   "text": "We'd been outside that bank for six hours when somebody's mom walked in."
+  },
+  {
+   "id": "n02",
+   "text": "Everybody agrees about the slippers."
+  },
+  {
+   "id": "n03",
+   "text": "She looked at him.",
+   "text_kokoro": "She looked at [him](/hˈɪm/)."
+  },
+  {
+   "id": "n04",
+   "text": "He tucked his shirt in."
+  },
+  {
+   "id": "n05",
+   "text": "So did I."
+  },
+  {
+   "id": "n06a",
+   "text": "We'd been asking for that all night."
+  },
+  {
+   "id": "n07",
+   "text": "She'd made enough for everybody."
+  },
+  {
+   "id": "n09",
+   "text": "The captain carried her bags to the bus. He didn't want to ask."
+  },
+  {
+   "id": "n10a",
+   "text": "We asked everybody what she looked like."
+  },
+  {
+   "id": "n10b",
+   "text": "They all said the same thing."
+  },
+  {
+   "id": "n11",
+   "text": "So did I."
+  },
+  {
+   "id": "h1",
+   "text": "Shoes.",
+   "text_kokoro": "[Shoes](/ʃˈuːz/)..."
+  },
+  {
+   "id": "h2",
+   "text": "Who started this?"
+  },
+  {
+   "id": "h3",
+   "text": "Those are for later. Put them in the fridge."
+  },
+  {
+   "id": "h4",
+   "text": "And pick all that up, before somebody slips."
+  },
+  {
+   "id": "c1",
+   "text": "Ma'am. You can't be here."
+  },
+  {
+   "id": "c2",
+   "text": "So. Which one of you is hers?"
+  },
+  {
+   "id": "b1",
+   "text": "No."
+  },
+  {
+   "id": "b2",
+   "text": "We thought she was one of yours."
+  }
+ ],
+ "cast_lines": [
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "c1",
+  "c2",
+  "b1",
+  "b2"
+ ],
+ "cast": [
+  {
+   "id": "h-aan90",
+   "engine": "kokoro",
+   "voice": "af_alloy,af_alloy,af_nicole",
+   "speed": 0.9
+  },
+  {
+   "id": "c-onyx",
+   "engine": "kokoro",
+   "voice": "am_onyx",
+   "speed": 1.0
+  },
+  {
+   "id": "b-liam",
+   "engine": "kokoro",
+   "voice": "am_liam",
+   "speed": 1.0
+  }
+ ],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ }
+}
