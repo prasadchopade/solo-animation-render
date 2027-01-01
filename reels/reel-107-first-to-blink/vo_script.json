@@ -5,36 +5,24 @@
  "ref_text": "The road runs along the river for about a mile, and then it turns back towards the town. Most mornings there's nobody on it.",
  "lines": [
   {
-   "id": "n10a",
-   "text": "It gets really cold out there at night."
+   "id": "n24e",
+   "text": "We still have a war every January. Nobody ever sits down.",
+   "text_kokoro": "We still have a war [every](/ˈɛvɹi/) January. Nobody ever [sits](/sˌɪts/) [down](/dˈWn/)."
   },
   {
-   "id": "n10b",
-   "text": "So I did his breathing for him."
+   "id": "n02e",
+   "text": "He'd been training since he was like six.",
+   "text_kokoro": "He'd been training since he was [like](/lˌIk/) six."
   },
   {
-   "id": "n10c",
-   "text": "So I did his breathing for him.",
-   "text_kokoro": "So [I](/ˌI/) [did](/dˈɪd/) his [breathing](/bɹˈiðɪŋ/) for him."
+   "id": "n19b",
+   "text": "And then this year they sent Magnus again.",
+   "text_kokoro": "And then [this](/ðˈɪs/) [year](/jˌɪɹ/) they sent Magnus again."
   },
   {
-   "id": "n14f",
-   "text": "I was going to say something, but."
-  },
-  {
-   "id": "n14g",
-   "text": "I was going to say something, but.",
-   "text_kokoro": "I was going to say something, [but](/bˈʌt/)."
-  },
-  {
-   "id": "n14h",
-   "text": "I was going to say something, but.",
-   "text_kokoro": "I was going to say something, [but](/bˌʌt/)..."
-  },
-  {
-   "id": "n14i",
-   "text": "I was going to say something, but.",
-   "text_kokoro": "I was going to say something but."
+   "id": "n19c",
+   "text": "And then this year they sent Magnus again.",
+   "text_kokoro": "And then [this](/ðˈɪs/) [year](/jˌɪɹ/), they sent [Magnus](/mˈæɡnəs/) [again](/əɡˈɛn/)."
   }
  ],
  "cast": [],
@@ -329,6 +317,38 @@
    "id": "n21b",
    "text": "He's not my patient, so.",
    "text_kokoro": "He's not [my](/mˈI/) [patient](/pˌAʃᵊnt/), so."
+  },
+  {
+   "id": "n10a",
+   "text": "It gets really cold out there at night."
+  },
+  {
+   "id": "n10b",
+   "text": "So I did his breathing for him."
+  },
+  {
+   "id": "n10c",
+   "text": "So I did his breathing for him.",
+   "text_kokoro": "So [I](/ˌI/) [did](/dˈɪd/) his [breathing](/bɹˈiðɪŋ/) for him."
+  },
+  {
+   "id": "n14f",
+   "text": "I was going to say something, but."
+  },
+  {
+   "id": "n14g",
+   "text": "I was going to say something, but.",
+   "text_kokoro": "I was going to say something, [but](/bˈʌt/)."
+  },
+  {
+   "id": "n14h",
+   "text": "I was going to say something, but.",
+   "text_kokoro": "I was going to say something, [but](/bˌʌt/)..."
+  },
+  {
+   "id": "n14i",
+   "text": "I was going to say something, but.",
+   "text_kokoro": "I was going to say something but."
   }
  ]
 }
