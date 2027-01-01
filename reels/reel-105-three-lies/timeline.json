@@ -1,7 +1,7 @@
 {
   "note": "Single source of truth for picture + sound, in BEATS (120 bpm: beat = 0.5 s). film.js reads marks via film/data.js; sync.mjs turns sfx into cues.json; score.py reads marks for the music; vo.json places the narration. Every reel ends with the Root Cause end card: 'end' \u2192 'done' = 3.0 s (6 beats), engine/endcard.",
   "title": "Three Lies",
-  "duration": 0.9,
+  "duration": 0.4,
   "fps": 30,
   "bpm": 120,
   "formats": [
@@ -24,8 +24,8 @@
   },
   "marks": {
     "hook": 0,
-    "end": 1.8,
-    "done": 1.8
+    "end": 0.8,
+    "done": 0.8
   },
   "sfx": [],
   "q": 0.75,
@@ -34,37 +34,19 @@
       "at": 17.1
     },
     {
-      "at": 17.75
+      "at": 17.9
     },
     {
-      "at": 18.3
-    },
-    {
-      "at": 25.0
-    },
-    {
-      "at": 28.0
-    },
-    {
-      "at": 30.4
-    },
-    {
-      "at": 31.6
-    },
-    {
-      "at": 32.35
+      "at": 18.4
     },
     {
       "at": 32.8
     },
     {
-      "at": 36.5
-    },
-    {
-      "at": 42.3
-    },
-    {
       "at": 43.3
+    },
+    {
+      "at": 45.0
     },
     {
       "at": 46.6
@@ -73,43 +55,16 @@
       "at": 48.5
     },
     {
-      "at": 49.6
+      "at": 7.05
     },
     {
-      "at": 51.0
-    },
-    {
-      "at": 51.9
-    },
-    {
-      "at": 53.2
-    },
-    {
-      "at": 59.4
-    },
-    {
-      "at": 60.6
+      "at": 60.5
     },
     {
       "at": 61.0
     },
     {
-      "at": 61.6
-    },
-    {
-      "at": 62.1
-    },
-    {
-      "at": 22.2
-    },
-    {
-      "at": 11.3
-    },
-    {
-      "at": 14.0
-    },
-    {
-      "at": 63.0
+      "at": 12.2
     }
   ]
 }
