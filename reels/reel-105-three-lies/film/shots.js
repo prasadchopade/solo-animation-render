@@ -148,7 +148,8 @@
     return { ...CU({ ty: -.72, y: -.6 }), ...cast(P), u: WALL };
   }, print(t, st, O) { const n = at('no1'); tag(O, 'THE NEPHEW', 96, 1440); say(O, t, [[at('kill1'), ['DID YOU', 'KILL HIM?']], [n - .06, ['NO.'], { h: 118 }]], n + 1.3, { h: 80 }); return { burn: [[0, 0, 0, 7]] }; } });
 
-  shot({ id: 'wrist1', def: 'nephew', from: end('no1') + .10, pose(t) { const A = end('no1') + .10, st = SHOT.nephew.pose(end('no1') - .05), h = st.hands[0]; st.cam = WRIST({ ...h, at: [h.at[0], h.at[1] + .012 * Math.sin(Math.floor(t * 3) * 2.3), h.at[2]] }, lin(t, A, at('none')), { roll: .06, d: [-.06, .22, 0], k: 1.75, ...(window.WV || {}) }); st.u = { wl: [3.2, .8, .4, .5] }; st.hs = 9; return st; }, print() { return { burn: [[0, 0, 0, 7]], edge: 7, chatW: 2.6 }; } });
+  // his hand, his three lines and his cuff: a man holding up his wrist, never a bare arm with lines on it (HQ, 1 Jan)
+  shot({ id: 'wrist1', def: 'nephew', from: end('no1') + .10, pose(t) { const A = end('no1') + .10, st = SHOT.nephew.pose(end('no1') - .05), h = st.hands[0]; st.cam = WRIST({ ...h, at: [h.at[0], h.at[1] + .012 * Math.sin(Math.floor(t * 3) * 2.3), h.at[2]] }, lin(t, A, at('none')), { roll: .10, d: [-.09, .16, 0], k: 1.55, ...(window.WV || {}) }); st.heads = [{ ...st.heads[0], at: [st.heads[0].at[0] - 1, st.heads[0].at[1], st.heads[0].at[2]] }]; st.u = { wl: [3.2, .8, .4, .5] }; st.hs = 9; return st; }, print() { return { burn: [[0, 0, 0, 7]], edge: 7, chatW: 2.6 }; } });
 
   D2('doctorA', { heads: [PEOPLE.doctorA], hands: [{ tendon: 0, back: 1, veins: 1 }], bodies: [{ ...DOCB }], ...S.wall() });
   D2('doctorB', { heads: [PEOPLE.doctorB], hands: [{ tendon: 0, back: 1, veins: 1 }], bodies: [{ ...DOCB }], ...S.wall() });
