@@ -26,7 +26,7 @@
     const local = []; for (let i = 0; i < nh; i++) local.push(`if(o==${i + 1}.){ vec3 q=p-h${i}[0].xyz; return vec3(dot(h${i}[1].xyz,q),dot(h${i}[2].xyz,q),dot(h${i}[3].xyz,q)); }`);
     for (let i = 0; i < nb; i++) local.push(`if(o==${i + 20}.){ vec3 q=p-b${i}[0].xyz; return vec3(dot(b${i}[1].xyz,q),dot(b${i}[2].xyz,q),dot(b${i}[3].xyz,q)); }`);
     const fs = COMMON + OPS + parts + `
-    uniform vec3 ro, ta, keyP, rimP, hotP; uniform float hotFace, fov, roll, pxW, keyI, keyK, rimI, fill, hotI, hotF, hs, far, amb, pre, facet, wet, wetWho, flatSkin; uniform sampler2D ST; in vec2 uv;
+    uniform vec3 ro, ta, keyP, rimP, hotP; uniform float hotFace, fov, roll, pxW, keyI, keyK, rimI, fill, hotI, hotF, hs, far, amb, pre, facet, wet, wetWho, flatSkin, cutout; uniform sampler2D ST; in vec2 uv;
     layout(location=0) out vec4 G0; layout(location=1) out vec4 G1; layout(location=2) out vec4 G2;
     vec4 gF; float gO;
     ${D.uni || ''}
@@ -58,13 +58,14 @@
       vec3 ng=n, nb=n; if(facet>0.&&m!=5.&&m!=6.&&ob<40.) { nb=chisel(n, m==1.?2.6:m==10.||m==4.?2.2:1.9, 1.); n=chisel(n, m==1.?2.6:m==10.||m==4.?2.2:1.9, facet*(m==1.?.80:.62)); }
       vec3 L=keyP-p; float ld=length(L); vec3 l=L/ld; float nl=dot(n,l);
       bool fl=m==12.||m==6.||m==15.||(m==1.&&ob<20.&&ob>0.);          // drawn or flat: no shadow falls on these, so none is worked out
-      float sh=!fl&&nl>0.&&dot(ng,l)>-.12? shadow(p+ng*(.006+.0012*t),l,ld,keyK):0.;
+      float sh=cutout>.2&&m==13.?1.:!fl&&nl>0.&&dot(ng,l)>-.12? shadow(p+ng*(.006+.0012*t),l,ld,keyK):0.;
       float a=alb(m), tone=a*keyI*max(nl,0.)*sh*gobo(p);
       vec3 rl=normalize(rimP-p); float fr=pow(1.-max(dot(n,-rd),0.),2.6); tone+=a*rimI*fr*max(dot(n,rl),0.);
       tone+=a*fill*(.55+.45*n.y)*ao(p,n)+a*amb*max(dot(n,-rd),0.);
       if(m==18.||(wet>0.&&t<62.&&(m==3.||m==4.)&&(wetWho<0.||ob==1.+wetWho||ob==20.+wetWho))){ vec3 hv=normalize(l-rd); float sp=pow(max(dot(ng,hv),0.),m==18.?26.:16.); tone+=(m==18.?1.5:wet)*sp*(sh>0.?sh:.0)*keyI; vec3 hr=normalize(rl-rd); tone+=(m==18.?.5:wet)*pow(max(dot(ng,hr),0.),18.)*rimI; }
       bool drawn=false; if(m==1.&&ob<10.){ tone=clamp(.34+kB*10.,0.,1.1); drawn=true; } if(m==1.&&ob>=10.&&ob<20.){ float sd=.62*dot(ng,normalize(l*vec3(1.,1.,.55)))+.38*dot(ng,-rd); tone=clamp(.34+(sd-.27)*8.,0.,1.1); drawn=true; }
       if(m==1.&&ob==40.){ tone=max(tone,.27); if(flatSkin>.5){ tone=clamp(.34+(tone-.40)*7.,0.,1.1); drawn=true; } } if(m==2.&&ob>=20.&&ob<40.) tone=max(tone,.262); if(m==6.||m==15.) tone=0.; if(m==12.) tone=1.2;
+      if(cutout>.5&&ob>0.&&ob<40.){ if(m==3.||m==4.||m==18.){ tone=0.; ft.x=0.; } else if(m==2.||m==9.){ tone=1.; drawn=true; } }
       float hot=0.; if(hotI>0.){ vec3 O=hotP-p; float od=length(O); vec3 ol=O/od; float on=dot(n,ol); float osh=on>0.? shadow(p+n*(.006+.0012*t),ol,od,10.):0.; hot=min(1.,a+.25)*hotI*max(on,0.)*osh/(1.+od*od*hotF); if(ob>0.&&ob<10.) hot*=hotFace; if(m==15.) hot=0.; }
       vec3 co=centreOf(ob); vec3 kl= ob>0.&&ob<40.? normalize(keyP-co): l;
       // the gouge runs along planes that hold the light and (nearly) the eye, so the cuts bend round the form
@@ -92,7 +93,7 @@
     const c = S.cam, U = {
       ro: c.ro, ta: c.ta, fov: c.fov, roll: c.roll || 0, pxW: 2 * c.fov / W, far: S.far || 60,
       keyP: S.key.p, keyI: S.key.I ?? 1.15, keyK: S.key.k ?? 14, rimP: (S.rim || {}).p || [5, 3, -4], rimI: (S.rim || {}).I ?? 0, fill: S.fill || 0, amb: S.amb || 0,
-      hotP: (S.hot || {}).p || [0, 0, 0], hotI: (S.hot || {}).I || 0, hotF: (S.hot || {}).f ?? .35, hotFace: (S.hot || {}).face ?? 1, hs: S.hs || 15, facet: S.facet ?? 1, wet: S.wet || 0, wetWho: S.wetWho ?? -1, flatSkin: S.flatSkin || 0, ...(S.u || {}),
+      hotP: (S.hot || {}).p || [0, 0, 0], hotI: (S.hot || {}).I || 0, hotF: (S.hot || {}).f ?? .35, hotFace: (S.hot || {}).face ?? 1, hs: S.hs || 15, facet: S.facet ?? 1, wet: S.wet || 0, wetWho: S.wetWho ?? -1, flatSkin: S.flatSkin || 0, cutout: S.cutout || 0, ...(S.u || {}),
     };
     (S.heads || []).forEach((h, i) => { U['h' + i] = headU(h); });
     (S.hands || []).forEach((h, i) => { U['n' + i] = handU(h); });

@@ -120,7 +120,7 @@
       float lash=abs(q.y-tan(ua)*max(q.z,.02))-.017*(1.+.5*q.x/eR); if(length(q)-eR<.05 && q.z>.02 && lash<0.) ft.x=1.;
       float br=mix(B.x,B.y,sd);
       vec3 b0=vec3(.10,.205+.10*br-.11*B.z+.09*B.w,.78), b1=vec3(.33,.300+.12*br-.02*B.z,.74), b2=vec3(.56,.205+.08*br+.03*B.z-.09*B.w,.52);
-      ${o.whiteBrow ? `float bw=sdArc(s, b0, b1, b2, ${f(o.browT)}); if(bw<r.x){ r=vec2(bw,12.); ft.x=0.; }` : `if(p.z>.15 && r.y==1.){ float bw=sdArc(vec3(s.xy,0.), vec3(b0.xy,0.), vec3(b1.xy,0.), vec3(b2.xy,0.), ${f(o.browT)}); if(bw<.004) ft.x=1.; }`}
+      ${o.whiteBrow ? `vec3 bz=vec3(0.,.0,.055); float bw=sdArc(s, b0+bz+vec3(.015,0.,0.), b1+bz+vec3(.0,.015,.0), b2+bz*1.5+vec3(-.02,-.01,0.), ${f(o.browT)}*(1.+.16*sin(s.x*47.)+.10*sin(s.x*83.+1.))); if(bw<r.x){ r=vec2(bw,12.); ft.x=0.; if(gQ>.5&&abs(fract(s.x*13.+s.y*6.)-.5)<.11) ft.x=1.; }` : `if(p.z>.15 && r.y==1.){ float bw=sdArc(vec3(s.xy,0.), vec3(b0.xy,0.), vec3(b1.xy,0.), vec3(b2.xy,0.), ${f(o.browT)}); if(bw<.004) ft.x=1.; }`}
       // nostrils, and the line between the lips
       if(gQ>.5 && (r.y==1.||r.y==7.)){
         float no=sdEll(s-vec3(${f(.075 * o.noseW)},${f(-.435 * o.noseL)},.89), vec3(.042,.028,.07)); if(no<.0) r.y=6.;
@@ -138,7 +138,8 @@
           if(p.z<.12) k = q2.x>0. ? min(k, .30-q2.x) : max(k, .05);
           if(Z.w<.5){ float jl=${f(o.chinY - .05)}+(${f(o.chinZ)}-p.z)*${f((o.jawY - o.chinY + .05) / (o.chinZ + .10))}, cu=p.z*13.+.7*sin(p.z*5.), nl=${f(o.chinY - .44)}+(.28-p.z)*1.5-pow(1.-abs(fract(cu)-.5)*2.,1.7)*(.02+.13*h11(floor(cu)*1.7+5.)); ${o.neckDark ? 'float cn=p.y*11.+.6*sin(p.y*5.), sa=pow(1.-abs(fract(cn)-.5)*2.,1.7)*(.02+.12*h11(floor(cn)*1.7+5.)); k=min(k,max(q2.y-jl,-.42+sa-p.z));' : `if(p.z>-.50&&p.z<${f(o.chinZ - .04)}) k=min(k,max(q2.y-jl,nl-q2.y));`}
             // from behind: the shadow of the hair falls across the neck, away from the lamp
-            if(Z.w<-.5&&p.z<-.02&&p.y<-.25){ float bx=-p.x*Z.z, cv=p.y*12.+.7*sin(p.y*4.), sv=pow(1.-abs(fract(cv)-.5)*2.,1.7)*(.02+.12*h11(floor(cv)*1.9+2.)); k=min(k,-.22+(-.62-p.y)*.80-sv-bx); } } else { float un=(${f(o.chinY + .16)}-q2.y)-.9*max(p.z-${f(o.chinZ - .30)},0.); if(un>0.&&p.z>-.10&&p.z<${f(o.chinZ - .10)}) k=min(k, max(-un, -.17-q2.x)); }
+            if(Z.w<-.5&&p.z<-.02&&p.y<-.25){ float bx=-p.x*Z.z, cv=p.y*12.+.7*sin(p.y*4.), sv=pow(1.-abs(fract(cv)-.5)*2.,1.7)*(.02+.12*h11(floor(cv)*1.9+2.)); k=min(k,-.22+(-.62-p.y)*.80-sv-bx); } } else { float un=(${f(o.chinY + .16)}-q2.y)-.9*max(p.z-${f(o.chinZ - .30)},0.); if(un>0.&&p.z>-.10&&p.z<${f(o.chinZ - .10)}) k=min(k, max(-un, -.17-.05*sin(q2.y*8.+1.)-.11*pow(1.-abs(fract(q2.y*7.+.3*sin(q2.y*5.))-.5)*2.,1.8)-q2.x)); }
+          ${o.ears ? 'if(s.x>.66&&p.z<.10){ vec2 eq=(vec2(p.z+.06,p.y+.10))/vec2(.135,.215); float e1=length(eq); if(abs(e1-.93)<.085||(abs(length(eq-vec2(.10,.06))-.50)<.085&&eq.x<.25)) ft.x=1.; }' : ''}
           ${o.ears ? 'if(Z.w>.5&&q2.x>.60&&p.z<.14&&abs(p.y+.10)<.27&&length(p.xz)>.66) r.y=15.;' : ''}
           { vec2 lq=vec2(q.x/.205,(q.y+.005)/.118); if(uo<.30&&q.z>-.02&&dot(lq,lq)<1.) k=max(k,.05); }          // a shut lid is never black: that's an eyepatch
           gK=k; } }
