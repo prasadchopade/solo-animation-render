@@ -1,0 +1,23 @@
+{
+ "voice": "bf_isabella",
+ "speed": 1.0,
+ "ref_text": "It had been raining since the afternoon. Nobody in the house had slept. The clock in the hall was four minutes slow, and everybody knew it.",
+ "cast_lines": [],
+ "cast": [],
+ "take": {
+  "id": "k-isabella",
+  "engine": "kokoro",
+  "voice": "bf_isabella",
+  "speed": 1.0
+ },
+ "lines": [
+  {
+   "id": "m03",
+   "text": "I'm sorry I left the stairs wet. I always wash them at six."
+  },
+  {
+   "id": "m04",
+   "text": "I'm so sorry. I left the stairs wet. I always wash them at six."
+  }
+ ]
+}
