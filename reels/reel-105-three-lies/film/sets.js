@@ -17,7 +17,7 @@
     float wa=p.z+9.9; if(wa<r.x){ r=vec2(wa,13.); f=vec4(0.); if(p.y<.55||abs(p.y-.62)<.05) f.x=step(abs(p.y-.62),.05); }
     if(p.z<-3.){ q=stairs(p,g); if(q.x<r.x){ r=q; f=g; } }
     // the clock
-    { vec3 c=p-vec3(9.6,0.,-8.9); float b=sdBox(c-vec3(0.,4.6,0.),vec3(1.05,4.6,.75),.06); b=min(b,sdBox(c-vec3(0.,10.6,.1),vec3(1.35,1.5,.9),.10)); b=min(b,sdEll(c-vec3(0.,12.15,.05),vec3(1.2,.55,.75))); if(b<r.x){ r=vec2(b,14.); f=vec4(0.); if(c.z>.7){ vec2 d=c.xy-vec2(0.,10.6); float R=length(d); if(R<1.02) r.y=12.; if(abs(R-1.02)<.05) f.x=1.; float a1=abs(dot(d,vec2(.80,-.60))), a2=dot(d,vec2(.60,.80)); if(R<.80&&a1<.05&&a2>0.) r.y=6.; float b1=abs(dot(d,vec2(-.50,-.866))), b2=dot(d,vec2(.866,-.50)); if(R<.52&&b1<.065&&b2>0.) r.y=6.; if(R<.94&&R>.82&&abs(sin(atan(d.y,d.x)*6.))<.16) r.y=6.; if(abs(c.x)>.70&&abs(c.x)<.76&&c.y<8.4&&c.y>.9) f.x=1.; } } }
+    { vec3 c=p-vec3(9.6,0.,-8.9); float b=sdBox(c-vec3(0.,4.6,0.),vec3(1.05,4.6,.75),.06); b=min(b,sdBox(c-vec3(0.,10.6,.1),vec3(1.35,1.5,.9),.10)); b=min(b,sdEll(c-vec3(0.,12.15,.05),vec3(1.2,.55,.75))); if(b<r.x){ r=vec2(b,14.); f=vec4(0.); if(c.z>.7){ vec2 d=c.xy-vec2(0.,10.6); float R=length(d); if(R<1.02) r.y=12.; if(abs(R-1.02)<.05) f.x=1.; float a1=abs(dot(d,vec2(.50,-.866))), a2=dot(d,vec2(.866,.50)); if(R<.80&&a1<.05&&a2>0.) r.y=6.; float b1=abs(dot(d,vec2(.574,.819))), b2=dot(d,vec2(-.819,.574)); if(R<.52&&b1<.065&&b2>0.) r.y=6.; if(R<.94&&R>.82&&abs(sin(atan(d.y,d.x)*6.))<.16) r.y=6.; if(abs(c.x)>.70&&abs(c.x)<.76&&c.y<8.4&&c.y>.9) f.x=1.; } } }
     ${''}
     BODYHERE
     return r; }`;
