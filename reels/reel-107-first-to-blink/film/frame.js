@@ -14,6 +14,9 @@ export const still = (g, key, fn) => keep(g, key, (q) => { const m = g.getTransf
 // put the page's own transform back after drawing on another canvas
 function page2(g, m) { const s = g.getTransform(); g.setTransform(m.a, m.b, m.c, m.d, m.e, m.f); page(g); g.setTransform(s); }
 
+// night is one flat blue laid over everything that's been drawn so far, him included
+export const MOONLIGHT = ink('#aebaf0');
+export function dark(g) { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = MOONLIGHT; g.fillRect(-50, -50, W + 100, H + 100); g.restore(); }
 export const BACK = { day: 'day', night: 'night', dawn: 'dawn' };
 export function desert(g, light, side, o = {}) {
   const ph = o.t === undefined ? 0 : Math.floor(o.t * 5 + 1e-4) % 3; wash(g, Wd.LIGHT[light].sky); still(g, `desert-${light}-${side}-${o.key || ''}-${ph}`, (q) => redraw(ph * 2.1, () => { Wd.salt(q, CAM, light, { size: 1.6, seed: side === 'ours' ? 0 : 5 }); if (!o.empty) Wd.army(q, CAM, side === 'ours' ? Wd.ours : Wd.theirs, { x0: -9, x1: 9, z0: o.z0 ?? 14, z1: 46, dx: side === 'ours' ? 0.95 : 0.8, loose: side === 'ours' ? 0.7 : 0, dz: side === 'ours' ? 1.5 : 1.25, seed: side === 'ours' ? 0 : 9, scared: o.scared }); }));

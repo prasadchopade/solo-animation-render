@@ -1,7 +1,7 @@
 // magnus.js: theirs. A giant, ginger, trained since he was six. He's alive, so he's redrawn all the time, and every day he's a
 // bit worse. Face space: 0,0 is half-way between his eyes; his face is about 650 wide and 950 high.
 import { C, ink, gaps, thru as T, oval, draw, stroke, flat, at, lerp, clamp, morph, within, family, hairs, rnd, poly, pen } from './line.js';
-const FINE = 3.2, PALE = ink('#b9cf9a'), VEIN = ink('#d8392b'), WET = ink('#f2b8ae'), GREYHAIR = ink('#c9ccd0'), DEAD = ink('#dcc9b4'), DEAD2 = ink('#c2ab94');
+const FINE = 3.2, PALE = ink('#b9cf9a'), VEIN = ink('#d8392b'), WET = ink('#f2b8ae'), GREYHAIR = ink('#c9ccd0'), DEAD = ink('#e4cab4'), DEAD2 = ink('#caad94');
 
 const HEAD = T([[4, -372], [120, -366], [222, -338], [286, -270], [310, -160], [306, -40], [318, 60], [334, 180], [344, 300], [334, 400], [286, 474], [196, 516], [84, 548], [2, 552], [-80, 548], [-194, 518], [-286, 476], [-336, 402], [-346, 300], [-336, 180], [-320, 60], [-308, -40], [-312, -160], [-288, -270], [-222, -340], [-116, -367]], true);
 const NECK = T([[-322, 330, 1], [-352, 470], [-420, 620, 1], [420, 620, 1], [352, 470], [322, 330, 1]], true);

@@ -2,24 +2,24 @@
 import { C, ink, limb, pose, thru as T, draw, stroke, flat, at, wash, lerp, clamp, W, H, redraw, alive, box, seg, rnd, oval, poly, within, page, smooth, ramp, out3, in2, inOut, twos, TAU } from './line.js';
 import * as Wd from './world.js'; import * as K from './cast.js'; import * as N from './nurses.js'; import * as L from './letters.js'; import * as M from './magnus.js'; import { face } from './him.js';
 import * as X from './extras.js';
-import { HIM, CAM, HER, inHim, desert, her, POSE, still } from './frame.js';
+import { HIM, CAM, HER, inHim, desert, her, POSE, still } from './frame.js'; import { general } from './shots3.js';
 export const S1 = {};
 const panel = (g, x, y, w, h, fn) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); fn(g); g.restore(); stroke(g, box(x, y, w, h), 7); };
 
-// ---------------------------------------------------------------- frame 0: a page with three pictures on it
-// his lids: they shake, they start to come down, and he hauls them back
-const fight = (t) => { const q = Math.floor(t * 15 + 1e-4) / 15, shake = 0.07 * Math.abs(Math.sin(q * 25.5)); return pose(q, [[0, { l: 0.12 }], [0.95, { l: 0.62 }, 0.95], [1.1, { l: 0.02 }, 0.1], [1.3, { l: 0.1 }, 0.2], [1.67, { l: 0.3 }, 0.37]]).l + shake; };
-export const PAGE = { X: 24, y1: 24, h1: 486, yt: 534, y2: 800, h2: 326, y3: 1146 };
+// ---------------------------------------------------------------- frame 0: a page with two pictures on it
+// his lids: they shake, they start to come down, and he hauls them back. Never shut: that would be the end of the film
+const fight = (t) => { const q = Math.floor(t * 15 + 1e-4) / 15, shake = 0.06 * Math.abs(Math.sin(q * 25.5)); return pose(q, [[0, { l: 0.10 }], [0.95, { l: 0.44 }, 0.95], [1.1, { l: 0 }, 0.1], [1.3, { l: 0.08 }, 0.2], [1.67, { l: 0.24 }, 0.37]]).l + shake; };
+export const PAGE = { X: 24, y1: 24, h1: 634, yt: 696, y3: 986 };
 S1.page = (g, t) => {
-  wash(g, C.PAPER); const { X, y1, h1, yt, y2, h2, y3 } = PAGE, WW = W - 2 * X, h3 = H - 24 - y3;
-  panel(g, X, y1, WW, h1, () => { wash(g, C.SKY); redraw(alive(t, 2), () => at(g, 540, 322, 0, 1.84, () => M.magnus(g, { near: 0.5, plain: 1, lid: fight(t), red: 1, wet: 0.7, strain: 0.9, vein: 1, pupil: 11, sweat: [[-236, lerp(-190, 130, in2(ramp(t, -0.5, 1.0))), 1.6], [216, lerp(-196, 60, in2(ramp(t, 0.1, 1.67))), 1.4]] })), 0.8); });
-  panel(g, X, y2, WW, h2, () => { const cam = { hy: y2 + 108, f: 1500, h: 1.9 }; wash(g, C.SKY); still(g, 'page-mid', (q) => { q.save(); q.beginPath(); q.rect(X, y2, WW, h2); q.clip(); wash(q, C.SKY); Wd.salt(q, cam, 'day', { size: 2, bottom: y2 + h2 + 4 }); Wd.facing(q, cam, 1, { gap: 3.3, open: 0.09, z0: 15, z1: 120, dz: 2.6, dx: 1.15 }); Wd.facing(q, cam, -1, { gap: 3.3, open: 0.09, z0: 15, z1: 120, dz: 2.6, dx: 1.15 }); q.restore(); }); tiny(g, cam, t, 14.6); });
-  panel(g, X, y3, WW, h3, () => { wash(g, C.SKY); at(g, 540, y3 + 338, 0, 2.74, () => face(g)); });
-  L.title(g, 'FIRST TO BLINK', 516, yt, 108, { align: 'c' }); L.title(g, 'LOSES THE WAR', 516, yt + 134, 108, { align: 'c' });
+  wash(g, C.PAPER); const { X, y1, h1, yt, y3 } = PAGE, WW = W - 2 * X, h3 = H - 24 - y3;
+  panel(g, X, y1, WW, h1, () => { wash(g, C.SKY); redraw(alive(t, 2), () => at(g, 540, 432, 0, 2.06, () => M.magnus(g, { near: 0.5, plain: 1, lid: fight(t), red: 1, wet: 0.7, strain: 0.9, vein: 1, pupil: 11, sweat: [[-226, lerp(-196, 130, in2(ramp(t, -0.5, 1.0))), 1.6], [206, lerp(-204, 60, in2(ramp(t, 0.1, 1.67))), 1.4]] })), 0.8); });
+  panel(g, X, y3, WW, h3, () => { wash(g, C.HIM); at(g, 540, y3 + 420, 0, 2.96, () => face(g)); });
+  L.title(g, 'FIRST TO BLINK', 516, yt, 112, { align: 'c' }); L.title(g, 'LOSES THE WAR', 516, yt + 140, 112, { align: 'c' });
 };
 // the two of them at the table, from a long way off. z: how many metres away
 export function tiny(g, cam, t, z, o = {}) {
   const [x, y, k] = Wd.on(cam, 0, z), s = k / 100, w = k > 70 ? 4 : k > 40 ? 3.2 : 2.2; at(g, x, y, 0, s, () => {
+    if (o.nurses !== false) { N.small(g, -226, 1, w, 0); N.small(g, 212, -1, w, 1); }
     // the table and the chairs: a metre is 100
     for (const q of [-1, 1]) { draw(g, box(q * 90 - 4, -46, 8, 46), C.WOOD2, { w }); draw(g, box(q * 124 - 4, -104, 8, 104), C.WOOD2, { w }); draw(g, box(Math.min(q * 86, q * 128), -52, 42, 8), C.WOOD, { w }); } draw(g, box(q0(-1) - 2, -100, 4, 30), C.WOOD, { w, line: null });
     for (const q of [-1, 1]) draw(g, box(q * 36 - 4, -72, 8, 72), C.WOOD2, { w }); draw(g, box(-52, -80, 104, 9), C.WOOD, { w });
@@ -54,12 +54,12 @@ S1.office = (g, t) => {
   wash(g, WALL); for (let i = 0; i < 12; i++) stroke(g, seg(i * 98 + 2, 0, i * 98 + 2, 1400), 3.2, WALL2); window_(g, 46, 236, 250, 640, t, 1); window_(g, 724, 236, 250, 640, t, -1); draw(g, box(-20, 1110, 1120, 30), C.WOOD2); wash(g, ink('#25666b'), 0, 1140, 1080, 800); stroke(g, seg(0, 1140, 1080, 1140));
   // two of them, standing, with their papers. Everybody in this room has breath but one
   redraw(alive(t, 5), () => { const sh = Math.sin(Math.floor(t * 15) * 2.2) * 3; at(g, 330 + sh, 578, 0.02, 0.6, () => X.cold(g, { hat: 'wool', hatC: ink('#d9a441'), hair: C.DARK, scarf: C.WHITE, coat: ink('#7a4b3a'), skin: C.HER2, woman: 1, dx: 0.7, nose: ink('#bd7a58'), cheek: ink('#8a4c33') })); });
-  redraw(alive(t, 4), () => { const sh = Math.sin(Math.floor(t * 15) * 2.5 + 1) * 3; at(g, 124 + sh, 744, -0.03, 0.74, () => X.cold(g, { hat: 'muffs', hair: C.GREY, tash: 1, coat: NAVY, scarf: ink('#d9a441'), dx: 0.9 })); const w = Math.sin(t * 9) * 0.05; paper(g, 184, 1106, 0.1 + w, 1.2); limb(g, [[-40, 1010], [-46, 1190], [20, 1296], [128, 1246]], [150, 142, 126, 104], NAVY, { tip: 'flat' }); X.mitten(g, 176, 1190, 0.62 + w, 0.94, C.PLUM); });
+  redraw(alive(t, 4), () => { const sh = Math.sin(Math.floor(t * 15) * 2.5 + 1) * 3; at(g, 132 + sh, 800, -0.05, 0.84, () => { general(g, t, { dx: 0.9, dy: 0.1, lid: 0.26 }); const B = T([[-160, 0], [-154, -124], [-84, -212], [0, -230], [84, -212], [154, -124], [160, 0]]); stroke(g, B, 20, C.INK); stroke(g, B, 10, ink('#c3cdd4')); for (const s of [-1, 1]) { const P = []; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, r = i % 2 ? 1 : 0.84; P.push([s * 162 + Math.cos(a) * 42 * r, 14 + Math.sin(a) * 60 * r]); } draw(g, T(P, true), C.PINK); } }); const w = Math.sin(t * 9) * 0.05; paper(g, 184, 1106, 0.1 + w, 1.2); limb(g, [[-60, 1060], [-50, 1210], [20, 1306], [128, 1250]], [170, 158, 138, 112], C.OURS, { tip: 'flat' }); X.mitten(g, 176, 1190, 0.62 + w, 0.94, C.PLUM); });
   her(g, t, { face: { lid: 0.36, dx: 0 }, L: { S: [-190, 334], E: [-262, 630], W: [-150, 860], long: 1 }, R: { S: [190, 336], E: [286, 628], W: [70, 760], long: 1, hand: { kind: 'flat', a: 2.8, flip: 1 } }, mid: (q) => K.clipboard(q, 6, 690, -0.1, 1.24), parka: 1, noscope: 1 });
   inHim(g, () => K.him(g, { t, tuck: 1, nohair: 1 })); inHim(g, () => { draw(g, T([[-108, -214, 1], [-112, -258], [-74, -288], [-44, -330], [6, -338], [44, -300], [92, -280], [118, -232], [112, -206, 1], [86, -222], [60, -208], [28, -234], [-6, -222], [-38, -238], [-72, -220]], true), C.WHITE); for (const s of [-1, 1]) { draw(g, T([[s * 150, -62, 1], [s * 158, -84], [s * 184, -92], [s * 210, -74], [s * 224, -40, 1], [s * 206, -52], [s * 186, -44], [s * 168, -56]], true), C.WHITE); draw(g, T([[s * 212, 166, 1], [s * 216, 146], [s * 240, 136], [s * 264, 148], [s * 266, 168, 1], [s * 240, 158]], true), C.WHITE); } for (const [x, y] of [[-60, -274], [2, -300], [64, -262]]) stroke(g, T([[x - 13, y], [x, y + 7], [x + 15, y]]), 3, ink('#9fb9cc')); X.snow(g, [[-330, 530], [-268, 462], [-196, 428], [-122, 402]], 46, { n: 6, seed: 8, hang: 6 }); X.snow(g, [[122, 400], [196, 428], [268, 462], [330, 530]], 46, { n: 6, seed: 2, hang: 6 }); });
   // the desk, and what it says on it
   draw(g, T([[40, 1470, 1], [1040, 1470, 1], [1130, 1640, 1], [-50, 1640, 1]], true), C.WOOD); draw(g, box(-50, 1640, 1200, 400), C.WOOD2); K.bowl(g, 176, 1560, 0.92, { soup: true, skin: 1 }); X.snow(g, [[104, 1506], [176, 1514], [248, 1506]], 44, { n: 5, seed: 6 }); paper(g, 880, 1556, 1.3, 0.9);
   at(g, 540, 1456, 0, 1, () => { draw(g, T([[-236, -74, 1], [236, -74, 1], [258, 76, 1], [-258, 76, 1]], true), ink('#e9d9a8')); L.word(g, 'DENNIS', 0, -58, 68, { w: 9.5, align: 'c' }); L.word(g, 'IN CHARGE', 0, 24, 36, { w: 5.4, align: 'c', gap: 22 }); });
-  for (const [x, y, r, s, p] of [[196, 838, 36, 1, 0], [392, 656, 30, 2, 0.34], [884, 590, 32, 3, 0.67]]) { const u = (t * 0.5 + p) % 1; if (u < 0.72) K.puff(g, x + u * 74, y + 12 - u * 26, r * out3(u * 2.2) * (1 - in2((u - 0.5) / 0.22)), { seed: s }); }
+  for (const [x, y, r, s, p] of [[214, 900, 40, 1, 0], [392, 656, 30, 2, 0.34], [884, 590, 32, 3, 0.67]]) { const u = (t * 0.5 + p) % 1; if (u < 0.72) K.puff(g, x + u * 74, y + 12 - u * 26, r * out3(u * 2.2) * (1 - in2((u - 0.5) / 0.22)), { seed: s }); }
   X.flakes(g, t + 3, 110, { wind: 0.6, where: (x, y) => y > 230 && y < 1500 && (x < 300 || x > 800 || y < 540) });
 };

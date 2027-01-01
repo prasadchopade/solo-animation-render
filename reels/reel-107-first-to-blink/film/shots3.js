@@ -1,21 +1,19 @@
 // shots3.js: his side of the table, Monday to Friday. His face is always at the same place on the page; everything else moves
 import { C, ink, thru as T, draw, stroke, flat, at, wash, lerp, clamp, W, H, redraw, alive, box, seg, rnd, oval, poly, within, page, smooth, ramp, out3, in2, in3, inOut, twos, TAU, limb, pose, along } from './line.js';
 import * as Wd from './world.js'; import * as K from './cast.js'; import * as N from './nurses.js'; import * as L from './letters.js'; import * as M from './magnus.js'; import * as X from './extras.js'; import { face } from './him.js'; import { hand } from './hands.js';
-import { HIM, CAM, HER, inHim, desert, her, POSE, still } from './frame.js'; import { magnusFrame } from './shots2.js';
+import { HIM, CAM, HER, inHim, desert, her, POSE, still, dark } from './frame.js'; import { magnusFrame, age } from './shots2.js';
 export const S3 = {};
 const F = 3.2, NAIL = ink('#e2ab8c');
 // the chart in the corner
 export const day = (g, d, text, upto = 1) => L.chart(g, 64, 288, 0, [[d, text || '', upto]], { h: 74 });
-// night is one flat blue laid over everything that's been drawn so far. Not over his face
-const MOONLIGHT = ink('#aebaf0');
-export function dark(g) { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = MOONLIGHT; g.fillRect(-50, -50, W + 100, H + 100); g.restore(); }
+export { dark };
 // him and everything round him. o: light, tuck, her (a pose, or null), bowls [[x, y, s, opts]], back, between (over his chest and under his chin), front, dx
 export function frame(g, t, o = {}) {
   const night = o.light === 'night'; desert(g, o.light || 'day', 'ours', { t, key: o.key, empty: o.empty }); o.back && o.back(g); if (o.her !== null) her(g, t, o.her || POSE.idle());
   const put = (fn) => at(g, HIM.x + (o.hx ?? 0), HIM.y + (o.hy ?? 0), 0, HIM.s * (o.hs ?? 1), () => fn(g));
-  if (!o.nochair) put(() => K.chair(g)); o.beside && o.beside(g); put(() => { K.body(g, { tuck: o.tuck ?? 0, nochair: 1 }); }); o.between && o.between(g); put(() => { if (!o.nohair) K.hair(g, t, { lean: o.wind ?? 0.25 }); if (!night) face(g); });
+  if (!o.nochair) put(() => K.chair(g)); o.beside && o.beside(g); put(() => { K.body(g, { tuck: o.tuck ?? 0, nochair: 1 }); }); o.between && o.between(g); put(() => { if (!o.nohair) K.hair(g, t, { lean: o.wind ?? 0.25 }); face(g); });
   o.mid && o.mid(g); if (o.table !== false) { K.table(g); for (const b of o.bowls || [[300, 1584, 1.1, { spoon: 1, steam: t }]]) K.bowl(g, ...b); }
-  o.front && o.front(g); if (night) { dark(g); put(() => face(g)); o.glow && o.glow(g); } o.over && o.over(g);
+  o.front && o.front(g); if (night) { dark(g); o.glow && o.glow(g); } o.over && o.over(g);
 }
 
 // ---------------------------------------------------------------- "Ours was Dennis"
@@ -26,21 +24,18 @@ function spoonful(g, t, q, part) { // his right arm. The elbow stays where it is
   if (part === 'sleeve') return limb(g, [E0, M0, [lerp(E0[0], W0[0], 0.94), lerp(E0[1], W0[1], 0.94)]], [116, 106, 88], ink('#94405a'), { tip: 'flat' }); hand(g, 'pinch', W0[0], W0[1], a, 0.86, { skin: C.HIM, nail: null, flip: 0, over: (g) => { const S = T([[96, 8], [150, -2], [208, -4], [232, -2]]); stroke(g, S, 17, C.INK); stroke(g, S, 8, ink('#c3cdd4')); draw(g, oval(256, 0, 30, 19), ink('#c3cdd4')); if (k > 0.02 && t < q.sip + 0.1) flat(g, oval(256, 1, 21, 11), C.SOUP); } });
 }
 S3.intro = (g, t, q = INTRO) => {
-  const dy = pose(t, [[0, { y: 640 }], [q.tilt + 0.34, { y: -16 }, 0.34], [q.tilt + 0.5, { y: 0 }, 0.14]]).y, up = pose(t, [[0, { y: 640 }], [q.her + 0.2, { y: -14 }, 0.2], [q.her + 0.32, { y: 0 }, 0.1]]).y;
+  const dy = pose(t, [[0, { y: 640 }], [q.tilt + 0.34, { y: 9 }, 0.34], [q.tilt + 0.5, { y: 0 }, 0.14]]).y, up = pose(t, [[0, { y: 640 }], [q.her + 0.2, { y: -14 }, 0.2], [q.her + 0.32, { y: 0 }, 0.1]]).y;
   wash(g, Wd.LIGHT.day.sky); g.save(); g.translate(0, dy); frame(g, t, { her: t > q.her - 0.02 ? { ...POSE.idle({ face: { lid: 0.36 } }), y: HER.y + up } : null, bowls: [[300, 1584, 1.1, { steam: t }]], between: (g) => spoonful(g, t, q, 'sleeve'), over: (g) => spoonful(g, t, q, 'hand') }); g.restore();
-  if (t > q.chart) { const u = out3((t - q.chart) / 0.2), two = t > q.diet; L.chart(g, lerp(-720, 64, u), 288, L.chartW([['PATIENT', 'Dennis, 93']], 56), two ? [['PATIENT', 'Dennis, 93'], ['DIET', 'Soup', clamp((t - q.diet) / 0.3)]] : [['PATIENT', 'Dennis, 93']], { h: 56 }); }
+  if (t > q.chart) age(g, 'Dennis, 93', out3((t - q.chart) / 0.2));
 };
 // ---------------------------------------------------------------- Monday
 const breath = (g, x, y, t, p0, r, dx, dy, o = {}) => { const u = ((t - p0) / 1.25) % 1; if (t < p0 || u > 0.86) return; K.puff(g, x + dx * out3(u * 1.4), y + dy * u, r * out3(u * 2.6) * (1 - in2((u - 0.56) / 0.3)), o); };
-// Magnus, at night: two big ones, out of his nose
-S3.monMag = (g, t) => { magnusFrame(g, t, { night: 1, lid: 0.22, nurse: { up: 0.4, face: { dy: 0.8, lid: 0.5 } } }); dark(g); breath(g, 640, 1196, t, 0.02, 92, 232, 30, { seed: 4 }); day(g, 'MON'); };
-S3.monNight = (g, t) => frame(g, t, { light: 'night', back: (g) => { Wd.stars(g, 1180, 110, 3); Wd.moon(g, 190, 590 - t * 30, 70); }, her: POSE.idle({ face: { lid: 0.5 } }), glow: (g) => { breath(g, 604, 1100, t, 0.06, 30, 84, 10, { seed: 2 }); breath(g, 846, 604, t, 0.2, 36, 70, -6, { seed: 5 }); }, over: (g) => day(g, 'MON') });
 S3.monDay = (g, t) => { frame(g, t, { her: POSE.idle(), bowls: [[300, 1590, 1.0, { soup: false }], [300, 1548, 1.0, { soup: false }], [770, 1588, 0.0001, {}]] }); day(g, 'MON', '2 soups.', clamp((t - 0.1) / 0.45)); };
 // ---------------------------------------------------------------- Tuesday, about four o'clock
 // listening: she leans in beside his ear; her arm comes over his shoulder with the disc
 const SPOT = (t, q) => pose(t, [[0, { x: 0, y: 0 }], [q.b, { x: 66, y: -34 }, 0.14], [q.c, { x: 12, y: 32 }, 0.14]]);
 export const LISTEN = { x: 812, y: 660, a: -0.1, noscope: 1, face: { lid: 0.44, dx: -0.55, dy: 0.5, turn: -0.35, brow: 0.35 }, L: { S: [-190, 334], E: [-262, 630], W: [-150, 860] }, R: { S: [190, 334], E: [270, 600], W: [196, 838] } };
-const tubes = (g, x, y, d = { x: 0, y: 0 }) => { for (const P of [[[706, 700], [694, 860], [760, 1120], [716 + d.x * 0.6, 1290 + d.y * 0.6], [640 + d.x, 1352 + d.y], [x + 10, y + 4]], [[900, 680], [936, 860], [900, 1110], [800 + d.x * 0.5, 1262 + d.y * 0.5], [690 + d.x, 1340 + d.y], [x + 10, y + 4]]]) { stroke(g, T(P), 13, C.INK); stroke(g, T(P), 6.5, ink('#3b3f47')); } };
+const tubes = (g, x, y, d = { x: 0, y: 0 }) => { for (const P of [[[706, 700], [694, 860], [760, 1120], [716 + d.x * 0.6, 1290 + d.y * 0.6], [640 + d.x, 1352 + d.y], [x + 10, y + 4]], [[922, 668], [944, 860], [900, 1110], [800 + d.x * 0.5, 1262 + d.y * 0.5], [690 + d.x, 1340 + d.y], [x + 10, y + 4]]]) { stroke(g, T(P), 13, C.INK); stroke(g, T(P), 6.5, ink('#3b3f47')); } };
 S3.tue = (g, t, q = { b: 0.62, c: 1.52, last: 1.88, watch: 2.2 }) => {
   const d = SPOT(t, q);
   const w = smooth((t - q.watch) / 0.2), p = { ...LISTEN, face: { ...LISTEN.face, dx: lerp(-0.55, 0.9, w), dy: lerp(0.5, 0.9, w), brow: lerp(0.35, 0, w), turn: lerp(-0.35, 0.3, w) }, R: w > 0.02 ? { S: [190, 334], E: [lerp(270, 300, w), lerp(600, 560, w)], W: [lerp(196, 70, w), lerp(838, 400, w)], hand: { kind: 'grip', a: lerp(1.9, 2.7, w), flip: 1, s: 0.95 }, watch: 1 } : LISTEN.R };
@@ -69,7 +64,7 @@ export function general(g, t, o = {}) {
 S3.wed = (g, t, q = { ask: 0.75, say: 1.75 }) => {
   const e = pose(t, [[0, { x: -420, a: 0 }], [0.42, { x: 150, a: 0.05 }, 0.42], [q.ask, { x: 186, a: 0.2 }, 0.22]]);
   frame(g, t, { tuck: 1, bowls: [[300, 1584, 1.1, { skin: 1, spoon: 1 }]], her: POSE.idle({ face: { lid: 0.56, dy: 0.95, dx: -0.2 } }), back: (g) => redraw(alive(t, 9), () => at(g, e.x, 790, e.a, 0.9, () => general(g, t, { dx: 1, dy: -0.3 }))),
-    over: (g) => { day(g, 'WED'); if (t > q.ask) L.balloon(g, ['HOW IS HE?'], 300, 512, 58, [236, 632]); if (t > q.say) L.balloon(g, ['NO CHANGE.'], 586, 352, 64, [748, 592]); } });
+    over: (g) => { day(g, 'WED'); if (t > q.say) L.balloon(g, ['NO CHANGE.'], 456, 524, 68, [772, 584]); else if (t > q.ask) L.balloon(g, ['HOW IS HE?'], 316, 512, 62, [232, 636]); } });
 };
 
 // ---------------------------------------------------------------- the night she does his breathing for him
@@ -111,4 +106,6 @@ S3.lean = (g, t, q = LEAN) => {
   put((g) => { K.hair(g, t, { lean: 0.25 + u * 1.4 }); face(g); }); day(g, 'FRI');
 };
 // his face, and nothing else, still coming
-S3.closer = (g, t) => { const s = lerp(3.0, 4.3, smooth(t / 1.2)); wash(g, C.SKY); at(g, 540, lerp(940, 1000, t), 0, s, () => face(g)); };
+S3.closer = (g, t) => { const s = lerp(3.0, 4.3, smooth(t / 1.2)); wash(g, C.SKY); at(g, 540, lerp(940, 1000, t), 0, s, () => { K.hair(g, 0.4, { lean: 0.02 }); face(g); }); };
+// and the same on Tuesday: open, and nothing behind them
+S3.eyes = (g) => { wash(g, C.SKY); at(g, 540, 1010, 0, 3.3, () => face(g)); day(g, 'TUE'); };

@@ -2,7 +2,7 @@
 // second) and what happens inside them in cues.js, both written by place_vo.py. Every frame is a pure function of the time.
 import { SHOTS } from './all.js'; import { CUE } from './cues.js'; import { page } from './line.js';
 const C = window.C, { scene, canvas, bt } = C;
-export const CUT = ['page', 'far', 'magnus', 'lemon', 'intro', 'monDay', 'tue', 'write', 'oursNear', 'theirsNear', 'rub', 'tuck', 'wed', 'night', 'saw', 'caught', 'notmine', 'crow', 'scared', 'stepFar', 'lean', 'eyeWet', 'closer', 'blink', 'up', 'tree', 'broom', 'office', 'y2', 'y6', 'annual', 'again', 'peek', 'mine', 'last'];
+export const CUT = ['page', 'far', 'magnus', 'lemon', 'six', 'intro', 'monDay', 'tue', 'write', 'oursNear', 'theirsNear', 'eyes', 'rub', 'tuck', 'wed', 'night', 'saw', 'caught', 'notmine', 'crow', 'scared', 'stepFar', 'lean', 'eyeWet', 'closer', 'blink', 'up', 'tree', 'broom', 'office', 'y2', 'y6', 'annual', 'again', 'peek', 'mine', 'last'];
 // the pictures in which his face is at its place on the page (tools/face_check.mjs reads this)
 const LOCKED = ['intro', 'monDay', 'tue', 'tuck', 'wed', 'night', 'caught', 'crow', 'tree', 'office', 'y2', 'y6', 'annual'];
 let now = 0;
