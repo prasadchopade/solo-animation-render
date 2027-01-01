@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>First to Blink</title>
+<style>
+  /* every letter in the film is drawn in film/letters.js; the end card brings its own face */
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; overflow: hidden; background: #000; transform-origin: 0 0; }
+  .scene { position: absolute; inset: 0; overflow: hidden; }
+  .abs { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="../../../engine/lib/motion.js"></script>
+<script src="data.js"></script>
+<script src="words.js"></script>
+<script src="../../../engine/core.js"></script>
+<script src="../../../engine/type.js"></script>
+<script src="../../../engine/kit.js"></script>
+<script src="../../../engine/ui.js"></script>
+<script src="../../../engine/endcard/endcard.js"></script>
+<script type="module" src="film.js"></script>
+</body>
+</html>
