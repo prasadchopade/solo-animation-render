@@ -1,7 +1,8 @@
 // shots.js: the pictures, in order. SHOTS.<name>(g, t) paints one whole frame, t seconds into that shot
-import { S, sheet, boil, line, hatch, solid, blank, within, dot, spline, loop, oval, box, rnd, lerp, clamp, at, noise, smooth, twos, light, salted, TAU } from './pen.js';
+import { S, sheet, boil, line, hatch, solid, blank, within, dot, spline, loop, oval, box, rnd, lerp, clamp, at, noise, smooth, out3, twos, light, salted, TAU } from './pen.js';
 import { write, type, rule } from './letters.js'; import * as M from './mom.js'; import * as N from './men.js'; import * as W from './world.js'; import * as Po from './police.js'; import { MORE } from './shots2.js';
 const FW = 1080, FH = 1920;
+const MIX = Array.from({ length: 61 }, (_, i) => i + 3).map((i) => [rnd(i * 7.31 + 2), i]).sort((a, b) => a[0] - b[0]).map((q) => q[1]);
 export const SHOTS = {
   // 1. The form, and the worst of it: four guns on somebody's mom. She's looking at their feet. It's the policewoman's own sketch, so it's the policewoman's own mother.
   // The same picture comes back at the start of statement 2 with somebody else's mother in it (who, head: false for the form's rows)
@@ -13,11 +14,12 @@ export const SHOTS = {
       line(k, [[-20, F - 176], [1100, F - 176]], { ink: 'K', w: 4.4, seed: 599 }); for (let i = 0; i < 9; i++) { const y = F - 176 + 15 * (i + 1) * (i + 2) / 1.5; if (y < 1940) line(k, [[-20, y], [1100, y]], { ink: 'K', w: 2.8, passes: 1, seed: 600 + i }); } for (let i = -6; i < 7; i++) line(k, [[540 + i * 92, F - 176], [540 + i * 270, 1940]], { ink: 'K', w: 2.8, passes: 1, seed: 620 + i });
       [[372, 1850, -0.14], [300, 1762, -0.1], [352, 1668, -0.3], [248, 1610, -0.4], [700, 1858, 0.16], [780, 1772, 0.1], [724, 1690, 0.3], [836, 1626, 0.4]].forEach(([x, y, a], i) => { const z = lerp(0.66, 1.18, (y - 1600) / 260); N.bootprint(k, x, y, a, z, i * 9); });
       [[548, 1740, 0.24], [960, 1786, -0.3], [118, 1830, 0.5], [556, 1880, -0.2]].forEach(([x, y, a], i) => N.note(k, x, y, a, 1.1, 640 + i * 4));
-      const r = (x, y, z, d, oo) => salted(oo.who + 3, () => at(k, x, y, 0, z, () => N.robber(k, { side: d, lx: d * 0.9, ly: 0.9, ...oo, ...(two ? {} : { lx: lerp(d * 0.9, d * 0.1, boots), ly: lerp(0.9, 1.1, boots), tilt: -d * 0.05 * boots }), aim: [oo.aim[0] + 7 * noise(t * 7, oo.who * 9) * (hit ? 0 : 1), oo.aim[1] + 9 * noise(t * 6, oo.who * 9 + 4) * (hit ? 0 : 1)] }))), to = (d) => ({ turn: -turn, lx: lerp(d * 0.9, -1, turn), ly: lerp(0.9, 0.5, turn), wide: turn > 0.5 });
+      const glance = (a, b) => smooth((t - a) / 0.13) * (1 - smooth((t - b) / 0.13)), act = (w, d) => { const gl = { 1: glance(1.05, 1.75), 3: glance(1.3, 1.95), 0: glance(1.85, 2.35), 2: 0 }[w]; return { turn: d * gl, lx: lerp(lerp(d * 0.9, d, gl), d * 0.15, boots), ly: lerp(lerp(0.9, 0, gl), 1.15, boots), tilt: -d * 0.05 * boots, wide: gl > 0.5 }; };
+      const r = (x, y, z, d, oo) => salted(oo.who + 3, () => at(k, x, y, 0, z, () => N.robber(k, { side: d, lx: d * 0.9, ly: 0.9, ...oo, ...(two ? {} : act(oo.who, d)), aim: [oo.aim[0] + 7 * noise(t * 7, oo.who * 9) * (hit ? 0 : 1), oo.aim[1] + 9 * noise(t * 6, oo.who * 9 + 4) * (hit ? 0 : 1)] }))), to = (d) => ({ turn: -turn, lx: lerp(d * 0.9, -1, turn), ly: lerp(0.9, 0.5, turn), wide: turn > 0.5 });
       r(208, F - 92, 0.58, 1, { who: 1, aim: [300, -610], ...(two ? to(1) : {}) }); r(878, F - 92, 0.61, -1, { who: 3, aim: [-296, -560], ...(two ? to(-1) : {}) });
       // the biggest one says no, and then he can feel it
       r(two ? 64 : 38, F + 52, 0.69, 1, { who: 0, aim: [418 - (two ? 30 : 0), -590], ...(two && t > NO - 0.05 ? { say: t < NO + 0.3 ? 1 : 0, lx: hit ? 1 : 0.9, ly: hit ? 0.8 : 0.9, wide: hit } : {}) }); r(1046, F + 52, 0.79, -1, { who: 2, aim: [-392, -470], ...(two ? to(-1) : {}) });
-      const u = smooth((t - DN) / 0.5), fill = two ? clamp((t - 0.1) / 1.15) : 1; at(k, 540, F + 44, 0, 0.76, () => M.front(k, { who, fill, lx: two ? lerp(0, -1, smooth((t - 1.2) / 0.16)) : -0.95, ly: two ? lerp(0, hit ? 0 : 0.9, smooth((t - 1.2) / 0.16)) : 0.9, down: { '-1': u } }));
+      const u = smooth((t - DN) / 0.5), fill = two ? clamp((t - 0.1) / 1.15) : 1; at(k, 540, F + 44, 0, 0.76, () => M.front(k, { who, fill, lx: two ? lerp(0, -1, smooth((t - 1.2) / 0.16)) : lerp(0, -0.95, smooth((t - 2.5) / 0.16)), ly: two ? lerp(0, hit ? 0 : 0.9, smooth((t - 1.2) / 0.16)) : lerp(0, 0.9, smooth((t - 2.5) / 0.16)), shut: two ? 0 : Math.max(0, 1 - Math.abs(t - 1.62) / 0.11), down: two ? { '-1': u } : null, tap: two ? null : { 1: t < 2.5 ? Math.max(0, Math.sin(t * 15.7)) : 0 } }));
       if (!two) { W.formWrite(k); const u2 = clamp((t - (o.under ?? 2.35)) / 0.34); if (u2 > 0) line(k, [[78, 700], [330, 690], [620, 699], [944, 688]], { ink: 'R', w: 8, seed: 35, to: u2 }); return; }
       W.headWrite(k, '2', 'A SUSPECT', { to: clamp(t / 0.5) }); if (t > SH) write(k, 'SHOES.', 540, 410, 124, { ink: 'R', align: 'c', w: 5.8, bold: 5, heavy: 5, fat: 14, cond: 0.78, track: 12, seed: 91, to: clamp((t - SH) / 0.2) }); if (t > NO) write(k, 'NO.', 76, 576, 124, { ink: 'K', w: 5.8, bold: 5, heavy: 5, fat: 14, cond: 0.78, track: 12, seed: 97, to: clamp((t - NO) / 0.14) });
       if (hit) M.sight(k, 512, F + 44 - 520 * 0.76, 120, F + 52 - 893 * 0.69, { to: smooth((t - LK) / 0.26), w: 6, step: 30, on: 18 });
@@ -25,7 +27,7 @@ export const SHOTS = {
   },
   // statement 1: six hours in. Fifty policemen in a line, bored stiff, with their shirts hanging out, and she strolls along in front of them with her shopping. The pen draws her in as she goes
   walk(g, t, o = {}) {
-    const F = 1560, HZ = 560, cam = 90 + t * 300, st = Math.sin(t * 9.4), bob = Math.abs(Math.cos(t * 9.4)) * 9;
+    const F = 1560, HZ = 560, cam = 90 + (o.raw ?? t) * 300, st = Math.sin(t * 9.4), bob = Math.abs(Math.cos(t * 9.4)) * 9;
     sheet(g, FW, FH, (k) => W.headPrint(k), (k) => {
       W.night(k, [[-20, 372], [1100, 372], [1100, HZ], [-20, HZ]], t, { n: 46, seed: 1, hand: 500 }); line(k, [[-20, HZ], [1100, HZ]], { ink: 'B', w: 4.6, seed: 4 });
       light(0.7, () => [0, 1, 2, 3, 4].forEach((i) => salted(i, () => W.carSide(k, 40 + i * 290 - cam * 0.16, 690 + (i % 2) * 14, 0.34, { flip: i % 2, seed: i + 1, word: 0, lamp: i % 2 ? (t * 2.2 + i * 0.4) % 1 : false }))));
@@ -53,7 +55,7 @@ export const SHOTS = {
       const dark = spline([[-20, 760], [120, 742], [230, 770], [262, 880], [236, 1040], [262, 1240], [240, 1440], [262, 1566], [-20, 1566]]); W.night(k, dark, q, { n: 40, seed: 3, len: 90 }); line(k, [[-20, 1572], [1100, 1572]], { ink: 'B', w: 4.6, seed: 5 }); hatch(k, loop([[60, 1582], [300, 1574], [960, 1574], [1060, 1584], [900, 1604], [240, 1606]], 8), { ink: 'B', ang: 1, gap: 7, w: 4, len: 260, seed: 6, jag: 20 }); W.pelt(k, q, { y0: 1600, y1: 1900, n: 26 });
       const inn = smooth(t / 0.35); at(k, 962 + (1 - inn) * 260, 1566, 0, [-0.94, 0.94], () => Po.captainSide(k, { bend: inn * 1.3, lx: 0.5, ly: 0.7, mega: t < LOOK - 0.42 ? 1 : 0 }));
       at(k, 206, 1572, 0, 0.94, () => M.side(k, { who: 'captain', tilt: -0.5 * smooth((t - LOOK + 0.5) / 0.4), lx: 0.6, ly: -0.5 * smooth((t - LOOK + 0.5) / 0.4), arm: [40, -236], hold: 'bag' }));
-      if (t < LOOK - 0.3) W.shout(k, ["MA'AM.", "YOU CAN'T", 'BE HERE.'].slice(0, t > 0.95 ? 3 : 1), 766, 370, 84, 'B', { align: 'c' });
+      if (t < LOOK - 0.3) W.shout(k, ["MA'AM.", "YOU CAN'T", 'BE HERE.'].slice(0, t > (o.you ?? 0.95) ? 3 : 1), 766, 370, 84, 'B', { align: 'c' });
       if (u > 0) { M.sight(k, 290, 1062, 462, 862, { to: u, w: 6.4, step: 32, on: 19 }); const d = clamp((t - LOOK - 0.7) / 0.34); if (d > 0 && d < 1) line(k, [[404, 800 + d * d * 620], [404, 822 + d * d * 620]], { ink: 'B', w: 9, seed: 871, passes: 1 }); }
       W.headWrite(k, '1', 'THE CAPTAIN');
     }, { page: 4 });
@@ -63,7 +65,7 @@ export const SHOTS = {
     const ME = o.me ?? 2.9, GO = 0.95;
     sheet(g, FW, FH, null, (k) => {
       // how far down the line we are: it starts slowly and runs away
-      const n = 22, gap = 330, u = clamp((t - GO) / (ME - GO)), cam = 540 + (n * gap) * (u < 1 ? Math.pow(u, 2.1) * (1 - 0.0) : 1), FL = 1690, pass = (i) => GO + (ME - GO) * Math.pow(Math.max(0, i * gap - 260) / (n * gap), 1 / 2.1);
+      const n = 22, gap = 330, u = clamp(((o.raw ?? t) - GO) / (ME - GO)), cam = 540 + (n * gap) * (u < 1 ? Math.pow(u, 2.1) * (1 - 0.0) : 1), FL = 1690, pass = (i) => GO + (ME - GO) * Math.pow(Math.max(0, i * gap - 260) / (n * gap), 1 / 2.1);
       line(k, [[-20, FL], [1100, FL]], { ink: 'B', w: 5, seed: 1 }); hatch(k, [[-20, FL], [1100, FL], [1100, 1940], [-20, 1940]], { ink: 'B', ang: 3, gap: 9, w: 4, len: 190, seed: 2, jag: 10, a: 0.7 });
       const tuck = (t0, d = 0.5) => { const v = clamp((t - t0) / d); return { tuck: smooth((v - 0.25) / 0.5), hands: v > 0.06 && v < 0.9 ? 1 : 0, nod: v > 0.02 && v < 0.8 ? 1 : 0, brow: v >= 0.8 ? 1 : 0.3, ly: v >= 0.8 ? -0.5 : 0 }; };
       for (let i = n; i >= 1; i--) { const x = i * gap + 540 - cam + 540; if (x < -260 || x > 1340) continue; const r = (q) => rnd(i * 5.3 + q); if (i === n) { const T = tuck(ME + 0.5, 0.6); at(k, x, FL, 0, 1.3, () => Po.me(k, { ...T, lx: t < ME + 0.5 ? -0.8 : 0, big: t < ME + 0.5 ? 1 : 0 })); } else salted(i, () => at(k, x, FL, 0, 1.24 + 0.1 * r(1), () => Po.cop(k, { seed: i, w: 0.86 + 0.5 * r(2) * r(2), nose: 0.6 + 0.7 * r(3), belly: r(4) > 0.7 ? 0.8 : 0, tash: r(5) > 0.8 && i > 2 && i < n - 1 ? 1 : 0, ...tuck(pass(i) - 0.1, 0.34) }))); }
@@ -95,24 +97,24 @@ export const SHOTS = {
   },
   // sixty-five witnesses
   wall(g, t, o = {}) {
-    const ALL = o.all ?? 2.2, ME = o.me ?? 4.4, OFF = ME + 0.95, A = [540, 640, 0.02, 2.5], three = [[0, 0.0, -0.02, 'the captain'], [1, o.b2 ?? 0.7, 0.03, 'a suspect'], [2, o.b3 ?? 1.4, -0.012, 'a hostage']], big = t < ALL ? three.filter((q) => t >= q[1]) : [], top = big[big.length - 1], land = (t0) => 1 + 0.16 * (1 - smooth((t - t0) / 0.1)), inn = smooth((t - ME) / 0.22);
+    const ALL = o.all ?? 2.2, ME = o.me ?? 4.4, OFF = o.off ?? ME + 0.95, A = [540, 640, 0.02, 2.5], three = [[0, 0.0, -0.02, 'the captain'], [1, o.b2 ?? 0.7, 0.03, 'a suspect'], [2, o.b3 ?? 1.4, -0.012, 'a hostage']], big = t < ALL ? three.filter((q) => t >= q[1]) : [], top = big[big.length - 1], land = (t0) => 1 + 0.16 * (1 - smooth((t - t0) / 0.1)), inn = smooth((t - ME) / 0.22);
     sheet(g, FW, FH, (k) => { if (top) W.posterPrint(k, A[0], A[1] - 40, top[2], A[3] * land(top[1])); if (t >= ME) W.posterPrint(k, A[0] + (1 - inn) * 700, A[1] + (1 - inn) * 160, A[2] + (1 - inn) * 0.3, A[3]); }, (k) => {
       hatch(k, [[-20, -20], [1100, -20], [1100, 1940], [-20, 1940]], { ink: 'B', ang: 64, gap: 8, w: 4, len: 170, seed: 1, jag: 8, a: 0.8 }); hatch(k, [[-20, -20], [1100, -20], [1100, 1940], [-20, 1940]], { ink: 'B', ang: 20, gap: 12, w: 3.8, len: 150, seed: 2, jag: 8, a: 0.66 });
       // they come faster and faster
-      if (t >= ALL) { const n = 3 + Math.floor(61 * Math.pow(clamp((t - ALL) / (o.fill ?? 1.35)), 1.8) + 1e-6); light(0.62, () => { for (let j = 0; j < Math.min(64, n); j++) { const i = j < 3 ? j : 3 + ((j - 3) * 23) % 61, c = i % 8, r = Math.floor(i / 8); W.poster(k, i, 72 + c * 134, 30 + r * 226 + (c % 2) * 14, (rnd(i * 1.9) - 0.5) * 0.09, 0.66); } }); }
+      if (t >= ALL) { const n = 3 + Math.floor(61 * Math.pow(clamp((t - ALL) / (o.fill ?? 1.35)), 1.8) + 1e-6); light(0.62, () => { for (let j = 0; j < Math.min(64, n); j++) { const i = j < 3 ? j : MIX[j - 3], c = i % 8, r = Math.floor(i / 8); W.poster(k, i, 72 + c * 134, 30 + r * 226 + (c % 2) * 14, (rnd(i * 1.9) - 0.5) * 0.09, 0.66); } }); }
       big.forEach((q) => at(k, A[0], A[1] - 40, q[2], 1, () => W.poster(k, q[0], 0, 0, 0, A[3] * land(q[1]), { print: 1, name: q[3] })));
       if (t >= ME) { const x = (1 - inn) * 700, y = (1 - inn) * 160, go = smooth((t - OFF) / 0.3); at(k, A[0] + x, A[1] + y, A[2] + (1 - inn) * 0.3, 1, () => W.poster(k, 64, 0, 0, 0, A[3], { print: 1, name: 'me', pin: inn >= 1 ? 1 : 0 })); if (go < 1) N.grip(k, 742 + x + go * 420, 1010 + y + go * 240, 0.1, 1.02); }
     }, { page: 14 });
   },
   // the last bus. You've got your feet up on the seat in front. down: 0..1 for each foot; eyes: how far her look's got
   bus(g, t, o = {}) {
-    const LK = o.look ?? 1.55, F1 = o.f1 ?? LK + 1.5, F2 = o.f2 ?? F1 + 0.62, GO = F2 + 0.75, q = t < LK ? t : t < GO ? LK : t - (GO - LK), dn = [smooth((t - F1) / 0.42), smooth((t - F2) / 0.42)], out = smooth((t - LK - 0.22) / 0.34), back = smooth((t - GO + 0.2) / 0.3), rock = Math.sin(q * 2.2) * 3 + Math.sin(q * 5.3) * 1.5;
+    const LK = o.look ?? 1.35, F1 = o.f1 ?? LK + 1.4, F2 = o.f2 ?? F1 + 0.58, GO = o.go ?? F2 + 0.7, GV = o.give ?? GO + 0.3, gv = out3((t - GV) / 0.42), q = t < LK ? t : t < GO ? LK : t - (GO - LK), dn = [smooth((t - F1) / 0.42), smooth((t - F2) / 0.42)], out = smooth((t - LK - 0.22) / 0.34), back = smooth((t - GO + 0.2) / 0.3), rock = Math.sin(q * 2.2) * 3 + Math.sin(q * 5.3) * 1.5;
     sheet(g, FW, FH, null, (k) => {
       const Y = 1060, FLR = 1700, X = 300, Z = 1.3, FY = Y + 466 * Z; W.busInside(k, q, { sway: Math.sin(q * 2.2) }); W.riders(k);
       // what's over the top of the seat: two bags, and a hat with eye holes in it
       for (const d of [-1, 1]) at(k, d < 0 ? 126 : 556, Y - 108 + rock * 0.6, rock * 0.004, 1.16, () => M.bag(k, 0, 0, { seed: 300 + d * 20, in: d > 0 ? (z) => N.bundle(z, 14, 54, -0.5, 0.8, 2805) : null }));
       within(k, [[-20, 400], [1100, 400], [1100, Y + 40], [-20, Y + 40]], () => at(k, X + rock * 0.8, FY, rock * 0.003, Z, () => M.back(k, { bags: false, who: 'mine', hat: 1, legs: 0 })));
-      M.dangle(k, X, Y + 486, 1.12, Math.sin(q * 3.1)); W.seatBack(k, 44, 1036, Y, 318, { floor: FLR }); line(k, [[-20, FLR], [1100, FLR]], { ink: 'K', w: 5, seed: 3 });
+      M.dangle(k, X, Y + 486, 1.12, Math.sin(q * 3.1)); W.seatBack(k, 44, 1036, Y, 318, { floor: FLR }); M.overSeat(k, 452, Y + 10, gv, (z, x, y) => N.foil(z, x, y, 0.1, 1.9, 2830), Y - 2); line(k, [[-20, FLR], [1100, FLR]], { ink: 'K', w: 5, seed: 3 });
       if (dn[0] < 1) W.shoeUp(k, 934 + dn[0] * 60, Y + 2 + dn[0] * 1250 + rock * 0.4, 0.17, 0.9, { side: 1, seed: 1, knee: 66 }); if (dn[1] < 1) W.shoeUp(k, 752 + dn[1] * 40, Y + 6 + dn[1] * 1250 + rock * 0.4, -0.11, 0.9, { side: -1, seed: 2, knee: -70 });
       if (out > 0 && back < 1) [-1, 1].forEach((d) => { const x0 = X + d * 30 * Z + 8, y0 = FY - 552 * Z, x1 = 676 - d * 2, y1 = FY - 552 * Z - 14 + d * 20; M.sight(k, x0, y0, lerp(x0, x1, 1), lerp(y0, y1, 1), { to: out * (1 - back), step: 32, on: 19, w: 6 }); });
     }, { page: 16 });

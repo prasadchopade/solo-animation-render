@@ -11,21 +11,23 @@ export const MORE = {
     const ST = 0.42, u = smooth((t - ST) / 0.16), inn = smooth((t - 0.06) / 0.3) * (1 - smooth((t - 0.86) / 0.34));
     sheet(g, FW, FH, (k) => W.headPrint(k), (k) => {
       const C = 800, F = 1530;
-      W.counter(k, -20, 1060, C, 420); [[118, 118], [286, 158], [500, 208]].forEach(([x, L], i) => N.piece(k, x, C - 66 * L / 200, L, 0, i + 1)); { const L = 300, x = 786, a = 0.2 * (1 - u); N.piece(k, x + 10 * (1 - u), C - 66 * L / 200 - 10 * (1 - u), L, a, 4); }
+      W.counter(k, -20, 1060, C, 420); [[206, 112], [356, 152], [546, 200]].forEach(([x, L], i) => N.piece(k, x, C - 66 * L / 200, L, 0, i + 1)); { const L = 296, x = 806, a = 0.2 * (1 - u); N.piece(k, x + 10 * (1 - u), C - 66 * L / 200 - 10 * (1 - u), L, a, 4); }
       floor(k, F - 108); W.mat(k, 60, 940, F, 104); [[176, 0.84], [386, 0.94], [606, 1.06], [842, 1.24]].forEach(([x, q], i) => N.boots(k, x, F - 18, q, i + 1));
+      // and somebody had another one
+      { const A0 = 1.5, v = smooth((t - A0) / 0.3) * (1 - smooth((t - A0 - 0.62) / 0.3)), L = 74; if (t > A0 + 0.3) N.piece(k, 96, C - 66 * L / 200, L, 0, 7); if (v > 0.01) { const X = lerp(-190, 74, v), Y = C - 96 - (1 - v) * 40; if (t <= A0 + 0.3) N.piece(k, X + 26, Y + 74, L, 0.1, 7); N.reachIn(k, X - 330, Y - 210, X + 14, Y + 46); } }
       // one finger
-      if (inn > 0) N.thumb(k, 900 + (1 - inn) * 330, C - 176 + u * 26 - (1 - inn) * 330, -0.72, 0.94, { ink: 'R' });
+      if (inn > 0) N.thumb(k, 918 + (1 - inn) * 330, C - 176 + u * 26 - (1 - inn) * 330, -0.72, 0.94, { ink: 'R' });
       W.headWrite(k, '2', 'A SUSPECT');
     }, { page: 7 });
   },
   // three boys in a row, and the biggest one with his nose in the corner. o.ask: when she says it
   corner(g, t, o = {}) {
-    const AS = o.ask ?? 0.2, FI = AS + (o.len ?? 1.0) + 0.12, UP = FI + 0.95;
+    const AS = o.ask ?? 0.2, FI = (o.done ?? AS + 1.0) + 0.1, UP = FI + 0.95;
     sheet(g, FW, FH, (k) => W.headPrint(k), (k) => {
       const F = 1500, CX = 842; line(k, [[CX, 600], [CX, F - 126]], { ink: 'K', w: 5, seed: 2 }); line(k, [[CX, F - 126], [-20, F - 40]], { ink: 'K', w: 5, seed: 3 }); line(k, [[CX, F - 126], [1100, F - 64]], { ink: 'K', w: 5, seed: 4 }); hatch(k, [[CX, 600], [1100, 560], [1100, F - 66], [CX, F - 126]], { ink: 'K', ang: 88, gap: 17, w: 3.6, len: 300, seed: 5, jag: 16, a: 0.5 });
       at(k, 850, F + 20, 0, 0.84, () => N.corner(k, { up: inOut((t - UP) / 0.4) }));
       [[3, 606, 0.24], [2, 372, 0.12], [1, 138, 0]].forEach(([w, x, d]) => { const p = t > FI + d, look = t > AS + 0.25; salted(w, () => at(k, x, F + 110 - (w === 2 ? 0 : 10), 0, 0.76, () => N.boy(k, w, { hole: w === 1 ? 1 : 0, point: p ? 1 : 0, aim: [[0, 0], [338, -1010], [318, -560], [292, -640]][w], lx: p ? 1 : look ? -0.2 : 0.3, ly: p ? 0 : look ? 0.9 : 0.4, brow: look ? 1 : 0.6, tilt: p ? 0 : 0.03 * (w - 2) }))); });
-      say(k, ['WHO STARTED', 'THIS?'], 72, 396, 96, 'R', { t: t - AS, at: [0, 0.42], seed: 210 }); W.headWrite(k, '2', 'A SUSPECT');
+      say(k, ['WHO STARTED', 'THIS?'], 72, 396, 96, 'R', { t: t - AS, at: [0, (o.this ?? 0.62) - AS], seed: 210 }); W.headWrite(k, '2', 'A SUSPECT');
     }, { page: 7 });
   },
   // a wall of sandwiches, fifteen faces, and one hand that can't wait. o.later: when she says so
@@ -36,12 +38,12 @@ export const MORE = {
       // three rows of them
 [[712, 0.76, [['p', 8, 196], ['p', 3, 360], ['p', 6, 524], ['p', 2, 700]]], [846, 0.8, [['p', 0, 104], ['p', 5, 262], ['b', 1, 440], ['b', 3, 622], ['p', 9, 790], ['b', 0, 972]]], [972, 0.88, [['p', 7, 44], ['p', 10, 330], ['p', 1, 540], ['b', 2, 830], ['p', 4, 1046]]]].forEach(([y, q, row], r) => light(1 - (2 - r) * 0.1, () => row.forEach(([kind, i, x]) => { const nod = sad ? 10 : 4 * Math.sin(t * 5 + x); salted(i + r * 20, () => at(k, x, y + nod, 0, q, () => { if (kind === 'b') N.half(k, i, { ...lk(x), brow: sad ? 1 : 0.9, say: sad ? 0 : 0.5, tilt: 0 }); else at(k, 0, 740 * Pe.WHO11[i].h + 20, 0, 1, () => Pe.person(k, i, { half: 1, mood, ...lk(x) })); })); })));
       // somebody's arm, out of the back row
-      if (HZ > 0.01) { const X = lerp(1000, 772, HZ), Y = lerp(850, 938, HZ); N.reachIn(k, 1010, 850, X, Y); }
+      if (HZ > 0.01) { const X = lerp(1120, 800, HZ), Y = lerp(930, 1000, HZ); N.reachIn(k, 1130, 905, X, Y); }
       W.counter(k, -20, 1100, C, 250); const rows = [7, 6, 5, 4, 3]; rows.forEach((n, r) => { for (let i = 0; i < n; i++) N.foil(k, 726 + (i - (n - 1) / 2) * 104, C - 30 - r * 68, 0, 0.92, 1700 + r * 20 + i); });
       // two bags with nothing in them, and her
       floor(k, 1800);
       at(k, 208, 1790, 0, 1.0, () => M.front(k, { who: 'hostage', fill: clamp((t - 0.1) / 1.0), bags: false, lx: lerp(0, 1, smooth((t - 1.1) / 0.2)), ly: lerp(0, -0.6, smooth((t - 1.1) / 0.2)), reach: { 1: [118, -284, -1], '-1': [-112, -292, 1] } }));
-      say(k, ["THEY'RE FOR LATER.", 'PUT THEM IN THE FRIDGE.'], 72, 366, 72, 'R', { t: t - LA, at: [0, 1.15], cond: 0.78, lead: 1.22, seed: 220 }); W.headWrite(k, '3', 'A HOSTAGE', { to: clamp(t / 0.5) });
+      say(k, ["THEY'RE FOR LATER.", 'PUT THEM IN THE FRIDGE.'], 72, 366, 72, 'R', { t: t - LA, at: [0, (o.put ?? LA + 1.15) - LA], cond: 0.78, lead: 1.22, seed: 220 }); W.headWrite(k, '3', 'A HOSTAGE', { to: clamp(t / 0.5) });
     }, { page: 8 });
   },
   // no fridge that way. No fridge that way. Ah
@@ -94,7 +96,7 @@ export const MORE = {
       [[3, 148, 0.8], [1, 386, 0.8], [0, 650, 0.9], [2, 916, 0.82]].forEach(([w, x, q]) => at(k, x, SE + 44, 0, q, () => N.bareLegs(k, w, Math.sin(t * 3 + w) * (w === 2 ? 1 : 0)))); line(k, [[-20, 1500], [1100, 1500]], { ink: 'K', w: 5, seed: 32 });
       // and whoever's asking
       at(k, 430, 2236, 0, 1.0, () => Po.captainBack(k, { hand: [250, -330], tilt: 0 }));
-      say(k, ['WE THOUGHT SHE WAS', 'ONE OF YOURS.'], 72, 446, 74, 'K', { t: t - AN, at: [0, 0.75], cond: 0.8, seed: 230 }); if (t < AN + 9) { const q = t - AS; if (q > 0) say(k, ['WHICH ONE OF YOU IS HERS?'], 72, 322, 64, 'B', { t: q, at: [0.5], cond: 0.8, seed: 240 }); }
+      say(k, ['WE THOUGHT SHE WAS', 'ONE OF YOURS.'], 72, 446, 74, 'K', { t: t - AN, at: [0, (o.one ?? AN + 0.75) - AN], cond: 0.8, seed: 230 }); if (t < AN + 9) { const q = t - AS; if (q > 0) say(k, ['WHICH ONE OF YOU IS HERS?'], 72, 322, 64, 'B', { t: q, at: [0], cond: 0.8, seed: 240 }); }
     }, { page: 12 });
   },
   // his own hand
