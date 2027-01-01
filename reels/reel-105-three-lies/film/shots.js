@@ -264,7 +264,7 @@
   // ================================================================ 11 · a minute ago
   D2('yard', { heads: [PEOPLE.her, PEOPLE.police], hands: [{}], bodies: [{ kind: 'coat', legs: 'boots', sw: 1.50, chest: 1.16, waist: .98, hip: 1.25, beltR: 1.17, colH: .50, len: 7.6, mitt: [1, 0], cuff: 0 }, { kind: 'tunic', legs: 'trousers', cape: .4, arms: 0, sw: 1.75, chest: 1.4, waist: 1.25, cuff: 0 }], ...S.yard(1), steps: 120, shadowSteps: 30, sMin: .05, sMax: 3 });
   // the flame on her wrist is the biggest and brightest orange in the picture; everything else is only lit by it (HQ, 1 Jan)
-  const YV = () => ({ size: 5, core: 1.6, I: 2.2, f: .30, ...(window.YARDV || {}) });
+  const YV = () => ({ size: 6.5, core: 1.6, I: 5.5, f: .14, ...(window.YARDV || {}) });
   const yardLie = (t) => lie(t, at('drops') + .45, 1.75, 2, -1, 4);
   shot({ id: 'yard', def: 'yard', from: T20, pose(t) {
     const L = yardLie(t), a = at('drops'), br = seg(t, a - .55, a - .15), n = nod(t, 'drops', 1.2), qs = end('drops') + .25, q = snap(t, qs), eye = [-.75, 12.55 + .05 * br + n.y * .5, 0], T = end('drops') + .08, trn = snap(t, T), run = lin(t, T + .22, T + 1.35);

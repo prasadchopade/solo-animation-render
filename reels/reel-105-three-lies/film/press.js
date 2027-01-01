@@ -117,7 +117,7 @@
     float aa = max(fwidth(t), .012)*.75 + .006;
     float white = on * smoothstep(-aa, aa, t-thr);
     // a few ridges the gouge left standing, in big cleared places; never on a face
-    { float ob=floor(n.a/20.), ma=mod(n.a,20.); bool skin=abs(ma-1.)<.5, flat12=abs(ma-12.)<.5; if(chat>0.&&on>.5&&white>.5&&ma<14.5&&!(skin&&ob<10.)&&!(flat12&&ob<40.)){ float fw=fwidth(n.g); if(fw>1e-4&&fw<.35){ float rid=smoothstep(.5-1.5*fw*chatW,.5-.7*fw*chatW,abs(f-.5)), run=vn(vec2(k*2.7+floor(seed*31.)*3.1, n.b*1.15/max(1.,chatW*.85)+k*.7)), cl=vn(x/165.+7.3+n.a); white*=1.-chat*rid*smoothstep(.50,.60,run)*smoothstep(.02,.14,cl); } } }
+    { float ob=floor(n.a/20.), ma=mod(n.a,20.); bool flat12=abs(ma-12.)<.5; if(chat>0.&&on>.5&&white>.5&&ma<14.5&&!(ob>.5&&ob<9.5)&&!(flat12&&ob<40.)){ float fw=fwidth(n.g); if(fw>1e-4&&fw<.35){ float rid=smoothstep(.5-1.5*fw*chatW,.5-.7*fw*chatW,abs(f-.5)), run=vn(vec2(k*2.7+floor(seed*31.)*3.1, n.b*1.15/max(1.,chatW*.85)+k*.7)), cl=vn(x/165.+7.3+n.a); white*=1.-chat*rid*smoothstep(.50,.60,run)*smoothstep(.02,.14,cl); } } }
     // the orange block: what the burning line lights up
     float ho = m.g*hot, aah = max(fwidth(b.g*hot), .012)*.75+.006; float thr2 = mix(hi, lo*.8, pow(tri,.82)) + (r1-.5)*.08 + r2*.05;
     float org = on * smoothstep(-aah, aah, b.g*hot-thr2); org *= 1.-white;
