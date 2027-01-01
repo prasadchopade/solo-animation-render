@@ -1,0 +1,198 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "note": "n = the policewoman (af_heart). h = the woman, quiet, low and slow, one voice in every scene. c = the captain. b = the biggest of the four boys. Letters after a number are other wordings of the same line.",
+ "ref_text": "The road runs along the river for about a mile, and then it turns back towards the town. Most mornings there's nobody on it.",
+ "lines": [
+  {
+   "id": "n01a",
+   "text": "We'd been outside that bank for six hours when somebody's mom walked in."
+  },
+  {
+   "id": "n02",
+   "text": "Everybody agrees about the slippers."
+  },
+  {
+   "id": "n03",
+   "text": "She looked at him."
+  },
+  {
+   "id": "n04",
+   "text": "He tucked his shirt in."
+  },
+  {
+   "id": "n05",
+   "text": "So did I."
+  },
+  {
+   "id": "n06a",
+   "text": "We'd been asking for that all night."
+  },
+  {
+   "id": "n07",
+   "text": "She'd made enough for everybody."
+  },
+  {
+   "id": "n09",
+   "text": "The captain carried her bags to the bus. He didn't want to ask."
+  },
+  {
+   "id": "n10a",
+   "text": "We asked everybody what she looked like."
+  },
+  {
+   "id": "n10b",
+   "text": "They all said the same thing."
+  },
+  {
+   "id": "n11",
+   "text": "So did I."
+  },
+  {
+   "id": "h1",
+   "text": "Shoes."
+  },
+  {
+   "id": "h2",
+   "text": "Who started this?"
+  },
+  {
+   "id": "h3",
+   "text": "Those are for later. Put them in the fridge."
+  },
+  {
+   "id": "h4",
+   "text": "And pick all that up, before somebody slips."
+  },
+  {
+   "id": "c1",
+   "text": "Ma'am. You can't be here."
+  },
+  {
+   "id": "c2",
+   "text": "So. Which one of you is hers?"
+  },
+  {
+   "id": "b1",
+   "text": "No."
+  },
+  {
+   "id": "b2",
+   "text": "We thought she was one of yours."
+  }
+ ],
+ "cast_lines": [
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "c1",
+  "c2",
+  "b1",
+  "b2"
+ ],
+ "cast": [
+  {
+   "id": "h-alloy82",
+   "engine": "kokoro",
+   "voice": "af_alloy",
+   "speed": 0.82
+  },
+  {
+   "id": "h-alloy88",
+   "engine": "kokoro",
+   "voice": "af_alloy",
+   "speed": 0.88
+  },
+  {
+   "id": "h-kore",
+   "engine": "kokoro",
+   "voice": "af_kore",
+   "speed": 0.86
+  },
+  {
+   "id": "h-sarah",
+   "engine": "kokoro",
+   "voice": "af_sarah",
+   "speed": 0.86
+  },
+  {
+   "id": "h-nicole",
+   "engine": "kokoro",
+   "voice": "af_nicole",
+   "speed": 0.94
+  },
+  {
+   "id": "h-isabella",
+   "engine": "kokoro",
+   "voice": "bf_isabella",
+   "speed": 0.86
+  },
+  {
+   "id": "h-alice",
+   "engine": "kokoro",
+   "voice": "bf_alice",
+   "speed": 0.86
+  },
+  {
+   "id": "h-blend",
+   "engine": "kokoro",
+   "voice": "af_alloy,af_nicole",
+   "speed": 0.86
+  },
+  {
+   "id": "c-onyx",
+   "engine": "kokoro",
+   "voice": "am_onyx",
+   "speed": 1.0
+  },
+  {
+   "id": "c-onyx94",
+   "engine": "kokoro",
+   "voice": "am_onyx",
+   "speed": 0.94
+  },
+  {
+   "id": "c-adam",
+   "engine": "kokoro",
+   "voice": "am_adam",
+   "speed": 0.96
+  },
+  {
+   "id": "c-fenrir",
+   "engine": "kokoro",
+   "voice": "am_fenrir",
+   "speed": 0.96
+  },
+  {
+   "id": "b-michael",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "speed": 1.0
+  },
+  {
+   "id": "b-liam",
+   "engine": "kokoro",
+   "voice": "am_liam",
+   "speed": 1.0
+  },
+  {
+   "id": "b-eric",
+   "engine": "kokoro",
+   "voice": "am_eric",
+   "speed": 1.0
+  },
+  {
+   "id": "b-puck",
+   "engine": "kokoro",
+   "voice": "am_puck",
+   "speed": 1.0
+  }
+ ],
+ "take": {
+  "id": "k-heart",
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0
+ }
+}
